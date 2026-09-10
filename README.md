@@ -14,8 +14,7 @@ Comece por [`00-START-HERE.md`](00-START-HERE.md).
 | **English** | [`main`](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/tree/main) | [Comece aqui (inglês)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/main/00-START-HERE.md) · [Índice da documentação (inglês)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/main/docs/README.md) · [Instruções do Copilot (inglês)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/main/.github/copilot-instructions.md) | `git clone --branch main https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit.git` |
 | **Español** | [`espanol`](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/tree/espanol) | [Comece aqui (ES)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/espanol/00-START-HERE.md) · [Índice da documentação (ES)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/espanol/docs/README.md) · [Instruções do Copilot (ES)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/espanol/.github/copilot-instructions.md) | `git clone --branch espanol https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit.git` |
 
-**Leia o kit completo no site:** [EN](https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/en/) · [ES](https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/es/) · [PT-BR](https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/pt-br/).
-O portal inclui cada documento Markdown na íntegra, catálogo pesquisável, arquivos originais para download e links para o repositório. Você pode seguir as mesmas instruções pelos dois caminhos.
+Leia o kit completo dos participantes diretamente neste repositório, no GitHub ou no VS Code. Use as branches acima para escolher o idioma da documentação.
 
 - Mantenha a documentação e toda a prosa das primitivas do Copilot da `main` e da `develop` em inglês, independentemente do idioma da conversa.
 - Mantenha a documentação e a prosa das primitivas do Copilot em português do Brasil na `portugues-br`; não faça merge da árvore traduzida na `main`.
@@ -52,22 +51,23 @@ Os links relativos mantêm você na branch selecionada. Use a tabela acima para 
 
 ---
 
-## Consulte o sistema legado no ar
+## Escopo do kit dos participantes
 
-O SIFAP não é apenas material de leitura. Um ambiente compartilhado executa o sistema Natural/Adabas real com dados sintéticos. Participantes recebem acesso **somente leitura** à tela de consulta de beneficiários; implantação e administração ficam fora do exercício do time.
+Este repositório contém somente os materiais para o time realizar os exercícios da imersão.
+A leitura e as atividades são feitas pelos arquivos do repositório, no GitHub ou no VS Code.
 
-| O quê | Onde |
+| Incluído | Finalidade |
 |---|---|
-| **Terminal de consulta** | <https://sifap-lab-438k30.eastus2.cloudapp.azure.com/terminal/> |
-| **Usuário** | `viewer` |
-| **Senha** | Compartilhada em particular pelo facilitador; nunca versionada |
-| **Permitido** | Consultar dados de beneficiários no programa `VIEWBENF`, que é somente leitura |
-| **Não permitido** | Administração do Adabas, linha de comando do Natural, cadastros, jobs batch ou acesso à infraestrutura |
+| Guias dos quatro estágios e kits de persona | Orientar o trabalho de cada participante |
+| Fontes Natural, DDMs, FDT e documentos históricos locais | Servir de insumo para a investigação e a rastreabilidade dos exercícios |
+| Modelos de especificação, decisão, acompanhamento e apresentação | Ser preenchidos com as descobertas e entregas do próprio time |
+| Primitivas do Copilot e verificações de CI | Apoiar a implementação e a validação realizadas pelos participantes |
 
 > [!IMPORTANT]
-> Use somente a credencial `viewer`. O ambiente é compartilhado, contém dados sintéticos e é operado fora deste repositório público. Se a URL não responder, avise o facilitador; não tente implantar nem reparar o laboratório.
-
-Instruções completas: [`docs/legacy-system-access.md`](docs/legacy-system-access.md).
+> O site e seu processo de publicação pertencem ao repositório do instrutor, não a este kit.
+> Este repositório não distribui demos prontas, gabaritos, soluções legadas ou modernas em execução,
+> nem acessos e instruções de operação dos ambientes do instrutor.
+> O código local do legado é material de leitura; cada time constrói sua própria solução.
 
 ---
 

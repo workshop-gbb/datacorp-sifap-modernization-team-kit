@@ -35,8 +35,8 @@ Todos los artefactos activos residen en el directorio `.github/` de la raíz del
 | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Prompt | `/update-codemap` |
 | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Prompt | `/doc-drift` |
 
-> [!TIP]
-> Si la persona facilitadora solicita una configuración MCP local y este kit tiene `mcp.json`, copia solo ese archivo a `.vscode/mcp.json`.
+> [!NOTE]
+> Edita y revisa el Markdown del equipo directamente en el repositorio. Esta persona de participantes no distribuye un servidor de despliegue en Pages; la publicación del sitio pertenece al repositorio del instructor.
 
 ## Dónde residen los artefactos activos
 

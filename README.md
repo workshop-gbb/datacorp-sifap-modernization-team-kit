@@ -123,7 +123,7 @@ workspace/
 ├── 07-concepts/                         conceptos fundamentales (EARS, ADR, SDD, agentes)
 ├── 09-cheat-sheets/                     3 fichas de referencia rápida
 │
-├── docs/                                acceso al visor, preguntas frecuentes, solución de problemas y ADR
+├── docs/                                preguntas frecuentes, runbook del equipo, solución de problemas y ADR
 ├── assets/                              SVG y diagramas
 └── specs/                               artefactos de Spec-Kit creados por el equipo
 ```

@@ -21,9 +21,7 @@ Empieza por [`00-START-HERE.md`](00-START-HERE.md).
 
 Los enlaces relativos te mantienen en la rama seleccionada. Usa la tabla anterior para cambiar el idioma de la documentación.
 
-Portal público del equipo: <https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/> — [English (`en`)](https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/en/) · [Português (BR) (`pt-br`)](https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/pt-br/) · [Español (`es`)](https://workshop-gbb.github.io/datacorp-sifap-modernization-team-kit/es/).
-
-El portal incluye cada Markdown íntegro, un catálogo con búsqueda, descargas originales y enlaces al repositorio. Puedes seguir las mismas instrucciones en el sitio o en GitHub.
+Lee el kit completo de participantes directamente en este repositorio, en GitHub o en VS Code. Usa las ramas anteriores para elegir el idioma de la documentación.
 
 ---
 
@@ -52,22 +50,21 @@ El portal incluye cada Markdown íntegro, un catálogo con búsqueda, descargas 
 
 ---
 
-## Consulta el sistema heredado en vivo
+## Alcance del kit de participantes
 
-SIFAP no es solo material de lectura. Un entorno compartido ejecuta el sistema real Natural/Adabas con datos sintéticos. Los participantes reciben acceso **solo como observadores** a la pantalla de consulta de beneficiarios; el despliegue y la administración quedan fuera del ejercicio del equipo.
+Este repositorio contiene únicamente los materiales que los equipos necesitan para realizar los ejercicios.
 
-| Qué | Dónde |
+| Incluido | Propósito |
 |---|---|
-| **Terminal del visor** | <https://sifap-lab-438k30.eastus2.cloudapp.azure.com/terminal/> |
-| **Nombre de usuario** | `viewer` |
-| **Contraseña** | La persona facilitadora la comparte en privado; nunca se incluye en un commit |
-| **Permitido** | Consultar datos de beneficiarios en la pantalla generada de solo lectura `VIEWBENF` |
-| **No permitido** | Administración de Adabas, línea de comandos de Natural, registro, trabajos batch o acceso a la infraestructura |
+| Guías de etapas y kits de persona | Orientar el trabajo de cada participante |
+| Fuentes Natural, DDM, FDT y documentos históricos locales | Aportar evidencia para el descubrimiento y la trazabilidad de los ejercicios |
+| Plantillas de especificación, decisiones, progreso y presentación | Registrar los hallazgos y entregables del propio equipo |
+| Primitivas de Copilot y comprobaciones de CI | Apoyar la implementación y validación de los participantes |
 
 > [!IMPORTANT]
-> Usa solo la credencial de observador. El entorno es compartido, contiene datos sintéticos y se administra fuera de este repositorio público. Si la URL no responde, pregunta a la persona facilitadora; no intentes desplegar ni reparar el laboratorio.
-
-Instrucciones de acceso completas: [`docs/legacy-system-access.md`](docs/legacy-system-access.md).
+> El sitio y su publicación mediante Pages pertenecen al repositorio del instructor, no a este kit.
+> Las demos del instructor, las claves de respuestas, las soluciones de referencia en ejecución y las instrucciones de acceso o administración no son entregables de los participantes.
+> El corpus local del legado es material de lectura; cada equipo construye su propia solución.
 
 ---
 

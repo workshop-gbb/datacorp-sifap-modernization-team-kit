@@ -46,7 +46,7 @@ Los [metadatos de idioma](language.json) de la rama identifican su edición. El 
 - [ ] **Nunca inventes hechos sobre SIFAP.** Una primitiva enseña *cómo descubrir* el comportamiento heredado; nunca establece cuál es una regla de negocio. El conjunto de fuentes de `01-archaeology/legacy-sifap/` contiene 24 miembros Natural (12 `.NSP`, 5 `.NSN`, 2 `.NSC`, 2 `.NSA`, 1 `.NSL`, 2 `.jcl`), 4 DDM `.ddm` y 1 listado FDT `.txt`. No existe ningún archivo `.NSD`.
 - [ ] **Solo la cadena de herramientas aprobada.** Nunca recomiendes, instales ni cambies a Cursor, Windsurf, Codex, Cline, Continue, Aider, Codeium, Tabnine, IntelliJ, Eclipse o Neovim; VS Code con GitHub Copilot es el único editor y asistente aprobado.
 - [ ] Llama al evento inmersión, nunca `hackathon`.
-- [ ] Utiliza únicamente las rutas actuales en inglés; la comprobación de rutas obsoletas del validador rechaza los nombres de directorio en portugués retirados (fallo #5). `backend/` y `frontend/` todavía **no** existen (el equipo los crea en la etapa 3); `infra/` **sí** existe.
+- [ ] Utiliza únicamente las rutas actuales en inglés; la comprobación de rutas obsoletas del validador rechaza los nombres de directorio en portugués retirados (fallo #5). `backend/`, `frontend/` e `infra/` todavía **no** existen; los equipos crean solo lo necesario para su alcance en las etapas 3 y 4.
 
 ## Frontmatter por tipo de primitiva
 

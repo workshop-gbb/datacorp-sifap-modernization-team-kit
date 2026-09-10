@@ -21,7 +21,12 @@ Utiliza las habilidades de [`.github/skills/`](skills/) para los flujos de traba
 - Mantén en inglés la documentación y toda la prosa de las primitivas de Copilot (agentes, prompts, instrucciones, habilidades y hooks) en `main` y `develop`; publica portugués de Brasil en `portugues-br` y español en `espanol`.
 - Sigue el idioma de la rama de destino, no el de la conversación. Nunca integres el árbol de documentación traducida en `main` ni en `develop`.
 - Conserva las rutas técnicas, los identificadores y las fuentes heredadas. Mantén el [selector de idioma](../README.md#idiomas-del-repositorio) enlazado a las ramas de idioma existentes y sus instrucciones.
-- El portal de documentación en `site/` usa Astro + React, independientemente de la aplicación SIFAP. Sus diccionarios de interfaz traducida se permiten en `main`; la documentación del repositorio permanece en inglés. Consulta [ADR-0002](../docs/adr/0002-trilingual-documentation-portal.md).
+
+## Alcance exclusivo de participantes
+
+- Mantén únicamente guías de ejercicios, plantillas, primitivas de Copilot y fuentes locales en este kit.
+- El sitio, la publicación Pages, las demos del instructor, las claves de respuestas y las soluciones de referencia pertenecen al repositorio privado del instructor.
+- No publiques direcciones de acceso, credenciales ni instrucciones de administración de los entornos del instructor. Los equipos construyen y documentan su propia solución.
 
 ## Tecnologías de destino
 
@@ -65,7 +70,7 @@ Las reglas detalladas de Java, TypeScript, bases de datos, seguridad, infraestru
 
 ## Reglas estrictas — No hagas esto
 
-- ❌ No supongas que existe un prototipo previo de la aplicación, una contenerización heredada ni infraestructura de la inmersión. `backend/`, `frontend/` e `infra/` todavía no existen; el equipo crea únicamente lo que requiere la porción seleccionada durante las etapas 3 y 4. El visor compartido de Natural/Adabas es externo y de solo lectura; nunca intentes aprovisionarlo ni administrarlo desde este repositorio.
+- ❌ No supongas que existe un prototipo previo de la aplicación, una contenerización heredada ni infraestructura de la inmersión. `backend/`, `frontend/` e `infra/` todavía no existen; el equipo crea únicamente lo que requiere la porción seleccionada durante las etapas 3 y 4. Las fuentes locales son insumos de lectura de los ejercicios, no un laboratorio para aprovisionar ni administrar.
 - ❌ No escribas un requisito EARS sin `source_legacy:`; la CI rechazará la PR
 - ❌ No añadas dependencias sin justificarlas en un ADR
 - ❌ No escribas las pruebas después; escríbelas durante la implementación
@@ -83,5 +88,4 @@ Las reglas detalladas de Java, TypeScript, bases de datos, seguridad, infraestru
 - Kits de persona (lee 2 por participante; los artefactos activos ya están consolidados en `.github/`): [`05-personas/`](../05-personas/)
 - Agentes de etapa: [`06-stage-agents/`](../06-stage-agents/)
 - Sistema heredado SIFAP: [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/)
-- Visor del sistema heredado en funcionamiento: [`docs/legacy-system-access.md`](../docs/legacy-system-access.md)
 - SDD con Spec-Kit: <https://github.com/github/spec-kit>

@@ -45,7 +45,7 @@
 - [ ] **11:45** — Cada pareja ha registrado evidencia y preguntas de sus programas asignados.
 
 > [!TIP]
-> **Los misterios usan un denominador de 20** (cuatro por pareja). La clave de respuestas **no reside en este repositorio** porque es público; las personas facilitadoras la reciben por un canal privado. Nunca proyectes la clave de respuestas. Una pista no reduce la puntuación, pero una pareja bloqueada durante más de 40 minutos sí: proporciona la pista.
+> **Los misterios usan un denominador de 20** (cuatro por pareja). Registra la evidencia del equipo sin anticipar respuestas. Si una pareja queda bloqueada más de 40 minutos, pide una pista para continuar la investigación.
 
 ### 13:30–14:00 · Etapa 1 — Síntesis y transición H1
 

@@ -1,11 +1,12 @@
-# Runbook
+# Plantilla de runbook del equipo
 
 ![Tipo: runbook](https://img.shields.io/badge/Type-Runbook-171717?style=flat-square)
 ![Responsable: DevOps](https://img.shields.io/badge/Owner-DevOps-737373?style=flat-square)
 
 > **Ruta:** [Kit del equipo](../README.md) › [Documentación](README.md) › **Runbook**
 
-**Guía operativa para ejecutar, verificar y diagnosticar el entorno de la inmersión.**
+**Plantilla para documentar cómo ejecutar, verificar y diagnosticar la solución de los participantes.**
+Complétala con los comandos y la evidencia del equipo; no describe ni da acceso a los entornos del instructor.
 
 | Campo | Valor |
 |---|---|
@@ -37,7 +38,7 @@ Después de crear el prototipo, documenta:
 | Estado de salud del backend | — |
 | Swagger UI | — |
 | Frontend local | — |
-| Credenciales de demostración | — |
+| Cómo configurar la autenticación local, sin registrar contraseñas | — |
 
 ---
 
@@ -58,7 +59,7 @@ cd backend && ./mvnw test
 - [ ] **Ejecuta las pruebas del frontend** (cuando exista `frontend/`):
 
 ```bash
-cd frontend && npm test
+cd frontend && pnpm test
 ```
 
 ---
@@ -77,19 +78,16 @@ La CI se ejecuta automáticamente con los pushes a `main`, `develop`, `spec/**` 
 
 ---
 
-## Azure — Etapa 4
+## Infraestructura creada por el equipo — Etapa 4
 
-En la Etapa 4, el equipo aplica Terraform a una suscripción de pruebas proporcionada por las personas facilitadoras.
+El kit no incluye recursos aprovisionados, archivos de estado ni una suscripción configurada.
+Si el alcance incluye infraestructura, sigue la [guía de la Etapa 4](../04-evolution/GUIDE.md) y documenta solo lo que cree el equipo.
 
-> [!CAUTION]
-> Cada equipo tiene una única cuota de suscripción. Etiqueta cada recurso con `team=workshop-XX` o `apply` fallará.
-
-```bash
-cd infra
-terraform init
-terraform plan -var-file=envs/dev/terraform.tfvars
-terraform apply -var-file=envs/dev/terraform.tfvars
-```
+- [ ] Registra los módulos y archivos de configuración que existen.
+- [ ] Registra los comandos de validación y el resultado de la revisión del plan.
+- [ ] Confirma los permisos y límites antes de desplegar.
+- [ ] Describe la autenticación sin versionar secretos, tokens ni archivos de estado.
+- [ ] Si no se ha desplegado nada, declara esa limitación en lugar de presentar un entorno como listo.
 
 ---
 
@@ -100,8 +98,8 @@ terraform apply -var-file=envs/dev/terraform.tfvars
 | El entorno local se bloquea | El puerto 5432, 8080 o 3000 ya está en uso | Ejecuta `lsof -i :5432` y detén el proceso | El servicio se inicia sin un error de puerto |
 | `mvn verify` falla en Testcontainers | Docker no está en ejecución | Inicia Docker Desktop | Las pruebas se aprueban en la siguiente ejecución |
 | `pnpm test` falla en las instantáneas | El componente se modificó intencionalmente | Ejecuta `pnpm test -- -u` para actualizar las instantáneas | Las pruebas se aprueban después de la actualización |
-| Se rechaza `terraform apply` | El recurso carece de la etiqueta `team=` | Añade la etiqueta al recurso que falla | `terraform plan` no presenta errores de validación |
-| GitHub Actions no puede acceder a Azure | No coincide la declaración del sujeto OIDC | Ejecuta de nuevo `az ad sp create-for-rbac` para el equipo | El workflow se aprueba en la siguiente ejecución |
+| Se rechaza el plan de infraestructura | La configuración no cumple los límites o las políticas autorizadas para el equipo | Lee el diagnóstico y revisa el plan antes de desplegar | El plan revisado supera las validaciones |
+| GitHub Actions no puede acceder a Azure | La autenticación no corresponde al repositorio, la rama o el entorno del equipo | Comprueba la configuración OIDC autorizada y pide ayuda a quien gestione el acceso | El workflow se autentica sin secretos versionados |
 
 ---
 

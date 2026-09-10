@@ -2,13 +2,13 @@
 
 > **Ruta:** [Kit del equipo](../README.md) › [Documentación](README.md) › **STATUS**
 
-**Panel de seguimiento de la inmersión en tiempo real:** estado de las etapas, transiciones y métricas diarias.
+**Plantilla de progreso del equipo:** completa el estado de las etapas, las transiciones y las métricas diarias con la evidencia del equipo. Este documento no informa de la disponibilidad de entornos externos.
 
 ![Panel](https://img.shields.io/badge/Dashboard-Daily%20status-171717?style=flat-square) ![Actualización](https://img.shields.io/badge/Update-every%2030%20min-737373?style=flat-square) ![Responsable](https://img.shields.io/badge/Owner-Technical%20Lead-A3A3A3?style=flat-square)
 
 | Campo | Valor |
 |---|---|
-| **Público objetivo** | Líder Técnico (actualiza) y persona facilitadora (consulta de un vistazo) |
+| **Público objetivo** | Líder Técnico (actualiza) y demás participantes del equipo (consultan) |
 | **Frecuencia de actualización** | Cada 30 minutos o en cada transición de etapa |
 | **Resultado esperado** | Vista de una página de lo que está listo, en curso y bloqueado |
 

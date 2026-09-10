@@ -18,7 +18,7 @@
 > **Lee primero:** [`LEGACY-EXPLORATION-CHECKLIST.md`](LEGACY-EXPLORATION-CHECKLIST.md) — puerta obligatoria antes de iniciar la Etapa 2. No se acepta ningún requisito EARS sin trazabilidad al código heredado.
 
 > [!TIP]
-> **El sistema está en ejecución, no solo archivado.** Los mismos datos que vas a estudiar pueden consultarse desde el terminal del visor compartido en <https://sifap-lab-438k30.eastus2.cloudapp.azure.com/terminal/>. Inicia sesión como `viewer` con la contraseña que la persona facilitadora comparte en privado. Leer el código fuente sigue siendo la puerta de entrada; la pantalla en vivo solo hace tangible la evidencia.
+> **Usa el corpus local como evidencia.** Las fuentes Natural, los DDM, el FDT y los documentos históricos están en [`legacy-sifap/`](legacy-sifap/). Esta etapa no requiere acceso a un sistema en ejecución.
 
 ---
 
@@ -57,7 +57,7 @@ Las 5 parejas trabajan en paralelo, cada una responsable de 3 programas Natural.
 
 El código heredado está en [`legacy-sifap/`](legacy-sifap/) (compartido por el kit).
 
-El laboratorio compartido de Azure se opera fuera de este repositorio. Los participantes no reciben material de despliegue ni administración; usa el visor de solo lectura descrito en [`docs/legacy-system-access.md`](../docs/legacy-system-access.md).
+Estos archivos son insumos de lectura de los ejercicios. No los modifiques ni los uses para aprovisionar un laboratorio; registra los hallazgos en los artefactos de la etapa.
 
 ---
 

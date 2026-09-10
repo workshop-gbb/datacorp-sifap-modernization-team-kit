@@ -29,7 +29,7 @@
 |---|---|
 | [`adr/`](adr/) | Registros de decisiones de arquitectura (un archivo por decisión) |
 | [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Glosario del dominio — se completa durante la Etapa 1 |
-| [`legacy-system-access.md`](legacy-system-access.md) | Acceso de solo observación al sistema Natural/Adabas compartido |
+| [`demo-script.md`](demo-script.md) | Guion para presentar el trabajo del propio equipo, no una demo preparada |
 | [`4-agents-explained.md`](4-agents-explained.md) | Explicación de los cuatro agentes de etapa y su relación con los kits de personas |
 | [`persona-agent-matrix.md`](persona-agent-matrix.md) | Matriz que muestra quién lidera, apoya u observa en cada etapa |
 | [`sdlc-flow-guide.md`](sdlc-flow-guide.md) | Flujo completo del día, transiciones y entregables |

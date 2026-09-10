@@ -19,8 +19,6 @@ Este archivo se activa al editar flujos de trabajo en `.github/workflows/`, acci
 | `spec-quality.yml` · `markdown-lint` | `markdownlint-cli2` sobre `**/*.md` | Sí |
 | `spec-quality.yml` · `spec-traceability` | Informa de los REQ-ID en `specs/` que aún no referencia una prueba (emite `::warning::`) | No |
 | `spec-quality.yml` · `legacy-traceability` | Cada REQ-ID en `specs/` debe incluir una línea `source_legacy:` válida | Sí |
-| `pages.yml` · `build` | Resuelve los tres snapshots de idioma, ejecuta pruebas unitarias y de navegador, y rechaza archivos, enlaces, anclas o descargas originales incompletos | Sí |
-| `pages.yml` · `deploy` | Verifica de nuevo la visibilidad de Pages; un repositorio privado no puede publicar con acceso público o desconocido | Sí |
 
 > [!IMPORTANT]
 > `legacy-traceability` hace fallar la compilación; `spec-traceability` solo advierte. Consulta en [`requirements.instructions.md`](requirements.instructions.md) el formato exacto de `source_legacy:` que acepta la puerta.

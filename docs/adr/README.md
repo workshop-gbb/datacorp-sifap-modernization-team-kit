@@ -34,7 +34,6 @@ No escribas un ADR para nombres de variables, configuración de formato ni versi
 |---|---|---|---|
 | 0000 | [Plantilla](0000-template.md) | template | 2026-04-29 |
 | 0001 | [Fuente única de verdad para las instrucciones de agentes](0001-agent-instructions-single-source-of-truth.md) | accepted | 2026-08-17 |
-| 0002 | [Portal de documentación trilingüe con Astro](0002-trilingual-documentation-portal.md) | accepted | 2026-09-07 |
 
 > [!NOTE]
 > Añade los nuevos ADR a esta tabla a medida que se creen, primero con el estado `proposed` y después `accepted` tras el acuerdo del equipo.

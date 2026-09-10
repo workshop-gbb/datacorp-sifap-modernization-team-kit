@@ -4,6 +4,8 @@
 
 **Estructura para la presentación final de la inmersión** — el equipo define el contenido a partir de lo que produjo.
 
+Esta plantilla permite a los participantes organizar su propia evidencia; no es una demostración preparada ni un guion del instructor.
+
 | Campo | Valor |
 |---|---|
 | **Público objetivo** | Todo el equipo, especialmente el Responsable de Producto |

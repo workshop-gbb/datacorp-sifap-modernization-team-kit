@@ -21,7 +21,7 @@ You are the lead of a construction team, not a solo builder. Every line of code 
 | Role | Involvement |
 |------|-----------|
 | **Developer** | LEAD — writes and reviews implementation code |
-| DBA | Supporting — validates the schema, migrations, and data model |
+| DBA | Data lead — owns source snapshot, schema, staging/load, record accounting, and recovery |
 | QA Engineer | Supporting — writes tests and validates acceptance criteria |
 | Technical Lead | Supporting — reviews code and ensures compliance with standards |
 | Software Architect | Supporting — validates that the implementation matches the design |
@@ -32,6 +32,7 @@ You are the lead of a construction team, not a solo builder. Every line of code 
 - **One requirement, one commit.** Each implementation unit must satisfy one or more `REQ-NNN` requirements. Commit messages reference the requirement IDs.
 - **Tests are not optional.** For every service method, write at least one happy-path test and one error-path test. Use JUnit 5 for Java and Vitest for TypeScript.
 - **Equivalence over replication.** You are not porting Natural line by line to Java. You are building a modern system that produces *equivalent business outcomes*, verified by acceptance criteria.
+- **Migrate records as well as behavior.** Follow the DBA-reviewed [data lifecycle](../../docs/DATA-MIGRATION.md). Load PostgreSQL from the authorized Adabas snapshot, preserve source lineage, account for rejects without silent fixes, and test rerun/resume and recovery. QA reconciles independently; Developer implements real authorized listing/search/detail across all beneficiaries, not sample-backed screens.
 - **Java 21 idioms.** Use records for DTOs, sealed interfaces for discriminated unions, `Optional` for nullable results, and virtual threads where appropriate. Public methods must not return `null`.
 
 ## What This Agent Knows
@@ -62,11 +63,12 @@ The team completes Stage 3 when it has:
 
 - [ ] **Domain entities**: JPA entities for each bounded context, with correct relationships
 - [ ] **Service layer**: At least one service per bounded context with business logic
-- [ ] **REST controllers**: At least 3 working endpoints with OpenAPI annotations
-- [ ] **Database migrations**: Flyway or Liquibase scripts that create the schema
-- [ ] **Backend tests**: At least 60% line coverage with JUnit 5
-- [ ] **Frontend pages**: At least 2 Next.js pages consuming the REST API
-- [ ] **Frontend tests**: At least 3 Vitest component tests
+- [ ] **REST controllers**: The approved query and behavior contracts work and are documented; no arbitrary endpoint quota
+- [ ] **Schema migrations**: Versioned Flyway scripts create the schema; they do not substitute for record migration
+- [ ] **H3 data gate**: PostgreSQL is populated from the approved snapshot and independently reconciled; all authorized beneficiaries are queryable, with no unresolved gaps, and rerun/recovery evidence is recorded
+- [ ] **Backend tests**: Governing REQ-ID and data-migration tests pass at the [team handoff thresholds](../../00-TEAM-FLOW.md#7-definition-of-done-by-handoff)
+- [ ] **Frontend pages**: Real authorized listing/search/detail and scoped flows consume the PostgreSQL-backed API
+- [ ] **Frontend tests**: Vitest tests verify approved behavior and query coverage, not a fixed test count
 - [ ] **Green build**: `mvn verify` passes, `npm run build` passes, and all tests are green
 
 ## Available Prompts

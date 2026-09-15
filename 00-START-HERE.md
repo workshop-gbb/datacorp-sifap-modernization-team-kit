@@ -56,7 +56,11 @@ The team has **five people and 10 personas** (each person covers two personas, i
 
 - [ ] **Open `00-TEAM-FLOW.md` in a tab.** Look only at the schedule. The day has four stages.
 
-![Timeline for the day: pre-event, four stages, and demo, with the three H1, H2, and H3 handoffs](assets/timeline-stages.svg)
+![Timeline for the day: pre-event, four stages, and integrated validation, with the three H1, H2, and H3 handoffs](assets/timeline-stages.svg)
+
+The DBA leads [data readiness and migration](docs/DATA-MIGRATION.md) from
+preparation onward. The delivery includes reconciled PostgreSQL data and
+consultation of all authorized beneficiaries, not only a schema or test seed.
 
 **What to pay attention to:**
 

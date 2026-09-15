@@ -19,12 +19,14 @@ This directory contains the GitHub Copilot file-specific instructions for the wo
 | `java-junit5-assertions.instructions.md` | Use when writing or reviewing JUnit 5 (Jupiter) assertions in backend Java tests — expected-value ordering, lazy messages, assertAll, assertThrows/assertThrowsExactly, timeouts, and assertInstanceOf. | `**/*Test.java,**/*IT.java,**/*Steps.java,**/*StepDefs.java` |
 | `modular-monolith.instructions.md` | Use when designing or reviewing Modular Monolith architecture, package-by-feature boundaries, JPA mapping, and Strangler Fig migration. | `backend/src/main/java/**,backend/pom.xml,backend/build.gradle*` |
 | `natural-adabas.instructions.md` | Use when reading Natural/Adabas legacy code, language patterns, FDT structure, naming conventions, and batch flows. | `01-archaeology/legacy-sifap/**,**/*.NSP,**/*.nsp,**/*.NSN,**/*.nsn,**/*.NSS,**/*.nss,**/*.NSA,**/*.nsa,**/*.NSL,**/*.nsl,**/*.NSC,**/*.nsc,**/*.NSM,**/*.nsm,**/*.NSD,**/*.nsd,**/*.NAT,**/*.nat,**/*.CPY,**/*.cpy,**/*.DDM,**/*.ddm,**/*.jcl,**/*.JCL` |
-| `requirements.instructions.md` | Use when writing or reviewing requirements, EARS specifications, acceptance criteria, traceability, and docs-backed requirements. | `docs/**/*.md,specs/**/*.md,02-modern-spec/**/*.md` |
 | `security.instructions.md` | Use when implementing or reviewing authentication, authorization, crypto, secure configuration, secrets handling, and security-sensitive code. | `backend/src/main/java/**/auth/**,backend/src/main/java/**/security/**,backend/src/main/java/**/config/**,backend/src/main/resources/**,frontend/**/auth/**,frontend/**/middleware.ts` |
 | `terraform.instructions.md` | Use for generic Terraform hygiene (file layout, variables, outputs, formatting, validation, testing, state); kit Azure rules live in infrastructure.instructions.md. | `**/*.tf` |
 | `tests.instructions.md` | Use when creating or reviewing automated tests, test strategy, specs, coverage gaps, regression tests, and quality gates. | `**/*.test.*,**/*.spec.*,**/tests/**` |
 
 ## Maintenance Rule
+
+Requirements use the [EARS validation skill](../skills/ears-validate/SKILL.md).
+The executable traceability rules remain in [spec-quality.yml](../workflows/spec-quality.yml).
 
 - Every file MUST maintain valid YAML frontmatter with exactly the needed `description` and `applyTo` fields.
 - `applyTo` is a single quoted string; multiple globs are comma-separated with no spaces after commas.

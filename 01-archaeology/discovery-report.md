@@ -42,7 +42,11 @@
 
 ### 2.3 Data structures
 
-<!-- fill in: summary of the Adabas DDMs analyzed by the team -->
+<!-- fill in: summary of data-map.md and program-data-dictionary.md from actual reading -->
+
+### 2.4 Source population and readiness
+
+<!-- fill in: DBA/QA measurements, authorized population, supported extraction evidence, or explicit blockers; not counts assumed from a seed -->
 
 ---
 
@@ -63,7 +67,7 @@
 ## 4. Recommended carving hypotheses
 
 > [!NOTE]
-> List 3 to 5 bounded-context hypotheses for the architect to evaluate in Stage 2.
+> Record only hypotheses supported by the team's findings, for Architecture to evaluate in Stage 2. Do not invent a fixed number or approve a target model here.
 
 ### Hypothesis 1: <!-- fill in: business name -->
 
@@ -90,6 +94,10 @@
 | Artifact | Path | Status |
 |---|---|---|
 | Inventory | [inventory.md](inventory.md) | <!-- fill in --> |
+| Reading coverage | `reading-coverage.md` (generated from its [template](templates/reading-coverage.md)) | <!-- fill in --> |
+| Source data map | `data-map.md` (generated from its [template](templates/data-map.md)) | <!-- fill in --> |
+| Declaration dictionary | `program-data-dictionary.md` (generated from its [template](templates/program-data-dictionary.md)) | <!-- fill in --> |
+| Source readiness | `docs/data-migration/source-readiness.md` (see [template](../docs/data-migration/source-readiness.template.md)) | <!-- fill in --> |
 | Business Rules | [business-rules-catalog.md](business-rules-catalog.md) | <!-- fill in --> |
 | Dependencies | [dependency-map.md](dependency-map.md) | <!-- fill in --> |
 | Open questions | [mysteries-found.md](mysteries-found.md) | <!-- fill in --> |
@@ -101,14 +109,21 @@
 
 - Reviewed by: <!-- fill in -->
 - Confidence: <!-- fill in: High / Medium / Low -->
+- DBA / QA data-readiness review: <!-- fill in or pending -->
+- PO scope and beneficiary population: <!-- fill in -->
+- Architecture receiver and H1 outcome: <!-- fill in: actual evidence or pending -->
+
+Use the [H1 evidence-review template](templates/LEGACY-EXPLORATION-CHECKLIST.md).
+No approval is implied by the presence of this file.
 
 ---
 
 ## Definition of done
 
 - [ ] Summary with no more than 5 sentences.
-- [ ] 3 to 5 carving hypotheses documented.
-- [ ] All source artifacts have a completed status.
+- [ ] Only team-reviewed, evidence-backed boundary hypotheses are recorded.
+- [ ] All artifacts have actual status; unfilled fields or missing evidence are not complete.
+- [ ] Source map, dictionary, reading coverage, readiness, and mystery gaps are linked.
 - [ ] Document is no longer than 3 pages.
 
 ---

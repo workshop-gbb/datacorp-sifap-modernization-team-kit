@@ -6,7 +6,7 @@
   <!-- Timeline rail -->
   <line x1="92" y1="115" x2="1108" y2="115" stroke="#D9D9D4" stroke-width="2"/>
 
-  <!-- 6 stops: PRE, S1, S2, S3, S4, DEMO -->
+  <!-- 6 stops: PRE, S1, S2, S3, S4, VALIDATION -->
   <!-- positions evenly distributed: x = 100, 300, 500, 700, 900, 1100 -->
 
   <!-- PRE -->
@@ -14,7 +14,7 @@
     <circle cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#737373" stroke-width="2"/>
     <text x="0" y="-26" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">PREP</text>
     <text x="0" y="38" fill="#737373" font-size="11" text-anchor="middle">10:00 – 11:00</text>
-    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">validation + personas</text>
+    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">tools + source readiness</text>
   </g>
 
   <!-- S1 -->
@@ -53,12 +53,12 @@
     <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">16:10 – 16:50</text>
   </g>
 
-  <!-- DEMO -->
+  <!-- VALIDATION -->
   <g transform="translate(1100, 115)">
     <circle cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
-    <text x="0" y="-26" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">DEMO + RETRO</text>
+    <text x="0" y="-26" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">CHECKS + RETRO</text>
     <text x="0" y="38" fill="#737373" font-size="11" text-anchor="middle">17:00 – 18:00</text>
-    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">presentation</text>
+    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">data + application</text>
   </g>
 
   <!-- Handoff labels along the rail -->

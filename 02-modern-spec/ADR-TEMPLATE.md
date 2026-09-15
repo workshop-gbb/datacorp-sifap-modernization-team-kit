@@ -103,30 +103,10 @@ An ADR is the formal record of a significant architectural decision. It document
 - <!-- relevant link or document -->
 - Related EARS requirement: `REQ-XXX`
 
-<details>
-<summary><strong>Completed example — ADR-001: database for SIFAP 2.0</strong></summary>
-
-| Field | Value |
-|---|---|
-| **Date** | 2026-05-10 |
-| **Status** | Accepted |
-| **Decision-makers** | Pair 2 (Enterprise Architect + Software Architect) |
-| **Related feature** | `specs/001-pagamento-beneficio/` |
-
-**Context:** The legacy SIFAP (Payment Inspection and Administration System) uses Adabas, a navigational database. The modernization needs a relational database compatible with JPA/Hibernate and supported by the operations team.
-
-**Options:**
-
-- PostgreSQL 16: open source, JSONB support, and Testcontainers available.
-- MySQL 8: broad support, but less adoption in Brazilian government environments.
-
-**Decision:** PostgreSQL 16.
-
-**Rationale:** Established adoption in public-sector systems, native support for advanced types (JSONB for variable DDM fields), and Testcontainers integration without an additional license.
-
-**Positive consequences:** Testcontainers simplifies integration testing. **Negative consequences:** The DBA team needs familiarity with PostgreSQL.
-
-</details>
+> [!IMPORTANT]
+> This template contains no accepted decision. The team supplies evidence,
+> alternatives, rationale, and review status. For data migration, architects and
+> DBA use measured source evidence and the [data migration guide](../docs/DATA-MIGRATION.md).
 
 ---
 

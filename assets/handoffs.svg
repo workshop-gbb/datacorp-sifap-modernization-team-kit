@@ -17,9 +17,8 @@
     <text x="20" y="118" fill="#1A1A1A" font-size="18" font-weight="500">All 5 pairs</text>
     <text x="20" y="138" fill="#1A1A1A" font-size="18" font-weight="500">in parallel</text>
     <text x="20" y="170" fill="#737373" font-size="13">3 programs per pair.</text>
-    <text x="20" y="188" fill="#737373" font-size="13">5 consolidated artifacts:</text>
-    <text x="20" y="206" fill="#737373" font-size="13">glossary, BR catalog,</text>
-    <text x="20" y="221" fill="#737373" font-size="11">dependency map, unknowns, report.</text>
+    <text x="20" y="188" fill="#737373" font-size="13">Rules and data evidence.</text>
+    <text x="20" y="206" fill="#737373" font-size="13">DBA: source readiness.</text>
   </g>
 
   <g transform="translate(350, 220)">
@@ -29,9 +28,9 @@
     <text x="20" y="78" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.5">14:00 – 15:00</text>
     <text x="20" y="118" fill="#1A1A1A" font-size="18" font-weight="500">Pair 2 leads</text>
     <text x="20" y="138" fill="#1A1A1A" font-size="18" font-weight="500">EARS + ADRs + C4</text>
-    <text x="20" y="170" fill="#737373" font-size="13">Each REQ-ID cites</text>
-    <text x="20" y="188" fill="#737373" font-size="13">source_legacy or</text>
-    <text x="20" y="206" fill="#737373" font-size="13">explicit [GREENFIELD].</text>
+    <text x="20" y="170" fill="#737373" font-size="13">Source-backed REQ-IDs.</text>
+    <text x="20" y="188" fill="#737373" font-size="13">DBA: migration design.</text>
+    <text x="20" y="206" fill="#737373" font-size="13">QA: reconciliation tests.</text>
   </g>
 
   <g transform="translate(640, 220)">
@@ -41,9 +40,9 @@
     <text x="20" y="78" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.5">15:00 – 16:10</text>
     <text x="20" y="118" fill="#1A1A1A" font-size="18" font-weight="500">Pairs 3 + 4</text>
     <text x="20" y="138" fill="#1A1A1A" font-size="18" font-weight="500">lead</text>
-    <text x="20" y="170" fill="#737373" font-size="13">Each commit cites</text>
-    <text x="20" y="188" fill="#737373" font-size="13">Implements REQ-XXX.</text>
-    <text x="20" y="206" fill="#737373" font-size="13">Coverage ≥ 70%.</text>
+    <text x="20" y="170" fill="#737373" font-size="13">Traceable implementation.</text>
+    <text x="20" y="188" fill="#737373" font-size="13">DBA: load PostgreSQL.</text>
+    <text x="20" y="206" fill="#737373" font-size="13">QA: reconcile and query.</text>
   </g>
 
   <g transform="translate(920, 220)">
@@ -53,9 +52,9 @@
     <text x="20" y="78" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="0.5">16:10 – 16:50</text>
     <text x="20" y="118" fill="#1A1A1A" font-size="18" font-weight="500">Pair 5 leads</text>
     <text x="20" y="138" fill="#1A1A1A" font-size="18" font-weight="500">Pair 3 co-leads</text>
-    <text x="20" y="170" fill="#737373" font-size="13">Well-written issues →</text>
-    <text x="20" y="188" fill="#737373" font-size="13">Copilot Agent opens PR →</text>
-    <text x="20" y="206" fill="#737373" font-size="13">Pair 3 reviews.</text>
+    <text x="20" y="170" fill="#737373" font-size="13">Review Agent outcomes.</text>
+    <text x="20" y="188" fill="#737373" font-size="13">DBA/QA: verify recovery.</text>
+    <text x="20" y="206" fill="#737373" font-size="13">PO: accept data queries.</text>
   </g>
 
   <!-- Handoff labels between cards (centered) -->

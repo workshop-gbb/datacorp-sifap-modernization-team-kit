@@ -32,7 +32,7 @@ The Requirements Engineer is responsible for transforming conversations and disc
 | `.github/prompts/persona-requirements-engineer-spec-sync.prompt.md` | Prompt | `/spec-sync` |
 | `.github/prompts/persona-requirements-engineer-contradiction-check.prompt.md` | Prompt | `/contradiction-check` |
 | `.github/prompts/persona-requirements-engineer-ears-convert.prompt.md` | Prompt | `/ears-convert` |
-| `.github/instructions/requirements.instructions.md` | Instructions | Requirements documentation conventions |
+| [EARS validation](../../.github/skills/ears-validate/SKILL.md) | Skill | Requirement notation, source evidence, and acceptance checks |
 
 ---
 

@@ -13,7 +13,7 @@
 | **Artifacts consumed** | PO prioritization, Stage 1 `.NSN` programs |
 | **Handoff to** | Pair 2 (Architecture) in Stage 2 |
 
-![Stage 1](https://img.shields.io/badge/Est%C3%A1gio-1%20%C2%B7%20Arqueologia-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Est%C3%A1gio-2%20%C2%B7%20Especifica%C3%A7%C3%A3o-404040?style=flat-square)
+![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
 
 ---
 
@@ -65,7 +65,7 @@ flowchart LR
 | `/spec-sync` — `persona-requirements-engineer-spec-sync.prompt.md` | Synchronizes the specification with code changes |
 | `/contradiction-check` — `persona-requirements-engineer-contradiction-check.prompt.md` | Detects conflicts between requirements |
 | `/ears-convert` — `persona-requirements-engineer-ears-convert.prompt.md` | Converts free text into EARS |
-| `.github/instructions/requirements.instructions.md` | Requirements documentation conventions |
+| [EARS validation skill](../../.github/skills/ears-validate/SKILL.md) | Requirement notation, source evidence, and acceptance checks |
 
 ---
 

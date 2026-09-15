@@ -22,7 +22,8 @@
 Use this agent while the team reads legacy code. `@archaeologist` helps the team observe, catalog, and formulate questions. It does not write modern code or invent business rules.
 
 - **Lead:** Requirements Engineer
-- **Strong support:** Tech Writer, Enterprise Architect, and DBA
+- **Data lead:** DBA, with independent QA evidence review
+- **Strong support:** Tech Writer and Enterprise Architect
 - **Hard-gate prerequisite:** read the assigned Natural programs before writing any specification
 
 ---
@@ -32,7 +33,7 @@ Use this agent while the team reads legacy code. `@archaeologist` helps the team
 - Guides line-by-line reading of `.NSN` programs and Adabas DDM structures
 - Identifies inputs, processing, outputs, and business rules in each program
 - Maps dependencies between programs through `CALLNAT`
-- Suggests mappings from DDM fields to PostgreSQL (MU, PE, DE)
+- Guides DDM/FDT and declaration reading with DBA; source mapping belongs here, PostgreSQL design belongs in Stage 2
 - Records evidence with file paths and line references
 - Identifies open questions without inventing answers
 
@@ -62,9 +63,15 @@ Use this agent while the team reads legacy code. `@archaeologist` helps the team
 | Artifact | Location |
 |---|---|
 | Business-rule catalog | `01-archaeology/business-rules-catalog.md` |
-| Dependency map (Mermaid) | In the catalog or a separate file |
-| Open-question list | Dedicated section in the catalog |
+| Dependency map (Mermaid) | `01-archaeology/dependency-map.md` |
+| Source data map and declaration dictionary | `01-archaeology/data-map.md`, `program-data-dictionary.md` (generated through `/map-source-data`) |
+| Actual reading coverage | `01-archaeology/reading-coverage.md` |
+| Open-question list | `01-archaeology/mysteries-found.md`, with reader-assigned IDs |
 | Selected feature scope | Recorded before the 14:00 handoff |
+
+Use the [blank templates](../../01-archaeology/templates/) and
+[data lifecycle](../../docs/DATA-MIGRATION.md). The team generates these
+documents during archaeology; no complete source analysis or approval is supplied.
 
 ---
 
@@ -89,7 +96,7 @@ and open questions for the scope we will select. Do not infer answers.
 | Situation | Useful prompt |
 |---|---|
 | Unknown Natural program | "Read this program with me and separate input, processing, output, and business rules." |
-| Adabas DDM | "Explain these fields, identify MU/PE/DE, and suggest a PostgreSQL mapping." |
+| Adabas DDM | "/map-source-data: read the selected DDM/FDT and declarations with me; record evidence and unknowns, not PostgreSQL decisions." |
 | Ambiguous rule | "Do not invent an answer. Record it as a mystery with a hypothesis, evidence, and impact." |
 | CALLNAT | "Map who calls whom and generate a simple Mermaid diagram." |
 
@@ -102,6 +109,8 @@ and open questions for the scope we will select. Do not infer answers.
 - [ ] The team consulted DDMs and dependencies when they affect the selected feature.
 - [ ] Open questions are recorded without invented answers.
 - [ ] The discovery report is ready for the 14:00 handoff.
+- [ ] Source map, dictionary, and actual reading ledger were generated from participant evidence.
+- [ ] DBA/QA verified populated-source and extraction readiness; missing evidence blocks H1 data acceptance.
 
 ---
 

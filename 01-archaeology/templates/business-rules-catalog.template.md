@@ -27,7 +27,7 @@ tags: ["template", "business-rules", "archaeology", "stage-1"]
 
 ## Rules from `<!-- placeholder: file-name.NSN -->`
 
-| # | Rule Statement | EARS Candidate | Source | Classification | Notes |
+| # | Rule Statement | EARS Candidate | Source Program | Classification | Notes |
 |---|---|---|---|---|---|
 | 1 | <!-- placeholder --> | <!-- placeholder: EARS pattern --> | <!-- placeholder: file:line --> | <!-- placeholder: Confirmed/Inferred/Mystery --> | <!-- placeholder --> |
 
@@ -50,6 +50,7 @@ tags: ["template", "business-rules", "archaeology", "stage-1"]
 
 - [ ] Every conditional block in the assigned programs was examined.
 - [ ] Every rule cites `file:line`.
+- [ ] `Confirmed` means evidence-backed human review, not a keyword match; EARS candidates are pattern labels, not formal requirements.
 - [ ] Open questions are recorded as Mystery in `mysteries-found.md`.
 
 ---

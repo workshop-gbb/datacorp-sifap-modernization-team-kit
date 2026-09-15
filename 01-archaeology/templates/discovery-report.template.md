@@ -40,7 +40,11 @@ tags: ["template", "discovery-report", "archaeology", "stage-1"]
 
 ### Data structures
 
-<!-- placeholder: DDM summaries -->
+<!-- placeholder: source map and declaration dictionary summaries, with actual reading evidence -->
+
+### Source population and extraction readiness
+
+<!-- placeholder: DBA/QA measurement references, authorized beneficiary population, supported extraction, or blockers; never seed counts as live evidence -->
 
 ---
 
@@ -73,6 +77,10 @@ tags: ["template", "discovery-report", "archaeology", "stage-1"]
 | Artifact | Path | Status |
 |---|---|---|
 | Inventory | [inventory.md](../inventory.md) | <!-- placeholder --> |
+| Reading coverage | `01-archaeology/reading-coverage.md` (generated from the [template](reading-coverage.md)) | <!-- placeholder --> |
+| Source data map | `01-archaeology/data-map.md` (generated from the [template](data-map.md)) | <!-- placeholder --> |
+| Declaration dictionary | `01-archaeology/program-data-dictionary.md` (generated from the [template](program-data-dictionary.md)) | <!-- placeholder --> |
+| DBA source readiness | `docs/data-migration/source-readiness.md` (generated from the [template](../../docs/data-migration/source-readiness.template.md)) | <!-- placeholder --> |
 | Business Rules | [business-rules-catalog.md](../business-rules-catalog.md) | <!-- placeholder --> |
 | Dependencies | [dependency-map.md](../dependency-map.md) | <!-- placeholder --> |
 | Open questions | [mysteries-found.md](../mysteries-found.md) | <!-- placeholder --> |
@@ -83,14 +91,22 @@ tags: ["template", "discovery-report", "archaeology", "stage-1"]
 
 - Reviewed by: <!-- placeholder -->
 - Confidence: <!-- placeholder: High/Medium/Low -->
+- DBA / QA data readiness review: <!-- placeholder: pending until actual evidence -->
+- PO scope and beneficiary population: <!-- placeholder -->
+- Architecture receiver and H1 outcome: <!-- placeholder: pending / blocked / accepted with evidence -->
+
+Use the [H1 evidence-review template](LEGACY-EXPLORATION-CHECKLIST.md).
+When producing the team report outside `templates/`, adjust relative links for
+the generated file location; do not copy checked boxes or approvals.
 
 ---
 
 ## Definition of done
 
 - [ ] Summary with no more than 5 sentences.
-- [ ] 3 to 5 carving hypotheses documented.
-- [ ] All source artifacts have a completed status.
+- [ ] Only evidence-backed, team-reviewed boundary hypotheses are included.
+- [ ] All source artifacts have their actual status; unfilled templates remain incomplete.
+- [ ] Data readiness, reading gaps, and unresolved mysteries remain visible.
 - [ ] Document is no longer than 3 pages.
 
 ---

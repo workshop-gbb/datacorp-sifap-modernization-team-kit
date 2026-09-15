@@ -4,7 +4,7 @@
 
 **Reference kit for the Tech Writer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-Tech%20Writer-171717?style=flat-square) ![Pair 5](https://img.shields.io/badge/Par-5%20%C2%B7%20Opera%C3%A7%C3%B5es-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Atua%C3%A7%C3%A3o-Transversal-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-Tech%20Writer-171717?style=flat-square) ![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Scope-Cross--cutting-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
@@ -52,9 +52,13 @@ All active artifacts live in the repository root `.github/` directory. This fold
 - [ ] **Use Mermaid for diagrams.** Diagrams as code evolve with the system.
 - [ ] **Include drift checks in CI.** Outdated documentation is worse than none.
 
-## SIFAP example
+## Apply the workflow to SIFAP
 
-In Stage 1, the Tech Writer documents `MU` (multiple-value field), `PE` (periodic field), and `FDT` (File Definition Table) in the glossary so the entire team uses consistent terminology. In Stage 3, they update `README.md` with the real endpoints created by the Developer (`POST /api/v1/beneficios`, `GET /api/v1/fiscalizacoes/{id}`) and commands for starting the local environment. In Stage 4, they follow the Agent and write `agent-experience-report.md` in real time.
+During archaeology, organize terms and findings the participants actually
+established, with source links. Keep templates blank and generated team artifacts
+separate. During implementation and evolution, document only real contracts,
+commands, sanitized data evidence, and observed Agent outcomes. Do not supply
+completed findings, invented endpoints, or a pre-approved handoff.
 
 ## References
 

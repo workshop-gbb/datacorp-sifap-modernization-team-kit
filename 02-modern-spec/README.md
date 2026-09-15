@@ -12,7 +12,7 @@
 | **Prerequisites** | Stage 1 completed; H1 handoff accepted by the PO |
 | **Estimated time** | 60 min (14:00–15:00) |
 | **Stage** | Stage 2 — Specification |
-| **Expected outcome** | `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` with traceable requirements |
+| **Expected outcome** | Traceable `spec.md`, `plan.md`, and `tasks.md`, including DBA-owned data migration and consultation acceptance |
 
 > [!IMPORTANT]
 > Formal requirements, plans, and tasks live in `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
@@ -22,13 +22,18 @@
 
 ## Where this fits in the day's flow
 
-![Day timeline: pre-event, 4 stages, and demo, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
+![Day timeline: pre-event, 4 stages, and integrated validation, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
 
 ## Who works here
 
 ![Persona distribution by pair: vision, architecture, implementation, quality, and operations](../assets/personas-team.svg)
 
 ## Contents of this folder
+
+DBA co-designs the source-to-target mappings, snapshot, load, and recovery plan
+with Architecture. Vision approves beneficiary coverage and QA defines
+reconciliation and query checks before implementation. Use the
+[data migration guide](../docs/DATA-MIGRATION.md) as the H2 checklist.
 
 | File | Purpose |
 |---|---|

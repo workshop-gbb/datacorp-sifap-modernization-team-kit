@@ -33,7 +33,7 @@ no Super Mario analogies, and with Mermaid diagrams in neutral tones
 | World 2 / 2-1 / Underground | Stage 2 — Specification |
 | World 3 / 3-1 / Athletic | Stage 3 — Implementation |
 | Castle / 4-Castle / Bowser | Stage 4 — Evolution |
-| Princess / rescue the princess | Final objective: SIFAP 2.0 running in the demonstration |
+| Princess / rescue the princess | Final objective: SIFAP 2.0 with verified migrated data |
 | Green pipe | Handoff between stages |
 | Star / invincibility star | Approved CI pipeline (green CI) |
 | Power-up / inventory / backpack | Persona kit (prompts, skills, instructions) |
@@ -48,8 +48,9 @@ no Super Mario analogies, and with Mermaid diagrams in neutral tones
 | Yoshi swallows tables | (rewrite literally: data modeling and optimization) |
 
 When an analogy was the *only* content in a section, **replace it with real
-educational content**: a definition of the concept, why it matters, a concrete SIFAP
-example, and a use case. Do not leave the section empty or merely rename its label.
+educational content**: a definition of the concept, why it matters, investigation
+questions, and a use case. Never supply a completed SIFAP exercise answer or an
+accepted example decision. Do not leave the section empty or merely rename its label.
 
 ---
 
@@ -87,9 +88,9 @@ Mermaid diagram + explanation.
 
 Executable checklist.
 
-## Example applied to SIFAP
+## Apply the method to SIFAP
 
-Concrete example, never abstract.
+Questions and blank structures the team fills from evidence, never ready-made answers.
 
 ## Use cases
 

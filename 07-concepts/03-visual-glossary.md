@@ -206,7 +206,7 @@ A request to incorporate changes from one branch into the main branch. Every PR 
 
 ### Terraform
 
-An IaC tool that describes Azure infrastructure in `.tf` files. The `terraform plan` command shows what would be created without making changes; `terraform apply` creates the resources. During workshop demonstrations, run only `terraform plan`—never run a real `apply` without approval.
+An IaC tool that describes Azure infrastructure in `.tf` files. The `terraform plan` command shows what would be created without making changes; `terraform apply` creates the resources. During workshop validation, run only `terraform plan`—never run a real `apply` without approval.
 
 ---
 

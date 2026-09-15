@@ -26,13 +26,16 @@ EARS solves this problem with six syntax patterns. Each pattern maps to a type o
 
 ## Why it matters in SIFAP
 
-SIFAP contains 29 years of implicit rules distributed across 15 `.NSN` programs and four DDMs. Without EARS, each team member interprets the rules differently. With EARS, the rule extracted from line 142 of `CALCPGTO.NSN` becomes a single statement with an associated test and traceability to the legacy code that originated it.
+SIFAP's assigned reading covers 15 Natural members and four DDMs, with supporting
+sources in the local corpus. Without EARS, each team member can interpret the
+rules differently. The team links each confirmed rule to its actual source and
+tests rather than copying a completed example.
 
 ---
 
 ## Basic requirement structure
 
-Every workshop requirement uses this YAML format:
+Use this unfilled structure for a requirement in the feature's `spec.md`:
 
 ```yaml
 REQ-NNN:
@@ -49,7 +52,7 @@ REQ-NNN:
 
 ---
 
-## The 5 EARS patterns
+## The EARS patterns
 
 ### Pattern 1 — Ubiquitous (always applies)
 
@@ -61,17 +64,8 @@ REQ-NNN:
 The system shall <action>.
 ```
 
-**SIFAP example:**
-
-```yaml
-REQ-001:
-  pattern: ubiquitous
-  text: "The system shall record the date and time of every change to beneficiary records."
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/CADBENEF.NSP#L45-L52
-  acceptance:
-    - "Every modified beneficiary record contains a modification timestamp"
-    - "The timestamp uses the UTC time zone"
-```
+**Team exercise:** identify an always-applicable rule in the source and record
+the evidence and acceptance criteria in the unfilled structure above.
 
 **Poor example:**
 
@@ -93,17 +87,8 @@ Problem: "complete auditing" is not testable.
 When <event>, the system shall <action>.
 ```
 
-**SIFAP example:**
-
-```yaml
-REQ-042:
-  pattern: event-driven
-  text: "When a benefit payment is processed, the system shall calculate the net amount by deducting the current contributions."
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/CALCDSCT.NSP#L120-L198
-  acceptance:
-    - "Given a beneficiary with a gross amount of R$ 1,000.00 and an 11% contribution rate, the calculated net amount is R$ 890.00"
-    - "The result is recorded in the pagamentos table with CALCULATED status"
-```
+**Team exercise:** identify a source event and its response. Derive expected
+values from confirmed evidence; do not invent a rate, status, or target table.
 
 **Poor example:**
 
@@ -125,17 +110,8 @@ Problem: "process" does not describe the expected action.
 While <state condition>, the system shall <action>.
 ```
 
-**SIFAP example:**
-
-```yaml
-REQ-078:
-  pattern: state-driven
-  text: "While the beneficiary has SUSPENDED status, the system shall block the processing of new payments for that beneficiary."
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/VALELEG.NSN#L33-L41
-  acceptance:
-    - "An attempt to process a payment for a SUSPENDED beneficiary returns the BENEFICIARY_SUSPENSO error"
-    - "No payment record is created for a SUSPENDED beneficiary"
-```
+**Team exercise:** find an observed state condition and establish what changes
+while it holds. Cite the actual program and test both sides of the condition.
 
 ---
 
@@ -149,42 +125,25 @@ REQ-078:
 Where <selected option>, the system shall <action>.
 ```
 
-**SIFAP example:**
-
-```yaml
-REQ-105:
-  pattern: optional
-  text: "Where the operator selects CSV export, the system shall generate the file with a header in the first row and UTF-8 encoding."
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/BATCHREL.NSP#L201-L215
-  acceptance:
-    - "The generated file has a .csv extension"
-    - "The first row contains the column names"
-    - "The content uses UTF-8 encoding"
-```
+**Team exercise:** establish whether an option exists in the source. If the team
+proposes a new capability, label it `[GREENFIELD]` with a justification instead
+of claiming a legacy equivalent.
 
 ---
 
 ### Pattern 5 — Unwanted behavior (what must not happen)
 
-**When to use:** Explicit prohibitions, including security, compliance, or system invariants.
+**When to use:** The system must respond to an unwanted condition or failure.
 
 **Template:**
 
 ```
-The system shall not <prohibited behavior>.
+If <unwanted condition>, then the system shall <response>.
 ```
 
-**SIFAP example:**
-
-```yaml
-REQ-200:
-  pattern: unwanted
-  text: "The system shall not expose a beneficiary's complete tax ID in API responses—it shall display only the last four digits."
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/CADBENEF.NSP#L88-L90
-  acceptance:
-    - "Endpoint GET /api/v1/beneficiarios/{id} returns the tax ID in the format ***.***.***-XX"
-    - "Application logs never record the tax ID"
-```
+**Team exercise:** distinguish observed error handling from a proposed security
+requirement. Record the actual evidence or greenfield justification; do not
+attribute a modern API behavior to an unrelated source line.
 
 ---
 
@@ -198,17 +157,8 @@ The sixth EARS pattern combines state, event, and option conditions in a single 
 While <state>, when <event>, where <option>, the system shall <action>.
 ```
 
-**SIFAP example:**
-
-```yaml
-REQ-250:
-  pattern: complex
-  text: "While the beneficiary has ACTIVE status, when a new payment is processed, where the selected method is account credit, the system shall record the bank account number in the payment history."
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/VALELEG.NSN#L55-L72
-  acceptance:
-    - "An ACTIVE beneficiary payment using account credit records the bank account in the history"
-    - "A payment for a SUSPENDED beneficiary does not trigger this flow"
-```
+**Team exercise:** combine only conditions supported by the team's findings.
+Check whether separate requirements would be clearer before selecting this pattern.
 
 > [!TIP]
 > Use the Complex pattern sparingly. If a requirement combines no more than two conditions without losing clarity, Complex may be appropriate. If it is difficult to read, split it into two REQ-IDs.
@@ -244,12 +194,12 @@ Before considering an EARS requirement complete, ask:
 
 If the answer is vague or nonexistent, the requirement is incomplete.
 
-| Vague requirement | Testable requirement |
+| Vague requirement | Question needed before writing it |
 |---|---|
-| The system shall be secure | The system shall not expose a complete tax ID in API responses |
-| Process data | When a payment is processed, calculate the net amount according to formula X |
-| Complete auditing | When a beneficiary is changed, record the operator, date, previous values, and new values |
-| Work well | When a request is received, respond within two seconds under normal load |
+| The system shall be secure | Which boundary, threat, and observable response does the requirement cover? |
+| Process data | Which input, transformation, and source-backed expected result apply? |
+| Complete auditing | Which events and fields are required, and where is that established? |
+| Work well | Which measurable threshold and workload have stakeholders approved? |
 
 ---
 
@@ -280,12 +230,12 @@ If the answer is vague or nonexistent, the requirement is incomplete.
 
 ```text
 # Convert a catalog rule to EARS
-/ears-convert BR-042: <text of the rule confirmed by the team>.
-Use CALCPGTO.NSN#L120-L198 as source_legacy.
+/ears-convert BR-NNN: <text of the rule confirmed by the team>.
+Use <actual source path and verified line range> as source_legacy.
 
 # Validate a written EARS requirement
 "@architect, is this EARS requirement testable? How would you write the test?
-REQ-042: <requirement text>"
+REQ-NNN: <requirement text>"
 
 # Identify coverage gaps
 /speckit.analyze

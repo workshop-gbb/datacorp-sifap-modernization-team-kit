@@ -21,7 +21,7 @@ This file activates when you edit workflows under `.github/workflows/`, composit
 | `spec-quality.yml` · `legacy-traceability` | Every REQ-ID in `specs/` must carry a valid `source_legacy:` line | Yes |
 
 > [!IMPORTANT]
-> `legacy-traceability` fails the build; `spec-traceability` only warns. See [`requirements.instructions.md`](requirements.instructions.md) for the exact `source_legacy:` format the gate accepts.
+> `legacy-traceability` fails the build; `spec-traceability` only warns. See [`spec-quality.yml`](../workflows/spec-quality.yml) for the exact `source_legacy:` format the gate accepts and the [EARS validation skill](../skills/ears-validate/SKILL.md) for requirement authoring.
 
 ## Pin Every Action by Commit SHA
 

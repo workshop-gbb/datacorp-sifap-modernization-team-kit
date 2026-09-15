@@ -64,6 +64,30 @@ cd frontend && pnpm test
 
 ---
 
+## Data migration operations (DBA owns, QA verifies)
+
+Complete this table using the team's [data migration records](data-migration/)
+and [approved lifecycle](DATA-MIGRATION.md). These are unfilled participant
+instructions, not commands for administering the source environment.
+
+| Item | Team-owned command or sanitized evidence reference |
+|---|---|
+| Authorized source version, measured population, and snapshot identifier | — |
+| Supported extraction and integrity verification | — |
+| Target schema version and staging/load execution | — |
+| Record accounting, rejects, and independent reconciliation | — |
+| Complete beneficiary listing/search/detail checks | — |
+| Same-snapshot rerun/resume without duplicates | — |
+| Target recovery without changing the source | — |
+| Restricted evidence retention and cleanup | — |
+| DBA owner, QA reviewer, and PO acceptance or blockers | — |
+
+Do not commit source records, personal data, secrets, or access addresses.
+Unresolved data differences block acceptance; test seeds and passing builds do
+not substitute for the migrated population.
+
+---
+
 ## CI — Understand the workflows
 
 CI runs automatically on pushes to `main`, `develop`, `spec/**`, and `impl/**`.

@@ -60,14 +60,14 @@ Active artifacts are consolidated in the root `.github/` directory:
 
 | **#** | Kit | Workshop role |
 |---|---|---|
-| 01 | [Product Owner](./01-product-owner/PERSONA.md) | Priority, scope, value, and demo narrative |
+| 01 | [Product Owner](./01-product-owner/PERSONA.md) | Priority, scope, value, and migrated-data acceptance |
 | 02 | [Requirements Engineer](./02-requirements-engineer/PERSONA.md) | EARS requirements, acceptance criteria, and traceability |
 | 03 | [Enterprise Architect](./03-enterprise-architect/PERSONA.md) | External dependencies and scope decisions |
 | 04 | [Software Architect](./04-software-architect/PERSONA.md) | Technical plan, module boundaries, and ADRs when needed |
 | 05 | [Technical Lead](./05-technical-lead/PERSONA.md) | Standards, technical coordination, and PR reviews |
 | 06 | [Developer](./06-developer/PERSONA.md) | Java/TypeScript code, tests, and integration |
-| 07 | [DBA](./07-dba/PERSONA.md) | PostgreSQL model, migrations, and DDM mapping |
-| 08 | [QA Engineer](./08-qa-engineer/PERSONA.md) | Test strategy, coverage, and gates |
+| 07 | [DBA](./07-dba/PERSONA.md) | Source readiness, data discovery, migration design, PostgreSQL population, reconciliation, and recovery |
+| 08 | [QA Engineer](./08-qa-engineer/PERSONA.md) | Independent data reconciliation, consultation tests, coverage, and gates |
 | 09 | [DevOps Engineer](./09-devops-engineer/PERSONA.md) | CI/CD, Terraform, secrets, and deployment |
 | 10 | [Tech Writer](./10-tech-writer/PERSONA.md) | Glossary, ADR clarity, README, and runbook |
 

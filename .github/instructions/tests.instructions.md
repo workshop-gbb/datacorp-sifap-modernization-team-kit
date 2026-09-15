@@ -89,7 +89,7 @@ describe('ArchiveButton', () => {
 
 ## REQ-ID Traceability
 
-Every test that verifies a requirement names its REQ-ID in an inline comment. This feeds the non-blocking `spec-traceability` report (see [`requirements.instructions.md`](requirements.instructions.md)), which lists REQ-IDs that no test references yet.
+Every test that verifies a requirement names its REQ-ID in an inline comment. This feeds the non-blocking `spec-traceability` report in [`spec-quality.yml`](../workflows/spec-quality.yml), which lists REQ-IDs that no test references yet. Requirement authoring follows the [EARS validation skill](../skills/ears-validate/SKILL.md).
 
 ## Coverage Targets
 

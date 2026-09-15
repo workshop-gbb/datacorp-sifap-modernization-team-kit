@@ -17,6 +17,7 @@ Start at [`00-START-HERE.md`](00-START-HERE.md).
 Read the complete participant kit directly in this repository, on GitHub or in VS Code. Use the branches above to choose the documentation language.
 
 - Keep documentation and all Copilot primitive prose on `main` and `develop` in English, regardless of the conversation language.
+- Make and validate kit changes on `develop` first. Promote the reviewed English changes to `main`, then apply their equivalents in Brazilian Portuguese on `portugues-br` and Spanish on `espanol`; verify links and participant-only scope in each edition.
 - Keep Brazilian Portuguese documentation and Copilot primitive prose on `portugues-br`; do not merge the translated documentation tree into `main`.
 - Keep Spanish documentation and Copilot primitive prose on `espanol`; translations never replace English on `main` or `develop`.
 - Preserve file names, paths, technical identifiers, and original Natural/Adabas sources when translating.
@@ -46,7 +47,7 @@ Relative links keep you on the selected branch. Use the table above to change th
 | **Something went wrong** | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
 | **I am the team lead** | [`docs/CHECKLIST-LIDER.md`](docs/CHECKLIST-LIDER.md) - hour by hour |
 | **I want to avoid common mistakes** | [`docs/lessons-learned.md`](docs/lessons-learned.md) |
-| **I will give the demo** | [`docs/demo-script.md`](docs/demo-script.md) |
+| **I will migrate and validate the data** | [`docs/DATA-MIGRATION.md`](docs/DATA-MIGRATION.md) - DBA-led lifecycle |
 | **I want to see the day's progress** | [`docs/STATUS.md`](docs/STATUS.md) |
 
 ---
@@ -59,7 +60,7 @@ This repository contains only the materials teams need to complete the exercises
 |---|---|
 | Stage guides and persona kits | Guide each participant's work |
 | Local Natural sources, DDMs, FDT and historical documents | Supply evidence for discovery and exercise traceability |
-| Specification, decision, progress and presentation templates | Capture the team's own findings and deliverables |
+| Specification, decision, progress and data-validation templates | Capture the team's own findings and deliverables |
 | Copilot primitives and CI checks | Support implementation and validation by participants |
 
 > [!IMPORTANT]
@@ -67,11 +68,19 @@ This repository contains only the materials teams need to complete the exercises
 > Instructor demos, answer keys, running legacy or modern reference solutions, and environment access or administration instructions are not participant deliverables.
 > The local legacy corpus is reading material; each team builds its own solution.
 
+**Data is part of the delivery.** The DBA leads readiness checks on an authorized,
+populated Adabas source, data discovery, migration planning with the architects,
+extraction and loading into PostgreSQL, and reconciliation with QA. The modern
+application must support authorized listing, search, and consultation of all
+beneficiaries in the agreed source population. A schema or a new PostgreSQL seed
+alone is not a migration. Follow the [data migration guide](docs/DATA-MIGRATION.md);
+source administration and credentials remain outside this kit.
+
 ---
 
 ## How the workshop is organized
 
-The workshop has **four sequential stages** and **five persona pairs** that work in parallel inside each stage. The final goal is a working SIFAP 2.0 demo.
+The workshop has **four sequential stages** and **five persona pairs** that work in parallel inside each stage. The final goal is a working SIFAP 2.0 slice with migrated, reconciled data and verified participant acceptance.
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
@@ -96,7 +105,7 @@ flowchart LR
 - **Four stages** = each stage has a dedicated Copilot agent
 - **Handoffs (H1, H2, H3)** = a five-minute sync between the pair leaving the stage and the pair entering it
 - **CI green** = a passing integration pipeline validates every Pull Request
-- **Final goal** = a live demo of SIFAP 2.0
+- **Final goal** = SIFAP 2.0 querying migrated PostgreSQL data, with source-to-target reconciliation
 
 ---
 
@@ -140,7 +149,7 @@ Each person takes **one pair** (two personas) and keeps it all day.
 | **1 - Vision** | Product Owner + Requirements Engineer | Discovery + Specification |
 | **2 - Architecture** | Enterprise Architect + Software Architect | Specification + Design |
 | **3 - Implementation** | Technical Lead + Developer | Implementation + Evolution |
-| **4 - Quality** | DBA + QA Engineer | Implementation (data + tests) |
+| **4 - Quality** | DBA + QA Engineer | Data lifecycle from preparation through migration and acceptance |
 | **5 - Operations** | DevOps Engineer + Tech Writer | Cross-cutting + Evolution |
 
 Details for each role: [`05-personas/OVERVIEW.md`](05-personas/OVERVIEW.md)

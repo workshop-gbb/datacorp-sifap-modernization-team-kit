@@ -24,11 +24,14 @@
 
 Every `REQ-ID` in `specs/<NNN>-<feature>/spec.md` must have a `source_legacy:` line pointing to one of the following:
 
-- a specific `.NSN` program in `01-archaeology/legacy-sifap/natural-programs/` (preferably with a line range);
-- a specific `.ddm` file in `01-archaeology/legacy-sifap/adabas-ddms/`;
+- an actual Natural member or JCL under `01-archaeology/legacy-sifap/natural-programs/` with an extension supported by CI, such as `.NSP` or `.NSN` (preferably with a line range);
+- an actual `.ddm` or FDT `.txt` file under `01-archaeology/legacy-sifap/adabas-ddms/`;
 - `[GREENFIELD]` with a one-line justification.
 
 CI rejects PRs to `develop` if any `REQ-ID` lacks a `source_legacy:` line. Facilitators perform spot checks during the H2 handoff at 15:00.
+
+The exact supported extensions and `#L<start>-L<end>` syntax are enforced in
+[spec-quality.yml](../.github/workflows/spec-quality.yml).
 
 ---
 
@@ -77,6 +80,13 @@ Pair 4 (DBA + QA) leads. All other pairs contribute reviews.
 
 Review the DDMs needed for the selected feature. Complete PostgreSQL mapping belongs in planning and implementation; it is not a prerequisite for starting the spec.
 
+The DBA also inventories the measured population of all four files with QA.
+Use the [data migration records](../docs/data-migration/) to distinguish current
+counts from historical documentation or seed definitions. Record keys, related
+records, data-quality findings, and the supported snapshot/extraction route.
+PO confirms coverage of all authorized beneficiaries; Architecture receives
+constraints for mapping and migration planning.
+
 ---
 
 ## 4. Recording open questions
@@ -105,9 +115,13 @@ At approximately 13:50, a facilitator checks the pair's work against this matrix
 | Check | Gate criterion |
 |---|---|
 | Assigned reading | Each pair confirmed reading the three programs it received. |
+| Reading evidence | The ledger records actual intervals, readers, and unread supporting sources; file enumeration is not full reading. |
 | Rules catalog | Every candidate rule in scope has a non-empty `Source Program`. |
 | Scope | The discovery report identifies a small feature and what was postponed. |
 | Open questions | Relevant uncertainties were recorded without becoming requirements. |
+| Source data | DBA confirmed populated, authorized Adabas and a supported consistent extraction route; QA independently verified baseline evidence. |
+| Source documentation | `/map-source-data` produced the data map and declaration dictionary from actual reading; no prefilled source analyses were used. |
+| Population coverage | PO confirmed all authorized beneficiaries and necessary related data; no sample was substituted for the agreed population. |
 
 ---
 

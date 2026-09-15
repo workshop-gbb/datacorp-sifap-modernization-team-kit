@@ -38,7 +38,8 @@ tags: ["template", "inventory", "archaeology", "stage-1"]
 
 | Extension | Count | Likely purpose |
 |---|---|---|
-| `.NSN` | <!-- placeholder --> | Natural source programs |
+| `.NSP` | <!-- placeholder --> | Natural programs |
+| `.NSN` | <!-- placeholder --> | Natural subprograms |
 | `.ddm` | <!-- placeholder --> | Data Definition Modules (Adabas) |
 
 ---
@@ -65,15 +66,15 @@ tags: ["template", "inventory", "archaeology", "stage-1"]
 
 1. DDM files first.
 2. <!-- placeholder: batch entry points -->
-3. <!-- placeholder: most connected programs -->
+3. <!-- placeholder: supporting members; connectivity requires later source reading -->
 
 ---
 
 ## Definition of done
 
 - [ ] The inventory exists with accurate counts.
-- [ ] 3 or more naming patterns identified.
-- [ ] 3 unusual items flagged.
+- [ ] Only observed naming patterns and structural anomalies are recorded.
+- [ ] The [reading ledger](reading-coverage.md) is initialized without claiming any source was read.
 
 ---
 

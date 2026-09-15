@@ -108,46 +108,22 @@ If two or more answers are yes, write an ADR.
 
 ---
 
-## SIFAP example
+## Apply the method to SIFAP
 
-The following is a realistic ADR that the team could write in Stage 2 for a data-mapping decision:
+Architects and DBA investigate the actual DDM/FDT definitions and source records
+before choosing a representation. Use the [blank ADR template](../docs/adr/0000-template.md)
+and [data migration guide](../docs/DATA-MIGRATION.md).
 
-```markdown
-# ADR-003: Representing Adabas Periodic Groups (PE) in the relational model
+| Question to investigate | Evidence the team supplies |
+|---|---|
+| Which source structure needs a mapping decision? | Actual source path, fields, and observed occurrences |
+| Which relationships and ordering must survive? | Program access patterns and measured source records |
+| Which target options satisfy the query needs? | Alternatives, constraints, and tests |
+| How will the team detect lost or changed data? | Reconciliation, rerun, and recovery criteria |
+| Who approved the decision? | Reviewer names, date, and actual status |
 
-**Status:** Accepted
-**Date:** 2026-08-12
-**Authors:** Software Architect, DBA
-
-## Context
-
-The HISTORICO_PAYMENTS.ddm DDM defines a periodic group (PE) with up to
-12 monthly occurrences within each beneficiary record.
-The PostgreSQL 16 relational model does not support periodic groups natively.
-We must decide how to preserve the occurrences and their order in the modern model.
-
-## Decision
-
-Map each PE occurrence to a row in the historico_pagamentos table,
-with a foreign key to beneficiarios and a competencia (DATE) column
-to preserve chronological order.
-
-## Alternatives considered
-
-- **JSONB column:** Store the 12 occurrences as a JSON array.
-  Rejected: makes querying and indexing by period difficult and violates the principle
-  of not reproducing legacy complexity in the new model.
-- **Child table (selected):** Each occurrence becomes a row with an FK.
-  Accepted: simple queries, indexable, and compatible with JPA.
-
-## Consequences
-
-- Positive: efficient queries by period; natural JPA mapping.
-- Negative: beneficiary records with complete histories generate 12 rows per
-  beneficiary—a higher row count than in Adabas.
-- Note: if the volume exceeds 10 million rows, evaluate partitioning
-  by year in a future ADR.
-```
+Do not copy an accepted decision from a reference solution or infer occurrence
+counts from an illustrative example. The team completes the decision itself.
 
 ---
 

@@ -1,19 +1,20 @@
 # Skills Index
 
-This directory contains the GitHub Copilot Agent Skills for the workshop — **42** in total, each in its own `<name>/SKILL.md`.
+This directory contains the GitHub Copilot Agent Skills for the workshop — **43** in total, each in its own `<name>/SKILL.md`.
 
 > [!NOTE]
 > Copilot discovers `SKILL.md` files under `.github/skills/<name>/` and auto-loads a skill by semantically matching your request against its `description`. That matching is invisible to people, which is what this index is for. The descriptions below are load-bearing: each states *when to use* the skill, so keep them accurate.
 
 ## Skills by area
 
-All 42 skills, grouped by what they do. Every skill appears in exactly one group.
+All 43 skills, grouped by what they do. Every skill appears in exactly one group.
 
-### Workshop, SDD & requirements (6 skills)
+### Workshop, SDD & requirements (7 skills)
 
 | Skill | Description |
 | --- | --- |
 | [`ears-validate`](ears-validate/) | Use when validating requirements against EARS notation patterns. Triggers include "EARS", "requirement review", "requirement quality", "shall statement", and "REQ-ID". |
+| [`sdd-requirements-engineer`](sdd-requirements-engineer/) | Use for evidence-backed EARS authoring, validation, and handoff with official Spec-Kit, `REQ-NNN`, `source_legacy:`, and data migration acceptance. Does not create a parallel SDD tree or prefilled exercise solutions. |
 | [`user-story-refine`](user-story-refine/) | Use when refining backlog items, splitting epics, or validating INVEST criteria. Triggers include "refine story", "split epic", "acceptance criteria", "user story", and "INVEST". |
 | [`adr-draft`](adr-draft/) | Use when drafting Architecture Decision Records, evaluating alternatives, or documenting technical trade-offs. Triggers include "ADR", "architecture decision", "trade-off", "pick between", and "why did we choose". |
 | [`capability-map`](capability-map/) | Use when mapping business capabilities, identifying overlaps or gaps across the enterprise, or aligning IT investments with business outcomes. Triggers include "capability map", "business capability", "domain map", and "enterprise architecture". |

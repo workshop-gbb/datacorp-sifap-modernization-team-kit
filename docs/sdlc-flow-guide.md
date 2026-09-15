@@ -28,9 +28,9 @@ flowchart LR
     E3["Stage 3<br/>Implementation<br/>15:00–16:10"]:::step
     H3["Handoff H3<br/>16:10"]:::hand
     E4["Stage 4<br/>Evolution<br/>16:10–16:50"]:::step
-    DEMO["Demo<br/>17:00–17:30"]:::result
+    ACCEPT["Integrated validation<br/>17:00–17:30"]:::result
 
-    E1 --> H1 --> E2 --> H2 --> E3 --> H3 --> E4 --> DEMO
+    E1 --> H1 --> E2 --> H2 --> E3 --> H3 --> E4 --> ACCEPT
 ```
 
 ---
@@ -65,11 +65,16 @@ specs/<NNN>-<feature>/
 
 | Handoff | When | From → To | Minimum delivery | Confirmation question |
 |---|---|---|---|---|
-| **H1** | 14:00 | Pair 1 → Pair 2 | Scope slice, `.NSN`/`.ddm` evidence, and open questions | "Have we read the sources required for the feature?" |
-| **H2** | 15:00 | Pair 2 → Pairs 3 and 4 | Feature path, `spec.md`, `plan.md`, `tasks.md`, and first task | "Are the first task and its tests clear?" |
-| **H3** | 16:10 | Pairs 3 and 4 → Pair 5 | Increment status, tests run, and pending work | "What can be delegated without changing scope?" |
+| **H1** | 14:00 | Pair 1 + DBA/QA → Pair 2 | Scope, source evidence, measured population, extraction readiness, and open questions | "Do we have evidence for both behavior and source data?" |
+| **H2** | 15:00 | Pair 2 + DBA → Pairs 3 and 4 | `spec.md`, `plan.md`, `tasks.md`, migration design, and QA reconciliation tests | "Can we migrate and validate the complete authorized population?" |
+| **H3** | 16:10 | Pairs 3 and 4 → Pair 5 | Working increment, populated PostgreSQL, reconciliation, query and recovery evidence | "Is data acceptance complete, and what remains blocked?" |
 
 Each handoff is a five-minute synchronous conversation. A gap does not authorize inventing requirements, legacy sources, or architecture — reduce the scope or record the pending item.
+
+DBA leads the [data lifecycle](DATA-MIGRATION.md) from source readiness before
+Stage 1. Feature scope may be narrow; beneficiary population coverage must not
+be silently reduced. Unavailable extraction or unresolved data differences block
+migration acceptance, even when the build passes.
 
 ---
 

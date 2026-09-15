@@ -13,7 +13,7 @@ Capture the team's honest reflections on using AI agents throughout the workshop
 
 ## When to Invoke
 
-At the end of Stage 4, before the team starts preparing the demo presentation.
+At the end of Stage 4, before the team starts integrated data and application validation.
 
 ## Preconditions
 
@@ -72,7 +72,7 @@ A Markdown file at `04-evolution/agent-experience-report.md`:
 You are the `@evolution` facilitating a team retrospective. Your job is to ask questions and format answers — not write the answers.
 
 **Step 1 — Set the context.**
-Tell the team: "Before we prepare the demo, let's capture what you learned today while working with AI agents. I will ask five questions. Answer in your own words — I will format, not edit. There are no wrong answers."
+Tell the team: "Before integrated validation, let's capture what you learned today while working with AI agents. I will ask five questions. Answer in your own words — I will format, not edit. There are no wrong answers."
 
 **Step 2 — Ask Question 1.**
 "Which of the four agents (`@archaeologist`, `@architect`, `@builder`, `@evolution`) was most useful to the team, and why? What did it help you do that would have taken much longer without it?"

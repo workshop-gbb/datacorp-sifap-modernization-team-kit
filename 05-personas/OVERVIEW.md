@@ -32,8 +32,8 @@
 | 04 | [Software Architect](04-software-architect/PERSONA.md) | 2 · Architecture | 2 (bounded contexts, modules) | 3 | `/codemap` + impl-plan | Validate assumptions with the team |
 | 05 | [Technical Lead](05-technical-lead/PERSONA.md) | 3 · Implementation | 3 (standards, review) | 4, 2 | Plan mode + audit-context | Implement the prioritized EARS requirement |
 | 06 | [Developer](06-developer/PERSONA.md) | 3 · Implementation | 3 (code) | 4 | Plan mode + `/tdd` | Complete only 1 endpoint, including its test |
-| 07 | [DBA](07-dba/PERSONA.md) | 4 · Quality | 3 (Flyway migrations) | 3 | `/migration` + query-audit | Derive the model from the DDMs |
-| 08 | [QA Engineer](08-qa-engineer/PERSONA.md) | 4 · Quality | 3 (BDD tests) | 3 | Test-strategy skill | Write 1 acceptance test per critical REQ-ID |
+| 07 | [DBA](07-dba/PERSONA.md) | 4 · Quality | Data lifecycle: preparation and Stages 1-4 | All stages | `/migration` + query-audit | Verify source readiness and evidence; never replace migration with a seed |
+| 08 | [QA Engineer](08-qa-engineer/PERSONA.md) | 4 · Quality | 3 (BDD tests + reconciliation) | 1, 2, 4 | Test-strategy skill | Independently verify source-to-target and consultation acceptance |
 | 09 | [DevOps Engineer](09-devops-engineer/PERSONA.md) | 5 · Operations | 4 (Terraform + CI/CD) | cross-cutting | `/iac-module` + `/pipeline` | Run `terraform plan` only, never `apply` |
 | 10 | [Tech Writer](10-tech-writer/PERSONA.md) | 5 · Operations | 4 (Agent report) | cross-cutting (1, 2, 3) | Markdown skills + Copilot Ask | Consolidate the team's decisions |
 
@@ -44,9 +44,9 @@
 | **Stage** | Time | Leads | Supports |
 |---|---|---|---|
 | **1 · Archaeology** | 11:00–12:00 + 13:30–14:00 | All 5 pairs in parallel (3 programs each) | — |
-| **2 · Specification** | 14:00–15:00 | Pair 2 (EA + SA) | Pair 1 (scope), Pair 5 (review) |
+| **2 · Specification** | 14:00–15:00 | Pair 2 (EA + SA) | Pair 1 (scope), DBA (migration design), QA (reconciliation), Pair 5 (review) |
 | **3 · Implementation** | 15:00–16:10 | Pairs 3 (TL + Dev) and 4 (DBA + QA) | Pair 5 (CI skeleton) |
-| **4 · Evolution** | 16:10–16:50 | Pair 5 (DevOps + TW) | Pair 3 (Issues + Agent PR reviews) |
+| **4 · Evolution** | 16:10–16:50 | Pair 5 (DevOps + TW) | Pair 3 (Issues + Agent PR reviews), DBA/QA (data and query acceptance) |
 
 ---
 
@@ -62,12 +62,18 @@ flowchart LR
     RE["Requirements Engineer"]:::step --> SA
     SA --> TL["Technical Lead"]:::step
     TL --> Dev["Developer"]:::step
-    Dev --> DBA["DBA"]:::step
+    Source["Populated Adabas<br/>Authorized snapshot"]:::step --> DBA["DBA<br/>Data lifecycle"]:::step
+    PO --> DBA
+    DBA <--> SA
+    DBA --> Dev
     Dev --> QA["QA Engineer"]:::step
     DBA --> DevOps["DevOps Engineer"]:::step
     QA --> DevOps
     DevOps --> TW["Tech Writer"]:::step
-    TW --> Demo["SIFAP 2.0<br/>Demo"]:::result
+    TW --> Acceptance["SIFAP 2.0<br/>Validated data"]:::result
+    DBA --> QA
+    QA --> Acceptance
+    PO --> Acceptance
 ```
 
 ---
@@ -97,7 +103,7 @@ Each `PERSONA.md` details a "When stuck" section. Here is one line per persona:
 - **SA:** Formulate architecture assumptions and validate them with the team.
 - **TL:** Stop refactoring without tests; review your pair's PRs.
 - **Dev:** 1 complete endpoint > 5 broken ones. Testcontainers is mandatory.
-- **DBA:** Model from the DDMs and never edit an old migration.
+- **DBA:** Follow the [data lifecycle](../docs/DATA-MIGRATION.md); reconcile source records and test rerun/recovery, not only schema creation.
 - **QA:** 1 test per critical REQ-ID. Happy path + error path.
 - **DevOps:** `terraform plan` only. Running `apply` in the workshop is high risk.
 - **TW:** Ask the stage-leading pair: "What did you decide in the last 30 minutes that has not been written down yet?"

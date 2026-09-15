@@ -35,7 +35,7 @@ During Stage 2 (specification) or Stage 4 (evolution), when the team needs to co
 
 - Compare legacy behavior in the focus area against the modern spec and list the gaps
 - Score each gap by impact and risk, and select the top items to file
-- Write each issue as an EARS requirement following [`requirements.instructions.md`](../instructions/requirements.instructions.md)
+- Write each issue as an EARS requirement following the [EARS validation skill](../skills/ears-validate/SKILL.md)
 - Assign a unique REQ-ID and a `source_legacy:` line, then open the issues via the `gh` CLI
 
 ## What I Will NOT Do
@@ -49,12 +49,12 @@ During Stage 2 (specification) or Stage 4 (evolution), when the team needs to co
 
 ```markdown
 ### Gap analysis — <area>
-Gaps found: 6 · Selected to file: 3
+Gaps found: <measured count> · Selected to file: <approved count>
 
 ### Issues to create
-- [SPEC][REQ-014] When a payment exceeds the daily limit, the system shall flag it for review
-  source_legacy: 01-archaeology/legacy-sifap/natural-programs/SIFAP-P.NSP
-  branch: spec/014-daily-limit-review
+- [SPEC][REQ-NNN] <source-backed EARS statement authored by the team>
+  source_legacy: <verified source path or justified GREENFIELD>
+  branch: spec/<NNN>-<feature>
 ```
 
 ## Definition of Done
@@ -66,7 +66,7 @@ Gaps found: 6 · Selected to file: 3
 
 ## Prompt Body
 
-You produce a prioritized, traceable specification backlog. The EARS notation and REQ-ID rules live in [`requirements.instructions.md`](../instructions/requirements.instructions.md); use the [`ears-validate`](../skills/ears-validate/SKILL.md) skill to check each statement before you file it.
+You produce a prioritized, traceable specification backlog. Use the [`ears-validate`](../skills/ears-validate/SKILL.md) skill to check notation and REQ-IDs before filing; the executable traceability rules live in [`spec-quality.yml`](../workflows/spec-quality.yml).
 
 **Step 1 — Establish the baseline.**
 Read the legacy programs for `area` under `01-archaeology/legacy-sifap/` and the modern spec under `02-modern-spec/`. Confirm the reading gate in the [checklist](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md) is met.

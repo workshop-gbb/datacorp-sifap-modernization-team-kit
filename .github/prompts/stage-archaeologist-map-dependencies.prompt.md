@@ -33,6 +33,7 @@ After the team completes the initial inventory and wants to understand how the p
 - Search for data-access statements: `READ`, `FIND`, `GET`, `STORE`, `UPDATE`, `DELETE`, and `HISTOGRAM`, including their DDM/target-file references
 - Build a Mermaid graph with two edge types: program-to-program and program-to-data
 - List any broken references (CALLNATs to programs that do not exist in the folder)
+- Record only source intervals actually reviewed with the team in the reading ledger; route field semantics to `/map-source-data`
 
 ## What I Will NOT Do
 
@@ -111,7 +112,8 @@ Create a Mermaid flowchart with:
 - INCLUDE edges (dashed arrows labeled "INCLUDE")
 - Data-access edges (arrows to data nodes labeled with the operation)
 
-Use the color palette: node fill `#0f172a`, stroke `#334155`, text `#e2e8f0`.
+Use the neutral Mermaid theme from the [documentation style guide](../../docs/DOC-STYLE-GUIDE.md):
+node fill `#F5F5F5`, stroke/text `#171717`, and line color `#525252`.
 
 **Step 7 — Document broken references and observations.**
 List any CALLNAT targets or INCLUDEs that reference files not found in the codebase. These are important signals — they may indicate missing files, renamed programs, or calls to external systems.
@@ -120,6 +122,10 @@ Add an observations section recording the total programs in scope, total edges f
 
 **Step 8 — Write output files.**
 Write the Mermaid diagram to `01-archaeology/dependency-map.mmd` and the supporting documentation to `01-archaeology/dependency-map.md`.
+
+Preserve the existing team record and update the reading ledger only for actual
+examined intervals. Use `/map-source-data` for DDM/FDT and declaration evidence;
+do not infer a PostgreSQL model from dependency edges or reveal mystery answers.
 
 Every edge must cite a source file and line number. If you cannot find a source for an edge, do not include it. Do not fabricate connections.
 

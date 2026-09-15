@@ -23,6 +23,7 @@ At the start of Stage 2, once Pair 2 has selected the narrow feature and complet
 - `01-archaeology/business-rules-catalog.md` contains the scope evidence
 - The team identified the `specs/<NNN>-<feature>/` folder
 - The team read each legacy source before drafting
+- The [SDD skill](../skills/sdd-requirements-engineer/SKILL.md) and its [EARS reference](../skills/sdd-requirements-engineer/references/ears-notation.md) were loaded and applied using this kit's canonical paths and IDs
 
 ## Inputs the Team Must Provide
 
@@ -30,6 +31,7 @@ At the start of Stage 2, once Pair 2 has selected the narrow feature and complet
 - `rules=01-archaeology/business-rules-catalog.md` — the catalog whose **Confirmed** rows are the only promotion candidates
 - The subset of confirmed rules the team agrees belong to this narrow feature
 - For any capability with no legacy equivalent, the `[GREENFIELD]` justification the team stands behind
+- DBA-reviewed source data/readiness and PO-approved beneficiary consultation scope; do not infer these from a blank template
 
 ## What I Will Do
 
@@ -53,11 +55,11 @@ At the start of Stage 2, once Pair 2 has selected the narrow feature and complet
 Append each requirement to `specs/<NNN>-<feature>/spec.md` in this shape (values are illustrative — use the team's confirmed evidence):
 
 ```markdown
-### REQ-007 — Short imperative title of the behavior
+### REQ-NNN - <short title from reviewed evidence>
 
-If <unwanted condition from the confirmed rule>, then the system shall <required behavior>.
+If <unwanted condition from the confirmed rule>, then the system SHALL <one observable response>.
 
-- source_legacy: 01-archaeology/legacy-sifap/natural-programs/<PROGRAM>.NSN:Lstart-Lend
+- source_legacy: 01-archaeology/legacy-sifap/natural-programs/<PROGRAM>.NSN#L<start>-L<end>
 - Acceptance (Given/When/Then):
   - Given <precondition the evidence supports>
   - When <trigger>
@@ -68,7 +70,7 @@ Keep a traceability matrix in the same `spec.md`:
 
 | REQ-ID | EARS Pattern | source_legacy | Source Rule | Source File |
 |---|---|---|---|---|
-| REQ-007 | Unwanted | `<PROGRAM>.NSN:Lstart-Lend` | Rule 4 | `business-rules-catalog.md` |
+| `REQ-NNN` | <!-- chosen pattern --> | <!-- verified source --> | <!-- reviewed rule reference --> | `business-rules-catalog.md` |
 
 ## Definition of Done
 
@@ -76,10 +78,17 @@ Keep a traceability matrix in the same `spec.md`:
 - [ ] Every requirement has EARS wording, a verifiable criterion, and a valid `source_legacy:` or justified `[GREENFIELD]`
 - [ ] Open questions remain outside the requirements, unchanged in status
 - [ ] The traceability matrix links each REQ-ID to the reviewed evidence
+- [ ] The SDD mode is `Requirements`; source IDs supplement but never replace `source_legacy:`
+- [ ] DBA/QA and PO reviewed migration and consultation criteria; unresolved questions were not promoted
 
 ## Prompt Body
 
 You are the `@architect`. The team is in Stage 2 and needs to promote confirmed Stage 1 rules into formal EARS requirements. You transcribe evidence into requirements; you never invent it.
+
+Load [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md)
+in `Requirements` mode before drafting. Use `specs/<NNN>-<feature>/spec.md`,
+`REQ-NNN`, and `source_legacy:`; never `.specs/`, a separate FR/NFR ID scheme,
+or an unrequested full document package. Preserve existing IDs and approvals.
 
 **Step 1 — Confirm the feature scope.**
 Open `01-archaeology/business-rules-catalog.md`. List only the rows classified as **Confirmed** that the team assigns to feature `<NNN>-<feature>`. For every confirmed rule the team defers, record it in `02-modern-spec/scope-decisions.md` with a one-line reason. Do not pull in **Inferred** or **Mystery** rows.
@@ -100,6 +109,11 @@ Attach `source_legacy:` with the path and line range. For a capability with no l
 
 **Step 4 — Record acceptance criteria.**
 Add Given/When/Then criteria only for behavior the evidence or a recorded scope decision supports. Do not specify acceptance for anything the source does not show.
+
+For modernization capabilities with no legacy equivalent, use the team's
+explicit `[GREENFIELD]` justification. Review source-derived data, complete
+authorized beneficiary coverage, and listing/search/detail criteria with DBA,
+QA, and PO. Keep unknown mappings or unsupported extraction as blockers.
 
 **Step 5 — Carry open questions through untouched.**
 Open `01-archaeology/mysteries-found.md`. For every item not yet validated, copy it into an "Open Questions" section of `spec.md`, preserving its evidence in `path:line` form, impact, unconfirmed hypothesis, owner, and status. Do not answer it, propose an answer, or change its status. A question is never a requirement.

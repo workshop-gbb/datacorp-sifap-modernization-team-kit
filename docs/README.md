@@ -29,7 +29,8 @@
 |---|---|
 | [`adr/`](adr/) | Architecture decision records (one file per decision) |
 | [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Domain glossary — completed during Stage 1 |
-| [`demo-script.md`](demo-script.md) | Outline for presenting the team's own work, not a ready-made demo |
+| [`DATA-MIGRATION.md`](DATA-MIGRATION.md) | DBA-led source readiness, discovery, migration, reconciliation, and beneficiary consultation |
+| [`data-migration/`](data-migration/) | Blank records for the team's own data evidence and decisions |
 | [`4-agents-explained.md`](4-agents-explained.md) | Explanation of the four stage agents and their relationship to persona kits |
 | [`persona-agent-matrix.md`](persona-agent-matrix.md) | Matrix showing who leads, supports, or observes at each stage |
 | [`sdlc-flow-guide.md`](sdlc-flow-guide.md) | Complete flow of the day, handoffs, and deliverables |
@@ -49,6 +50,7 @@
 - [ ] Glossary includes legacy sources.
 - [ ] ADRs include context, options, decision, and consequences.
 - [ ] Runbook includes commands for execution, validation, and troubleshooting.
+- [ ] DBA/QA data records link to sanitized readiness, load, reconciliation, and consultation evidence; no completed exercise solution is supplied by the kit.
 - [ ] Internal links point to the correct files.
 - [ ] Documents explain the reason before the procedure.
 

@@ -4,7 +4,7 @@
 
 **Reference kit for the DevOps Engineer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-DevOps%20Engineer-171717?style=flat-square) ![Pair 5](https://img.shields.io/badge/Par-5%20%C2%B7%20Opera%C3%A7%C3%B5es-404040?style=flat-square) ![Stage 4](https://img.shields.io/badge/Est%C3%A1gio-4%20%C2%B7%20Evolu%C3%A7%C3%A3o-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-DevOps%20Engineer-171717?style=flat-square) ![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-404040?style=flat-square) ![Stage 4](https://img.shields.io/badge/Stage-4%20Evolution-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
@@ -21,7 +21,7 @@ Read first: [PERSONA.md](PERSONA.md).
 
 The DevOps Engineer owns the path from a code commit to something that runs reliably. In the SIFAP (Payment Inspection and Administration System) modernization workshop, this persona ensures that any team machine can start the local environment, GitHub Actions validates every PR, and Terraform describes the target Azure topology even when it is not applied during the workshop.
 
-Why it matters: without a reliable pipeline, the Developer lacks fast feedback, the QA Engineer lacks a stable test environment, and the final demonstration risks failing because of the environment rather than the code.
+Why it matters: without a reliable pipeline, the Developer lacks fast feedback, the QA Engineer lacks a stable test environment, and integrated acceptance risks failing because of the environment rather than the code.
 
 ## Persona kit
 
@@ -54,9 +54,14 @@ All active artifacts live in the repository root `.github/` directory. This fold
 - [ ] **Store secrets exclusively in a vault.** Never use a versioned `.env`, loose CI variables, or source code.
 - [ ] **Choose a deployment strategy based on rollback cost.** Blue/green and canary solve different problems.
 
-## SIFAP example
+## Apply the workflow to SIFAP
 
-In Stage 3, the DevOps Engineer creates `.github/workflows/ci.yml`, which runs on every push, configures Java 21 with Maven caching, runs `mvn test`, builds the backend Docker image, and publishes it to the registry. In parallel, they write `infra/networking/` and `infra/database/` Terraform modules describing Azure Database for PostgreSQL and the target VNet. `terraform plan` succeeds even if `apply` is not run that day.
+Support DBA source readiness before Stage 1, then inspect the team's actual
+pipeline and environment needs. Extend only the CI/IaC required by the approved
+slice. Record the commands and results that really occurred; do not assume a
+registry, deployed infrastructure, or a successful plan. Use the
+[data lifecycle](../../docs/DATA-MIGRATION.md) for migration readiness and recovery,
+and keep source administration details outside this kit.
 
 ## References
 

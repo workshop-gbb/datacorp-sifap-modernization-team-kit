@@ -1,0 +1,156 @@
+# Data Migration: Adabas to PostgreSQL
+
+> **Path:** [Team Kit](../README.md) > [Documentation](README.md) > **Data migration**
+
+**The DBA owns the source-data lifecycle, from a verified populated Adabas source to reconciled PostgreSQL records that participants can consult through the modern application.**
+
+| Field | Value |
+|---|---|
+| Audience | DBA leads; QA, PO/RE, architects, Developer, and DevOps contribute |
+| Prerequisites | Authorized synthetic source population, source-reading evidence, and an agreed extraction route |
+| Stage | Preparation and Stages 1-4 |
+| Expected outcome | Source-derived records, independent reconciliation, complete beneficiary consultation, and tested recovery |
+
+## What the kit supplies
+
+The [local legacy corpus](../01-archaeology/legacy-sifap/) supplies read-only
+Natural sources, DDMs, an archived FDT listing, and historical documents.
+These establish evidence to investigate, not a running database, completed data
+map, approved schema, or migration solution.
+
+The authorized legacy system has its own population process. The DBA coordinates
+with the source owner to ensure Adabas is populated before Stage 1 and records
+the source version, synthetic-data provenance, and measured counts. A generator's
+intended counts, fixed-width seed files, or archived FDT statistics do not prove
+the current contents of Adabas.
+
+Source access, population administration, and credentials stay outside this kit.
+Never reset a shared database or run a load against an unconfirmed environment.
+If the source is unavailable or empty, record the owner and blocker. Code reading
+may continue, but the data-readiness gate cannot pass.
+
+## Ownership throughout the stages
+
+| Stage | DBA responsibility | Collaboration and evidence |
+|---|---|---|
+| Preparation | Confirm authorized, populated source and supported read/extract capability | Source owner supplies population evidence; DevOps supports availability; QA verifies baseline measurements |
+| 1 - Archaeology | Inventory definitions, records, keys, formats, relationships, and data-quality uncertainties | PO/RE agree population and query needs; team reads programs; QA independently checks the baseline |
+| 2 - Specification | Co-design mappings, snapshot/extraction contract, staging, load order, reject handling, rerun/resume, and recovery | Architects own module boundaries; PO accepts scope; QA defines reconciliation and consultation tests |
+| 3 - Implementation | Create schema and implement/run the approved source-to-target data pipeline | Developer integrates API/UI; QA reconciles the snapshot and tests complete beneficiary access |
+| 4 - Evolution | Verify data after changes, rerun/resume, target recovery, and final evidence | QA checks independently; PO records acceptance or blockers; Tech Writer documents only observed results |
+
+## Source to target, not seed to seed
+
+```mermaid
+%%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
+flowchart LR
+    classDef step fill:#F5F5F5,stroke:#171717,color:#171717
+    classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
+    A["Populated Adabas<br/>Authorized snapshot"]:::step --> E["Supported extraction<br/>Manifest and lineage"]:::step
+    E --> S["Restricted staging<br/>Validation and rejects"]:::step
+    S --> P["PostgreSQL 16<br/>Reviewed transformations"]:::step
+    P --> Q["Authorized API and UI<br/>All beneficiaries"]:::result
+    E --> R["Independent QA<br/>Reconciliation"]:::step
+    P --> R
+    R --> Q
+```
+
+Flyway versions the schema and applies each version once. It does not extract
+Adabas records, track record-level retries, or automatically undo a data load.
+The record pipeline needs its own run identifiers, checkpoints, transaction
+boundaries, duplicate prevention, and recovery evidence. Isolated test fixtures
+are useful, but cannot replace the population in the acceptance path.
+
+## Stage 1: generate evidence through guided archaeology
+
+These are outputs the team creates during reading, not supplied answers:
+
+| Output | Template | Prompt |
+|---|---|---|
+| Source inventory and reading ledger | [Inventory](../01-archaeology/templates/inventory.template.md), [coverage](../01-archaeology/templates/reading-coverage.md) | `/archaeology-kickoff`, then update actual reading coverage |
+| DDM/FDT source map and program declarations | [Data map](../01-archaeology/templates/data-map.md), [dictionary](../01-archaeology/templates/program-data-dictionary.md) | `/map-source-data` with DBA and `@archaeologist` |
+| Populated-source readiness | [Readiness](data-migration/source-readiness.template.md) | `/migration phase=readiness` with DBA |
+| Open questions | [Mystery record](../01-archaeology/templates/mysteries-found.template.md) | `/catalog-mysteries` using reader-assigned IDs |
+| H1 report | [Discovery report](../01-archaeology/templates/discovery-report.template.md) | `/discovery-report` after evidence review |
+
+Data discovery records **what the source declares or contains**. It does not
+approve PostgreSQL tables or resolve inconsistencies. Distinguish logical DDM
+formats, physical FDT byte lengths, and Natural declarations; preserve ambiguity
+as a question. Read-only access queries and screenshots alone do not establish
+a complete extraction contract.
+
+## Stage 2: define a verifiable migration contract
+
+Use the [migration plan template](data-migration/migration-plan.template.md) and
+[source-to-target mapping template](data-migration/source-to-target.template.md)
+as supporting records linked from the feature's `spec.md`, `plan.md`, and `tasks.md`.
+Formal requirements remain in `specs/<NNN>-<feature>/`, with `REQ-NNN` and
+`source_legacy:` or a justified `[GREENFIELD]`.
+
+Before H2, DBA, architects, and QA agree:
+
+- Authorized source version, population, and consistent snapshot boundary, including concurrent writes and related files.
+- Supported extraction method, format/version, field layout, encoding, record framing, checksums, source keys, and completeness checks. Unknown extraction is a blocker, not permission to invent an API.
+- Field-level treatment of identifiers and leading zeros, empty/null/suppressed values, dates and time zones, exact decimals, relationships, MU/PE occurrences, and ordering.
+- Source-to-target lineage and dependency-aware load order. Normalize structured repeating data unless measured evidence justifies another representation.
+- Validation and rejection rules, who may approve remediation, and preservation of the original evidence. Never silently truncate, default, drop, or "fix" source values.
+- Run identifiers, bounded batches, restart checkpoints, replay behavior, and isolation from unrelated target data.
+- Target recovery and application compatibility, separately from schema rollback. Do not assume a licensed Flyway undo feature exists.
+- Acceptance queries for authorized listing, search, and detail access across **all beneficiaries in the agreed population**, with pagination and access checks.
+
+Do not translate packed lengths mechanically: establish source integer digits,
+fractional digits, sign, and runtime representation before choosing PostgreSQL
+`NUMERIC(precision, scale)` and Java `BigDecimal`. Never use floating point for
+financial data.
+
+## Stage 3: populate, reconcile, and consult
+
+1. Write tests for mappings, invalid records, key preservation, repeat occurrences, and failures before implementing the pipeline.
+2. Extract the agreed Adabas snapshot through the approved route. Record a manifest with version, snapshot/run IDs, population, files, integrity checks, and restricted evidence locations.
+3. Stage immutable input and validate it. Load PostgreSQL using the approved mappings and order, with recoverable batches and explicit rejects.
+4. Have QA independently reconcile the same snapshot: source-key sets, accepted/rejected accounting, required fields, relationships, occurrence counts, and agreed financial aggregates.
+5. Exercise the real API and UI over PostgreSQL, not mocks or success-shaped fallbacks. Verify stable pagination, search and detail behavior, authorization, and complete population coverage.
+6. Rerun or resume the same snapshot without duplicates; test target recovery in an isolated environment without altering Adabas.
+
+Use the [reconciliation template](data-migration/reconciliation.template.md).
+Keep the unit of comparison explicit: one source record can create several
+related rows, so unrelated table totals need not be equal. Every source record
+still needs an explained disposition and traceable target representation.
+
+**Accounting is not successful migration.** A reject can explain where a record
+went, but cannot make that beneficiary queryable. Unresolved rejects or data
+differences keep acceptance blocked. Never silently reduce the approved
+population to a convenient sample or accept equal counts as proof of field parity.
+
+## Handoff and acceptance gates
+
+| Gate | Required evidence | Who reviews |
+|---|---|---|
+| H1 | Actual reading, populated-source baseline, data-quality gaps, authorized population, supported extraction readiness | DBA + QA, with PO and receiving architects |
+| H2 | Approved mappings and snapshot/load/recovery design, traceable requirements, tasks, and independent validation plan | DBA + architects + QA; PO confirms consultation coverage |
+| H3 | Source-derived PostgreSQL population, reconciliation, full beneficiary queries, rerun/resume and recovery results | DBA + QA + Developer, handed to Operations |
+| Final acceptance | Data still reconciles after changes; queries meet scope; evidence and limitations are recorded | QA verifies; PO accepts or retains blockers |
+
+## Evidence handling
+
+- Use synthetic data authorized for this exercise; do not import production personal data.
+- Keep raw extracts, credentials, snapshots, dumps, and record-level rejects in approved restricted storage outside Git, prompts, PRs, and public logs.
+- Commit only sanitized counts, methods, decisions, hashes, and non-sensitive evidence references.
+- Record owners, access controls, retention and cleanup for restricted artifacts.
+- Leave approval and execution fields blank until the corresponding person or check supplies evidence.
+
+## Completion criteria
+
+- [ ] Adabas population and source version were verified, not assumed.
+- [ ] Team-generated archaeology artifacts and migration decisions are traceable.
+- [ ] PostgreSQL contains the approved source-derived population with no unexplained differences.
+- [ ] All authorized beneficiaries are accessible through the approved application queries.
+- [ ] QA independently verified reconciliation and tested rerun/resume and recovery.
+- [ ] PO acceptance is evidenced; unresolved blockers remain visible.
+
+## References
+
+- [Team flow and handoffs](../00-TEAM-FLOW.md)
+- [Stage 1 guide](../01-archaeology/GUIDE.md)
+- [DBA persona](../05-personas/07-dba/PERSONA.md)
+- [Blank migration records](data-migration/README.md)

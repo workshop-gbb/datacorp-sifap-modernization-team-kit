@@ -71,7 +71,7 @@ produces or confirms it.
 
 ## Definition of Done
 
-- [ ] Each row contains the six fields in the record structure.
+- [ ] Each row contains the seven fields in the record structure, including the reader-assigned ID.
 - [ ] All available evidence uses `path:line`.
 - [ ] Every hypothesis is explicitly marked as unconfirmed.
 - [ ] Each row identifies a responsible person or area and a status.
@@ -95,7 +95,11 @@ Record the impact, the explicitly unconfirmed hypothesis, the responsible person
 Enter the canonical ID the person assigned (`SIFAP-M-01` … `SIFAP-M-20`) or `BONUS` for a finding outside the canonical list. Do not infer or invent an ID — the reader decides which mystery the evidence matches. There are 20 canonical mysteries, 4 per pair; see `01-archaeology/mysteries-checklist.md`.
 
 **Step 5 — Write the row.**
-Append one row to `01-archaeology/mysteries-found.md` with all six fields. Add nothing else — no classification, severity, answer, example, investigation path, or recommendation. Honor the HARD GATE: a question stays open until a responsible person provides explicit, evidence-backed human validation. You record that information; you never produce or confirm it.
+Append one row to `01-archaeology/mysteries-found.md` with all seven fields,
+using the [blank template](../../01-archaeology/templates/mysteries-found.template.md)
+when needed. Add no answer, solution, or invented validation. A question stays
+open until a responsible person provides explicit evidence-backed human
+validation. You record that information; you never produce or confirm it.
 
 ## Invocation Example
 

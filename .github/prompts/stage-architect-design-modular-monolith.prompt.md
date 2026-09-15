@@ -23,6 +23,7 @@ After `/write-ears-spec` has produced `specs/<NNN>-<feature>/spec.md` with every
 - `specs/<NNN>-<feature>/spec.md` exists and every REQ-ID has `source_legacy:`
 - The team confirmed the feature scope in Stage 2
 - The design question to resolve has been stated
+- DBA source map, declaration dictionary, readiness, and data constraints are available or explicitly blocked
 
 ## Inputs the Team Must Provide
 
@@ -37,6 +38,7 @@ After `/write-ears-spec` has produced `specs/<NNN>-<feature>/spec.md` with every
 - Describe in `plan.md` the smallest module, data, and communication structure the first task requires
 - Create a Mermaid diagram or contract only when it resolves a concrete implementation question, and reference it from `plan.md`
 - Link each design decision to existing REQ-IDs and relevant supporting decisions
+- Co-design data migration with DBA using `/migration phase=plan`: snapshot/extraction, mappings, staging/load, rejects, replay/resume, recovery, and independent QA checks
 
 ## What I Will NOT Do
 
@@ -60,6 +62,10 @@ Write the design to `specs/<NNN>-<feature>/plan.md` with this skeleton (values a
 ## Open Design Questions
 
 - Q: <question the feature evidence does not answer yet> — owner: <name>, status: open
+
+## Data Migration and Consultation
+
+<links to DBA-reviewed mapping and migration records; requirements and tests for complete beneficiary consultation; unresolved blockers>
 ```
 
 Record each module in a table:
@@ -77,6 +83,7 @@ Record each module in a table:
 - [ ] Every decision has evidence or an explicit open question
 - [ ] Every supporting artifact is linked from `plan.md`
 - [ ] The plan allows Pairs 3 and 4 to start the first task without creating additional scope
+- [ ] DBA and QA reviewed data migration, complete population coverage, and recovery; unresolved extraction/mapping decisions block H2
 
 ## Prompt Body
 
@@ -95,6 +102,12 @@ Describe only the module(s), owned data, and communication the first task requir
 - **Owned data** — the DDM(s) or table(s) that module owns exclusively
 - **In-process interface** — the method or event other modules use; communication is in-process, never HTTP between services
 - **Served REQ-IDs** — the requirements this structure implements
+
+Review the [data lifecycle](../../docs/DATA-MIGRATION.md) with DBA and QA.
+Use `/migration phase=plan` for the source-to-target contract and link those
+records from `plan.md`. Source files are evidence, not automatically bounded
+contexts. Plan listing/search/detail across the complete authorized population;
+a thin feature must not silently become a sample-only migration.
 
 **Step 4 — Add a diagram or contract only if it earns its place.**
 Create a Mermaid `flowchart` or an interface contract only when it resolves a concrete implementation question, then reference it from `plan.md`. Do not draw a full-system diagram or define endpoints no requirement needs.

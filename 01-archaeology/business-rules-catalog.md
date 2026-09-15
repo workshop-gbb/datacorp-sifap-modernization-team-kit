@@ -12,7 +12,7 @@
 | **Expected outcome** | Catalog with `Source Program` completed for every candidate rule |
 
 > [!NOTE]
-> Each rule cites the source program with a line range (`file.NSN:Lstart-Lend`) and is classified as **Confirmed** (corroborated by historical documentation in `legacy-sifap/legacy-docs/`), **Inferred** (from code only), or **Mystery** (an open question—also record it in [`mysteries-found.md`](mysteries-found.md) with `path:line` evidence, an unconfirmed hypothesis, owner, and status).
+> Each rule cites the actual source and is classified as **Confirmed** only after evidence-backed human review, **Inferred** while its interpretation is unvalidated, or **Mystery** for an unanswered question. Historical documents can corroborate or contradict code; a keyword match is not approval. Record open questions in [`mysteries-found.md`](mysteries-found.md), with evidence, unconfirmed hypothesis, owner, and actual status. EARS candidates here are pattern labels; formal requirements belong in Stage 2.
 
 > [!IMPORTANT]
 > Step-by-step guide: [`GUIDE.md`](GUIDE.md).
@@ -23,7 +23,7 @@
 
 ## Rules from `<fill in: PROGRAM.NSN>`
 
-| # | Rule Statement | EARS Candidate | Source | Classification | Notes |
+| # | Rule Statement | EARS Candidate | Source Program | Classification | Notes |
 |---|---|---|---|---|---|
 | 1 | <!-- fill in --> | <!-- fill in: EARS pattern --> | <!-- fill in: file:line --> | <!-- fill in: Confirmed/Inferred/Mystery --> | <!-- fill in --> |
 

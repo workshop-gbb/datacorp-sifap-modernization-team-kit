@@ -36,6 +36,7 @@ Ask the user for anything that is missing.
 - Classify each `REQ-ID` to one primary test layer (with an optional secondary)
 - Choose a named framework, coverage target, and runtime budget per layer
 - Define a test-data strategy that forbids production PII outside production
+- Define independent snapshot reconciliation and full beneficiary consultation/recovery checks for the [data lifecycle](../../docs/DATA-MIGRATION.md); test seeds alone cannot satisfy them
 - Map each layer to a CI trigger in `.github/workflows/ci.yml` and `.github/workflows/spec-quality.yml`
 - Set measurable, time-bound exit criteria and a flaky-test budget
 - Write the strategy to `specs/<NNN>-<feature>/TEST-STRATEGY.md`
@@ -99,6 +100,7 @@ Unit and integration first, contract on PR, E2E once the journey stabilizes.
 - [ ] Exit criteria are measurable and time-bound
 - [ ] Risks have named owners and mitigation dates
 - [ ] The document is short enough (< 3 pages) for the whole team to read
+- [ ] Migration tests cover independent source-key/field/relationship reconciliation, complete beneficiary queries, replay/resume, and recovery
 
 ## Prompt Body
 
@@ -111,13 +113,24 @@ Read [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md) for 
 Use the pyramid: **Unit** for pure functions, calculators, and validators; **Integration** for adapters (repositories, queues, external services); **Contract** for API consumer/provider pairs (frontend ↔ backend, backend ↔ the Adabas wrapper); **End-to-end** only for the critical journeys the team names; **Non-functional** for performance, security, accessibility, and observability.
 
 **Step 3 — Choose tools by layer.**
-JUnit 5 + AssertJ + Mockito (backend unit/integration), Testcontainers (integration against PostgreSQL 16), Pact (contract), Playwright (E2E), k6 (load), OWASP ZAP (security baseline), and axe-core (accessibility).
+Use the existing approved stack: JUnit 5 and Testcontainers for backend/PostgreSQL,
+and Vitest with Testing Library for frontend behavior. Reuse installed testing
+patterns; do not add tools or dependencies automatically. Record specialized
+checks requiring new tooling as decisions or blockers rather than assuming them.
 
 **Step 4 — Define the test-data strategy.**
-Synthetic data for happy paths, anonymized legacy snapshots for edge cases, and deterministic seeds for property-based tests. No production PII in any environment.
+Use synthetic fixtures for isolated behavior tests. For migration acceptance,
+use the authorized synthetic Adabas snapshot and independently established
+expectations with DBA/QA, not data regenerated directly in PostgreSQL. Cover
+all approved beneficiary records, rejects, field/relationship preservation,
+real queries, replay/resume, and target recovery. Keep raw evidence outside Git;
+do not introduce production personal data.
 
 **Step 5 — Map tests to environments and CI.**
-Unit and integration on every push (`.github/workflows/ci.yml`). Contract on PRs to `develop`. Nightly E2E in `stage`. Weekly performance in `prod-shadow`. Note that `.github/workflows/spec-quality.yml` reports any `REQ-ID` not yet referenced by a test.
+Inspect the actual workflows and environments before assigning checks.
+Do not assume `stage`, `prod-shadow`, an Adabas wrapper, or nightly jobs exist.
+Record planned triggers separately from executed checks; `spec-quality.yml`
+reports REQ-IDs not yet referenced by tests.
 
 **Step 6 — Define exit criteria and the flaky budget.**
 For each layer: minimum `REQ-ID` coverage, maximum flakiness rate, and maximum p95 runtime. Quarantine rules follow [`../skills/flaky-test-triage/SKILL.md`](../skills/flaky-test-triage/SKILL.md).

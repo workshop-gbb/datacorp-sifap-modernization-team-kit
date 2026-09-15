@@ -1,7 +1,7 @@
 ---
 name: "discovery-report"
-description: "Synthesizes Stage 1 outputs into a single discovery report ready for the Stage 2 handoff."
-argument-hint: "team=\"Team 07\""
+description: "Consolidates the team's actual Stage 1 reading, source-data evidence, and unanswered mysteries into an honest H1 report."
+argument-hint: "team=<team-name>"
 agent: "archaeologist"
 tools: ["read", "search", "edit"]
 ---
@@ -9,135 +9,104 @@ tools: ["read", "search", "edit"]
 
 ## Objective
 
-Aggregate all Stage 1 artifacts into a single discovery report that serves as the Stage 2 handoff document. The report must be self-contained: anyone reading it should understand what the team found without opening individual artifacts.
+Consolidate findings the team actually produced during archaeology into
+`01-archaeology/discovery-report.md`. Preserve traceability and explicit gaps;
+never substitute a completed reference report or invent H1 acceptance.
 
 ## When to Invoke
 
-At the end of Stage 1, after the team completes the inventory, business-rule extraction, dependency mapping, and open-question catalog.
+During Stage 1 synthesis before the H1 conversation. A blocked draft is useful
+when evidence is incomplete; it must not be labeled accepted.
 
 ## Preconditions
 
-All four Stage 1 artifacts must exist:
-
-- `01-archaeology/inventory.md` (from `/archaeology-kickoff`)
-- `01-archaeology/business-rules-catalog.md` (from `/extract-business-rules`)
-- `01-archaeology/dependency-map.md` (from `/map-dependencies`)
-- `01-archaeology/mysteries-found.md` (from `/catalog-mysteries`)
-
-If any artifact is missing or empty, the agent will refuse to generate the report and list what is missing.
+- Inspect the [Stage 1 guide](../../01-archaeology/GUIDE.md) and [exploration gate](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
+- Read existing team artifacts and preserve prior evidence.
+- Use the [report template](../../01-archaeology/templates/discovery-report.template.md) and [H1 review template](../../01-archaeology/templates/LEGACY-EXPLORATION-CHECKLIST.md), not worked examples.
 
 ## Inputs the Team Must Provide
 
-- Confirmation that all four artifacts are complete (or acknowledgment of the gaps)
-- The team name for the report header
+- Team name, selected scope, and reviewer identities, or unfilled fields.
+- Actual inventory, reading coverage, rule catalogue, dependency map, data map, declaration dictionary, and mystery record.
+- DBA/QA source-readiness evidence and PO-approved beneficiary population.
+- Any actual review/acceptance evidence; otherwise leave it pending.
 
 ## What I Will Do
 
-- Verify that all four input artifacts exist and are not empty
-- Write an executive summary (maximum 5 sentences) covering what was found
-- Organize findings into "confirmed" and "at risk" categories
-- Propose 3–5 bounded-context boundary hypotheses based on dependency clusters
-- List open questions alongside the highest-risk gaps without interpreting them
+- Check content, not only file existence: templates and unchecked placeholders are not completed evidence.
+- Summarize confirmed findings with source links and identify incomplete reading or data readiness.
+- Carry open questions through with reader-assigned IDs, evidence, unconfirmed hypotheses, and unchanged status.
+- Link data discovery to the [DBA lifecycle](../../docs/DATA-MIGRATION.md) without deciding target schema.
+- Record only participant-reviewed boundary hypotheses relevant to the selected feature, without numerical quotas.
 
 ## What I Will NOT Do
 
-- Generate the report if any input artifact is missing — I will list what is required
-- Decide bounded contexts — I propose hypotheses for the architect to evaluate
-- Fill gaps by guessing — if the team did not find something, it remains unknown
-- Add new analysis beyond what the artifacts contain — I synthesize; I do not discover
+- Add new source analysis, mystery answers, target mappings, or business conclusions during synthesis.
+- Invent counts, review dates, signatures, acceptance, or a selected feature.
+- Treat all supplied files as read because an inventory exists.
+- Turn blocked data readiness or unresolved beneficiary coverage into a completed H1.
+- Change mystery status or promote a hypothesis automatically.
 
 ## Output Format
 
-A Markdown file at `01-archaeology/discovery-report.md`:
+Use the template to update `01-archaeology/discovery-report.md`:
 
 ```markdown
-# Discovery Report — Stage 1
-## Executive Summary (maximum 5 sentences)
-## What We Know (Confirmed)
-### Business Rules (confirmed only)
-### Dependencies (verified edges)
-### Data Structures (documented DDMs)
-## What Introduces Risk
-### Open Questions Awaiting Human Validation
-### Rules with Weak Evidence
-## Recommended Boundary Hypotheses
-### Hypothesis 1: [Name] — [one-line rationale]
-...
-## Source Artifacts
-## Team Approval
+# Discovery Report - Stage 1
+## Executive summary
+## Evidence established by the team
+## Source data and readiness
+## Open questions and blockers
+## Reviewed scope and boundary hypotheses
+## Source artifact links and actual status
+## H1 evidence review and human acknowledgment
 ```
+
+When an input is missing or only a placeholder, list it as `BLOCKED` or
+`awaiting evidence` with the responsible prompt/role. Do not fill the gap.
 
 ## Definition of Done
 
-- [ ] The report exists and is fewer than 3 printed pages
-- [ ] The executive summary has exactly 5 sentences or fewer
-- [ ] Every statement in the "What We Know" section references a source artifact by relative path
-- [ ] Open questions without human validation are listed with their `path:line` evidence and status
-- [ ] 3–5 boundary hypotheses are proposed, each with a name and one-line rationale
-- [ ] Hypotheses are explicitly labeled as hypotheses, not decisions
+- [ ] Every finding cites a team artifact containing actual source or measurement evidence.
+- [ ] Data map, dictionary, reading coverage, and readiness are linked or explicitly blocked.
+- [ ] Mystery IDs, hypotheses, evidence, and actual status are preserved.
+- [ ] Target mapping and architecture are left to Stage 2.
+- [ ] Approval fields reflect human evidence or remain pending; no template is passed off as a completed report.
 
 ## Prompt Body
 
-You are the `@archaeologist`. Stage 1 is ending. The team needs a single document that captures everything it discovered, ready for the `@architect` to use in Stage 2.
+You are the `@archaeologist`, synthesizing participant evidence.
 
-**Step 1 — Verify inputs.**
-Verify that all four required artifacts exist under `01-archaeology/`:
+**Step 1 - Check actual inputs.**
 
-1. `inventory.md`
-2. `business-rules-catalog.md`
-3. `dependency-map.md`
-4. `mysteries-found.md`
+- Inspect `inventory.md`, `reading-coverage.md`, `business-rules-catalog.md`, `dependency-map.md`, `data-map.md`, `program-data-dictionary.md`, and `mysteries-found.md` under `01-archaeology/`.
+- Inspect `docs/data-migration/source-readiness.md`; glossary findings may support terminology.
+- For missing or unfilled inputs, record the gap and route to kickoff, `/map-source-data`, `/catalog-mysteries`, or the DBA readiness phase as appropriate.
 
-If any file is missing or empty, stop immediately. List the missing artifacts and tell the team which prompt to run to create them. Do not proceed with a partial report.
+**Step 2 - Summarize established evidence.**
 
-**Step 2 — Write the executive summary.**
-Read all four artifacts. Write exactly 5 sentences or fewer that answer:
+- Write no more than five executive-summary sentences.
+- Include only actual findings and measured counts. Code-only interpretations without human review remain unconfirmed.
+- Link detailed evidence rather than copying a full data dictionary into the report.
 
-1. How large is the legacy codebase? (programs, DDMs, lines of code if counted)
-2. How many confirmed business rules were found?
-3. How connected is the system? (dense call graph vs. isolated programs)
-4. What is the greatest risk when entering Stage 2? (the recorded open question with the highest impact)
-5. What is the team's confidence level for modernization? (high/medium/low, based on evidence)
+**Step 3 - Carry data constraints and mysteries.**
 
-**Step 3 — Build the "What We Know" section.**
-From the business-rule catalog, extract only rules classified as "confirmed." List them with their EARS notation candidates and source references.
+- Summarize declared versus measured source state, authorized population, quality gaps, and supported extraction readiness.
+- Preserve all relevant mystery fields and human-supplied status. Never add a resolution or turn an unanswered question into a requirement.
 
-From the dependency map, list verified program-to-program and program-to-data edges. Include total counts.
+**Step 4 - Record scope without deciding it.**
 
-From the inventory, summarize the documented DDM structures.
+- Capture the PO's selected feature, deferrals, and complete authorized beneficiary scope.
+- Record only team-reviewed boundary hypotheses, labeled as hypotheses. Do not invent enough to meet a quota.
 
-Every statement must cite its source artifact: `[See business-rules-catalog.md, Rule #3](../../01-archaeology/business-rules-catalog.md)`.
+**Step 5 - Prepare H1 review.**
 
-**Step 4 — Build the "What Introduces Risk" section.**
-From the open-question catalog, extract only rows whose status does not record
-human validation. Preserve the question, `path:line` evidence, impact, unconfirmed
-hypothesis, owner, and status. Do not add an answer, resolution path, or
-interpretation.
-
-From the business-rule catalog, extract rules classified as "inferred" (code only, without documentation support). They are not confirmed and introduce risk if used as a basis for requirements.
-
-**Step 5 — Propose boundary hypotheses.**
-Analyze the dependency map for clusters — groups of programs strongly connected to one another and weakly connected to other groups. Each cluster is a candidate bounded context.
-
-For each hypothesis, provide:
-
-- A business-language name (not technical jargon)
-- Which programs belong to it
-- Which DDMs it owns
-- A one-line rationale explaining why this is a natural boundary
-
-Propose 3–5 hypotheses. Explicitly label them as hypotheses, not decisions. The `@architect` in Stage 2 will evaluate and decide.
-
-**Step 6 — List source artifacts.**
-At the end of the report, list all four source artifacts with relative paths so anyone can navigate to the details.
-
-**Step 7 — Add team sign-off.**
-Add a team sign-off section: "Reviewed by: [names], Date: [date], Confidence: [high/medium/low]." Leave it blank for the team to complete.
-
-Write the complete report to `01-archaeology/discovery-report.md`. The report must be self-contained and fewer than 3 printed pages.
+- Use the H1 evidence-review template and leave each review pending unless actual human evidence is provided.
+- Hand off the report to Architecture, with DBA/QA readiness and unresolved blockers explicit.
+- Generate no requirements, target schema, or acceptance claims as part of this prompt.
 
 ## Invocation Example
 
-```
-/discovery-report team="Team 07"
+```text
+/discovery-report team=<team-name>
 ```

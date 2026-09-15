@@ -11,7 +11,7 @@
 | **Target audience** | Team lead + each member on their own laptop |
 | **Prerequisites** | GitHub account with Copilot enabled |
 | **Estimated time** | 45 minutes |
-| **Expected result** | Protected repository, Copilot active, personas validated, smoke test green |
+| **Expected result** | Protected repository, Copilot active, personas validated, smoke test green, authorized source data ready |
 
 > [!WARNING]
 > **Windows users:** terminal blocks with heredoc or `for` assume **Git Bash** or **WSL**. Do not use PowerShell or CMD for those blocks.
@@ -34,6 +34,7 @@
 - [Step 11: Understand the branch strategy](#step-11-understand-the-branch-strategy)
 - [Step 12: Daily flow by persona](#step-12-daily-flow-by-persona)
 - [Step 13: Smoke test (whole team, at 10:30)](#step-13-smoke-test-whole-team-at-1030)
+- [Source-data readiness (DBA leads, before Stage 1)](#source-data-readiness-dba-leads-before-stage-1)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -187,7 +188,7 @@ gh api -X PUT "repos/<WORKSHOP_ORG>/workshop-team-01/branches/main/protection" \
 JSON
 ```
 
-> **Why this matters.** Without this rule, someone on the team eventually pushes a mistake to `main` at minute 90, and the demo fails at minute 480. Cost: 30 seconds. Savings: hours.
+> **Why this matters.** Without this rule, someone on the team eventually pushes a mistake to `main` at minute 90, and final acceptance fails at minute 480. Cost: 30 seconds. Savings: hours.
 
 ---
 
@@ -366,9 +367,9 @@ Find the section:
 Check the boxes and write the name next to each role:
 
 ```markdown
-- [x] 01 — Product Owner — Maria Santos
-- [x] 02 — Requirements Engineer — João Silva
-- [x] 03 — Enterprise Architect — Ana Costa
+- [ ] 01 — Product Owner — <team member>
+- [ ] 02 — Requirements Engineer — <team member>
+- [ ] 03 — Enterprise Architect — <team member>
       ...
 ```
 
@@ -449,10 +450,10 @@ Every requirement that comes from the legacy system still needs `source_legacy:`
 | Constitution | `/speckit.constitution` | `.specify/memory/constitution.md` | Technical Lead + Architect |
 | Spec | `/speckit.specify` | `specs/<NNN>-<feature>/spec.md` | Requirements Engineer |
 | Clarification | `/speckit.clarify` | Questions resolved in the spec | Requirements Engineer + Product Owner |
-| Plan | `/speckit.plan` | `specs/<NNN>-<feature>/plan.md` | Software Architect |
+| Plan | `/speckit.plan` | `specs/<NNN>-<feature>/plan.md` | Software Architect + DBA for data migration |
 | Tasks | `/speckit.tasks` | `specs/<NNN>-<feature>/tasks.md` | Technical Lead |
 | Analysis | `/speckit.analyze` | Gaps and inconsistencies | QA Engineer + Architect |
-| Implementation | `/speckit.implement` | Code + tests guided by the spec | Developer + QA Engineer |
+| Implementation | `/speckit.implement` | Code + migrated data + tests guided by the spec | Developer + DBA + QA Engineer |
 
 > [!IMPORTANT]
 > The team explicitly reviews `spec.md`, `plan.md`, and `tasks.md` before implementation starts (LGTM gates).
@@ -559,12 +560,14 @@ git push -u origin spec/<NNN>-<feature>
 ### DBA
 
 ```text
-1. Pick a schema or migration task
-2. git checkout -b impl/NNN-feature
-3. Add the Flyway migration in backend/src/main/resources/db/migration/
-4. Run the /migration prompt (active prompt: .github/prompts/persona-dba-migration.prompt.md)
-5. Test locally against the team's Postgres or with Testcontainers
-6. Open PR and ask Developer for review
+1. Before Stage 1, confirm populated Adabas, authorized access, and extraction readiness
+2. Profile source records with QA; record version, population, DDM/FDT evidence, and anomalies
+3. In Stage 2, agree mappings, snapshot/load/recovery plan, and query coverage with architects and PO
+4. In Stage 3, create impl/NNN-feature from updated develop for the approved tasks
+5. Use /migration (.github/prompts/persona-dba-migration.prompt.md) for schema AND record migration
+6. Extract the agreed snapshot, stage it, load PostgreSQL, and account for records and rejects
+7. With QA, reconcile source and target and test reruns, recovery, and all beneficiary queries
+8. Open PR; request Developer review and QA evidence before the data handoff
 ```
 
 ### QA Engineer
@@ -616,8 +619,30 @@ The team lead reads each item aloud. Each person confirms it on their own laptop
 - [ ] The team lead updated `.github/copilot-instructions.md` with everyone's names
 - [ ] `.github/agents`, `.github/prompts`, `.github/instructions`, and `.github/skills` are present and consolidated
 - [ ] [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) was read aloud once (the day's timeline)
+- [ ] DBA and QA completed the source-data readiness checklist below, with measured evidence
 
-When all 13 items are green, your team is ready for **Stage 1: archaeology**.
+When every item is green, your team is ready for **Stage 1: archaeology**.
+
+---
+
+## Source-data readiness (DBA leads, before Stage 1)
+
+The local Natural sources, DDMs, FDT, and historical documents are read-only
+evidence. They are not a running Adabas database or an export of its current
+records. Follow the [data migration guide](docs/DATA-MIGRATION.md) and complete
+the [blank data migration records](docs/data-migration/).
+
+- [ ] **DBA:** confirm the authorized source owner, version, synthetic dataset provenance, and measured population. A seed script's intended count does not prove a successful load.
+- [ ] **DBA + DevOps:** confirm that the source owner has populated Adabas and that participant access permits the necessary read-only queries and supported extraction. Keep access details outside Git.
+- [ ] **DBA + architects:** establish a supported extraction route and a consistent snapshot boundary, including how concurrent writes are handled. Do not assume screen queries or a seed file are a complete export.
+- [ ] **PO + RE:** agree the complete authorized beneficiary population and related data needed for consultation. A thin feature is not permission to silently migrate only sample records.
+- [ ] **QA:** independently verify baseline counts and representative read queries; record anomalies and restricted evidence locations without copying personal data into issues or logs.
+
+If the source is empty, unavailable, or cannot be extracted consistently, record
+the blocker and responsible owner. Source reading may continue, but data-readiness
+and migration acceptance remain blocked. Do not add environment administration
+instructions to this kit, reset a shared database, or invent a replacement
+PostgreSQL seed and call it migrated data.
 
 ---
 

@@ -12,19 +12,25 @@
 | **Prerequisites** | H2 handoff accepted; `spec.md`, `plan.md`, and `tasks.md` ready |
 | **Estimated time** | 70 min (15:00–16:10) |
 | **Stage** | Stage 3 — Implementation |
-| **Expected outcome** | Functional prototype with an endpoint, tests, and migration traced to REQ-IDs |
+| **Expected outcome** | Functional application with PostgreSQL populated from Adabas, reconciled data, beneficiary queries, and tests traced to REQ-IDs |
 
 ---
 
 ## Where this fits in the day's flow
 
-![Day timeline: pre-event, 4 stages, and demo, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
+![Day timeline: pre-event, 4 stages, and integrated validation, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
 
 ## Who works here
 
 ![Persona distribution by pair: vision, architecture, implementation, quality, and operations](../assets/personas-team.svg)
 
 ## Contents of this folder
+
+DBA executes the approved snapshot-to-PostgreSQL migration; QA independently
+reconciles it and Developer exposes authorized listing, search, and detail
+queries for all beneficiaries in the agreed population. Flyway schema history
+and test seeds alone do not meet H3. Follow the
+[data migration guide](../docs/DATA-MIGRATION.md).
 
 | File | Purpose |
 |---|---|

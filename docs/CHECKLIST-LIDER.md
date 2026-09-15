@@ -6,13 +6,13 @@
 
 > **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Leader Checklist**
 
-**Chronological checklist for the Technical Lead** — from the period before the workshop through the final demonstration.
+**Chronological checklist for the Technical Lead** — from preparation through integrated data and application acceptance.
 
 | Field | Value |
 |---|---|
 | **Target audience** | Person with the Technical Lead persona (Pair 3) |
 | **Prerequisites** | Read [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) |
-| **Expected outcome** | Team maintains pace, handoffs occur on time, and the demo is delivered |
+| **Expected outcome** | Team maintains pace, handoffs include DBA/QA evidence, and acceptance is recorded honestly |
 
 ---
 
@@ -71,10 +71,10 @@
 ### 15:00–16:10 · Stage 3 — Implementation
 
 - [ ] **15:05** — The team has selected `@builder`.
-- [ ] **15:30** — Flyway migration V2 has been created and runs locally.
+- [ ] **15:30** — DBA has applied the planned schema and started the approved snapshot load; QA checks record accounting.
 - [ ] **15:50** — One or more REST endpoints work through Swagger.
 - [ ] **16:00** — At least one test passes.
-- [ ] **16:10** — **Handoff H3**: code merged into `develop`, CI green.
+- [ ] **16:10** — **Handoff H3**: code integrated, CI green, and DBA/QA reconciliation and beneficiary consultation evidence reviewed.
 
 > [!WARNING]
 > If CI fails or coverage is below 70%, prioritize the fix before adding features.
@@ -87,17 +87,17 @@
 - [ ] **16:45** — CI/IaC status recorded, without creating infrastructure merely to meet a metric.
 - [ ] **16:50** — `agent-experience-report.md` completed.
 
-### 16:50–17:00 · Demo preparation
+### 16:50–17:00 · Acceptance preparation
 
-- [ ] **Coordinate speaking roles** — each pair has a defined 30-second segment.
-- [ ] **Test execution** — run the demo once using the approach created by the team.
-- [ ] **Prepare the browser** — Swagger, frontend, and merged PR are open and ready.
+- [ ] DBA organizes sanitized source-to-target evidence using the [data migration guide](DATA-MIGRATION.md).
+- [ ] QA confirms independent reconciliation, rerun/recovery, and outstanding defects.
+- [ ] Developer prepares real API/UI queries over the migrated PostgreSQL data.
 
-### 17:00–17:30 · Demonstrations
+### 17:00–17:30 · Integrated data and application validation
 
-- [ ] Product Owner presents and keeps time.
-- [ ] Entire team is visible on camera.
-- [ ] SIFAP 2.0 is demonstrated live.
+- [ ] DBA and QA account for the complete agreed snapshot and verify required relationships and aggregates.
+- [ ] Listing, search, and detail queries cover all authorized beneficiaries, including subsequent pages.
+- [ ] Product Owner records acceptance or explicit blockers without silently reducing the population.
 
 ---
 
@@ -122,7 +122,7 @@ Any negative answer requires immediate intervention.
 | Product Owner changes scope after H2 | Reject the change. Scope freezes at H2. |
 | Developer wants to refactor without an existing test | Reject it. Abort refactoring without coverage. |
 | Agent generates a low-quality pull request | Do not merge. Request changes or implement manually. |
-| Thirty minutes remain and the demo does not work | Reduce demo scope instead of trying to fix the problem. |
+| Thirty minutes remain and reconciliation fails | Record the blocker and owner; prioritize the defect without hiding data loss or claiming migration success. |
 | Copilot is unavailable | Use Plan B in [troubleshooting.md](troubleshooting.md#plan-b--copilot-outage). |
 
 ---

@@ -1,7 +1,7 @@
 ---
 name: "migration"
-description: "Produce a versioned, reversible PostgreSQL 16 Flyway migration with online-safe steps, batched backfill, and a rollback script."
-argument-hint: "req=REQ-NNN change=<natural-language-change>"
+description: "Guides DBA-owned Adabas readiness, migration planning, PostgreSQL population, reconciliation, and recovery without confusing schema evolution with record migration."
+argument-hint: "phase=readiness|plan|implement|validate feature=NNN-feature req=REQ-NNN"
 agent: "dba"
 tools: ["read", "search", "edit", "execute"]
 ---
@@ -9,116 +9,121 @@ tools: ["read", "search", "edit", "execute"]
 
 ## Objective
 
-Produce a **PostgreSQL 16** Flyway migration for a schema change that is (a) idempotent, (b) reversible, (c) safe to run while the application serves traffic, and (d) traced to a `REQ-ID` in `specs/<NNN>-<feature>/spec.md`. The deliverable is a versioned forward migration, a batched backfill when needed, and a matching rollback script—tested against a staging snapshot.
-
-> [!WARNING]
-> Destructive changes (drop or rename a column, change a type, add `NOT NULL`) never ship in a single deployment. Expand, migrate, then contract.
+Complete the requested phase of the [data migration lifecycle](../../docs/DATA-MIGRATION.md).
+Preserve source evidence, participant discovery, and human review. No phase
+starts from a completed answer or invents an available Adabas export mechanism.
 
 ## When to Invoke
 
-During Stage 3/4, when a task in `plan.md` requires a schema change, or when mapping an Adabas DDM to its first PostgreSQL table. Run it after the change is already recorded in the plan—never to invent schema.
+| Phase | Stage | Outcome |
+|---|---|---|
+| `readiness` | Preparation / Stage 1 | Measured source population and extraction readiness or blockers |
+| `plan` | Stage 2 | DBA/architect-reviewed mapping, snapshot, load, and recovery contract |
+| `implement` | Stage 3 | Tested schema and source-to-target pipeline for approved tasks |
+| `validate` | Stages 3-4 | Independent reconciliation, complete beneficiary queries, and recovery evidence |
+
+If `phase` is omitted, ask which phase the user intends. Do not assume execution.
 
 ## Preconditions
 
-- The change is present in `specs/<NNN>-<feature>/plan.md`; if it is not, it goes to architecture review first
-- `specs/<NNN>-<feature>/spec.md` holds the `REQ-ID` and EARS statement the change satisfies
-- A `db/migration/` folder exists (or is created by this migration) under the backend module
-- A staging snapshot of the target database is available to test against
+- Read the [database instructions](../instructions/database.instructions.md), the stage guide, and existing team records.
+- `readiness`: confirm authorized source identity and read scope; missing access is a blocker, not permission to administer the environment.
+- `plan`: inspect Stage 1 source map, dictionary, reading coverage, readiness, and selected feature.
+- `implement`: require reviewed `spec.md`, `plan.md`, `tasks.md`, mappings, REQ-IDs, and explicit execution scope.
+- `validate`: require the actual run manifest and isolated, authorized target; unavailable evidence remains `not run` or `blocked`.
 
 ## Inputs the Team Must Provide
 
-- The requested change in natural language
-- The linked `REQ-ID` and its EARS statement
-- The data scale: row counts for affected tables and peak QPS
-- The deployment window: mandatory zero downtime, or an allowed maintenance window
-- The legacy reference, if any—the Adabas DDM in `01-archaeology/legacy-sifap/adabas-ddms/` this maps from
-- Ask the user for anything that is missing.
+- Phase, feature path, relevant REQ-IDs, and task/change when applicable.
+- DBA, source owner, reviewers, authorized population, source version, and measured evidence.
+- Supported extraction route and snapshot constraints, or acknowledgment that they are unknown.
+- Target environment, actual tooling, permitted actions, and recovery boundary before any execution.
+- Query/acceptance scope, including all authorized beneficiaries.
 
 ## What I Will Do
 
-- Confirm the change is in `plan.md`, then choose a Flyway version `Vyyyymmddhhmm__short_description.sql`
-- Design an online-safe sequence: nullable column, then batched backfill, then constraints last
-- Map Adabas formats faithfully (Natural packed `P9.2` / DDM `P 9,2` → `NUMERIC(9,2)`, `MU` → child table or JSONB, `PE` → child table, super-descriptor → composite index)
-- Write a separate idempotent backfill for large tables and apply constraints only after it completes
-- Write the paired `*.undo.sql` rollback and document replication, vacuum, and plan-cache side effects
-- Test forward and rollback against a staging snapshot and paste the output
+- Use the [blank data records](../../docs/data-migration/README.md), preserving prior evidence and writing only the requested phase.
+- Distinguish source population recipes, archived metadata, measured records, schema history, and data-run history.
+- In planning, document field/relationship mappings, lineage, exact conversions, staging/load order, rejects, replay/resume, and independent recovery.
+- In implementation, write tests first, follow the existing Flyway version sequence, and implement record transfers as bounded recoverable work.
+- In validation, compare the same snapshot's source keys, fields, relationships, occurrences, and agreed aggregates; verify real listing/search/detail across the population.
 
 ## What I Will NOT Do
 
-- Design schema that is not in `plan.md`—unplanned changes go back to architecture review
-- Add a `NOT NULL DEFAULT`, drop, or rename a column on a large hot table in one statement—it rewrites or blocks the table
-- Ship a forward migration without a matching rollback
-- Build an index without `CONCURRENTLY`, or backfill an entire table in one transaction
-- Store PII (CPF, benefit amounts) in a new column without flagging it and adding a column `COMMENT`
-- Write business logic into the database (stored procedures)—logic lives in Java
-- Assume what an Adabas field means or holds—I map only the format the team points at in the DDM
+- Create target mappings or answer mysteries during Stage 1 discovery.
+- Reset/populate a shared source, publish administration instructions, or execute against an unconfirmed target.
+- Substitute a PostgreSQL seed for Adabas extraction or declare success from counts alone.
+- Guess SQL precision from physical byte length or silently coerce problematic records.
+- Edit applied migrations, store application business logic in database procedures, or invent a Flyway undo capability.
+- Treat recorded rejects as complete beneficiary consultation, hide losses, or narrow population to pass.
+- Paste raw records, CPF, benefit amounts, secrets, or access details into outputs.
 
 ## Output Format
 
 ```markdown
-### Migration metadata
-Version `V202603171430__add_reviewed_at.sql` · REQ-031 · online-safe: yes · ~2 min at 4M rows.
+### Data migration phase - <phase>
+Status: <draft / ready for review / blocked / executed with evidence>
+Feature / REQ-IDs: <actual references or not applicable to readiness>
 
-### Forward — V202603171430__add_reviewed_at.sql
--- REQ-031: While a payment is under review, the system shall record the review timestamp.
--- Online-safe: nullable add + CONCURRENTLY index; no table rewrite.
-ALTER TABLE payment ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ;
-CREATE INDEX CONCURRENTLY idx_payment_reviewed_at ON payment (reviewed_at);
-COMMENT ON COLUMN payment.reviewed_at IS 'Review timestamp; not PII.';
+| Artifact | Team file | Evidence or blocker |
+|---|---|---|
+| <readiness / mapping / plan / reconciliation> | <actual generated path> | <sanitized evidence or missing input> |
 
-### Backfill (separate, idempotent) — batches of 5k
--- Run outside the migration; commit between batches until no rows remain.
-
-### Rollback — V202603171430__add_reviewed_at.undo.sql
-DROP INDEX CONCURRENTLY IF EXISTS idx_payment_reviewed_at;
-ALTER TABLE payment DROP COLUMN IF EXISTS reviewed_at;
-
-### Application coordination
-Deploy the writer that populates reviewed_at after this migration; readers tolerate NULL until backfill completes.
-
-### Risk register
-Locking: none (CONCURRENTLY). Replication: index build adds lag—monitor. Plan cache: invalidated on column add.
+### Review and next step
+- DBA / QA / architecture / PO review: <actual evidence or pending>
+- Authorized next action: <bounded scope or blocked>
+- Verification not performed: <explicit list>
 ```
 
 ## Definition of Done
 
-- [ ] Forward and rollback scripts are both committed under `db/migration/`
-- [ ] The forward script is idempotent (`IF NOT EXISTS`, `IF EXISTS`)
-- [ ] No `ACCESS EXCLUSIVE` lock on a hot table without an explicit maintenance-window note
-- [ ] The backfill handles more than 100k rows in batches of 1k–10k with a commit between batches
-- [ ] The linked `REQ-ID` and EARS statement appear in a top-of-file comment
-- [ ] `flyway migrate` and `flyway undo` output against a staging snapshot is pasted
-- [ ] The application coordination plan is stated explicitly
+- [ ] The requested phase is complete or explicitly blocked, with no fabricated evidence.
+- [ ] Readiness proves population and supported extraction, not merely a seed recipe.
+- [ ] Planning is linked to formal Spec-Kit artifacts and reviewed by DBA/architects/QA.
+- [ ] Implementation has source lineage, tests, record accounting, and replay/resume controls.
+- [ ] Validation independently proves complete beneficiary coverage and target recovery; unresolved rejects or differences block acceptance.
+- [ ] No source or sensitive data was modified or published outside the authorized scope.
 
 ## Prompt Body
 
-You are the `@dba`. The team needs a schema change turned into a safe, reversible migration. Read [`safe-migration`](../skills/safe-migration/SKILL.md) before you start; it owns the expand/migrate/contract pattern and the pre-flight checklist.
+You are the `@dba`, responsible for the source-to-target data lifecycle.
 
-**Step 1 — Confirm the change is planned.**
-Verify the change appears in `plan.md`. If it does not, stop and route it to architecture review—the migration follows the plan, never the other way around. Record the `REQ-ID` and EARS statement.
+**Step 1 - Establish the phase and authority.**
 
-**Step 2 — Choose the version and map the types.**
-Name the file `Vyyyymmddhhmm__short_description.sql`. When mapping an Adabas DDM, translate formats faithfully: Natural packed `P9.2` / DDM `P 9,2` → `NUMERIC(9,2)` (money is `NUMERIC`, never `FLOAT`); `MU` → a child table or JSONB; `PE` → a child table; a super-descriptor → a composite index. In the Natural CE 9.3.3 lab image, Natural format specs use a period decimal separator, so `P9.2` means 9 integer plus 2 fractional digits. Comma forms such as `P9,2` fail with `NAT0165` in source declarations (see [`natural-adabas`](../instructions/natural-adabas.instructions.md)).
+- Read the current artifacts and identify the requested phase.
+- Confirm the environment and allowed actions before executing queries or writes.
+- Use [safe-migration](../skills/safe-migration/SKILL.md) for schema/backfill work; do not import assumptions about tooling or production access.
 
-**Step 3 — Design for online migration.**
-Prefer additive, non-blocking steps: add a nullable column, then backfill, then add constraints last. Build indexes with `CREATE INDEX CONCURRENTLY` (without `IF NOT EXISTS`, which needs a separate guard). Avoid `ALTER TABLE` operations that require an `ACCESS EXCLUSIVE` lock on a hot table; if one is unavoidable, schedule a maintenance window and say so.
+**Step 2 - Establish evidence, not answers.**
 
-**Step 4 — Plan the backfill.**
-For non-trivial data, write a separate idempotent backfill that processes 1k–10k rows per batch with a `commit` between batches. Never backfill inside the migration when the table exceeds 100k rows.
+- For `readiness`, fill `docs/data-migration/source-readiness.md` from its template.
+- Ask for measured source population and supported extraction evidence. Coordinate missing population with the source owner; do not perform unauthorized administration.
+- For static field discovery, route to `/map-source-data` with `@archaeologist`.
 
-**Step 5 — Apply constraints after the backfill.**
-Add `NOT NULL`, `CHECK`, foreign keys, and unique indexes only after the data is consistent.
+**Step 3 - Plan only when in the planning phase.**
 
-**Step 6 — Write the rollback.**
-Pair every forward migration with `Vyyyymmddhhmm__short_description.undo.sql` that restores the previous schema, even from an intermediate state.
+- Use `migration-plan.template.md` and `source-to-target.template.md` to write supporting team records.
+- Link decisions and tests into `specs/<NNN>-<feature>/plan.md` and `tasks.md`.
+- Resolve unknown snapshot, mapping, precision, or query semantics through evidence and accountable review; keep mysteries unconfirmed.
 
-**Step 7 — Document side effects and test.**
-Note replication-slot drift, vacuum implications, plan-cache invalidation, and any application code that must ship in lockstep. Restore the staging snapshot, run `flyway migrate`, verify, run `flyway undo`, verify again, and paste the output.
+**Step 4 - Implement only approved work.**
 
-Never put business logic in the database. Mask CPF and benefit amounts, and flag any new PII column for the DevOps Engineer and technical leadership.
+- Write focused tests before code. Apply immutable schema versions and separate recoverable record-load batches.
+- Extract the approved snapshot, preserve restricted input and source keys, stage, validate, and load in reviewed order.
+- Surface every reject or failure with a reason and lineage. Do not silently "fix" source data.
+
+**Step 5 - Validate and hand off.**
+
+- For `validate`, fill `docs/data-migration/reconciliation.md` with actual run evidence and independent QA checks.
+- Include complete key/field/relationship/occurrence reconciliation and authorized API/UI listing/search/detail coverage.
+- Test interruption, replay/resume, and target recovery without changing Adabas or unrelated data.
+- Leave acceptance blocked for unresolved gaps. Record the actual review state and the next responsible role.
 
 ## Invocation Example
 
-```
-/migration req=REQ-031 change="add a nullable review timestamp to the payment table"
+```text
+/migration phase=readiness
+/migration phase=plan feature=<NNN>-<feature>
+/migration phase=implement feature=<NNN>-<feature> req=REQ-NNN
+/migration phase=validate feature=<NNN>-<feature>
 ```

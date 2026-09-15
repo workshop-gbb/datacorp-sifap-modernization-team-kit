@@ -4,7 +4,7 @@
 
 **Reference profile for the DevOps Engineer persona in the SIFAP modernization workshop.**
 
-![Pair 5](https://img.shields.io/badge/Par-5%20%C2%B7%20Opera%C3%A7%C3%B5es-171717?style=flat-square) ![Leads Stage 4](https://img.shields.io/badge/Lidera-Est%C3%A1gio%204-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Apoia-Transversal-737373?style=flat-square)
+![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-171717?style=flat-square) ![Leads Stage 4](https://img.shields.io/badge/Leads-Stage%204-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Scope-Cross--cutting-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
@@ -13,7 +13,7 @@
 | **Active stages** | Stage 1 (tool validation), Stage 2 (deployment ADR), Stage 3 (pipeline and Terraform), Stage 4 (leads) |
 | **Artifacts produced** | GitHub Actions workflow (`ci.yml`), Dockerfile, Terraform modules, deployment strategy ADR, documented local execution |
 | **Artifacts consumed** | Stable build (Technical Lead / Developer), infrastructure topology (Enterprise Architect / Software Architect), stable schema (DBA) |
-| **Handoff to** | Demonstration—working local execution; production—valid `terraform plan` |
+| **Handoff to** | Integrated acceptance—working local execution and DBA/QA evidence; infrastructure review—valid `terraform plan` |
 
 ---
 
@@ -21,7 +21,11 @@
 
 The DevOps Engineer owns the path from a code commit to something that runs reliably. In the SIFAP (Payment Inspection and Administration System) modernization, this persona ensures that any team machine can start the local environment in under 60 seconds, GitHub Actions validates every PR with linting, tests, and image builds, and Terraform describes the target Azure topology even when it is not applied during the workshop.
 
-Why it matters: a fragile pipeline or ambiguous local environment creates friction for every pair. The Developer loses time to environment errors, the QA Engineer lacks a stable test foundation, and the final demonstration risks operational rather than functional failure.
+Why it matters: a fragile pipeline or ambiguous local environment creates friction for every pair. The Developer loses time to environment errors, the QA Engineer lacks a stable test foundation, and integrated acceptance risks operational rather than functional failure.
+
+Support the DBA's [source readiness and migration](../../docs/DATA-MIGRATION.md)
+before Stage 1. Confirm authorized availability with the source owner without
+publishing access details, provisioning instructions, or credentials in this kit.
 
 Within the Agentic Legacy Modernization framework, the DevOps Engineer works with the Deployment Agent in Stage 4 and the Security Agent in Stage 3, configuring infrastructure for continuous deployment and coexistence between legacy and modern systems.
 

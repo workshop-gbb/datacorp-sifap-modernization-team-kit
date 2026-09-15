@@ -23,6 +23,7 @@ Use this agent after the team has legacy discoveries and needs to transform them
 
 - **Lead:** Software Architect
 - **Strong support:** Requirements Engineer, Enterprise Architect, Product Owner, and Technical Lead
+- **Data design:** DBA co-leads migration planning; QA defines independent reconciliation and complete beneficiary consultation checks
 - **Hard-gate prerequisite:** Stage 1 evidence with `source_legacy:` for every rule
 
 ---
@@ -53,6 +54,8 @@ Use this agent after the team has legacy discoveries and needs to transform them
 | Stage 1 rule catalog | `01-archaeology/business-rules-catalog.md` |
 | Dependency map | In the catalog or a separate Mermaid file |
 | Open questions | Catalog section |
+| Source map, declarations, and reading ledger | Team-generated Stage 1 data artifacts |
+| Source readiness | DBA/QA record from preparation and Stage 1 |
 | Legacy exploration checklist | `01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md` |
 
 ---
@@ -93,6 +96,7 @@ without a source, and record open questions separately.
 | Uncertain bounded context boundary | "Compare 2 or 3 possible bounded contexts and show pros and cons." |
 | Architectural decision | "Generate an ADR with context, options, decision, consequences, and risks." |
 | Technical plan | "Prepare `/speckit.plan` considering a Modular Monolith, JPA, and PostgreSQL." |
+| Data migration | "/migration phase=plan: review source-to-target mappings, snapshot, load, recovery, and QA consultation tests with the DBA." |
 
 ---
 
@@ -102,6 +106,8 @@ without a source, and record open questions separately.
 - [ ] Every requirement has `source_legacy:` pointing to `.NSN` or `.ddm`, or `[GREENFIELD]` with a rationale.
 - [ ] Supporting scope decisions are in `02-modern-spec/`.
 - [ ] The Product Owner reviewed and approved the scope during the 15:00 handoff.
+- [ ] The [SDD skill](../../.github/skills/sdd-requirements-engineer/SKILL.md) was applied without creating `.specs/` or changing `REQ-NNN`/`source_legacy:`.
+- [ ] DBA/QA reviewed migration and full beneficiary coverage; unresolved extraction or mapping decisions remain H2 blockers.
 
 ---
 

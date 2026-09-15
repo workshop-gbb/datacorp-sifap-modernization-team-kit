@@ -12,7 +12,7 @@
 | **Prerequisites** | H2 handoff accepted; `spec.md`, `plan.md`, and `tasks.md` ready with REQ-IDs and `source_legacy:` |
 | **Estimated time** | 70 min |
 | **Stage** | Stage 3 — Implementation |
-| **Expected outcome** | Functional backend and frontend; passing tests; commits with `Implements REQ-XXX` |
+| **Expected outcome** | Functional backend and frontend querying reconciled Adabas-origin data in PostgreSQL; passing tests; commits with `Implements REQ-XXX` |
 
 > [!IMPORTANT]
 > See the exact schedule in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md). The badges show only the stage duration.
@@ -43,7 +43,9 @@ Testcontainers is a Java library that starts real Docker containers during tests
 
 TDD is the practice of writing the test before the implementation. The cycle is: write a failing test (red), implement the minimum code needed to pass (green), and improve the code without breaking the test (refactor).
 
-**In SIFAP:** before implementing the benefit adjustment calculation (REQ-042), write a test that validates the acceptance criteria defined in `spec.md`. The test fails until the logic is implemented.
+**Apply this to SIFAP:** choose a requirement from the team's `spec.md` and write a
+test for its approved acceptance criteria before implementing it. The test fails
+until the specified logic exists; this guide supplies no completed requirement.
 
 ---
 
@@ -57,6 +59,8 @@ TDD is the practice of writing the test before the implementation. The cycle is:
 - [ ] `specs/<NNN>-<feature>/spec.md` has REQ-IDs with valid `source_legacy:` entries.
 - [ ] `specs/<NNN>-<feature>/plan.md` contains the decisions needed for the first task.
 - [ ] The team defined the prototype's initial paths (`backend/`, `frontend/`, and, if needed, `infra/`).
+- [ ] DBA and architects approved source readiness, snapshot/extraction, mappings, load order, rerun/resume, and target recovery; QA defined independent reconciliation.
+- [ ] PO confirmed full authorized beneficiary coverage and the listing/search/detail acceptance criteria.
 - [ ] Branch `impl/<NNN>-<feature>` was created from the updated `develop` branch.
 
 ---
@@ -82,6 +86,10 @@ mkdir -p backend frontend
 - **Backend:** Spring Boot 3.3, Java 21, Maven Wrapper, and base package `br.gov.sifap`.
 - **Frontend:** Next.js 15 App Router, strict TypeScript, and Tailwind CSS.
 - **Database:** Flyway migrations in `backend/src/main/resources/db/migration/`.
+
+Flyway creates and evolves the schema; the DBA also implements the approved
+record-migration pipeline. Test fixtures may support isolated tests, but neither
+fixtures nor schema-only migrations replace the source population.
 
 > [!CAUTION]
 > Do not use code or containerization from external prototypes. The workshop goal is for the team to build the modern prototype from its reading of the legacy system.
@@ -149,6 +157,25 @@ To implement features with traceability:
 
 ---
 
+## Data migration: DBA leads, QA verifies, Developer integrates
+
+Follow the [data migration guide](../docs/DATA-MIGRATION.md). Implement these tasks
+alongside application code, not after it:
+
+1. **Test the approved contract first.** Cover conversions, invalid inputs, preserved source identifiers, MU/PE occurrences, and failures against PostgreSQL 16.
+2. **Extract the agreed Adabas snapshot.** Record source version, snapshot boundary, export format and integrity evidence. Do not write to or reset the source.
+3. **Stage and load.** Preserve source lineage, validate each record, load in dependency order, and record rejects with actionable reasons. Keep raw records and credentials outside Git and public logs.
+4. **Reconcile independently.** QA checks complete source-key coverage, loaded/rejected accounting, relationships, field conversions, and agreed aggregates against the same snapshot. Target child rows may outnumber source rows; explain them through mappings rather than comparing unrelated table totals.
+5. **Connect real queries.** Developer implements authorized, paginated listing, search, and detail access over PostgreSQL. Verify complete beneficiary coverage across pages; no mocks or fallback seeds in the acceptance path.
+6. **Exercise rerun and recovery.** Reprocessing the same snapshot must not duplicate records; interruption must have a tested resume or cleanup path. Test target recovery without changing the source.
+
+Record sanitized results and evidence references in the
+[data migration records](../docs/data-migration/). Resolve rejected beneficiaries
+before claiming complete consultation; reporting a reject explains a gap but
+does not make that beneficiary queryable. Do not shrink the population to pass.
+
+---
+
 ## Tests
 
 ### Run all tests
@@ -167,6 +194,8 @@ cd backend
 | Unit | `*ServiceTest.java` | Isolated business logic |
 | Integration | `*ControllerTest.java` | Complete endpoint (HTTP → DB) |
 | Repository | `*RepositoryTest.java` | Custom queries |
+| Data migration | Team-defined integration tests | Snapshot parsing, source-to-target mapping, reconciliation, rejects, rerun/resume and target recovery |
+| Beneficiary consultation | API + UI acceptance tests | Authorized listing/search/detail and complete population coverage across pages |
 
 ---
 
@@ -238,7 +267,7 @@ Every commit that implements specification behavior must include `Implements REQ
 | Local environment does not start | Check Java 21, Node, environment variables, and whether ports 5432/8080/3000 are free |
 | Backend cannot connect to PostgreSQL | Check the configured URL and whether the team's selected PostgreSQL instance is running |
 | Frontend shows "Failed to load" | Is the backend running? Test with `curl http://localhost:8080/actuator/health` |
-| Testcontainers test fails | Docker Desktop must be running. Alternative: a unit test with Mockito |
+| Testcontainers test fails | Check Docker Desktop and the test configuration. Unit tests with Mockito do not replace the PostgreSQL migration/integration gate |
 | Migration fails at startup | Never edit an existing migration. Create a new one (`V5__`, `V6__`...) |
 | `mvn test-compile` import error | Verify that the package follows `domain/` → `application/` → `infrastructure/` |
 | Swagger UI does not appear | Try `http://localhost:8080/swagger-ui/index.html` |
@@ -255,13 +284,20 @@ Every commit that implements specification behavior must include `Implements REQ
 - [ ] Local execution is documented in the prototype.
 - [ ] Exposed contracts are documented with Swagger/OpenAPI.
 - [ ] The prioritized Stage 1 rule is implemented and tested.
+- [ ] PostgreSQL is populated from the approved Adabas snapshot, with source lineage and no unexplained record loss.
+- [ ] DBA and QA reconciled keys, relationships, conversions, rejects, and agreed aggregates; no unresolved beneficiary gap is hidden.
+- [ ] Authorized listing, search, and detail queries cover all beneficiaries in the agreed population, including records beyond the first page.
+- [ ] Rerun/resume and target recovery were tested without changing the source; restricted extracts remain outside Git.
 - [ ] Every commit includes `Implements REQ-XXX` in the message.
 
 ---
 
 ## Next step
 
-During the H3 handoff (around 17:00), Pair 3 delivers working code to Pair 5 (Operations), which handles Terraform and CI/CD in Stage 4. Pair 4 continues final testing.
+During the H3 handoff (around 16:10), Pair 3 and the DBA deliver working code,
+populated PostgreSQL, and QA-reviewed migration evidence to Pair 5 (Operations).
+Pair 4 continues final data and query validation. An empty schema, test seed, or
+unresolved reconciliation difference blocks data acceptance even if unit tests pass.
 
 See [`../04-evolution/GUIDE.md`](../04-evolution/GUIDE.md) for the next stage.
 

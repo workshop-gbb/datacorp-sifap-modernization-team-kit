@@ -9,7 +9,7 @@
 | **Target audience** | Pair responsible for the initial scan |
 | **Prerequisites** | Access to the `legacy-sifap/` directory |
 | **Stage** | Stage 1 — Archaeology, Step 1 |
-| **Expected outcome** | Accurate counts, identified naming patterns, and 3 unusual items flagged |
+| **Expected outcome** | Accurate file counts, observed naming patterns, and a proposed reading scope |
 
 > [!NOTE]
 > Build this inventory without opening any program. Work only from file names and folder structure. It will be revised as the team extracts rules, maps dependencies, and records mysteries.
@@ -32,7 +32,8 @@
 
 | Extension | Count | Likely purpose |
 |---|---|---|
-| `.NSN` | <!-- fill in --> | Natural source programs |
+| `.NSP` | <!-- fill in --> | Natural programs |
+| `.NSN` | <!-- fill in --> | Natural subprograms |
 | `.ddm` | <!-- fill in --> | Data Definition Modules (Adabas) |
 | `.md` / `.docx` | <!-- fill in --> | Historical documentation |
 
@@ -62,15 +63,15 @@
 
 1. DDM files first—they reveal the data model before any logic.
 2. <!-- fill in: batch entry points -->
-3. <!-- fill in: most connected programs -->
+3. <!-- fill in: supporting members; connectivity requires later source reading -->
 
 ---
 
 ## Definition of done
 
 - [ ] The inventory exists with accurate counts.
-- [ ] 3 or more naming patterns identified.
-- [ ] 3 unusual items flagged.
+- [ ] Only observed naming patterns and structural anomalies are recorded.
+- [ ] The reading ledger is initialized without marking file enumeration as completed reading.
 
 ---
 

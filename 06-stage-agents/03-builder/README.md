@@ -33,7 +33,7 @@ Use this agent when the specification exists and the team needs to build. `@buil
 - Generates JPA entities from Adabas DDMs and explains each mapping
 - Creates `/api/v1/...` REST controllers with DTOs, Bean Validation, and OpenAPI annotations
 - Writes JUnit 5 tests with Testcontainers for critical business rules
-- Generates idempotent Flyway migrations
+- Generates immutable versioned Flyway schema changes and implements separately replay-safe data loads with DBA
 - Creates Next.js 15 App Router pages that consume REST endpoints
 
 ---
@@ -55,7 +55,7 @@ Use this agent when the specification exists and the team needs to build. `@buil
 | Technical plan | `specs/<NNN>-<feature>/plan.md` |
 | Task list | `specs/<NNN>-<feature>/tasks.md` |
 | Architecture ADRs | `02-modern-spec/` or `docs/adr/` |
-| Mapped DDMs | `01-archaeology/business-rules-catalog.md` |
+| Source data evidence and approved mappings | Team-generated `01-archaeology/data-map.md` and DBA source-to-target record linked from `plan.md` |
 
 ---
 
@@ -65,6 +65,7 @@ Use this agent when the specification exists and the team needs to build. `@buil
 |---|---|
 | Java 21 backend code | `backend/src/main/java/` |
 | Flyway migrations | `backend/src/main/resources/db/migration/` |
+| Source-derived PostgreSQL population and reconciliation | DBA pipeline plus independent QA [data evidence](../../docs/DATA-MIGRATION.md) |
 | JUnit 5 tests | `backend/src/test/java/` |
 | Next.js frontend code | `frontend/` |
 | Traceable commits | Message: `Implements REQ-NNN: <short description>` |
@@ -106,6 +107,8 @@ PostgreSQL/JPA, and Next.js, starting with tests for business rules.
 - [ ] The first feature increment works within the selected scope.
 - [ ] An interface or endpoint exists only when the scope requires it.
 - [ ] Flyway migrations apply without errors to a clean database.
+- [ ] PostgreSQL is populated from the approved Adabas snapshot, with no unresolved reconciliation differences.
+- [ ] All authorized beneficiaries are queryable through real listing/search/detail, with replay/resume and recovery verified.
 - [ ] Tests cite REQ-IDs in inline comments.
 - [ ] Commits that implement behavior mention `Implements REQ-...`.
 

@@ -34,14 +34,19 @@
 | 04 | Software Architect | Observer | **Lead** | Support | Observer |
 | 05 | Technical Lead | Observer | Support | Support | **Lead** |
 | 06 | Developer | Observer | Observer | **Lead** | Support |
-| 07 | DBA | Support | Observer | Support | Observer |
-| 08 | QA Engineer | Observer | Observer | Support | Support |
+| 07 | DBA | **Data lead** | **Data lead** | **Data lead** | **Data lead** |
+| 08 | QA Engineer | Support | Support | Support | Support |
 | 09 | DevOps Engineer | Observer | Observer | Support | Support |
 | 10 | Tech Writer | Support | Observer | Observer | Support |
 
 **Lead** — directs use of the agent and is responsible for stage deliverables.
 **Support** — contributes actively and works with the lead.
 **Observer** — follows the chat and is ready to help when their specialty is needed.
+
+**Data lead** — owns the [data lifecycle](DATA-MIGRATION.md) across all stages,
+starting with populated-source readiness before Stage 1. This does not replace
+the stage lead: DBA co-designs with architects, QA independently verifies, and PO
+accepts coverage and consultation results.
 
 ---
 
@@ -54,7 +59,7 @@
 | **Requirements Engineer (Lead)** | Leads exploration. Opens each Natural program, asks the agent to help decode it, and captures business rules as draft requirements. Owns the rule drafts. |
 | Tech Writer (Support) | Builds the domain glossary in real time. Every new term — variable name, field label, or subroutine purpose — enters the glossary with a definition. |
 | Enterprise Architect (Support) | Focuses on the big picture: which external systems does the legacy code call? Where do batch inputs originate? Starts drafting the system context. |
-| DBA (Support) | Focuses on Adabas DDMs (Data Definition Modules). Documents field types, descriptors, MU/PE structures, and file relationships for the data map. |
+| DBA (Data lead) | Confirms source readiness and supported extraction, profiles the measured population with QA, and documents DDM/FDT fields, MU/PE occurrences, relationships, and anomalies. |
 | Product Owner (Observer) | Listens and validates. When the team proposes an interpretation of a business rule, confirms or challenges it based on domain knowledge. |
 | Other personas (Observers) | Follow the chat. Contribute when someone asks about a pattern in your area, such as a Developer recognizing a calculation. |
 
@@ -66,6 +71,8 @@
 | Requirements Engineer (Support) | Converts Stage 1 business rules into formal EARS requirements with `REQ-NNN` IDs. Every requirement needs acceptance criteria. Works with the Software Architect to map requirements to bounded contexts. |
 | Enterprise Architect (Support) | Validates the system-context diagram. Ensures integration points — batch feeds, external APIs, and authentication — are captured. Reviews ADRs for architectural consistency. |
 | Product Owner (Support) | Prioritizes requirements. With limited time, helps decide what is mandatory versus desirable. |
+| DBA (Data lead) | Co-designs source-to-target mappings, snapshot/extraction, staging/load, reject handling, rerun/resume and recovery with architects. |
+| QA Engineer (Support) | Defines independent reconciliation and full beneficiary listing/search/detail checks before implementation. |
 | Technical Lead (Observer) | Starts considering implementation order. Which bounded context should be built first? What are the dependencies? |
 | Other personas (Observers) | Review the emerging specification and flag inconsistencies from their specialties. |
 
@@ -74,7 +81,7 @@
 | Persona | What you do |
 |---|---|
 | **Developer (Lead)** | Writes code. Uses the builder agent to generate JPA entities, Spring services, REST controllers, and Next.js pages. Every code segment traces to a `REQ-NNN`. |
-| DBA (Support) | Owns the database layer. Reviews entity mappings, writes Flyway migrations, and validates that the PostgreSQL schema correctly represents the Stage 2 data model. |
+| DBA (Data lead) | Creates the schema and executes the approved snapshot-to-PostgreSQL load with source lineage and record accounting. A new test seed is not migrated data. |
 | QA Engineer (Support) | Writes tests with the Developer. For each service, produces at least one happy-path test and one error-path test. Monitors coverage and flags gaps. |
 | Technical Lead (Support) | Reviews code as it is produced. Checks for standard violations: no field `@Autowired`, no `null` returns, and no TypeScript `any`. Merges pull requests. |
 | Software Architect (Support) | Validates that implementation matches design. Flags early deviations from bounded-context boundaries. |
@@ -84,12 +91,13 @@
 
 | Persona | What you do |
 |---|---|
-| **Technical Lead (Lead)** | Writes GitHub Issues for Copilot Agent. Reviews AI-generated pull requests. Decides what to merge and reject. Owns integration and demo readiness. |
+| **Technical Lead (Lead)** | Writes GitHub Issues for Copilot Agent. Reviews AI-generated pull requests. Decides what to merge and reject. Owns integration and acceptance readiness. |
 | DevOps Engineer (Support) | Writes the GitHub Actions workflow and Terraform modules. Ensures correct tags, secret management, and resource configuration. |
 | QA Engineer (Support) | Validates that CI includes every quality gate: lint, build, and test. Reviews test results for AI-generated pull requests. |
 | Developer (Support) | Reviews AI-generated code for correctness. Knows the codebase and detects logical errors that automated checks may miss. |
-| Tech Writer (Support) | Refines the README, documents the demo script, and ensures retrospective notes capture team learning. |
-| Product Owner (Support) | Helps prioritize what must work for the demo versus what can be deferred. Prepares the presentation narrative. |
+| Tech Writer (Support) | Refines the README, documents sanitized validation evidence, and ensures retrospective notes capture team learning. |
+| DBA (Data lead) | With QA, verifies reconciliation, rerun/recovery, and query coverage across all authorized beneficiaries; unresolved data gaps block acceptance. |
+| Product Owner (Support) | Checks real listing/search/detail results and records acceptance or explicit blockers without silently reducing the population. |
 | Other personas (Observers) | Contribute retrospective observations: what surprised them and what they would do differently. |
 
 ---

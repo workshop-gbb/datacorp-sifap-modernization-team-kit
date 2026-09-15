@@ -1,144 +1,131 @@
 ---
-description: "Use when implementing or reviewing Next.js 15 App Router, TypeScript, Tailwind CSS, shadcn/ui, and server components under frontend/."
+description: "Use when implementing or reviewing Next.js 15 App Router, TypeScript, Tailwind CSS, shadcn/ui, and Server Components under frontend/."
 applyTo: "frontend/app/**,frontend/components/**,frontend/src/app/**,frontend/src/components/**,frontend/**/*.ts,frontend/**/*.tsx"
 ---
+# Frontend Specification - Next.js 15 and TypeScript
 
-# Frontend Specification — Next.js 15 + TypeScript
-
-This file activates when you work with TypeScript, TSX, App Router routes, or reusable components within `frontend/`. It teaches the platform contract for the modernized SIFAP (Payment Inspection and Administration System): Next.js 15 App Router, Server Components, Server Actions, strict TypeScript, Tailwind CSS, shadcn/ui, accessibility baseline, and Vitest integration. It owns framework, typing, styling, and server/client boundary rules; [`frontend.instructions.md`](frontend.instructions.md) owns component craft, client interaction details, state choreography, accessibility execution, and user-facing flows.
+This file governs TypeScript, TSX, App Router routes, and reusable components in
+`frontend/`. It defines the modern SIFAP platform: Next.js 15, Server Components,
+Server Actions, strict TypeScript, Tailwind CSS, shadcn/ui, accessibility, and
+Vitest. [frontend.instructions.md](frontend.instructions.md) covers component
+construction, client interaction, state coordination, and user-facing flows.
 
 ## Stack Summary
 
 | Layer | Technology | Version |
-|-------|-----------|---------|
-| Framework | Next.js (App Router) | 15 |
-| Language | TypeScript (strict mode) | 5+ |
+|---|---|---|
+| Framework | Next.js App Router | 15 |
+| Language | TypeScript, strict mode | 5 |
 | Styling | Tailwind CSS | 3.4+ |
-| Components | shadcn/ui | Latest |
-| State (client) | React `useState` and Context when necessary | Native |
-| Server data | Server Components and Server Actions | Native |
-| Testing | Vitest + Testing Library | Latest |
+| Components | shadcn/ui | Team-selected compatible version |
+| Client state | React `useState` and Context when needed | Built-in |
+| Server data | Server Components and Server Actions | Built-in |
+| Testing | Vitest and Testing Library | Team-selected compatible versions |
 
 ## App Router Patterns
 
-### Server Components (Default)
+### Server Components by Default
 
-Every component is a Server Component unless explicitly marked otherwise. Server Components:
+Server Components execute on the server and do not ship their component code
+to the browser. They can use `await` for server-side data access; they cannot
+use client hooks, event handlers, or browser APIs.
 
-- Run on the server and never send JS to the client
-- Can use `await` directly for data fetching
-- Cannot use hooks, event handlers, or browser APIs
-
-```tsx
-// app/<resource>/page.tsx — Server Component (default)
-export default async function ResourcePage() {
-  const response = await fetch('/api/v1/<resource>');
-  if (!response.ok) throw new Error('Resource loading failed');
-  const resources = await response.json();
-  return <ResourceList resources={resources} />;
-}
-```
+- Fetch through the configured server-side backend boundary; server-side `fetch` needs an absolute URL, not a browser-relative `/api/...` URL.
+- Validate and type responses at the boundary before rendering.
+- Surface failures explicitly; do not replace failed requests with empty successful lists or sample data.
+- Keep authentication, internal URLs, and secrets on the server.
 
 ### Client Components
 
-Add `'use client'` only when interactivity is required:
+Add `'use client'` only where interactivity is required:
 
 ```tsx
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 export function ResourceFilter({ onFilter }: { onFilter: (term: string) => void }) {
   const [term, setTerm] = useState('');
+  const inputId = useId();
   return (
-    <input
-      value={term}
-      onChange={e => { setTerm(e.target.value); onFilter(e.target.value); }}
-      placeholder="Filter resources..."
-    />
+    <div>
+      <label htmlFor={inputId}>Filter resources</label>
+      <input
+        id={inputId}
+        value={term}
+        onChange={event => {
+          setTerm(event.target.value);
+          onFilter(event.target.value);
+        }}
+      />
+    </div>
   );
 }
 ```
 
-Rules:
-
-- **Minimize the `'use client'` surface area**: Push interactivity into the smallest possible component. A page that fetches data MUST be a Server Component; only the interactive filter/form within it MUST be a Client Component.
-- **NEVER expose secrets in client components**: API keys, tokens, and internal URLs MUST remain server-side.
-- **Avoid state dependencies by default**: Use local `useState` and Context for shared client state. Add a state or caching library only with an ADR that justifies the dependency.
+Minimize the client boundary: keep data-loading pages on the server and isolate
+interactive forms and filters. Start with local state and Context; add another
+state or cache dependency only with an ADR.
 
 ### Server Actions for Mutations
 
-Use server actions instead of API route handlers for form submissions:
+Use Server Actions for form mutations when appropriate to the reviewed design.
+Treat them as public input boundaries:
 
-```tsx
-// app/<resource>/actions.ts
-'use server';
-
-export async function createResource(formData: FormData) {
-  const value = formData.get('value');
-  // Validate and call the backend API
-  const res = await fetch(`${process.env.API_URL}/api/v1/<resource>`, {
-    method: 'POST',
-    body: JSON.stringify({ value }),
-    headers: { 'Content-Type': 'application/json' },
-  });
-  if (!res.ok) throw new Error('Resource creation failed');
-}
-```
+- Authenticate and authorize each operation.
+- Validate `FormData` and request types before calling the backend.
+- Bind the configured server-side API URL and propagate meaningful errors.
+- Never put tokens in client components or `NEXT_PUBLIC_` variables.
+- Keep domain rules in the backend, not duplicated in UI actions.
 
 ## TypeScript Conventions
 
-- **`strict: true`** in `tsconfig.json` — no exceptions, no `// @ts-ignore`
-- **No `any`**: Use `unknown` and narrow it with type guards
-- **Named exports only in reusable components**: `export function ResourceCard()`. App Router route files may use the `export default` required by Next.js.
-- **Interface instead of type** for object shapes that can be extended
-- **Utility types**: Use `Pick`, `Omit`, and `Partial` instead of duplicating interfaces
+- Keep `strict: true`; do not use `any`, `@ts-ignore`, or unsafe type assertions to bypass boundary validation.
+- Use `unknown` with guards for untrusted input.
+- Prefer named exports for reusable components. App Router route files retain Next.js-required default exports.
+- Prefer interfaces for extensible object shapes.
+- Reuse `Pick`, `Omit`, and `Partial` rather than duplicating types.
 
 ```tsx
-// Good: named export, typed props
-export function ResourceCard({ resource }: { resource: ResourceDto }) {
+interface ResourceLabel {
+  label: string;
+}
+
+export function ResourceCard({ resource }: { resource: ResourceLabel }) {
   return <div>{resource.label}</div>;
 }
-
-// Bad: default export, any type
-export default function ResourceCard({ resource }: { resource: any }) { ... }
 ```
 
-## Tailwind CSS + shadcn/ui
+## Tailwind CSS and shadcn/ui
 
-- Use Tailwind utility classes directly — no separate CSS files unless absolutely necessary
-- Use shadcn/ui components for standard UI elements (Button, Card, Table, Dialog, etc.)
-- When the team defines design system tokens, use them for colors and spacing
-- Responsive by default: mobile-first with `sm:`, `md:`, and `lg:` breakpoints
-
-```tsx
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-
-export function ResourceSummary({ total }: { total: number }) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Resource Summary</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-2xl font-bold">{total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</p>
-      </CardContent>
-    </Card>
-  );
-}
-```
+- Use Tailwind utilities and shadcn/ui for standard UI elements.
+- Reuse team-defined design tokens for spacing and colors.
+- Avoid separate styling frameworks or ad hoc CSS unless indispensable and reviewed.
+- Build mobile-first with appropriate `sm:`, `md:`, and `lg:` breakpoints.
+- Preserve approved locale, currency, and date semantics. Translating documentation does not change business data formats.
 
 ## Accessibility Baseline
 
-Every page and component MUST meet these minimum requirements:
+- Give images appropriate alternative text.
+- Associate form inputs with labels.
+- Support keyboard navigation and visible focus.
+- Do not communicate information through color alone.
+- Use one page-level `h1` and a logical heading hierarchy.
+- Expose loading, empty, and failure states accessibly.
 
-- All images have `alt` text
-- Form inputs have associated `<label>` elements
-- Interactive elements are keyboard-navigable
-- Color is not the only means of conveying information
-- The page has a single `<h1>`, and headings follow a logical order
+## Migrated-Data Consultation
 
-## Testing with Vitest
+Use the [DBA-reviewed data lifecycle](../../docs/DATA-MIGRATION.md) and approved
+REQ-IDs for beneficiary listing, search, and detail flows. Query the real
+PostgreSQL-backed application, not fixture-only pages. Verify stable pagination,
+authorization, required related data, and coverage beyond the first page with QA.
+Do not expose CPF or benefit amounts in logs.
+
+## Vitest and Testing Library
+
+Write component tests during implementation for visible behavior and failures.
+Use names such as `should_<behavior>_when_<condition>` or
+`displays <what> when <condition>`.
 
 ```tsx
 import { render, screen } from '@testing-library/react';
@@ -153,36 +140,37 @@ describe('ResourceCard', () => {
 });
 ```
 
-Test name: `should_[expected behavior]_when_[condition]` or `displays [what] when [condition]`.
+These generic syntax examples do not supply SIFAP page behavior or acceptance
+results; the team derives those from its specification.
 
 ## Conventions
 
 | Rule | Rationale |
 |---|---|
-| Next.js 15 App Router with Server Components by default | Minimizes client JavaScript and keeps data access server-side |
-| `strict: true`, no `any`, and no `// @ts-ignore` | Type errors surface before runtime |
-| Named exports for reusable components | Imports stay consistent; App Router route files may keep required defaults |
-| Server Actions for mutations | Forms mutate through a server boundary instead of client-side API calls |
-| Tailwind CSS and shadcn/ui for UI | Avoids ad hoc styling stacks and keeps components consistent |
-| Vitest + Testing Library with behavior-focused names | Tests describe user-visible behavior and expected conditions |
+| Server Components by default | Minimize client code and protect server data access |
+| Strict types and validated boundaries | Detect invalid input before it reaches rendering or mutations |
+| Named reusable exports | Consistent imports without breaking App Router requirements |
+| Authorized, validated Server Actions | Explicit mutation boundaries |
+| Tailwind and shadcn/ui | Consistent UI without competing styling stacks |
+| Behavior-focused tests | Verify observable outcomes and failure handling |
 
 ## Do / Do Not
 
 | Do | Do not |
 |---|---|
-| Use named exports in component files | Use `export default` for reusable components |
-| Use `unknown` with type guards | Use `any` or suppress strict TypeScript |
-| Use `async`/`await` for async flows | Chain `.then()` calls |
-| Style with Tailwind and shadcn/ui | Add CSS modules or styled-components |
-| Fetch directly with `await` in Server Components | Add client-side data fetching to Server Components |
-| Keep secrets server-side | Put secrets in `'use client'` files or `NEXT_PUBLIC_` variables |
+| Use named exports for reusable components | Remove required Next.js route defaults |
+| Narrow `unknown` with guards | Bypass typing with `any` or ignored errors |
+| Use `async`/`await` | Hide errors in chained success fallbacks |
+| Keep data loading on the server | Add client fetching to a Server Component |
+| Keep secrets in server-only configuration | Expose secrets through client props or public variables |
+| Verify full query coverage with DBA/QA | Accept sample-only screens as migrated-data consultation |
 
 ## Checklist Before Opening a PR
 
-- [ ] `tsconfig.json` stays strict; no `any` or `// @ts-ignore` was added
-- [ ] Server Components remain the default and `'use client'` appears only where interaction requires it
-- [ ] Mutations use Server Actions and validate data before calling the backend API
-- [ ] Reusable components use named exports; App Router route files use defaults only where Next.js requires them
-- [ ] Styling uses Tailwind utilities and shadcn/ui components without a new styling dependency
-- [ ] Accessibility basics are covered: labels, keyboard operation, heading order, and non-color signals
-- [ ] Vitest + Testing Library tests cover changed behavior with the agreed test naming pattern
+- [ ] TypeScript stays strict and boundary data is validated.
+- [ ] Client code is limited to components that require interaction.
+- [ ] Server Actions authorize and validate before backend calls.
+- [ ] Export conventions match reusable components and App Router routes.
+- [ ] UI styling and accessibility follow the reviewed conventions.
+- [ ] Tests cover the changed behavior, failures, and approved query coverage.
+- [ ] No sample fallback or sensitive logging hides a data-access failure.

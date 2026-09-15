@@ -24,7 +24,7 @@
 
 ### 2. "I will start coding while someone else writes the specification"
 
-- **Consequence:** the code does not match the EARS requirements. Refactoring happens at the end of the day. The demonstration is incomplete.
+- **Consequence:** the code does not match the EARS requirements. Refactoring happens at the end of the day, and acceptance remains incomplete.
 - **Remedy:** Stage 3 starts only after handoff H2. The Technical Lead stops attempts to work ahead.
 
 ### 3. The Product Owner approves everything and nothing becomes out of scope
@@ -62,10 +62,10 @@
 - **Consequence:** Azure resources are created and billed immediately. The workshop does not authorize `apply`.
 - **Remedy:** run only `terraform plan`. See [`04-evolution/GUIDE.md`](../04-evolution/GUIDE.md).
 
-### 10. Not rehearsing the demonstration
+### 10. Treating schema creation or a test seed as a data migration
 
-- **Consequence:** the team spends its three demonstration minutes searching for the correct tab, a failing command, or a lost pull request.
-- **Remedy:** 16:50–17:00 is reserved for rehearsal. Use [`demo-script.md`](demo-script.md).
+- **Consequence:** the application runs but cannot account for or query the original beneficiary population.
+- **Remedy:** DBA leads source readiness and migration from the start; QA independently reconciles the snapshot and checks all beneficiary queries. Use [`DATA-MIGRATION.md`](DATA-MIGRATION.md), and retain blockers instead of inventing a successful outcome.
 
 ---
 
@@ -91,6 +91,6 @@
 
 | Previous | Next |
 |---|---|
-| [Leader Checklist](CHECKLIST-LIDER.md)<br/><sub>Hour-by-hour checks for the day.</sub> | [Demo Script](demo-script.md)<br/><sub>Script for the final minutes.</sub> |
+| [Leader Checklist](CHECKLIST-LIDER.md)<br/><sub>Hour-by-hour checks for the day.</sub> | [Data Migration](DATA-MIGRATION.md)<br/><sub>DBA-led migration and acceptance.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

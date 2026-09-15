@@ -113,7 +113,7 @@ outcome. Do not invent requirements, architecture, or criteria.
 | Agent mode produces an out-of-scope result | Vague Issue without explicit criteria | Rewrite the Issue with context, relevant files, and out-of-scope items |
 | AI-generated PR merged without review | Excessive trust in the Agent result | Review it exactly as you would review a human PR |
 | New feature appears at the end | Poor scope control | Add it to the backlog; do not implement it in Stage 4 |
-| Pending work hidden to protect the demo | Fear of judgment | Document the risk and workaround; transparency is the goal |
+| Pending work hidden to claim acceptance | Fear of judgment | Document the risk and blocker; transparency is the goal |
 
 ---
 

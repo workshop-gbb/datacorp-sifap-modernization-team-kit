@@ -49,7 +49,25 @@ When deciding where to draw module boundaries, ask:
 2. **What changes together?** Features modified in the same sprint belong together.
 3. **What can fail independently?** If Feature A failing MUST NOT break Feature B, they belong to separate contexts.
 
-A common pattern in Natural/Adabas legacy modernization is that each Adabas file (FNR) often maps to a bounded context, although some files contain shared reference data that belongs in a shared kernel.
+Treat Adabas file identifiers (FNRs) as source inventory, not predetermined bounded
+contexts. The architects and DBA establish data ownership from program access
+patterns, relationships, and business evidence before choosing module boundaries.
+
+## Data Migration Architecture
+
+Follow the participant [data migration lifecycle](../../docs/DATA-MIGRATION.md).
+The DBA owns source readiness, profiling, extraction, target loading, and migration
+evidence; architects co-design the contracts and recovery boundaries. QA verifies
+source-to-target reconciliation independently, while PO/RE approve consultation
+coverage and Developer exposes the migrated records through API and UI.
+
+- Base the design on an authorized populated Adabas source and a consistent snapshot, not only DDM/FDT metadata or seed definitions.
+- In the feature's `plan.md`, define the extraction contract, source-key lineage, field and relationship mappings, staging boundary, dependency-aware load order, reject handling, resumability, and target recovery.
+- Preserve identifiers, leading zeros, precision, date/null semantics, encoding, and MU/PE occurrence meaning according to observed data and approved mappings. The examples below illustrate options, not ready-made SIFAP decisions.
+- Separate Flyway schema evolution from record migration. An empty schema or newly generated PostgreSQL fixtures cannot prove an Adabas migration.
+- Keep imported domain data behind its owning module's interfaces; do not expose staging tables directly as application APIs or bypass authorization for migration validation.
+- Acceptance includes all beneficiaries in the agreed authorized population, with paginated listing, search, and detail queries over PostgreSQL. Rejected records must be accounted for, but unresolved beneficiary gaps still block complete consultation.
+- Require independent reconciliation and tested rerun/recovery before H3 data acceptance. Keep source records and credentials out of Git, prompts, and public logs.
 
 ## JPA Mapping from Adabas FDT
 
@@ -155,5 +173,7 @@ This pattern applies even within the workshop scope: teams may not migrate every
 - [ ] No module imports another module's internal classes directly; interfaces or events define the boundary
 - [ ] Repositories, services, controllers, entities, and DTOs stay inside the owning module or shared kernel
 - [ ] Adabas FDT fields were mapped to Java/JPA types with precision, MU, PE, and descriptor semantics preserved
+- [ ] DBA and architects reviewed snapshot/extraction, source-key lineage, staging/load, and recovery contracts using measured data evidence
+- [ ] QA verified source-to-target reconciliation and complete authorized beneficiary queries; schema-only migrations or fixture-only tests did not substitute for acceptance
 - [ ] `@Transactional` appears only in services, dependencies use constructor injection, and public methods do not return `null`
 - [ ] The design can coexist with unmigrated legacy paths through the Strangler Fig routing shape

@@ -4,7 +4,7 @@
 
 **Reference profile for the QA Engineer persona in the SIFAP modernization workshop.**
 
-![Pair 4](https://img.shields.io/badge/Par-4%20%C2%B7%20Qualidade-171717?style=flat-square) ![Leads Stages 3 and 4](https://img.shields.io/badge/Lidera-Est%C3%A1gios%203%20e%204-404040?style=flat-square) ![Supports all](https://img.shields.io/badge/Apoia-Todos%20os%20est%C3%A1gios-737373?style=flat-square)
+![Pair 4](https://img.shields.io/badge/Pair-4%20Quality-171717?style=flat-square) ![Leads Stages 3 and 4](https://img.shields.io/badge/Leads-Stages%203%20and%204-404040?style=flat-square) ![Supports all](https://img.shields.io/badge/Supports-All%20stages-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
@@ -12,7 +12,7 @@
 | **Pair** | Pair 4 — Quality (with DBA) |
 | **Active stages** | Stage 1 (critical scenarios), Stage 2 (acceptance criteria), Stage 3 (leads testing), Stage 4 (validates coverage) |
 | **Artifacts produced** | Test suite (JUnit 5 + Testcontainers + Vitest), test strategy, acceptance criteria per REQ-ID, green CI pipeline |
-| **Artifacts consumed** | EARS requirements with REQ-IDs (Requirements Engineer), testable code (Developer), seed data (DBA) |
+| **Artifacts consumed** | Reviewed REQ-IDs, testable code, source snapshot/mapping/load evidence from DBA, and independently established expectations |
 | **Handoff to** | DevOps Engineer — reliable CI; entire team — green pipeline |
 
 ---
@@ -40,14 +40,19 @@ flowchart LR
 
 | Stage | Responsibility | Deliverable |
 |---|---|---|
-| **1 — Archaeology** | Identify critical scenarios in the assigned Natural programs | Critical scenarios by program |
-| **2 — Specification** | Validate that every EARS requirement is testable and propose concrete acceptance criteria | Test criteria per REQ-ID |
-| **3 — Implementation** | Write unit and integration tests for prioritized behavior; keep CI green | Test suite + green pipeline |
-| **4 — Evolution** | Require Copilot Agent PRs to include tests and validate coverage of new scenarios | Coverage aligned with the feature |
+| **1 — Archaeology** | Verify reading/source-data evidence with DBA; identify actual critical scenarios | Reviewed baseline and explicit gaps |
+| **2 — Specification** | Define REQ-ID tests, reconciliation rules, and complete beneficiary consultation checks | Independent acceptance plan before implementation |
+| **3 — Implementation** | Test behavior and reconcile source-to-target data, queries, and rejects independently | Test suite and migration evidence |
+| **4 — Evolution** | Recheck changes, replay/resume, target recovery, and all-beneficiary coverage | Evidence for PO acceptance or blockers |
 
 ## Core responsibility
 
 Define the project's test strategy. Write the critical tests—not to chase 100% coverage, but to cover the paths that matter. Validate spec-to-test traceability. Protect the team from a falsely green CI pipeline whose tests always pass regardless of behavior.
+
+The [data lifecycle](../../docs/DATA-MIGRATION.md) requires independent
+source-to-target checks. Do not derive every expected result from the same
+transformation code being tested, accept equal counts as field parity, or use
+sample-only screens to certify all-beneficiary coverage.
 
 ## Key skills
 
@@ -117,7 +122,7 @@ Define the project's test strategy. Write the critical tests—not to chase 100%
 | Situation | What to do |
 |---|---|
 | JUnit 5 is unfamiliar | Use the existing pattern: `@Test`, `@DisplayName`, and AssertJ assertions |
-| Testcontainers does not work | Check whether Docker is running; fallback: unit test with Mockito |
+| Testcontainers does not work | Fix the environment or record integration checks as blocked; Mockito unit tests do not replace PostgreSQL/data migration validation |
 | Too many scenarios, too little time | Focus on the highest-risk behavior identified by the team |
 | CI is red while local tests pass | Environment issue—check Docker/Testcontainers and the runner's Docker version |
 

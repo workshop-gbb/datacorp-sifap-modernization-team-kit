@@ -22,7 +22,8 @@
 | Local tools validated on 5/5 laptops | — | — |
 | `develop` branch protected | — | — |
 | CI green on `develop` | — | — |
-| Demo rehearsed | — | — |
+| Adabas source readiness verified by DBA/QA | — | — |
+| PostgreSQL population reconciled and consultation verified | — | — |
 
 ---
 
@@ -64,6 +65,9 @@
 | Frontend test coverage | At least 60% | — |
 | Issues created for Agent mode | At least one | — |
 | PRs merged into `develop` | — | — |
+| Source records accounted for | Complete agreed snapshot; no unexplained loss | — |
+| Beneficiaries queryable through the modern application | All authorized beneficiaries; no unresolved gaps | — |
+| Data rerun and recovery checks | Passed with recorded evidence | — |
 
 ---
 
@@ -88,7 +92,8 @@ Check each milestone as it is achieved:
 - [ ] **Backend test coverage at or above 70%**.
 - [ ] **First Agent-mode Pull Request reviewed and merged**.
 - [ ] **Terraform plan completed without errors**.
-- [ ] **Final SIFAP 2.0 demonstration completed successfully**.
+- [ ] **DBA/QA reconciliation and complete beneficiary consultation verified**.
+- [ ] **PO acceptance recorded**, or blockers explicitly retained.
 
 ---
 
@@ -130,6 +135,6 @@ Check each milestone as it is achieved:
 
 | Previous | Next |
 |---|---|
-| [Demo Script](demo-script.md)<br/><sub>Script for the final three-minute demonstration.</sub> | [Leader Checklist](CHECKLIST-LIDER.md)<br/><sub>Hour-by-hour guide for the Technical Lead.</sub> |
+| [Data Migration](DATA-MIGRATION.md)<br/><sub>Source-to-target evidence and acceptance.</sub> | [Leader Checklist](CHECKLIST-LIDER.md)<br/><sub>Hour-by-hour guide for the Technical Lead.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

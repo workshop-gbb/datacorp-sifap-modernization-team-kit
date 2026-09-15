@@ -25,9 +25,9 @@ tags: ["template", "mysteries", "archaeology", "stage-1"]
 
 ## Record
 
-| Open question | Evidence (`path:line`) | Impact | Hypothesis (unconfirmed) | Responsible person/area | Status |
-|---|---|---|---|---|---|
-| <!-- fill in --> | <!-- fill in: path:line --> | <!-- fill in --> | <!-- fill in: unconfirmed --> | <!-- fill in --> | <!-- fill in: open / awaiting human validation / closed after human validation --> |
+| ID | Open question | Evidence (`path:line`) | Impact | Hypothesis (unconfirmed) | Responsible person/area | Status |
+|---|---|---|---|---|---|---|
+| <!-- fill in: reader-assigned SIFAP-M-NN or BONUS --> | <!-- fill in: question, never answer --> | <!-- fill in: path:line --> | <!-- fill in --> | <!-- fill in: unconfirmed --> | <!-- fill in --> | <!-- fill in: open / awaiting human validation / closed after human validation --> |
 
 ---
 
@@ -37,6 +37,7 @@ tags: ["template", "mysteries", "archaeology", "stage-1"]
 - [ ] Evidence uses the `path:line` format.
 - [ ] The hypothesis is marked as unconfirmed.
 - [ ] An owner is identified.
+- [ ] The reader supplied the canonical ID; `BONUS` findings do not replace the four IDs assigned to a pair.
 
 ---
 

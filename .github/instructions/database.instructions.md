@@ -1,114 +1,128 @@
 ---
-description: "Use when writing database repositories, migrations, schema changes, SQL queries, indexes, and rollback-safe data changes."
+description: "Use when writing database repositories, Flyway schema changes, Adabas-to-PostgreSQL data migration, reconciliation, SQL queries, indexes, and recovery-safe data changes."
 applyTo: "backend/src/main/java/**/infrastructure/**,backend/src/main/resources/db/migration/**"
 ---
+# Database Conventions - Schema, Data Migration, and Repositories
 
-# Database Conventions — Flyway Migrations and Repositories
+This file governs persistence code and schema migrations in PostgreSQL 16.
+It covers source-derived loads, migration safety, queries, and recovery.
+Entity boundaries belong to [modular-monolith.instructions.md](modular-monolith.instructions.md);
+legacy interpretation belongs to [natural-adabas.instructions.md](natural-adabas.instructions.md).
+The [DBA data lifecycle](../../docs/DATA-MIGRATION.md) defines stage ownership and acceptance.
 
-This file activates when you edit persistence code under `backend/src/main/java/**/infrastructure/**` or Flyway migrations under `backend/src/main/resources/db/migration/**`. It teaches migration hygiene, repository query safety, indexing, and rollback-safe schema change on PostgreSQL 16. Entity and FDT-to-JPA mapping belong to [`modular-monolith.instructions.md`](modular-monolith.instructions.md); reading the Adabas FDT that a schema derives from belongs to [`natural-adabas.instructions.md`](natural-adabas.instructions.md).
+## Schema Evolution and Record Migration
 
-## Flyway Migrations
+Flyway migrations are versioned, forward, and immutable after application to a
+shared database. Name them `V<n>__<snake_case_description>.sql`, following the
+existing sequence. One logical schema change per file; never edit an applied
+checksum or disguise drift with blanket `IF NOT EXISTS`.
 
-Migrations are versioned, forward-only, and immutable once merged. Name them `V<n>__<snake_case_description>.sql`. One logical change per file. All identifiers are `snake_case`.
+Schema history is not a record-migration log. Loading Adabas data additionally
+requires a reviewed source snapshot, mappings, source-key lineage, run manifest,
+checkpoint/resume, duplicate prevention, record accounting, and recovery.
+Keep large data transfers separate from schema migrations.
 
-```sql
--- V1__create_resource.sql
-CREATE TABLE resource (
-    id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    label       VARCHAR(120) NOT NULL,
-    amount      NUMERIC(15, 2) NOT NULL,
-    created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
-);
+- Start from a verified populated, authorized source; do not substitute generated PostgreSQL seeds.
+- Preserve immutable restricted input and use dependency-aware, bounded transactions.
+- Validate records at boundaries; explicitly report rejects and errors rather than dropping, truncating, coercing, or defaulting them silently.
+- Define how replay/resume works for the same snapshot and how unrelated target data is protected.
+- QA independently verifies key sets, fields, relationships, MU/PE occurrences, and agreed aggregates before H3.
 
-CREATE UNIQUE INDEX ux_resource_label ON resource (label);
-```
+## Monetary Values, Identifiers, and Source Fidelity
 
-> [!WARNING]
-> Never edit a migration that has already run on any shared database — Flyway validates its checksum and will fail. Fix forward with a new `V<n+1>__` migration.
+Money and packed decimal values map to PostgreSQL `NUMERIC(precision, scale)`
+and Java `BigDecimal`, never `float`, `double`, `real`, or `money`.
+Establish integer digits, fractional digits, sign, and physical encoding from
+actual DDM/FDT, program, and runtime evidence. Physical bytes are not SQL
+precision. Preserve leading zeros in identifiers and record date, time-zone,
+null/suppression, and empty-value semantics explicitly.
 
-## Money and Precision
+Normalize structured MU/PE data into related tables unless measured evidence
+and a reviewed decision justify another representation. Preserve occurrence
+identity and ordering when required by source behavior.
 
-Monetary and packed-decimal fields map to `NUMERIC(precision, scale)` in PostgreSQL and `BigDecimal` in Java. Never use `float`, `double`, `real`, or `money`.
+## Repositories and Consultation
 
-```sql
-amount NUMERIC(15, 2) NOT NULL -- maps to BigDecimal with scale 2
-```
+Use Spring Data derived queries or JPQL `@Query` with named bound parameters.
+Native queries also bind values; identifiers and sort choices require explicit
+allow-lists. Never concatenate user input into SQL.
 
-## Repositories
-
-Repositories are Spring Data interfaces. Use derived query methods or `@Query` with JPQL and **named parameters** — never string concatenation, which invites SQL injection.
-
-```java
-interface ResourceRepository extends JpaRepository<Resource, UUID> {
-
-    Optional<Resource> findByLabel(String label);
-
-    @Query("select r from Resource r where r.amount >= :floor")
-    List<Resource> findAllAtOrAbove(@Param("floor") BigDecimal floor);
-}
-```
-
-- No `@Transactional` in a repository — the service owns the transaction boundary.
-- Return `Optional<T>` for single lookups; never `null`.
-- For a native query, still bind parameters (`:name` / `?1`); never interpolate strings.
+- Keep application transaction boundaries in services, not repository annotations.
+- Return `Optional<T>` for potentially absent single records.
+- Use projections where appropriate and avoid unnecessary sensitive fields.
+- Provide stable bounded pagination and authorization for listing, search, and detail.
+- Test coverage of all beneficiaries in the approved source population, not only a sample or first page.
+- Preserve append-only audit history; no audit deletion as a migration shortcut.
 
 ## Indexes and Constraints
 
-Declare uniqueness, foreign keys, and indexes in the migration, not in application code. Index the columns your repositories filter and join on.
+Declare reviewed constraints and indexes in versioned schema migrations.
+Uniqueness, foreign keys, and `CHECK` constraints require source or approved
+specification evidence; they must not hide unresolved legacy contradictions.
 
-```sql
-CREATE INDEX ix_payment_resource_id ON payment (resource_id);
-ALTER TABLE payment
-    ADD CONSTRAINT fk_payment_resource
-    FOREIGN KEY (resource_id) REFERENCES resource (id);
-```
+Choose indexes using the actual query shape, selectivity, plan, and write cost.
+A `WHERE`/`JOIN` column or sequential scan is not sufficient justification.
+For large live tables, evaluate concurrent index creation and lock duration;
+`CREATE INDEX CONCURRENTLY` cannot run inside a transaction block, so document
+the required Flyway transaction configuration and failure recovery.
 
-## Rollback-Safe Change (Expand / Contract)
+## Recovery-Safe Changes
 
-Never rename or drop a column in the same release that deploys the code using it. Split every breaking change across releases so a rollback stays safe.
+Use the [safe-migration](../skills/safe-migration/SKILL.md) expand/backfill/contract
+procedure when compatibility requires it:
 
-| Phase | Migration | Release |
+| Phase | Work | Safety condition |
 |---|---|---|
-| Expand | Add the new nullable column or table | N |
-| Backfill | Copy data in batches; dual-write from the app | N |
-| Contract | Drop the old column/constraint once nothing reads it | N+1 |
+| Expand | Add compatible nullable structures | Existing application still operates |
+| Backfill / migrate | Transfer records in resumable batches | Explicit validation, accounting, and checkpointing |
+| Contract | Retire obsolete structures only after verification | Readers migrated and rollback/recovery window reviewed |
 
-The [`safe-migration`](../skills/safe-migration/SKILL.md) skill owns the full zero-downtime procedure and backfill checklist.
+Do not promise every destructive change is reversible. Record a tested recovery
+or forward-correction strategy using the tooling actually installed. Do not
+assume `flyway undo` is available or put an unrecognized `.undo.sql` file in the
+forward-migration location.
 
-## Query Performance
+Test data recovery independently of schema evolution in an isolated target.
+Never reset or modify the source to make reconciliation pass.
 
-Avoid N+1 selects: fetch associations with `@EntityGraph` or a JPQL `join fetch`, and verify a real plan with `EXPLAIN ANALYZE`. The [`query-optimization`](../skills/query-optimization/SKILL.md) skill owns index and plan analysis.
+## Query Performance and Execution Safety
 
-```java
-@EntityGraph(attributePaths = "payments")
-List<Resource> findByLabelStartingWith(String prefix);
-```
+Use [query-optimization](../skills/query-optimization/SKILL.md) for plan analysis.
+Investigate N+1 with actual calling loops and fetch behavior; collection fetch
+joins can change pagination semantics and must be verified.
+
+`EXPLAIN ANALYZE` executes the statement. Use authorized read-only queries on
+isolated representative data; it is not a safe inspection wrapper for arbitrary
+writes or side-effecting functions. Keep plans and logs sanitized.
 
 ## Conventions
 
 | Rule | Rationale |
 |---|---|
-| `V<n>__snake_case.sql`, forward-only | Deterministic, checksum-validated history |
-| `snake_case` tables and columns | Idiomatic PostgreSQL, stable across tools |
-| `NUMERIC` for money, `BigDecimal` in Java | No binary floating-point rounding on currency |
-| JPQL / derived queries with bound params | No SQL injection, portable across dialects |
-| Indexes and FKs declared in migrations | Schema is reproducible from version control |
-| Expand-contract for breaking changes | Every deploy is rollback-safe |
+| Immutable `V<n>__snake_case.sql` | Auditable schema history |
+| Separate schema and data-run evidence | Flyway does not establish record migration success |
+| `NUMERIC` / `BigDecimal` with evidence-backed precision | Exact financial values |
+| Parameter binding and service transactions | Safe queries and explicit transaction boundaries |
+| Measured indexes and reviewed constraints | Preserve meaning without speculative performance changes |
+| Replay/resume and isolated recovery tests | Reliable data movement without source mutation |
 
 ## Do / Do Not
 
 | Do | Do not |
 |---|---|
-| Add a new `V<n+1>__` migration to fix schema | Edit an already-applied migration |
-| Bind every parameter | Concatenate values into SQL/JPQL |
-| Keep `@Transactional` in the service | Annotate repositories transactional |
-| Backfill in batches, then contract | Drop-and-recreate a live table |
+| Create a new forward migration | Edit an applied schema migration |
+| Load the approved source snapshot | Call a new test seed a migration |
+| Account for every source record | Silently drop rejects or narrow the population |
+| Verify query coverage and authorization | Accept a mocked or sample-only screen |
+| Test recovery with actual tools | Assume schema rollback restores the dataset |
 
 ## Checklist Before Opening a PR
 
-- [ ] Migration follows `V<n>__snake_case.sql` and changes one thing
-- [ ] No previously applied migration was edited
-- [ ] Money/packed fields are `NUMERIC(p, s)` mapped to `BigDecimal`
-- [ ] Every query binds parameters; no string concatenation anywhere
-- [ ] New filter/join columns are indexed; foreign keys declared
-- [ ] Breaking changes use expand → backfill → contract across releases
+- [ ] Source definitions and approved mappings trace to actual evidence.
+- [ ] Applied Flyway files remain unchanged; schema and record pipelines are distinct.
+- [ ] Identifiers, exact decimals, null/date semantics, and MU/PE meaning are preserved.
+- [ ] Queries bind parameters, use reviewed indexes, and respect access boundaries.
+- [ ] Independent reconciliation has no unresolved differences or beneficiary gaps.
+- [ ] All authorized beneficiaries are queryable through the real application.
+- [ ] Replay/resume and target recovery were tested without changing the source.
+- [ ] Sensitive records, extracts, credentials, and detailed rejects remain outside Git.

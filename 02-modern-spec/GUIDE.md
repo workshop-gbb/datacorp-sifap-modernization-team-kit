@@ -8,7 +8,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | Pair 2 (Enterprise Architect + Software Architect); Pair 1 validates the scope; Pair 5 reviews clarity |
+| **Target audience** | Pair 2 (Enterprise Architect + Software Architect); DBA co-designs data migration; Pair 1 validates scope; QA defines validation; Pair 5 reviews clarity |
 | **Prerequisites** | H1 handoff accepted; legacy `.NSN` programs and DDMs read |
 | **Estimated time** | 60 min |
 | **Stage** | Stage 2 — Specification |
@@ -69,13 +69,16 @@ EARS (Easy Approach to Requirements Syntax) is a structured notation for writing
 
 **The 5 EARS patterns:**
 
-| Pattern | Keyword | Structure | SIFAP example |
-|---|---|---|---|
-| **Ubiquitous** | (none) | The `<system>` shall `<action>`. | The system shall record the date and time of every benefit change. |
-| **Event-driven** | When | When `<event>`, the `<system>` shall `<action>`. | When the payment is processed, the system shall issue a receipt. |
-| **State-driven** | While | While `<state>`, the `<system>` shall `<action>`. | While the beneficiary has suspended status, the system shall block payments. |
-| **Unwanted behavior** | If / Then | If `<condition>`, then the `<system>` shall `<handling action>`. | If the provided CPF does not exist in the database, then the system shall return HTTP 422 with an error message. |
-| **Optional feature** | Where | Where `<feature is active>`, the `<system>` shall `<action>`. | Where advanced auditing is enabled, the system shall record the IP address of each access. |
+| Pattern | Keyword | Structure |
+|---|---|---|
+| **Ubiquitous** | (none) | The `<system>` shall `<action>`. |
+| **Event-driven** | When | When `<event>`, the `<system>` shall `<action>`. |
+| **State-driven** | While | While `<state>`, the `<system>` shall `<action>`. |
+| **Unwanted behavior** | If / Then | If `<condition>`, then the `<system>` shall `<handling action>`. |
+| **Optional feature** | Where | Where `<feature is active>`, the `<system>` shall `<action>`. |
+
+Fill these structures only after reading the supporting legacy evidence.
+They are notation templates, not pre-approved SIFAP requirements.
 
 **REQ-ID:** each requirement receives a unique identifier in the `REQ-NNN` format (for example, `REQ-001`). This ID appears in commits (`Implements REQ-001`), PRs, and tests to trace code behavior back to the specification.
 
@@ -95,13 +98,31 @@ An ADR is a short document that records an architectural decision: the selected 
 
 A bounded context is an explicit boundary within which a domain model is valid and consistent. It is the central Domain-Driven Design concept that allows a large system to be divided into smaller, cohesive parts.
 
-**In SIFAP:** the payments module has its own rules, entities, and vocabulary. The inspection module has its own. When the two need to communicate, they do so through a well-defined interface rather than sharing tables or internal objects.
+**Apply this to SIFAP:** identify rules, vocabulary, data ownership, and access
+patterns from the legacy evidence before choosing boundaries. The architects
+and DBA decide how contexts communicate through interfaces; a source file or
+table is not automatically a ready-made bounded context.
 
 **For the workshop:** use `/carve-bounded-contexts` in Copilot Chat and fill in [`templates/bounded-contexts.template.md`](templates/bounded-contexts.template.md) as a reference for `plan.md`.
 
 ---
 
 ## Timed schedule
+
+DBA and QA work with Architecture throughout this interval. Use the
+[data migration guide](../docs/DATA-MIGRATION.md) and [blank records](../docs/data-migration/)
+as supporting evidence, linked from the feature's formal Spec-Kit artifacts:
+
+| Artifact | Data work before H2 |
+|---|---|
+| `spec.md` | PO/RE define authorized listing, search, detail access, and complete beneficiary coverage; QA defines measurable acceptance and traceable requirements |
+| `plan.md` | DBA + architects document source-to-target fields and relationships, snapshot boundary, extraction contract, encoding, null/date/precision and MU/PE handling, load order, rejects, rerun/resume, and target recovery |
+| `tasks.md` | Order tests, schema creation, extraction, staging, load, reconciliation, API/UI consultation, and rerun/recovery checks; assign DBA, Developer, QA, and reviewers |
+
+Preserve source meaning and identifiers rather than silently correcting
+inconsistencies. Approve treatment of anomalies explicitly. An unknown extraction
+mechanism remains a blocker; an invented export API or a fresh target seed is
+not an acceptable plan.
 
 | Time | Activity | Output |
 |---|---|---|
@@ -124,6 +145,7 @@ A bounded context is an explicit boundary within which a domain model is valid a
 - [ ] **Run `/speckit.specify`.** Generate `spec.md` with REQ-IDs, EARS patterns, and `source_legacy:`.
 - [ ] **Run `/speckit.clarify`.** Resolve ambiguities before planning.
 - [ ] **Run `/speckit.plan`.** Document architecture, data, risks, and contracts in `plan.md`.
+- [ ] **Review the data plan with DBA and QA.** Cover all authorized beneficiaries and required related records, not only a sample; agree source/target accounting and independent validation.
 - [ ] **Run `/speckit.tasks`.** Break the plan into small tasks with tests in `tasks.md`.
 - [ ] **Run `/speckit.analyze`.** Fix gaps between the spec, plan, and tasks.
 - [ ] **Record scope decisions.** Fill in [`scope-decisions.md`](scope-decisions.md) with what was selected, deferred, or marked greenfield.
@@ -155,6 +177,9 @@ Pair 2 presents live to Pairs 3 and 4:
 - [ ] A small feature has `spec.md`, `plan.md`, and `tasks.md` in `specs/<NNN>-<feature>/`.
 - [ ] Every requirement has a valid `source_legacy:` or a justified `[GREENFIELD]`.
 - [ ] `tasks.md` includes tests alongside business-rule implementation.
+- [ ] DBA and architects approved the extraction, mapping, load, and recovery design from measured source evidence.
+- [ ] QA defined full-population reconciliation, reject accounting, and authorized paginated listing/search/detail checks before loading data.
+- [ ] PO approved consultation coverage; unresolved extraction or mapping blockers are recorded, not bypassed to accept H2.
 - [ ] Scope decisions are recorded in `02-modern-spec/`.
 - [ ] The PO confirmed the scope and the H2 handoff occurred by 15:00.
 

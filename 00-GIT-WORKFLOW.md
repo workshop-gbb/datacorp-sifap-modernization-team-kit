@@ -29,7 +29,7 @@ Keep language-specific corrections on their language branch. Never merge the ent
 
 | Git concept | Practical meaning |
 |---|---|
-| `main` | Stable, demo-ready version; protected from direct push |
+| `main` | Stable, validated version; protected from direct push |
 | `develop` | Integrated version for the day; starting point for new branches |
 | `spec/<NNN>-<feature>` | Branch where you work during Stage 2 |
 | `git commit` | Saves a local version (only you can see it) |
@@ -67,7 +67,7 @@ gitGraph
    checkout infra/component
    commit id: "DevOps: tf plan"
    checkout develop
-   merge infra/component tag: "demo-ready"
+   merge infra/component tag: "acceptance-ready"
    checkout main
    merge develop tag: "end of day"
 ```

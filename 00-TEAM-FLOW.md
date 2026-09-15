@@ -32,7 +32,7 @@ Each person chooses **one pair** (two personas). The two personas in a pair co-o
 | 1 | **Vision** | Product Owner + Requirements Engineer | Discovery + Specification |
 | 2 | **Architecture** | Enterprise Architect + Software Architect | Specification + Design |
 | 3 | **Implementation** | Technical Lead + Developer | Implementation + Evolution |
-| 4 | **Quality** | DBA + QA Engineer | Implementation (data + tests) |
+| 4 | **Quality** | DBA + QA Engineer | Data lifecycle + independent validation, across all stages |
 | 5 | **Operations** | DevOps Engineer + Tech Writer | Cross-cutting + Evolution |
 
 > Persona kits live together in [`05-personas/`](05-personas/) as the role reference. The active artifacts are already consolidated in `.github/`: read your role's `PERSONA.md` and validate the agents/prompts/skills at the repository root.
@@ -43,36 +43,43 @@ Each person chooses **one pair** (two personas). The two personas in a pair co-o
 
 | Pair | Focus of persona A | Focus of persona B |
 |---|---|---|
-| 1 - Vision | **PO**: scope, value, priorities, demo storyline | **RE**: EARS requirements, acceptance criteria, REQ-IDs |
+| 1 - Vision | **PO**: scope, value, priorities, acceptance of migrated data | **RE**: EARS requirements, acceptance criteria, REQ-IDs |
 | 2 - Architecture | **EA**: external dependencies and scope decisions | **SA**: boundaries and technical slice plan |
 | 3 - Implementation | **TL**: standards, PR review, agent orchestration | **Dev**: Java + TypeScript code, unit tests |
-| 4 - Quality | **DBA**: PostgreSQL schema, Flyway migrations | **QA**: BDD scenarios, coverage gates, contract tests |
+| 4 - Quality | **DBA**: Adabas population and extraction evidence, mappings, PostgreSQL load and recovery | **QA**: independent reconciliation, BDD scenarios, coverage gates, contract tests |
 | 5 - Operations | **DevOps**: Terraform, GitHub Actions, secrets | **TW**: glossary, ADR clarity review, runbook, README |
 
 Rotate inside the pair every ~45 minutes so no one monopolizes knowledge.
+
+The **DBA is accountable for the data lifecycle**, not only schema creation.
+Before Stage 1, the DBA and DevOps confirm an authorized, populated Adabas source
+and a supported extraction route. PO/RE define population and consultation needs;
+EA/SA and DBA design the migration; Developer exposes the migrated data; QA
+independently verifies it. Follow the [data migration guide](docs/DATA-MIGRATION.md).
+Do not replace source records with a freshly generated PostgreSQL seed.
 
 ---
 
 ## 2. Timeline (8 hours, Day 2, 10:00-18:00)
 
 > [!IMPORTANT]
-> Copilot setup, Docker, and repository clone must be done **before 10:00**. On the morning of Day 2, at 10:00, the team only confirms that everything opens. It does not install from scratch. Without setup ready, the schedule does not fit.
+> Copilot setup, Docker, repository clone, and DBA-led source-data readiness must be done **before 10:00**. On the morning of Day 2, at 10:00, the team confirms access and evidence. It does not install or populate an unknown source from scratch. Without setup ready, the schedule does not fit.
 
-![Timeline for the day: pre-event, four stages, and demo, with the three H1, H2, and H3 handoffs](assets/timeline-stages.svg)
+![Timeline for the day: pre-event, four stages, and integrated validation, with the three H1, H2, and H3 handoffs](assets/timeline-stages.svg)
 
 | Time | Block | Lead pairs | Support pairs |
 |---|---|---|---|
 | **10:00-10:15** | Opening + pair confirmation | Facilitator | Each person confirms their two personas and opens their `PERSONA.md` |
 | **10:15-10:45** | Setup validation + persona kits | Pair 3 + Pair 5 | Git, Java/Node, Docker, Spec-Kit `specify version`, Copilot Chat |
-| **10:45-11:00** | Quick legacy orientation | Pair 1 + Pair 4 | Overview of the 15 Natural programs + four DDMs |
+| **10:45-11:00** | Quick legacy orientation + source-data check | Pair 1 + Pair 4 | Overview of the 15 Natural programs + four DDMs; confirm populated Adabas and extraction readiness |
 | **11:00-12:00** | **Stage 1** - Archaeology (part 1) | All five pairs in parallel | Each pair gets three programs - discovery + extraction |
 | **12:00-13:30** | Lunch | - | - |
 | **13:30-14:00** | **Stage 1** - Synthesis + **Handoff H1** | **Pair 1** consolidates evidence + scope | Pair 5 clarifies terms; Pair 2 identifies dependencies |
 | **14:00-15:00** | **Stage 2** - Modern spec | **Pair 2** (EA + SA) | Pair 1 validates scope · Pair 5 reviews clarity · **Handoff H2** at the end |
 | **15:00-16:10** | **Stage 3** - Implementation | **Pair 3** (TL + Dev), **Pair 4** (DBA + QA) | Pair 5 drafts CI scaffold · **Handoff H3** at the end |
 | **16:10-16:50** | **Stage 4** - Evolution with agents | **Pair 5** (DevOps + TW) | **Pair 3** writes Issues and reviews Agent PRs |
-| **16:50-17:00** | Buffer + demo prep | Everyone | Each team rehearses 30 seconds per persona |
-| **17:00-17:30** | **Team demos** (~3 min each) | Whole team | PO leads · facilitator keeps time |
+| **16:50-17:00** | Buffer + acceptance preparation | Everyone | DBA and QA organize reconciliation and query evidence |
+| **17:00-17:30** | **Integrated data and application validation** | Whole team | DBA traces source to target · QA verifies · PO accepts or records blockers |
 | **17:30-17:50** | Retrospective | Everyone | Keep / Change / Try - by persona |
 | **17:50-18:00** | Wrap-up + final feedback | Facilitator | - |
 
@@ -100,10 +107,10 @@ No pair stays idle. Even when a pair is not leading, it still has explicit suppo
 
 | Pair | Stage 1 (Archaeology) | Stage 2 (Spec) | Stage 3 (Implementation) | Stage 4 (Evolution) |
 |---|---|---|---|---|
-| **1 - Vision** | **Leads.** Extracts rules; PO prioritizes scope. | Validates EARS; signs off on scope at H2. | Stays available to clarify requirements. Builds the demo narrative. | Rehearses the demo. |
-| **2 - Architecture** | Maps evidence and dependencies relevant to the slice. | **Leads.** `spec.md`, `plan.md`, and `tasks.md`; records blocking decisions. | Stays available for boundary questions; reviews PRs that touch contracts. | Validates IaC against existing decisions. |
+| **1 - Vision** | **Leads.** Extracts rules; PO prioritizes scope and the authorized data population. | Validates EARS and beneficiary consultation criteria; signs off at H2. | Clarifies requirements and checks real migrated-data flows. | Accepts reconciled results or records explicit blockers. |
+| **2 - Architecture** | Maps evidence, data ownership, and dependencies relevant to the slice. | **Leads.** `spec.md`, `plan.md`, and `tasks.md`; designs extraction, target mappings, and recovery with DBA. | Reviews contracts and mapping decisions with DBA. | Validates data recovery and IaC against existing decisions. |
 | **3 - Implementation** | Defines conventions (branches, PR template, DoD) and the prototype target skeleton. | Comments on feasibility; estimates complexity. | **Leads.** Code, tests, integration. | **Co-leads.** Agent mode delegation, PR review. |
-| **4 - Quality** | Reads DDMs, plans schema mapping. | Comments on data implications; writes the first BDD scenarios. | **Leads.** Schema, migrations, test coverage. | Final coverage gate; contract tests in CI. |
+| **4 - Quality** | DBA profiles populated Adabas and reads DDM/FDT; QA records baseline checks and anomalies. | DBA owns mapping and load plan; QA defines independent reconciliation and BDD scenarios. | **Leads.** Schema, snapshot extraction, staging, PostgreSQL load, reject accounting, and tests. | Reconciles all source records; verifies rerun/recovery and complete beneficiary queries. |
 | **5 - Operations** | Builds the glossary and terms that support the slice. | Reviews clarity and scope decisions. | Drafts the CI pipeline structure. | **Leads.** One small delegation; CI/IaC only if relevant. |
 
 ---
@@ -124,7 +131,7 @@ Between **10:00 and 10:45**, **every pair** does the same four actions. Speciali
 | **1 - Vision** | PO opens [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) and the day schedule; RE opens [`01-archaeology/legacy-sifap/natural-programs/`](01-archaeology/legacy-sifap/natural-programs/) and starts the rule catalog. |
 | **2 - Architecture** | EA opens [`01-archaeology/legacy-sifap/legacy-docs/`](01-archaeology/legacy-sifap/legacy-docs/) and records dependencies that affect the slice; SA prepares boundary questions. |
 | **3 - Implementation** | TL defines branch strategy, PR template, definition of done, and standard paths (`backend/`, `frontend/`, `infra/` when needed). |
-| **4 - Quality** | DBA opens [`01-archaeology/legacy-sifap/adabas-ddms/`](01-archaeology/legacy-sifap/adabas-ddms/) and starts the field mapping; QA prepares the test strategy for the prototype that the team will create. |
+| **4 - Quality** | DBA opens [`01-archaeology/legacy-sifap/adabas-ddms/`](01-archaeology/legacy-sifap/adabas-ddms/), compares definitions with the measured source population, and records extraction readiness; QA defines independent baseline checks using the [data migration guide](docs/DATA-MIGRATION.md). |
 | **5 - Operations** | DevOps plans the CI/IaC work that the team will create in this repository; TW opens the template at [`01-archaeology/glossary.md`](01-archaeology/glossary.md). |
 
 ---
@@ -166,11 +173,14 @@ Good: "Goal: validate CPF in `BeneficioService`. Tried: `@CPF` from Bean Validat
 **Owner:** Pair 1 (Vision)
 **Receivers:** Pair 2 (Architecture), Pair 5 (Operations)
 
+**Data owner:** DBA, with QA validating the baseline and PO confirming population coverage.
+
 | Artifact | Path | Done means |
 |---|---|---|
 | Rule catalog | `01-archaeology/business-rules-catalog.md` | Candidate slice rules have the source `.NSN` or `.ddm` recorded |
 | Discovery report | `01-archaeology/discovery-report.md` | Thin slice, evidence, and open questions for the chosen feature |
 | Supporting materials consulted | `01-archaeology/` | Glossary, dependencies, and mysteries appear only when they help explain the slice |
+| Data discovery and readiness | [Data migration records](docs/data-migration/) | Measured source population, version, DDM/FDT references, anomalies, and supported extraction route; no live-data claims based only on a seed recipe |
 
 ### Handoff H2: spec to code (end of Stage 2, ~15:00)
 
@@ -183,18 +193,28 @@ Good: "Goal: validate CPF in `BeneficioService`. Tried: `@CPF` from Bean Validat
 | Formal plan | `specs/<NNN>-<feature>/plan.md` | Decisions, risks, and approach are sufficient to start implementation |
 | Formal tasks | `specs/<NNN>-<feature>/tasks.md` | Implementation and test order are defined for the feature |
 | Scope decision | `02-modern-spec/scope-decisions.md` | The PO confirmed what is in scope and what stays deferred |
+| Migration design | Feature `plan.md`, `tasks.md`, and [data migration records](docs/data-migration/) | DBA and architects approve mappings, snapshot consistency, load order, reject handling, rerun/recovery, and QA reconciliation; consultation covers all authorized beneficiaries |
 
 ### Handoff H3: code to ops (end of Stage 3, ~16:10)
 
 **Owner:** Pair 3 (Implementation)
 **Receivers:** Pair 5 (Operations)
 
+**Data co-owner:** DBA; QA independently verifies migration evidence.
+
 | Artifact | Path | Done means |
 |---|---|---|
 | Working backend | `backend/` | `mvn test` is green; OpenAPI is documented |
 | Working frontend | `frontend/` | `npm test` is green; core flows are usable |
-| Migrations | `backend/src/main/resources/db/migration/` | Flyway scripts are numbered and idempotent (Pair 4 owns this) |
+| Schema migrations | `backend/src/main/resources/db/migration/` | Versioned Flyway scripts apply once and leave an auditable schema history (DBA owns this); schema history is not a record-migration log |
+| Migrated population | PostgreSQL + [data migration records](docs/data-migration/) | Snapshot records accounted for as loaded or explicitly rejected; source keys, fields, relationships and agreed aggregates reconciled; no unexplained losses |
+| Beneficiary consultation | `backend/`, `frontend/`, and acceptance evidence | Authorized listing, search and detail queries cover the complete agreed beneficiary population, not just the first page or a sample |
+| Rerun and recovery | Feature tests and restricted execution evidence | Same snapshot can be resumed/reprocessed without duplicates; target recovery is tested without altering the source |
 | Coverage report | CI artifact | Backend >= 70%, frontend >= 60% line coverage (Pair 4 verifies) |
+
+Unresolved data differences or unavailable extraction block migration acceptance.
+Record the owner and next action; do not label a schema-only build as a completed
+migration or quietly shrink the beneficiary population to meet the schedule.
 
 ---
 
@@ -216,9 +236,9 @@ Good: "Goal: validate CPF in `BeneficioService`. Tried: `@CPF` from Bean Validat
 |---|---|
 | One persona in the pair does everything | Rotate every ~45 minutes so the other person stays warm |
 | Skip a handoff | Hold the five-minute pair-to-pair conversation at every transition |
-| Pair 4 (Quality) waits until the end of Stage 3 to start | Pair 4 writes BDD scenarios as soon as REQ-IDs exist (middle of Stage 2) |
+| Pair 4 (Quality) waits until Stage 3 to start | DBA confirms source readiness before Stage 1; QA profiles data in Stage 1 and writes BDD scenarios as soon as REQ-IDs exist |
 | Pair 5 (Operations) stays idle until Stage 4 | Pair 5 leads glossary work in Stage 1, ADR clarity in Stage 2, and CI scaffold in Stage 3 |
-| Pair 1 (Vision) disappears after Stage 1 | PO validates scope at H2 and rehearses the demo in Stage 4 |
+| Pair 1 (Vision) disappears after Stage 1 | PO validates scope at H2 and accepts migrated-data consultation in Stage 4 |
 | Pair 3 merges without review | Every PR gets at least one cross-pair review |
 
 ---

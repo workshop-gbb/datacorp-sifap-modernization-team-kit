@@ -4,13 +4,13 @@
 
 **Reference kit for the QA Engineer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-QA%20Engineer-171717?style=flat-square) ![Pair 4](https://img.shields.io/badge/Par-4%20%C2%B7%20Qualidade-404040?style=flat-square) ![Stages 3 and 4](https://img.shields.io/badge/Est%C3%A1gios-3%20e%204-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-QA%20Engineer-171717?style=flat-square) ![Pair 4](https://img.shields.io/badge/Pair-4%20Quality-404040?style=flat-square) ![All stages](https://img.shields.io/badge/Stages-1%20to%204-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Target audience** | Person taking the QA Engineer persona in the workshop |
 | **Focus** | Generating tests from EARS specs, covering critical behavior, and keeping the pipeline green |
-| **SDLC phase** | Stage 3 — Implementation; Stage 4 — Evolution |
+| **SDLC phase** | Preparation and Stages 1-4: source evidence, test design, reconciliation, and acceptance |
 | **Expected outcome** | Passing test suite, green CI pipeline, and guaranteed spec-to-test traceability |
 
 Read first: [PERSONA.md](PERSONA.md).
@@ -53,9 +53,15 @@ All active artifacts live in the repository root `.github/` directory. This fold
 - [ ] **Ensure every assertion proves behavior.** Line coverage without a meaningful assertion does not validate the domain.
 - [ ] **Trace tests to requirements.** Every test must reference a REQ-ID in an inline comment.
 
-## SIFAP example
+## Apply the workflow to SIFAP
 
-In Stage 2, the QA Engineer validates that every EARS requirement in `spec.md` has testable acceptance criteria. In Stage 3, they write JUnit 5 tests with Testcontainers for `POST /api/v1/beneficios`, verifying scenarios identified in `SIFAP-BEN.NSN`: valid creation, duplicate entry, and missing required fields. They add `// REQ-012` to every test method.
+During archaeology, independently verify the DBA's source baseline and actual
+reading evidence. In Stage 2, derive tests from the team's reviewed REQ-IDs and
+data mappings. In Stages 3-4, use PostgreSQL integration tests and independent
+reconciliation to verify complete source-key/field/relationship coverage, real
+beneficiary queries, and recovery. A copied expected result or a test seed is
+not proof of migration. Use the [data lifecycle](../../docs/DATA-MIGRATION.md);
+the kit supplies no completed test outcomes.
 
 ## References
 

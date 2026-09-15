@@ -9,7 +9,7 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Pair 5 (DevOps + Tech Writer) leads; Pair 3 co-leads the technical review |
-| **Prerequisites** | H3 handoff received; functional Stage 3 prototype |
+| **Prerequisites** | H3 handoff received; functional application and DBA/QA migration evidence |
 | **Estimated time** | 40 min (16:10–16:50) |
 | **Stage** | Stage 4 — Evolution |
 | **Expected outcome** | Issue created, Agent delegation recorded, experience report completed |
@@ -18,13 +18,18 @@
 
 ## Where this fits in the day's flow
 
-![Day timeline: pre-event, 4 stages, and demo, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
+![Day timeline: pre-event, 4 stages, and integrated validation, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
 
 ## Who works here
 
-![Day timeline: pre-event, 4 stages, and demo, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
+![Day timeline: pre-event, 4 stages, and integrated validation, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
 
 ## Contents of this folder
+
+In parallel with the delegation exercise, DBA and QA recheck data reconciliation,
+rerun/recovery, and full beneficiary consultation. PO records acceptance or
+blockers during integrated validation. An Agent PR does not replace this
+[data acceptance gate](../docs/DATA-MIGRATION.md).
 
 | File | Purpose |
 |---|---|

@@ -42,7 +42,7 @@ flowchart LR
 | **00** | [`00-SITEMAP.md`](00-SITEMAP.md) | Este archivo |
 | **00** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) | Ramas, PR e integraciones |
 | **01** | [`01-archaeology/`](01-archaeology/) | Etapa 1 - leer el SIFAP heredado |
-| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 15 programas `.NSN` + cuatro DDM + documentación histórica |
+| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 24 miembros Natural/JCL + cuatro DDM + un listado FDT + documentación histórica |
 | **02** | [`02-modern-spec/`](02-modern-spec/) | Etapa 2 - EARS, ADR y C4 |
 | **03** | [`03-implementation/`](03-implementation/) | Etapa 3 - Java + Next.js + pruebas |
 | **04** | [`04-evolution/`](04-evolution/) | Etapa 4 - modo Agent + Terraform |
@@ -75,11 +75,12 @@ El kit incluye cuatro tipos de primitivas de Copilot. Cada uno tiene un índice 
 |---|---|
 | [`00-README.md`](07-concepts/00-README.md) | Índice y descripción general de la carpeta |
 | [`01-spec-driven-development.md`](07-concepts/01-spec-driven-development.md) | Qué es el desarrollo guiado por especificaciones y por qué se usa en la inmersión |
-| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Diferencia entre agentes de etapa y personas individuales |
+| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Agentes de etapa que seleccionas y habilidades de papel que se cargan solas |
 | [`03-visual-glossary.md`](07-concepts/03-visual-glossary.md) | Glosario con más de 30 términos del dominio |
 | [`04-3-copilot-modes.md`](07-concepts/04-3-copilot-modes.md) | Ask, Plan y Agent - cuándo usar cada modo |
 | [`05-ears-notation.md`](07-concepts/05-ears-notation.md) | Notación EARS para requisitos sin ambigüedades |
 | [`06-architecture-decision-records.md`](07-concepts/06-architecture-decision-records.md) | ADR - qué son, cómo escribirlos y plantilla |
+| [`07-method-beyond-mainframe.md`](07-concepts/07-method-beyond-mainframe.md) | Las mismas cuatro etapas aplicadas a COBOL, Delphi, VB6, PL/SQL y monolitos sin documentar |
 
 ---
 

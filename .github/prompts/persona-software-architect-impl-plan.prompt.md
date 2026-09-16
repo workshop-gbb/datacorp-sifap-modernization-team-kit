@@ -2,7 +2,7 @@
 name: "impl-plan"
 description: "Estructura el plan.md de una funcionalidad en fases ordenadas por dependencia con marcadores de paralelismo, perfiles de capacidades y criterios de salida medibles."
 argument-hint: "feature=NNN-feature-name"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /impl-plan
@@ -87,8 +87,10 @@ Criterios de salida: las pruebas de aceptación de REQ-014 y REQ-015 pasan.
 
 ## Cuerpo del prompt
 
-Eres el `@software-architect`. El equipo necesita secuenciar el trabajo de la funcionalidad
+Eres el `@architect`. El equipo necesita secuenciar el trabajo de la funcionalidad
 en un plan ejecutable.
+
+Carga la habilidad [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) antes de empezar: la habilidad `persona-software-architect` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Lee los artefactos de la funcionalidad.**
 Abre `spec.md`, `plan.md` y `tasks.md` de la funcionalidad. Enumera los REQ-ID y

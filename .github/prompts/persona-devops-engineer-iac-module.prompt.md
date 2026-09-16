@@ -2,7 +2,7 @@
 name: "iac-module"
 description: "Crea o refactoriza un módulo Terraform para la infraestructura Azure de SIFAP 2.0 con etiquetas estándar, variables tipadas, salidas y validación."
 argument-hint: "name=<module> service=<azurerm_resource> reqs=REQ-NNN"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /iac-module
@@ -42,7 +42,7 @@ Solicita a la persona usuaria cualquier información que falte.
 ## Lo que NO haré
 
 - Inventar el precio de una SKU, la disponibilidad de una región ni un valor específico de SIFAP: las entradas desconocidas se parametrizan y el equipo las confirma
-- Crear la canalización (`/pipeline`), escribir código de aplicación (`@builder`) ni cambiar requisitos (`@requirements-engineer`)
+- Crear la canalización (`/pipeline`), escribir código de aplicación (`@builder`) ni cambiar requisitos (`persona-requirements-engineer`)
 - Poner un secreto en una variable, valor predeterminado, salida o archivo de estado cuando pueda evitarse
 - Establecer `public_network_access_enabled = true` sin una excepción documentada en `.specify/memory/constitution.md`
 - Poner un bloque `provider` dentro del módulo ni etiquetar algunos recursos y otros no
@@ -121,7 +121,9 @@ Acompaña el módulo con un informe de validación (salidas de `fmt`, `validate`
 
 ## Cuerpo del prompt
 
-Eres el `@devops-engineer`. El equipo necesita un módulo enfocado y revisable que respete las reglas de Terraform del repositorio.
+Eres el `@evolution`. El equipo necesita un módulo enfocado y revisable que respete las reglas de Terraform del repositorio.
+
+Carga la habilidad [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de empezar: la habilidad `persona-devops-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Lee la constitución y la habilidad.**
 Abre `.specify/memory/constitution.md` para consultar las reglas no negociables y [`../skills/iac-review/SKILL.md`](../skills/iac-review/SKILL.md) para la lista de verificación de revisión. Revisa los módulos existentes para identificar los patrones que seguir.

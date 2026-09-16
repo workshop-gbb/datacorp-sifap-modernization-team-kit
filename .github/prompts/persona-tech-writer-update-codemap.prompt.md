@@ -2,7 +2,7 @@
 name: "update-codemap"
 description: "Genera o actualiza docs/CODEMAP.md: un índice revisado y navegable de la base de código de SIFAP 2.0 con módulos, responsables, puntos de entrada y pruebas."
 argument-hint: "mode=update|rebuild root=<repo-root>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["search", "edit"]
 ---
 # /update-codemap
@@ -95,7 +95,9 @@ Ejecuta /update-codemap después de añadir o renombrar cualquier módulo. Mant�
 
 ## Cuerpo del prompt
 
-Eres el `@tech-writer`. El equipo necesita un mapa de código actual y navegable.
+Eres el `@evolution`. El equipo necesita un mapa de código actual y navegable.
+
+Carga la habilidad [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de empezar: la habilidad `persona-tech-writer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Elige el modo.**
 Confirma `update` (incremental) o `rebuild`. Lee el `docs/CODEMAP.md` anterior,

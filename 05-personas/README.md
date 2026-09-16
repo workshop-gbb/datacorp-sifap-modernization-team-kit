@@ -2,7 +2,7 @@
 
 > **Ruta:** [Kit del equipo](../README.md) › **Personas**
 
-**Guía de incorporación a las 10 personas de la inmersión.** Cada persona es un conjunto de herramientas de Copilot especializado en un rol del SDLC; cada integrante del equipo elige y estudia 2 personas de la misma pareja.
+**Guía de incorporación a las 10 personas de la inmersión.** Cada persona es un conjunto de herramientas de Copilot especializado en un rol del SDLC, sostenido por una habilidad que se carga automáticamente; cada integrante del equipo elige y estudia 2 personas de la misma pareja.
 
 | Campo | Valor |
 |---|---|
@@ -17,7 +17,10 @@
 
 ## Concepto
 
-Una persona es un conjunto de herramientas de Copilot especializado en un rol específico del ciclo de vida del desarrollo. Cada kit incluye un agente configurado, prompts para tareas recurrentes, instrucciones y skills. La persona orienta cómo responde Copilot y qué atajos de productividad están disponibles.
+Una persona es un conjunto de herramientas de Copilot especializado en un rol específico del ciclo de vida del desarrollo. Cada kit incluye una **habilidad de rol**, prompts para tareas recurrentes, instrucciones y el perfil `PERSONA.md`. La habilidad orienta cómo responde Copilot y se carga **automáticamente** a partir de su descripción, así que nunca seleccionas tu rol: se combina con el agente de etapa que el equipo haya seleccionado.
+
+> [!IMPORTANT]
+> Los roles son habilidades, no agentes. El kit tiene cinco agentes: los cuatro agentes de etapa más `@dba`, cuyo ciclo de vida de los datos abarca todas las etapas. Buscar `@product-owner` en el selector de agentes significa que el modelo cambió bajo tus pies: mantén el agente de etapa seleccionado y describe el trabajo del rol. Consulta [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 En el contexto de SIFAP (Sistema de Fiscalización y Administración de Pagos), cada rol tiene responsabilidades directas sobre artefactos concretos: desde el catálogo de reglas Natural/Adabas hasta las pruebas de aceptación y el pipeline de CI. Al estudiar la persona, sabes qué producir, quién te proporciona las entradas y quién recibe tus salidas.
 
@@ -49,10 +52,11 @@ Los artefactos activos están consolidados en el directorio `.github/` de la ra�
 
 | **Artefacto** | Ruta |
 |---|---|
-| Agente de Copilot adaptado al rol | `.github/agents/*.agent.md` |
+| Habilidad de rol, cargada automáticamente por su descripción | `.github/skills/persona-*/SKILL.md` |
 | Prompts para tareas recurrentes | `.github/prompts/persona-*.prompt.md` |
-| Skills reutilizables | `.github/skills/*/SKILL.md` |
+| Habilidades de técnicas compartidas | `.github/skills/*/SKILL.md` |
 | Reglas específicas por tipo de archivo | `.github/instructions/*.instructions.md` |
+| Agentes de etapa más el agente transversal `dba`, seleccionados con `@name` | `.github/agents/*.agent.md` |
 
 ---
 

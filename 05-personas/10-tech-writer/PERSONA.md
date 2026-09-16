@@ -60,7 +60,7 @@ Mantener viva la documentación durante todo el día, no solo al final. Ampliar 
 
 | Artefacto | Ruta | Uso |
 |---|---|---|
-| Agente Redactor Técnico | `.github/agents/tech-writer.agent.md` | Documentación de API, README, `CODEMAP.md`, registro de cambios y detección de desalineaciones |
+| Agente Redactor Técnico | `.github/skills/persona-tech-writer/SKILL.md` | Documentación de API, README, `CODEMAP.md`, registro de cambios y detección de desalineaciones |
 | Prompt `/generate-docs` | `.github/prompts/persona-tech-writer-generate-docs.prompt.md` | Generar documentación a partir del código |
 | Prompt `/update-codemap` | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Actualizar el mapa de código |
 | Prompt `/doc-drift` | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Detectar divergencias entre documentación y código |

@@ -28,7 +28,7 @@ El Especialista en Requisitos se encarga de transformar conversaciones y descubr
 | **Artefacto** | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, transición, prompts y rúbrica |
-| `.github/agents/requirements-engineer.agent.md` | Agente | Análisis de requisitos |
+| `.github/skills/persona-requirements-engineer/SKILL.md` | Habilidad | Análisis de requisitos |
 | `.github/prompts/persona-requirements-engineer-spec-sync.prompt.md` | Prompt | `/spec-sync` |
 | `.github/prompts/persona-requirements-engineer-contradiction-check.prompt.md` | Prompt | `/contradiction-check` |
 | `.github/prompts/persona-requirements-engineer-ears-convert.prompt.md` | Prompt | `/ears-convert` |

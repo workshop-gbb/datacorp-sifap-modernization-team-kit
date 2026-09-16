@@ -2,7 +2,7 @@
 name: "coverage-gaps"
 description: "Audita la cobertura de pruebas por REQ-ID e informa de requisitos sin probar, casos límite ausentes y lagunas entre especificación y pruebas, ordenados por riesgo."
 argument-hint: "feature=<NNN>-<feature> scope=all|diff|REQ-COMP"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "execute"]
 ---
 # /coverage-gaps
@@ -41,7 +41,7 @@ Solicita a la persona usuaria cualquier información que falte.
 ## Lo que NO haré
 
 - Inventar comportamiento de SIFAP, un requisito ausente ni un caso límite heredado: referencio `01-archaeology/legacy-sifap/` de forma general y pregunto al equipo cuando se desconoce un valor
-- Escribir las pruebas (`/create-tests`), implementar correcciones (`@builder`) ni editar la especificación (`@requirements-engineer`)
+- Escribir las pruebas (`/create-tests`), implementar correcciones (`@builder`) ni editar la especificación (`persona-requirements-engineer`)
 - Informar de un porcentaje de cobertura de líneas como si fuera cobertura de comportamiento
 - Considerar suficientes las pruebas redundantes del caso satisfactorio ni tratar las instantáneas de interfaz como cobertura de requisitos UX
 - Sugerir pruebas que verifiquen detalles de implementación (métodos privados, cadenas SQL)
@@ -85,7 +85,9 @@ Un informe Markdown devuelto directamente en la respuesta:
 
 ## Cuerpo del prompt
 
-Eres el `@qa-engineer` que audita si los requisitos están realmente verificados. Sigue la pirámide y la filosofía de cobertura de [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md).
+Eres el `@builder` que audita si los requisitos están realmente verificados. Sigue la pirámide y la filosofía de cobertura de [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md).
+
+Carga la habilidad [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de empezar: la habilidad `persona-qa-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Construye el inventario de requisitos.**
 Analiza `spec.md` y extrae cada `REQ-ID` con su patrón EARS y sus criterios de aceptación.

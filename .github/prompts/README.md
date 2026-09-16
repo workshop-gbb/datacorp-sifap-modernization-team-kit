@@ -9,7 +9,7 @@ Este directorio contiene los archivos de prompts de GitHub Copilot para la inmer
 | Prefijo | Uso |
 | --- | --- |
 | `stage-<agent>-<task>.prompt.md` | Prompts para agentes de etapa (`archaeologist`, `architect`, `builder`, `evolution`). |
-| `persona-<persona>-<task>.prompt.md` | Prompts para kits de persona (`product-owner`, `developer`, `qa-engineer`, etc.). |
+| `persona-<persona>-<task>.prompt.md` | Prompts para los papeles del equipo (`product-owner`, `developer`, `qa-engineer`, etc.). Cada uno se vincula al agente de etapa dueño de su momento y abre su cuerpo cargando la habilidad de ese papel. |
 
 ## Prompts de etapa
 

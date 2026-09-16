@@ -28,7 +28,7 @@ El Responsable de Producto se encarga de traducir las necesidades de negocio en 
 | **Artefacto** | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, transición, prompts y rúbrica |
-| `.github/agents/product-owner.agent.md` | Agente | Asistente del Responsable de Producto para especificación, backlog y aceptación |
+| `.github/skills/persona-product-owner/SKILL.md` | Habilidad | Asistente del Responsable de Producto para especificación, backlog y aceptación |
 | `.github/prompts/persona-product-owner-spec.prompt.md` | Prompt | `/spec` — escribe una sección de `specs/<NNN>-<feature>/spec.md` a partir de historias de usuario en EARS |
 | `.github/prompts/persona-product-owner-update-spec.prompt.md` | Prompt | `/update-spec` — actualiza la especificación cuando cambia una funcionalidad |
 | `.github/prompts/persona-product-owner-acceptance-check.prompt.md` | Prompt | `/acceptance-check` — comprueba si el código cumple los criterios de aceptación |

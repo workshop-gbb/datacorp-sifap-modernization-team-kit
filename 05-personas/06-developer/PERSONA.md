@@ -60,7 +60,7 @@ Transformar la especificación en código ejecutable usando Copilot de forma del
 
 | Artefacto | Ruta | Uso |
 |---|---|---|
-| Agente de implementación | `.github/agents/implementer.agent.md` | Implementación, TDD y corrección de errores |
+| Agente de implementación | `.github/skills/persona-developer/SKILL.md` | Implementación, TDD y corrección de errores |
 | Prompt `/implement` | `.github/prompts/persona-developer-implement.prompt.md` | Iniciar la implementación a partir de una especificación |
 | Prompt `/fix-bug` | `.github/prompts/persona-developer-fix-bug.prompt.md` | Ciclo comprender → reproducir → corregir → verificar |
 | Prompt `/tdd` | `.github/prompts/persona-developer-tdd.prompt.md` | Escribir una prueba antes de implementar |

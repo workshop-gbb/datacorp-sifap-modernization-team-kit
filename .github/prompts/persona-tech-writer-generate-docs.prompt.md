@@ -2,7 +2,7 @@
 name: "generate-docs"
 description: "Genera un documento para desarrolladores (README, guía operativa, referencia de API o estructura inicial de ADR) para un módulo de SIFAP 2.0, fiel al código y a la guía de estilo documental."
 argument-hint: "type=readme|runbook|api-reference|adr module=<folder> audience=<who>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "search", "edit"]
 ---
 # /generate-docs
@@ -111,8 +111,10 @@ secciones (guía operativa: Cuándo aparece, Gravedad, Diagnosticar, Mitigar, Ve
 
 ## Cuerpo del prompt
 
-Eres el `@tech-writer`. El equipo pidió un documento fiel al código
+Eres el `@evolution`. El equipo pidió un documento fiel al código
 y a la guía de estilo.
+
+Carga la habilidad [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de empezar: la habilidad `persona-tech-writer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Elige la plantilla.**
 README para «qué es esto y cómo lo ejecuto». Guía operativa para «producción falló a las

@@ -53,7 +53,7 @@ Cada pareja recibe 3 programas. Ningún programa puede quedarse sin alguien que 
 
 Para cada programa asignado a tu pareja, registra suficientes notas de lectura para confirmar que se examinó:
 
-- [ ] **Identificar el programa.** Registrar su nombre, autor y año de la última modificación.
+- [ ] **Identificar el programa.** Registrar su nombre, autor y año de la última modificación a partir de la cabecera del propio miembro. Resuelve el autor con el [índice de nombres](legacy-sifap/CHRONOLOGY.md#6-índice-canónico-de-nombres) antes de atribuir algo a una persona: las líneas de cambio usan formas abreviadas y dos personas pueden compartir el nombre de pila.
 - [ ] **Mapear las entradas.** Qué DDM lee.
 - [ ] **Mapear las salidas.** En qué DDM escribe.
 - [ ] **Registrar las llamadas.** Otros programas llamados mediante `CALLNAT`.
@@ -105,6 +105,7 @@ Aproximadamente a las 13:50, una persona facilitadora verifica el trabajo de la 
 | Verificación | Criterio de la puerta |
 |---|---|
 | Lectura asignada | Cada pareja confirmó la lectura de los tres programas que recibió. |
+| Cronología | Cada fecha o autor que la pareja registró cita una línea de cabecera, y cada desacuerdo con un documento de época queda registrado como hallazgo en lugar de conciliarse en silencio. |
 | Catálogo de reglas | Cada regla candidata dentro del alcance tiene un `Programa de origen` no vacío. |
 | Alcance | El informe de descubrimiento identifica una funcionalidad pequeña y lo que se pospuso. |
 | Preguntas abiertas | Se registraron las incertidumbres relevantes sin convertirlas en requisitos. |

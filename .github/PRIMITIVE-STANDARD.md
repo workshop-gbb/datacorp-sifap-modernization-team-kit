@@ -62,7 +62,7 @@ Archivo: `agents/<id>.agent.md`.
 | `description` | La única clave que la puerta exige estrictamente. |
 | `tools` | Por ejemplo, `[read, search, edit]`; añade `execute` o `"github/*"` solo cuando sea necesario. |
 | `model` | Opcional. |
-| `handoffs` | Solo para agentes de etapa (solo en VS Code). Los agentes de persona nunca la utilizan. |
+| `handoffs` | Solo para agentes de etapa (solo en VS Code). El agente transversal `dba` nunca la utiliza. |
 | `target`, `user-invocable`, `disable-model-invocation`, `metadata`, `agents` | Opcionales. |
 | `mcp-servers` | Solo en GitHub.com y la CLI. |
 | `argument-hint` | Solo en VS Code. |
@@ -70,7 +70,9 @@ Archivo: `agents/<id>.agent.md`.
 La clave `infer:` está retirada; elimínala.
 
 > [!NOTE]
-> Solo los agentes secuenciales de **etapa** incluyen `handoffs`, y únicamente cuando existe una etapa siguiente: `archaeologist -> architect -> builder` realiza cada uno el traspaso al siguiente, mientras que el agente terminal de la etapa 4 (`evolution`) no tiene ninguno. Ningún agente de persona tiene `handoffs`.
+> Solo los agentes secuenciales de **etapa** incluyen `handoffs`, y únicamente cuando existe una etapa siguiente: `archaeologist -> architect -> builder` realiza cada uno el traspaso al siguiente, mientras que el agente terminal de la etapa 4 (`evolution`) no tiene ninguno. El agente transversal `dba` tampoco tiene ninguno.
+>
+> Los papeles del equipo son **habilidades**, no agentes. Una fase nueva es un agente; un papel nuevo es una habilidad. Consulta el [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ### Frontmatter de prompts
 

@@ -20,7 +20,7 @@
 Cada archivo de esta carpeta explica un concepto técnico de forma directa, con ejemplos reales del dominio SIFAP (Sistema de Fiscalización y Administración de Pagos): pagos, beneficios y fiscalizaciones. Después de leerlos, podrás:
 
 - Explicar el ciclo de Spec-Kit sin consultar la documentación
-- Distinguir un kit de persona de un agente de etapa y saber cómo combinarlos en Copilot Chat
+- Distinguir una habilidad de rol de un agente de etapa y saber cómo se combinan en Copilot Chat
 - Elegir el modo de Copilot adecuado (Ask, Plan o Agent) para cada situación
 - Escribir o revisar un requisito EARS con `source_legacy:`
 - Escribir o evaluar un registro de decisión de arquitectura (ADR)
@@ -55,11 +55,12 @@ flowchart TD
 | # | Documento | Concepto fundamental | Etapa principal |
 |---|---|---|---|
 | 01 | [Desarrollo guiado por especificaciones](01-spec-driven-development.md) | Ciclo de Spec-Kit: especificar → planificar → tareas → implementar | Etapa 2 |
-| 02 | [Agentes y personas](02-agents-and-personas.md) | Kit de persona individual × agente de etapa compartido | Todas |
+| 02 | [Agentes y personas](02-agents-and-personas.md) | Habilidad de rol que se carga sola × agente de etapa que seleccionas | Todas |
 | 03 | [Glosario visual](03-visual-glossary.md) | Más de 30 términos con definición, ejemplo de SIFAP y referencia | Todas |
 | 04 | [Los 3 modos de Copilot](04-3-copilot-modes.md) | Ask · Plan · Agent: criterios y antipatrones | Todas |
 | 05 | [Notación EARS](05-ears-notation.md) | 6 patrones EARS (5 básicos + Complejo), REQ-ID y `source_legacy:` | Etapa 2 |
 | 06 | [Registros de decisiones de arquitectura](06-architecture-decision-records.md) | Anatomía, cuándo escribir uno y ciclo de vida de los ADR | Etapa 2 |
+| 07 | [El método más allá del mainframe](07-method-beyond-mainframe.md) | Las mismas cuatro etapas aplicadas a COBOL, Delphi, VB6, PL/SQL y monolitos sin documentar | Todas |
 
 ---
 
@@ -79,7 +80,7 @@ flowchart TD
 Antes de iniciar la Etapa 1, confirma que puedes responder estas preguntas sin consultar la documentación:
 
 - [ ] ¿Qué es Spec-Kit y para qué sirve el comando `/speckit.specify`?
-- [ ] ¿Cuál es la diferencia entre un kit de persona (en `05-personas/`) y un agente de etapa (en `06-stage-agents/`)?
+- [ ] ¿Cuál es la diferencia entre una habilidad de rol (documentada en `05-personas/` y alojada en `.github/skills/`) y un agente de etapa (en `06-stage-agents/`)?
 - [ ] ¿Cuándo deberías usar Ask en lugar de Agent en Copilot?
 - [ ] ¿Qué es EARS y por qué es obligatorio el campo `source_legacy:`?
 - [ ] ¿Qué es un ADR y en qué situación escribirías uno?

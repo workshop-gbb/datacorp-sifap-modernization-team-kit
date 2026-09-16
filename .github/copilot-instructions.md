@@ -10,9 +10,9 @@ Esta inmersión utiliza una **cadena de herramientas fija**: VS Code, GitHub Cop
 
 ## Contexto del proyecto
 
-Modernización del sistema heredado Natural/Adabas **SIFAP** (Sistema de Fiscalización y Administración de Pagos), con 29 años de antigüedad, a Java 21 + Next.js 15. El código heredado está en [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/): 24 miembros Natural, 4 DDM `.ddm` y 1 listado FDT. El README de [`natural-programs/`](../01-archaeology/legacy-sifap/natural-programs/README.md) documenta la distribución de 15 asignados y 9 de apoyo.
+Modernización del sistema heredado Natural/Adabas **SIFAP** (Sistema de Fiscalización y Administración de Pagos), con unos 30 años de historia, a Java 21 + Next.js 15; la [cronología](../01-archaeology/legacy-sifap/CHRONOLOGY.md) está transcrita de las cabeceras de las fuentes, comienza en 1997 y toma 2026 como año de referencia de la inmersión. Conserva las fechas de las fuentes y cita ese archivo en lugar de repetir una fecha. [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/) contiene 24 miembros Natural/JCL, 4 DDM `.ddm` y 1 listado FDT; las [asignaciones](../01-archaeology/legacy-sifap/natural-programs/README.md) cubren 15 miembros asignados y 9 de apoyo.
 
-El kit utiliza **dos capas de agentes** (un kit de persona por participante + un agente de etapa por equipo). Consulta los detalles en [`06-stage-agents/README.md`](../06-stage-agents/README.md).
+El kit utiliza **dos capas**: un agente de etapa por fase del equipo (5 agentes, incluido el transversal `dba`) y una habilidad de papel por participante. Los papeles son habilidades para que se carguen solas y se compongan con el agente de etapa que esté activo; consulta [`06-stage-agents/README.md`](../06-stage-agents/README.md) y el [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md). Una fase nueva es un agente; un papel nuevo es una habilidad.
 
 Utiliza las habilidades de [`.github/skills/`](skills/) para los flujos de trabajo especializados. Copilot selecciona la habilidad pertinente a partir de su descripción; no dupliques flujos especializados en estas instrucciones globales.
 

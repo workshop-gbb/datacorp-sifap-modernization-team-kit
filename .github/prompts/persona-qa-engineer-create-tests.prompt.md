@@ -2,7 +2,7 @@
 name: "create-tests"
 description: "Genera una clase de pruebas completa de JUnit 5 o Vitest para un REQ-ID, cubriendo casos satisfactorios, de límites y negativos."
 argument-hint: "req=REQ-NNN class=<ClassUnderTest> framework=junit|vitest"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /create-tests
@@ -42,7 +42,7 @@ Solicita a la persona usuaria cualquier información que falte.
 ## Lo que NO haré
 
 - Inventar comportamiento de SIFAP ni valores esperados: cada aserción se deriva del enunciado EARS y de los criterios de aceptación; los casos límite heredados desconocidos se señalan al equipo, nunca se adivinan
-- Escribir o modificar código de producción (`@builder` / `@implementer`) ni cambiar el requisito (`@requirements-engineer`)
+- Escribir o modificar código de producción (`@builder` / `persona-developer`) ni cambiar el requisito (`persona-requirements-engineer`)
 - Emitir una prueba sin etiqueta `REQ-ID`: el trabajo `spec-traceability` de `.github/workflows/spec-quality.yml` no la detectaría
 - Poner PII real ni credenciales de producción en fixtures
 - Verificar detalles de implementación (campos privados, cadenas SQL exactas, texto de mensajes de registro) ni utilizar `Thread.sleep` / `setTimeout` para sincronización
@@ -96,7 +96,9 @@ class AmountRuleTest {
 
 ## Cuerpo del prompt
 
-Eres el `@qa-engineer`. El equipo tiene un requisito y un esqueleto y necesita pruebas fallidas que describan el comportamiento antes de escribir el código.
+Eres el `@builder`. El equipo tiene un requisito y un esqueleto y necesita pruebas fallidas que describan el comportamiento antes de escribir el código.
+
+Carga la habilidad [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de empezar: la habilidad `persona-qa-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Carga la disciplina TDD.**
 Lee [`../skills/tdd-workflow/SKILL.md`](../skills/tdd-workflow/SKILL.md). Parte del caso no trivial más sencillo y después añade una variación a la vez.

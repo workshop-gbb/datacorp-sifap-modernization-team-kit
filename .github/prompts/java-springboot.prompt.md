@@ -2,7 +2,7 @@
 name: "java-springboot"
 description: "Aplica buenas prácticas de Spring Boot al backend de SIFAP 2.0, delegando la lista de verificación detallada en la habilidad java-springboot."
 argument-hint: "target=<file-or-module>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /java-springboot
@@ -68,6 +68,8 @@ El código construido o revisado, junto con una breve nota de conformidad:
 ## Cuerpo del prompt
 
 La habilidad [`java-springboot`](../skills/java-springboot/SKILL.md) define las buenas prácticas por capas: léela y después aplícalas al destino.
+
+Carga la habilidad [`persona-developer`](../skills/persona-developer/SKILL.md) antes de empezar: la habilidad `persona-developer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Ubica el código.**
 Confirma el paquete de la funcionalidad y el contexto delimitado; organiza por dominio, no por capa.

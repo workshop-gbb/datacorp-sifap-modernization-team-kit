@@ -2,7 +2,7 @@
 name: "java-docs"
 description: "Aplica buenas prácticas de Javadoc a tipos y miembros Java, delegando la lista de verificación completa en la habilidad java-docs."
 argument-hint: "target=<file-or-package>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "edit", "search"]
 ---
 # /java-docs
@@ -68,6 +68,8 @@ Los archivos de destino con Javadoc añadido directamente, más un resumen breve
 ## Cuerpo del prompt
 
 La habilidad [`java-docs`](../skills/java-docs/SKILL.md) define el conjunto completo de convenciones de Javadoc: léela y después aplícala al destino.
+
+Carga la habilidad [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de empezar: la habilidad `persona-tech-writer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Localiza los elementos que documentar.**
 Abre `target` y enumera cada tipo y miembro público o protegido que carezca de Javadoc correcto.

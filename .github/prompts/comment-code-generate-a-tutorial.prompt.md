@@ -2,7 +2,7 @@
 name: "comment-code-generate-a-tutorial"
 description: "Refactoriza un archivo fuente, añade comentarios didácticos para principiantes y genera un tutorial README, delegando el flujo de trabajo a la habilidad comment-code-generate-a-tutorial."
 argument-hint: "file=<path-to-source>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "edit", "search"]
 ---
 # /comment-code-generate-a-tutorial
@@ -68,6 +68,8 @@ Durante las etapas 3/4, al preparar una explicación guiada para la inmersión; 
 ## Cuerpo del prompt
 
 La habilidad [`comment-code-generate-a-tutorial`](../skills/comment-code-generate-a-tutorial/SKILL.md) define el procedimiento de refactorización, comentarios y tutorial: léela y aplícala al archivo.
+
+Carga la habilidad [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de empezar: la habilidad `persona-tech-writer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Leer y refactorizar.**
 Comprende el archivo y mejora los nombres y la estructura según las buenas prácticas de su lenguaje (Java 21 o TypeScript).

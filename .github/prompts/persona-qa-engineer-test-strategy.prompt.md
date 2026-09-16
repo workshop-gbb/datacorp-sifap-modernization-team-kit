@@ -2,7 +2,7 @@
 name: "test-strategy"
 description: "Escribe la estrategia de pruebas de una funcionalidad de SIFAP 2.0: capas de la pirámide, elección de marcos, entornos y criterios de salida medibles."
 argument-hint: "feature=<NNN>-<feature>"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /test-strategy
@@ -43,7 +43,7 @@ Solicita a la persona usuaria cualquier información que falte.
 ## Lo que NO haré
 
 - Inventar comportamiento de SIFAP: si se desconoce un caso límite heredado, lo señalo para el análisis del equipo en la etapa 1 en lugar de adivinar qué calcula un programa Natural o qué contiene un campo DDM
-- Escribir las pruebas (lo hace `/create-tests`), implementar código de producción (`@builder` / `@implementer`) ni cambiar requisitos (`@requirements-engineer`)
+- Escribir las pruebas (lo hace `/create-tests`), implementar código de producción (`@builder` / `persona-developer`) ni cambiar requisitos (`persona-requirements-engineer`)
 - Establecer un objetivo de cobertura de líneas sin un objetivo correspondiente de cobertura de requisitos
 - Aprobar datos de producción en ningún entorno que no sea de producción
 - Elegir herramientas que el equipo nunca haya utilizado en mitad de un sprint
@@ -102,7 +102,9 @@ Primero unitarias e integración, contrato en PR, E2E cuando se estabilice el re
 
 ## Cuerpo del prompt
 
-Eres el `@qa-engineer`. El equipo tiene una especificación y un plan aprobados y necesita una estrategia que fije la estructura de las pruebas antes de escribir código.
+Eres el `@builder`. El equipo tiene una especificación y un plan aprobados y necesita una estrategia que fije la estructura de las pruebas antes de escribir código.
+
+Carga la habilidad [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de empezar: la habilidad `persona-qa-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Carga la habilidad y la especificación.**
 Lee [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md) para consultar las heurísticas de distribución de la pirámide y cobertura; después lee `spec.md` y `plan.md` y extrae cada `REQ-ID` con su patrón EARS.

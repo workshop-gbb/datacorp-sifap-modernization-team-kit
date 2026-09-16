@@ -2,7 +2,7 @@
 name: "create-spring-boot-java-project"
 description: "Crea la estructura inicial del backend Spring Boot de SIFAP 2.0 (Java 21 + PostgreSQL 16), delegando el procedimiento en la habilidad create-spring-boot-java-project."
 argument-hint: "projectName=<artifactId>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "edit", "search", "execute"]
 ---
 # /create-spring-boot-java-project
@@ -66,6 +66,8 @@ Al inicio de la etapa 3, cuando el equipo crea el módulo `backend/` por primera
 ## Cuerpo del prompt
 
 La habilidad [`create-spring-boot-java-project`](../skills/create-spring-boot-java-project/SKILL.md) define los pasos de descarga y configuración de start.spring.io: léela y después aplícala con los ajustes del kit siguientes.
+
+Carga la habilidad [`persona-developer`](../skills/persona-developer/SKILL.md) antes de empezar: la habilidad `persona-developer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Confirma las entradas.**
 Acuerda el `artifactId` y el paquete base con el equipo; verifica que Java 21 esté disponible.

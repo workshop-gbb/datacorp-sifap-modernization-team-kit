@@ -165,7 +165,25 @@ Escala: 1 = Inadecuado, 2 = Por debajo de lo esperado, 3 = Aceptable, 4 = Bueno,
 
 ---
 
-## 10. Comentarios adicionales
+## 10. Qué es posible ahora que antes no lo era
+
+> La pregunta de cierre de la inmersión. Nombra la capacidad que el sistema
+> heredado no podía ofrecer, la restricción que lo impedía y dónde se ve esa
+> restricción en el corpus. Indica con claridad si se entregó o si se delimitó y
+> se aplazó. «Todavía nada, y este es el motivo» es una respuesta válida; una
+> afirmación sin una restricción citable no lo es.
+
+| Capacidad | Restricción del legado que elimina | Evidencia de la restricción | Entregada o aplazada |
+|---|---|---|---|
+| `<!-- completar -->` | `<!-- completar -->` | `<!-- path#Lstart-Lend -->` | `<!-- completar -->` |
+
+**REQ-ID con la justificación `[GREENFIELD]`:** `<!-- completar -->`
+
+**Qué modo de Copilot sostuvo cada parte (Ask / Plan / Agent):** `<!-- completar -->`
+
+---
+
+## 11. Comentarios adicionales
 
 > Espacio para cualquier observación adicional sobre el uso de IA generativa en el desarrollo:
 

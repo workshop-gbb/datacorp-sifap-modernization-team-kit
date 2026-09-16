@@ -2,7 +2,7 @@
 name: "playwright-generate-test"
 description: "Genera una prueba de extremo a extremo de Playwright a partir de un escenario mediante Playwright MCP, delegando el procedimiento en la habilidad playwright-generate-test."
 argument-hint: "scenario=\"<flujo de usuario que se probará>\""
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /playwright-generate-test
@@ -64,6 +64,8 @@ Durante las etapas 3/4, cuando el equipo quiera una prueba de regresión de extr
 ## Cuerpo del prompt
 
 La habilidad [`playwright-generate-test`](../skills/playwright-generate-test/SKILL.md) define el procedimiento de exploración y generación guiado por MCP: léela y después aplícala al escenario.
+
+Carga la habilidad [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de empezar: la habilidad `persona-qa-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Obtén el escenario.**
 Si no se proporcionó ninguno, solicítalo. Confirma la URL del frontend.

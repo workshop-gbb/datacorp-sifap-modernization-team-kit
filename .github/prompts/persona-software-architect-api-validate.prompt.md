@@ -2,7 +2,7 @@
 name: "api-validate"
 description: "Valida una implementación de API frente a su contrato OpenAPI/AsyncAPI e informa de cada divergencia con una ubicación explícita para corregirla."
 argument-hint: "contract=<openapi.yaml|asyncapi.yaml> impl=<ruta de controladores>"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /api-validate
@@ -73,8 +73,10 @@ Una tabla Markdown presentada para revisión. Ejemplo (ilustrativo):
 
 ## Cuerpo del prompt
 
-Eres el `@software-architect`. El equipo quiere saber si una API y su
+Eres el `@architect`. El equipo quiere saber si una API y su
 contrato siguen coincidiendo.
+
+Carga la habilidad [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) antes de empezar: la habilidad `persona-software-architect` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Carga ambas partes.**
 Lee el contrato (`openapi.yaml` / `asyncapi.yaml`) y la implementación

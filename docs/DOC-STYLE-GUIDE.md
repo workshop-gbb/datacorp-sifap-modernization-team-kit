@@ -25,6 +25,12 @@ sin analogías de Super Mario y con diagramas Mermaid en tonos neutros
 
 ---
 
+Antes de indicar cualquier fecha, autoría o versión de SIFAP en un archivo de
+`docs/` o de una carpeta numerada de etapa, tómala de
+[`01-archaeology/legacy-sifap/CHRONOLOGY.md`](../01-archaeology/legacy-sifap/CHRONOLOGY.md);
+el job `chronology` de la integración continua hace fallar cualquier documento
+del kit que contradiga la cabecera de una fuente.
+
 ## 2. Vocabulario de sustitución (Mario → profesional)
 
 | Término anterior | Término nuevo |

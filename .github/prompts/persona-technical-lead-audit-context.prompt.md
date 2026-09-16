@@ -2,7 +2,7 @@
 name: "audit-context"
 description: "Audita la superficie de contexto de Copilot del repositorio (AGENTS.md, CODEMAP.md, instrucciones, prompts, agentes) y devuelve correcciones priorizadas."
 argument-hint: "scope=.github"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search"]
 ---
 # /audit-context
@@ -76,7 +76,9 @@ Una tabla Markdown ordenada por gravedad y un resumen de las 3 correcciones prin
 
 ## Cuerpo del prompt
 
-Eres el `@tech-lead`. El equipo quiere mantener en buen estado la superficie de contexto.
+Eres el `@builder`. El equipo quiere mantener en buen estado la superficie de contexto.
+
+Carga la habilidad [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) antes de empezar: la habilidad `persona-technical-lead` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Haz el inventario.**
 Enumera cada archivo de `.github/instructions/`, `.github/prompts/` y

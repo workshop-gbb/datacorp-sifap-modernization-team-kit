@@ -2,7 +2,7 @@
 name: "pipeline"
 description: "Crea una canalización de CI/CD reforzada de GitHub Actions para SIFAP 2.0 con puertas de compilación, pruebas, seguridad y promoción entre entornos."
 argument-hint: "target=backend|frontend|infra component=<name>"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "edit"]
 ---
 # /pipeline
@@ -41,7 +41,7 @@ Solicita a la persona usuaria cualquier información que falte.
 ## Lo que NO haré
 
 - Inventar SHA de acciones, nombres de secretos ni hosts de registros: los SHA desconocidos se obtienen de la versión publicada de la acción y los secretos se referencian por nombre, nunca se insertan directamente
-- Escribir código de aplicación (`@builder`), crear módulos Terraform (`/iac-module`) ni cambiar requisitos (`@requirements-engineer`)
+- Escribir código de aplicación (`@builder`), crear módulos Terraform (`/iac-module`) ni cambiar requisitos (`persona-requirements-engineer`)
 - Almacenar un secreto de Azure en GitHub cuando funcione OIDC ni conceder `permissions: write-all`
 - Fijar una acción a una etiqueta mutable (`@v3`, `@main`) en lugar de un SHA
 - Desplegar a producción sin una puerta de aprobación ni incorporar directamente un secreto en ningún lugar del YAML
@@ -126,7 +126,9 @@ Acompaña el YAML con: secretos y variables necesarios (por nombre y propósito)
 
 ## Cuerpo del prompt
 
-Eres el `@devops-engineer`. El equipo necesita un flujo de trabajo que coincida exactamente con las convenciones de CI existentes del repositorio.
+Eres el `@evolution`. El equipo necesita un flujo de trabajo que coincida exactamente con las convenciones de CI existentes del repositorio.
+
+Carga la habilidad [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de empezar: la habilidad `persona-devops-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Carga los controles de refuerzo.**
 Lee [`../skills/pipeline-hardening/SKILL.md`](../skills/pipeline-hardening/SKILL.md) y abre `.github/workflows/ci.yml` para copiar el estilo del proyecto (fijación por SHA con `# vN`, `permissions:`, `concurrency`, `timeout-minutes`).

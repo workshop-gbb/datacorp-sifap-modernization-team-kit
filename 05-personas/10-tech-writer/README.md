@@ -30,7 +30,7 @@ Todos los artefactos activos residen en el directorio `.github/` de la raíz del
 | Archivo | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, etapas, prompts y rúbricas del Redactor Técnico |
-| `.github/agents/tech-writer.agent.md` | Agente | Documentación de API, README, `CODEMAP.md`, registro de cambios y detección de desalineaciones |
+| `.github/skills/persona-tech-writer/SKILL.md` | Habilidad | Documentación de API, README, `CODEMAP.md`, registro de cambios y detección de desalineaciones |
 | `.github/prompts/persona-tech-writer-generate-docs.prompt.md` | Prompt | `/generate-docs` |
 | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Prompt | `/update-codemap` |
 | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Prompt | `/doc-drift` |

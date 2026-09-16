@@ -30,7 +30,7 @@ Todos los artefactos activos residen en el directorio `.github/` de la raíz del
 | Archivo | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, etapas, prompts y rúbricas del Ingeniero de Calidad |
-| `.github/agents/qa-engineer.agent.md` | Agente | Generación de pruebas, análisis de cobertura y puertas de calidad |
+| `.github/skills/persona-qa-engineer/SKILL.md` | Habilidad | Generación de pruebas, análisis de cobertura y puertas de calidad |
 | `.github/prompts/persona-qa-engineer-create-tests.prompt.md` | Prompt | `/create-tests` |
 | `.github/prompts/persona-qa-engineer-coverage-gaps.prompt.md` | Prompt | `/coverage-gaps` |
 | `.github/prompts/persona-qa-engineer-test-strategy.prompt.md` | Prompt | `/test-strategy` |

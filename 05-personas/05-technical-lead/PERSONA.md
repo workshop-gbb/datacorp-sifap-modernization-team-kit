@@ -61,7 +61,7 @@ flowchart LR
 
 | **Artefacto** | Propósito |
 |---|---|
-| `.github/agents/tech-lead.agent.md` | Agente de Copilot configurado para gobernanza técnica |
+| `.github/skills/persona-technical-lead/SKILL.md` | Agente de Copilot configurado para gobernanza técnica |
 | `/setup-project` — `persona-technical-lead-setup-project.prompt.md` | Inicializa la estructura del proyecto |
 | `/routing-table` — `persona-technical-lead-routing-table.prompt.md` | Genera una tabla de selección de modelos por tarea |
 | `/audit-context` — `persona-technical-lead-audit-context.prompt.md` | Audita el contexto enviado a Copilot |

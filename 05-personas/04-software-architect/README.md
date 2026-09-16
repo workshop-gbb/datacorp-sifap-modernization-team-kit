@@ -28,7 +28,7 @@ El Arquitecto de Software es responsable de la estructura interna del sistema. E
 | **Artefacto** | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, transición, prompts y rúbrica |
-| `.github/agents/software-architect.agent.md` | Agente | Arquitectura de software |
+| `.github/skills/persona-software-architect/SKILL.md` | Habilidad | Arquitectura de software |
 | `.github/prompts/persona-software-architect-codemap.prompt.md` | Prompt | `/codemap` |
 | `.github/prompts/persona-software-architect-impl-plan.prompt.md` | Prompt | `/impl-plan` |
 | `.github/prompts/persona-software-architect-api-validate.prompt.md` | Prompt | `/api-validate` |

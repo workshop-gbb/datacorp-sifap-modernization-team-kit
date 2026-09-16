@@ -1,67 +1,81 @@
 # Índice de agentes
 
-Este directorio contiene los agentes personalizados de GitHub Copilot para la inmersión: **17** en total, cada uno en su propio `<name>.agent.md`.
+Este directorio contiene los agentes personalizados de GitHub Copilot del taller: **5** en total, cada uno en su propio `<name>.agent.md`.
 
 > [!NOTE]
-> Copilot descubre archivos `*.agent.md` en `.github/agents/`. Invoca un agente por su `name` mediante `@<name>` (por ejemplo, `@archaeologist`). El `name` también vincula los prompts: un archivo `*.prompt.md` selecciona su agente mediante la clave `agent:` del frontmatter, por lo que el identificador de un agente es un contrato, no una etiqueta.
+> Copilot descubre los archivos `*.agent.md` en `.github/agents/`. Invoca un agente por su `name` con `@<name>` (por ejemplo, `@archaeologist`). El `name` también vincula los prompts: un archivo `*.prompt.md` selecciona su agente mediante la clave `agent:` del frontmatter, así que el identificador de un agente es un contrato, no una etiqueta.
 
-El kit utiliza **dos capas de agentes**: este es el modelo mental central, por lo que los agentes se agrupan por capa en lugar de enumerarse sin jerarquía:
+## El modelo de dos capas
 
-- **Agentes de etapa (4)**: uno por etapa de la inmersión, utilizados secuencialmente a lo largo de la jornada.
-- **Agentes de persona (10)**: uno por rol del equipo, utilizados por la pareja responsable de ese rol.
+El kit separa **cuándo** trabajas de **qué papel** desempeñas.
 
-Otros tres **agentes especialistas** se sitúan fuera de ambas capas; aportan profundidad para trabajos específicos y se enumeran al final.
+| Capa | Primitiva | Cómo se carga | Qué responde |
+|---|---|---|---|
+| **Etapa**: la fase en la que está todo el equipo | Agente, invocado con `@name` | Lo seleccionas de forma deliberada, una vez por etapa | Una etapa es un ritual compartido, con inicio, definición de terminado y traspaso |
+| **Papel**: la responsabilidad que llevas tú | Habilidad, en [`../skills/`](../skills/) | Se carga sola a partir de su `description` | Llevas tu papel a todas las etapas; nadie debería tener que acordarse de volver a seleccionarlo |
+
+Una excepción sigue siendo agente: el **`dba`**. El ciclo de vida de los datos
+atraviesa las cuatro etapas en lugar de vivir dentro de una sola, así que no puede
+ser un agente de etapa, y posee prompts con alcance de herramientas que una
+habilidad no puede vincular. Todos los demás papeles del equipo son habilidades.
+
+> [!TIP]
+> Mantén seleccionado el agente de la etapa durante todo el día y deja que la
+> habilidad de tu papel se componga con él. Seleccionar `@builder` y pedir huecos
+> de cobertura carga el papel de QA por sí solo.
 
 ## Agentes de etapa
 
-Cuatro agentes secuenciales, uno por etapa de la inmersión. Se encadenan mediante la clave `handoffs:` del frontmatter: en `archaeologist -> architect -> builder`, cada uno realiza el traspaso al siguiente; el agente terminal de la etapa 4 (`evolution`) no tiene ninguno.
+Cuatro agentes secuenciales, uno por etapa del taller. Se encadenan mediante la clave `handoffs:` del frontmatter: `archaeologist -> architect -> builder` traspasan al siguiente; el agente terminal de la etapa 4 (`evolution`) no tiene sucesor.
 
 | Etapa | Agente | Invocación | Prompts vinculados | Descripción |
 | --- | --- | --- | --- | --- |
-| Etapa 1 | [`archaeologist`](archaeologist.agent.md) | `@archaeologist` | 5 | Agente de la etapa 1: lee código heredado Natural/Adabas, extrae reglas de negocio, mapea dependencias y registra preguntas pendientes |
-| Etapa 2 | [`architect`](architect.agent.md) | `@architect` | 4 | Agente de la etapa 2: define contextos delimitados, escribe especificaciones EARS, genera ADR y diseña una arquitectura de monolito modular |
-| Etapa 3 | [`builder`](builder.agent.md) | `@builder` | 5 | Agente de la etapa 3: traduce Natural a Java, genera JPA a partir de FDT, escribe pruebas de equivalencia y construye REST + Next.js |
-| Etapa 4 | [`evolution`](evolution.agent.md) | `@evolution` | 4 | Agente de la etapa 4: escribe incidencias de GitHub para Copilot Agent, revisa PR generadas por IA y configura CI/CD e IaC |
+| Etapa 1 | [`archaeologist`](archaeologist.agent.md) | `@archaeologist` | 5 | Lee código heredado Natural/Adabas, extrae reglas de negocio, mapea dependencias y registra preguntas pendientes |
+| Etapa 2 | [`architect`](architect.agent.md) | `@architect` | 16 | Define contextos delimitados, escribe especificaciones EARS, genera ADR y diseña una arquitectura de monolito modular |
+| Etapa 3 | [`builder`](builder.agent.md) | `@builder` | 19 | Traduce Natural a Java, genera JPA a partir de FDT, escribe pruebas de equivalencia y construye REST + Next.js |
+| Etapa 4 | [`evolution`](evolution.agent.md) | `@evolution` | 16 | Escribe incidencias de GitHub para el agente de codificación, revisa PR generadas por IA, cierra el arco con una capacidad greenfield y valida CI/IaC |
 
-## Agentes de persona
-
-Diez agentes, uno por rol del equipo. El agente [`implementer`](implementer.agent.md) atiende a la persona desarrolladora, por lo que sus prompts se llaman `persona-developer-*`, pero se vinculan a `agent: "implementer"`.
+## Agente transversal
 
 | Agente | Invocación | Prompts vinculados | Descripción |
 | --- | --- | --- | --- |
-| [`product-owner`](product-owner.agent.md) | `@product-owner` | 3 | Asistente del responsable del producto para escribir especificaciones, refinar la lista priorizada de trabajo y validar la aceptación con notación EARS y el flujo de SDD |
-| [`requirements-engineer`](requirements-engineer.agent.md) | `@requirements-engineer` | 4 | Asistente de ingeniería de requisitos para notación EARS, validación de especificaciones y requisitos trazables al sistema heredado en el flujo de SDD |
-| [`enterprise-architect`](enterprise-architect.agent.md) | `@enterprise-architect` | 3 | Asistente de arquitectura empresarial para la constitución de Spec-Kit, ADR, mapeo de integraciones externas y diseño transversal |
-| [`software-architect`](software-architect.agent.md) | `@software-architect` | 3 | Asistente de arquitectura de software para CODEMAP, contextos delimitados, topología de módulos y contratos de API |
-| [`tech-lead`](tech-lead.agent.md) | `@tech-lead` | 3 | Asistente de liderazgo técnico para mantener CODEMAP y contexto, orientar el uso de Copilot y definir estándares de revisión de código |
-| [`implementer`](implementer.agent.md) | `@implementer` | 6 | Asistente de implementación para Java 21 y Next.js 15: TDD, corrección de errores y refactorización con trazabilidad REQ-ID |
-| [`dba`](dba.agent.md) | `@dba` | 4 | Asistente de bases de datos para migraciones PostgreSQL, optimización de consultas, estrategia de indexación y auditoría de inyección SQL |
-| [`qa-engineer`](qa-engineer.agent.md) | `@qa-engineer` | 5 | Asistente de aseguramiento de la calidad para generar pruebas a partir de especificaciones, analizar lagunas de cobertura y definir puertas de calidad de CI |
-| [`devops-engineer`](devops-engineer.agent.md) | `@devops-engineer` | 5 | Asistente de DevOps para canalizaciones de GitHub Actions, IaC con Terraform, compilaciones de contenedores, observabilidad y análisis de incidentes |
-| [`tech-writer`](tech-writer.agent.md) | `@tech-writer` | 5 | Asistente de redacción técnica para documentación de API, guías operativas, ADR, CODEMAP y contenido de estilo Diátaxis con detección de divergencias |
+| [`dba`](dba.agent.md) | `@dba` | 4 | Descubrimiento de datos en Adabas, preparación del origen, migración y conciliación a PostgreSQL, evolución segura del esquema y auditoría de consultas basada en evidencia |
 
-## Agentes especialistas
+## Habilidades que sustituyeron a los agentes de persona
 
-Tres especialistas avanzados que no encajan ni en la capa de etapa ni en la de persona. **Ninguno** tiene prompts propios; invócalos directamente mediante `@<name>`.
+Nueve agentes de persona y tres especialistas se convirtieron en habilidades. Los
+comandos de barra no cambiaron; solo cambió el agente que los aloja.
 
-| Agente | Invocación | Prompts vinculados | Descripción |
-| --- | --- | --- | --- |
-| [`se-ux-ui-designer`](se-ux-ui-designer.agent.md) | `@se-ux-ui-designer` | 0 | Especialista en investigación UX/UI para la interfaz moderna de SIFAP: Jobs-to-be-Done, recorridos de usuario y especificaciones de accesibilidad que orientan la construcción del frontend. Utiliza para investigación e intención de diseño; utiliza @expert-react-frontend-engineer o @implementer para escribir el código Next.js. |
-| [`expert-react-frontend-engineer`](expert-react-frontend-engineer.agent.md) | `@expert-react-frontend-engineer` | 0 | Especialista avanzado de frontend para la interfaz de SIFAP: React 19 + Next.js 15 App Router, límites servidor/cliente, acciones de servidor, interfaz optimista, accesibilidad y rendimiento. Utiliza para trabajo centrado en frontend; utiliza @implementer para un único elemento trazable de tasks.md o cualquier cambio de backend. |
-| [`java-mcp-expert`](java-mcp-expert.agent.md) | `@java-mcp-expert` | 0 | Especialista en desarrollos desde cero para crear servidores Model Context Protocol (MCP) en Java con el SDK oficial MCP Java, Project Reactor y Spring Boot 3.3. Utiliza cuando un equipo amplíe la cadena de herramientas con un servidor MCP personalizado; la modernización del SIFAP heredado a Java corresponde a @archaeologist, @architect y @builder. |
+| Agente anterior | Ahora esta habilidad | Los prompts pasaron a |
+| --- | --- | --- |
+| `product-owner` | [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) | `@architect`, y `@evolution` para la aceptación |
+| `requirements-engineer` | [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) | `@architect` |
+| `enterprise-architect` | [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) | `@architect` |
+| `software-architect` | [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) | `@architect` |
+| `tech-lead` | [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) | `@builder` |
+| `implementer` | [`persona-developer`](../skills/persona-developer/SKILL.md) | `@builder` |
+| `qa-engineer` | [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) | `@builder` |
+| `devops-engineer` | [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) | `@evolution` |
+| `tech-writer` | [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) | `@evolution` |
+| `se-ux-ui-designer` | [`ux-research-design`](../skills/ux-research-design/SKILL.md) | no tenía prompts |
+| `expert-react-frontend-engineer` | [`react-nextjs-frontend`](../skills/react-nextjs-frontend/SKILL.md) | no tenía prompts |
+| `java-mcp-expert` | [`java-mcp-server-generator`](../skills/java-mcp-server-generator/SKILL.md) | no tenía prompts |
 
-## Responsabilidad sobre los prompts
+La justificación y los compromisos asumidos están registrados en el [ADR-0002](../../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
-Los 59 prompts de [`../prompts/`](../prompts/) se vinculan a un agente mediante su clave `agent:`:
+## Propiedad de los prompts
 
-- Los **59** se vinculan a uno de los **14** agentes con nombre anteriores (etapa + persona); ningún prompt permanece vinculado al agente integrado genérico `agent: "agent"`. Los recuentos por agente se encuentran en las columnas **Prompts vinculados** de las tablas.
-- Los tres agentes especialistas (`se-ux-ui-designer`, `expert-react-frontend-engineer`, `java-mcp-expert`) tienen **0** prompts y se invocan directamente.
+Los 60 prompts de [`../prompts/`](../prompts/) se vinculan a un agente mediante su clave `agent:`:
 
-Regenera los recuentos con `grep -h '^agent:' ../prompts/*.prompt.md | sort | uniq -c`.
+- Los **60** apuntan a uno de los **5** agentes anteriores; ningún prompt se quedó en el agente integrado genérico `agent: "agent"`. Los recuentos por agente están en las columnas **Prompts vinculados**.
+- Un prompt cuyo trabajo pertenece a un papel del equipo abre su cuerpo cargando la habilidad de ese papel, de modo que el conocimiento del papel viaja junto con la tarea.
+
+Recalcula los recuentos con `grep -h '^agent:' ../prompts/*.prompt.md | sort | uniq -c`.
 
 ## Regla de mantenimiento
 
-- Cambiar el nombre de un agente rompe sin aviso **todos** los prompts vinculados a él mediante `agent:`; cambia el nombre del agente y todos sus vínculos de prompts conjuntamente y después vuelve a ejecutar el validador.
-- `description` es la única clave del frontmatter que la puerta exige estrictamente; `handoffs` es solo para agentes de etapa y únicamente cuando existe una etapa siguiente.
-- Las secciones obligatorias del cuerpo (`Misión`, `Personas líderes`, `Principios operativos`, `Lo que este agente sabe`, `Lo que este agente NO sabe`, `Prompts disponibles`, un encabezado `Definición de terminado`, `Antipatrones que este agente rechaza`, `Integración con Spec-Kit`) y el esquema completo se definen en [`../PRIMITIVE-STANDARD.md`](../PRIMITIVE-STANDARD.md) y se exigen mediante [`../scripts/validate-copilot-primitives.py`](../scripts/validate-copilot-primitives.py).
-- Cuando añadas un agente, incorpora su fila a la capa correcta anterior y, si un prompt debe invocarlo, establece el `agent:` de ese prompt en este `name`.
+- Renombrar un agente rompe en silencio **todos** los prompts vinculados a él mediante `agent:`; renombra el agente y todas sus vinculaciones a la vez y vuelve a ejecutar el validador.
+- `description` es la única clave del frontmatter que la puerta exige estrictamente; `handoffs` es exclusiva de los agentes de etapa y solo cuando existe una etapa siguiente.
+- Añadir un agente nuevo exige un motivo que el modelo de dos capas no cubra ya. Un **papel** nuevo es una habilidad; una **fase** nueva es un agente.
+- Las secciones obligatorias del cuerpo y el esquema completo están definidos en [`../PRIMITIVE-STANDARD.md`](../PRIMITIVE-STANDARD.md) y los verifica [`../scripts/validate-copilot-primitives.py`](../scripts/validate-copilot-primitives.py).
+- Cuando añadas un agente, incluye su fila en la capa correcta y, si un prompt debe invocarlo, define el `agent:` de ese prompt con este `name`.

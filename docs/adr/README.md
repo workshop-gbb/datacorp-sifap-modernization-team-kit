@@ -34,9 +34,11 @@ No escribas un ADR para nombres de variables, configuración de formato ni versi
 |---|---|---|---|
 | 0000 | [Plantilla](0000-template.md) | template | 2026-04-29 |
 | 0001 | [Fuente única de verdad para las instrucciones de agentes](0001-agent-instructions-single-source-of-truth.md) | accepted | 2026-08-17 |
+| 0002 | [Los roles de equipo como habilidades, no como agentes](0002-team-roles-as-skills-not-agents.md) | accepted | 2026-09-15 |
 
 > [!NOTE]
 > Añade los nuevos ADR a esta tabla a medida que se creen, primero con el estado `proposed` y después `accepted` tras el acuerdo del equipo.
+> Los ADR 0001 y 0002 rigen el mantenimiento de las primitivas de Copilot del kit. No son decisiones de ejercicio de SIFAP ya resueltas ni la aprobación de la arquitectura de un equipo.
 
 ---
 

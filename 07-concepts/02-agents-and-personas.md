@@ -18,23 +18,28 @@
 
 ## Concepto
 
-La inmersión usa **dos tipos de agentes** en Copilot:
+La inmersión usa **dos primitivas que se combinan**, no dos agentes que compiten:
 
-- **Kit de persona** — contexto individual que cada participante carga desde `05-personas/`. Define el rol, las competencias y los comandos disponibles de esa persona a lo largo del día.
-- **Agente de etapa** — contexto compartido que todo el equipo selecciona al inicio de cada etapa. Define el enfoque temático de las conversaciones del equipo con Copilot durante ese bloque de trabajo.
+- **Habilidad de rol** — la responsabilidad que asumes personalmente. Vive en `.github/skills/` y se carga **automáticamente** cuando tu petición coincide con su descripción. Nunca la seleccionas.
+- **Agente de etapa** — la fase en la que está todo el equipo. Lo seleccionas con `@name` una vez por etapa y permanece seleccionado.
 
-Las dos capas coexisten. Nunca reemplazas tu persona por el agente de etapa: usas ambos al mismo tiempo.
+Las capas coexisten por diseño. Mantienes el agente de etapa seleccionado todo el día y tu habilidad de rol se combina con él siempre que el trabajo requiera ese rol.
+
+> [!IMPORTANT]
+> Hay **cinco agentes**, no quince: los cuatro agentes de etapa más `@dba`. Cualquier otro rol del equipo es una habilidad, porque un rol recorre las cuatro etapas mientras que un agente marca una sola. El ciclo de vida de los datos es la excepción que confirma la regla: abarca todas las etapas, así que no puede vivir dentro de una. Consulta [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
 ## Por qué importa
 
-Sin una persona seleccionada, Copilot responde como un asistente genérico, sin considerar las competencias ni las restricciones de tu rol. Sin un agente de etapa, cada integrante del equipo recibe respuestas con un enfoque diferente, lo que impide mantener la coherencia.
+Sin un agente de etapa, cada integrante del equipo recibe respuestas con un enfoque diferente y la coherencia es imposible. Sin el conocimiento del rol, Copilot responde como un asistente genérico que no conoce tu responsabilidad ni sus límites.
 
 Con ambas capas activas, Copilot sabe al mismo tiempo:
 
-- **Quién pregunta** (rol, competencias y comandos de barra disponibles)
+- **Quién pregunta** (límites del rol, procedimiento y puerta de calidad)
 - **En qué contexto está el equipo** (Etapa 1: arqueología; Etapa 2: especificación; y así sucesivamente)
+
+Los roles son habilidades porque una persona no cambia de rol entre etapas. Un diseño que te obligaba a volver a seleccionar tu rol en cada conversación —y después a volver a seleccionar el agente de etapa para recuperar el contexto de la fase— hacía que las dos capas pelearan por un mismo selector. Las habilidades eliminan por completo esa selección.
 
 ---
 
@@ -47,8 +52,8 @@ flowchart LR
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
     classDef muted fill:#FAFAFA,stroke:#A3A3A3,color:#404040
 
-    P["Kit de persona<br/><sub>05-personas/0X-name/<br/>PERSONA.md + prompts + skills</sub>"]:::step
-    A["Agente de etapa<br/><sub>@archaeologist | @architect<br/>@builder | @evolution</sub>"]:::step
+    P["Habilidad de rol<br/><sub>.github/skills/persona-*/<br/>se carga automáticamente por su descripción</sub>"]:::step
+    A["Agente de etapa<br/><sub>@archaeologist | @architect<br/>@builder | @evolution | @dba</sub>"]:::step
     C["Copilot Chat<br/><sub>Respuesta orientada tanto por<br/>el rol COMO por la etapa actual</sub>"]:::result
 
     P --> C
@@ -57,9 +62,9 @@ flowchart LR
 
 ---
 
-## Capa 1 — Personas (kit individual)
+## Capa 1 — Roles (se cargan automáticamente)
 
-Cada participante elige **dos roles** (dos personas) y mantiene ambos durante toda la inmersión. Los archivos de cada persona están en [`05-personas/`](../05-personas/) y ya se han consolidado en `.github/`, en la raíz del repositorio.
+Cada participante cubre **dos roles** y mantiene ambos durante toda la inmersión. El perfil de referencia de cada uno está en [`05-personas/`](../05-personas/); el conocimiento operativo es la habilidad correspondiente en `.github/skills/`.
 
 | Persona | Rol en la inmersión | Etapa de mayor actividad |
 |---|---|---|
@@ -74,20 +79,17 @@ Cada participante elige **dos roles** (dos personas) y mantiene ambos durante to
 | **Ingeniero DevOps** | Configura CI/CD, Terraform y Actions | Etapa 4 |
 | **Redactor Técnico** | Documenta API, ADR y runbooks | Etapas 2 y 4 |
 
-### Qué incluye cada persona
-
-El kit de persona contiene los siguientes artefactos en `05-personas/0X-name/` y `.github/`:
+### Qué incluye cada rol
 
 | Artefacto | Ubicación | Propósito |
 |---|---|---|
 | `PERSONA.md` | `05-personas/0X-name/` | Perfil del rol: responsabilidades, entregables y comandos de barra |
-| `*.prompt.md` | `.github/prompts/` | Prompts específicos del rol |
-| `SKILL.md` | `.github/skills/*/` | Conocimiento del dominio activado automáticamente |
-| `*.instructions.md` | `.github/instructions/` | Reglas aplicadas automáticamente a archivos específicos |
-| `mcp.json` | Raíz del repositorio | Servidores MCP disponibles para el rol |
+| `SKILL.md` | `.github/skills/persona-*/` | Los límites, el procedimiento y la puerta de calidad del rol; se carga automáticamente |
+| `*.prompt.md` | `.github/prompts/` | Comandos de barra específicos del rol, vinculados al agente de etapa que gobierna su momento |
+| `*.instructions.md` | `.github/instructions/` | Reglas aplicadas automáticamente a las rutas de archivo que coinciden |
 
 > [!IMPORTANT]
-> Lee tus dos archivos `PERSONA.md` antes de iniciar cualquier etapa. Los comandos de barra funcionan solo cuando el contexto del repositorio está cargado en Copilot Chat.
+> Lee tus dos archivos `PERSONA.md` antes de iniciar cualquier etapa. No seleccionas tu habilidad de rol: describe el trabajo y se carga. Los comandos de barra funcionan solo cuando el contexto del repositorio está cargado en Copilot Chat.
 
 ---
 
@@ -114,18 +116,22 @@ Al inicio de cada bloque de trabajo, todo el equipo selecciona el mismo agente d
 
 ## Cómo seleccionarlos
 
-### Persona
+### Habilidad de rol
 
-1. Abre Copilot Chat en VS Code.
-2. Selecciona el panel de agentes (el icono de la esquina del campo de entrada).
-3. Elige en la lista desplegable la persona que corresponda a tu rol.
-4. Confírmala ejecutando un comando de barra de tu `PERSONA.md`. Si funciona, la persona está activa.
+No la seleccionas. Describe el trabajo con tus propias palabras y la habilidad que corresponda se carga a partir de su `description`. Preguntarle a `@builder` "¿dónde están nuestros huecos de cobertura?" carga el rol de QA sin ninguna selección.
+
+Para forzar un rol concreto, nómbralo: "usa la habilidad `persona-qa-engineer`".
 
 ### Agente de etapa
 
 1. Al inicio de cada etapa, la persona facilitadora anuncia qué agente usará el equipo.
-2. Cada participante selecciona el agente en Copilot Chat de la misma forma que la persona.
-3. La persona individual permanece activa: el agente de etapa se añade al contexto, no la sustituye.
+2. Cada participante selecciona ese agente en Copilot Chat y lo deja seleccionado.
+3. Seleccionar otro agente **sustituye** al activo; los agentes no se acumulan. Las habilidades de rol siguen cargándose en el agente que esté activo.
+4. Un prompt puede seleccionar su propio agente mediante `agent:`; conserva los límites de lectura y escritura de la etapa actual.
+
+### La excepción transversal
+
+`@dba` es un agente, no una habilidad, porque el ciclo de vida de los datos recorre las cuatro etapas y tiene prompts con alcance de herramientas. Selecciónalo cuando el trabajo sea migración de datos, conciliación o auditoría de consultas, y después vuelve al agente de etapa.
 
 ---
 
@@ -161,7 +167,8 @@ Al inicio de cada bloque de trabajo, todo el equipo selecciona el mismo agente d
 | Copilot sugiere código durante la Etapa 1 | Agente de etapa incorrecto o ausente | Selecciona `@archaeologist` y confírmalo con el equipo |
 | El comando de barra no se reconoce | La ventana de Copilot se abrió fuera de la raíz del repositorio | Vuelve a abrir VS Code en la raíz del repositorio |
 | Respuestas incoherentes entre integrantes del equipo | Cada persona seleccionó un agente diferente | Confirma el agente activo al inicio de cada etapa |
-| El agente de etapa reemplazó a la persona | Confusión al seleccionar | La persona y el agente de etapa son selecciones independientes en el panel |
+| El conocimiento del rol nunca aparece | La petición era demasiado vaga para coincidir con la descripción de una habilidad | Describe el trabajo o nombra la habilidad: "usa la habilidad `persona-qa-engineer`" |
+| Buscas `@product-owner` en el selector | Los roles pasaron a ser habilidades; solo las etapas y `@dba` son agentes | Mantén el agente de etapa seleccionado y describe el trabajo del rol |
 
 ---
 

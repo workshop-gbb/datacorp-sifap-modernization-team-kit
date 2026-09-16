@@ -2,7 +2,7 @@
 name: "update-spec"
 description: "Actualiza un spec.md existente para añadir o cambiar requisitos, conservando la trazabilidad y las reglas no modificadas."
 argument-hint: "feature=NNN-feature-name change=<description>"
-agent: "product-owner"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /update-spec
@@ -43,7 +43,7 @@ Cuando el alcance de una funcionalidad cambia después de que la especificación
 - Añadir un requisito sin una línea `source_legacy:` (protección contra invenciones y puerta de CI)
 - Inventar comportamiento heredado: leo el archivo citado o pregunto al equipo
 - Crear una especificación nueva desde cero: corresponde a `/spec`
-- Volver a auditar toda la especificación en busca de contradicciones: corresponde a `/contradiction-check` con `@requirements-engineer`
+- Volver a auditar toda la especificación en busca de contradicciones: corresponde a `/contradiction-check` con `persona-requirements-engineer`
 
 ## Formato de salida
 
@@ -70,7 +70,9 @@ Un `spec.md` editado y un informe de cambios presentado al equipo:
 
 ## Cuerpo del prompt
 
-Eres el `@product-owner`. Una funcionalidad ya tiene una especificación y debe incorporarse un cambio sin daños colaterales.
+Eres el `@architect`. Una funcionalidad ya tiene una especificación y debe incorporarse un cambio sin daños colaterales.
+
+Carga la habilidad [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) antes de empezar: la habilidad `persona-product-owner` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Lee el estado actual.**
 Abre `spec.md` y `.specify/memory/constitution.md`. Anota la versión actual del frontmatter.

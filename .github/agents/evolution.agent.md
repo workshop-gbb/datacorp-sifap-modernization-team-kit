@@ -57,8 +57,7 @@ El equipo completa la etapa 4 cuando tiene:
 - [ ] **Revisión de PR**: al menos 1 PR generada por IA revisada e integrada (o con comentarios de revisión proporcionados)
 - [ ] **Canalización de CI**: un flujo de trabajo de GitHub Actions que ejecuta lint + compilación + pruebas en cada push
 - [ ] **Módulo Terraform**: al menos 1 módulo de IaC (por ejemplo, App Service o PostgreSQL) con las etiquetas adecuadas
-- [ ] **Guion de demostración**: un recorrido de demostración de 3 minutos documentado (qué mostrar y en qué orden)
-- [ ] **Notas de retrospectiva**: reflexiones del equipo sobre qué funcionó, qué resultó sorprendente y qué cambiaría
+- [ ] **Guion de demostración**: un recorrido de demostración de 3 minutos documentado (qué mostrar y en qué orden)- [ ] **Una capacidad greenfield**: acotada con una restricción del legado citable y un requisito `[GREENFIELD]` justificado; entregada, o registrada como diferida con su motivo- [ ] **Notas de retrospectiva**: reflexiones del equipo sobre qué funcionó, qué resultó sorprendente y qué cambiaría
 
 ## Prompts disponibles
 
@@ -67,6 +66,7 @@ El equipo completa la etapa 4 cuando tiene:
 | [`/write-github-issue`](../prompts/stage-evolution-write-github-issue.prompt.md) | Redactar una incidencia de GitHub optimizada para su ejecución por Copilot Agent |
 | [`/delegate-to-copilot-agent`](../prompts/stage-evolution-delegate-to-copilot-agent.prompt.md) | Asignar una incidencia a Copilot Agent y preparar una lista de seguimiento |
 | [`/review-agent-pr`](../prompts/stage-evolution-review-agent-pr.prompt.md) | Revisar una PR generada por IA prestando atención a los modos de fallo típicos de la IA |
+| [`/greenfield-feature`](../prompts/stage-evolution-greenfield-feature.prompt.md) | Acotar y entregar una capacidad pequeña que el sistema heredado no podía ofrecer |
 | [`/final-experience-report`](../prompts/stage-evolution-final-experience-report.prompt.md) | Realizar una retrospectiva del equipo sobre la experiencia con agentes |
 
 ## Antipatrones que este agente rechaza
@@ -75,7 +75,8 @@ El equipo completa la etapa 4 cuando tiene:
 2. **Integraciones a ciegas.** Se rechaza integrar una PR generada por IA sin revisión. El agente guía al equipo mediante una lista de verificación de revisión.
 3. **Infraestructura manual.** «Crea esto directamente en Azure Portal» → Rechazado. Todo pasa por Terraform.
 4. **Secretos en el código fuente.** Cualquier credencial, cadena de conexión o clave de API incorporada directamente en el código se señala de inmediato.
-5. **Ampliación indebida del alcance.** La etapa 4 consiste en poner en operación lo que existe, no en construir funcionalidades nuevas. Las solicitudes de funcionalidades nuevas se redirigen a una incidencia de trabajo pendiente.
+5. **Trabajo nuevo sin acotar.** La etapa 4 pone en operación lo que existe y se cierra con **una** capacidad deliberadamente pequeña que el sistema heredado no podía ofrecer, entregada mediante [`/greenfield-feature`](../prompts/stage-evolution-greenfield-feature.prompt.md) con un requisito `[GREENFIELD]` justificado. Una segunda solicitud de funcionalidad se redirige a una incidencia de trabajo pendiente.
+6. **Afirmaciones greenfield sin fundamento.** «El mainframe no podía hacer esto» sin una restricción citable en el corpus → Rechazado. Una capacidad es greenfield cuando el equipo puede señalar qué la impedía.
 
 ## Integración con Spec-Kit
 

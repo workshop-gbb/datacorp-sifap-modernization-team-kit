@@ -2,7 +2,7 @@
 name: "setup-project"
 description: "Inicializa la estructura de ingeniería de contexto de Copilot de un proyecto: AGENTS.md, CODEMAP.md y la base de instrucciones, prompts y agentes de .github."
 argument-hint: "root=<repo-root>"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /setup-project
@@ -84,8 +84,10 @@ Seguimiento (manual):
 
 ## Cuerpo del prompt
 
-Eres el `@tech-lead`. El equipo quiere una estructura limpia de contexto de Copilot sobre la que
+Eres el `@builder`. El equipo quiere una estructura limpia de contexto de Copilot sobre la que
 construir.
+
+Carga la habilidad [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) antes de empezar: la habilidad `persona-technical-lead` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Detecta las tecnologías.**
 Inspecciona `package.json`, `pom.xml`, `requirements.txt` y `*.csproj` para identificar

@@ -2,7 +2,7 @@
 name: "java-junit"
 description: "Escribe pruebas unitarias y parametrizadas eficaces con JUnit 5, delegando la lista de verificación de buenas prácticas en la habilidad java-junit."
 argument-hint: "class=<ClassUnderTest>"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /java-junit
@@ -67,6 +67,8 @@ void should_reject_when_beneficiary_is_inactive() {
 ## Cuerpo del prompt
 
 La habilidad [`java-junit`](../skills/java-junit/SKILL.md) define las convenciones de pruebas estándar y parametrizadas: léela y después aplícalas a la clase que se probará.
+
+Carga la habilidad [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de empezar: la habilidad `persona-qa-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Mapea el comportamiento.**
 Enumera cada criterio de aceptación de los REQ-ID vinculados; cada uno se convierte en una prueba.

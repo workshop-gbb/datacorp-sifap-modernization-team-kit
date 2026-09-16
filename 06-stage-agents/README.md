@@ -13,7 +13,7 @@
 | **Resultado esperado** | Saber qué agente usar, cuándo usarlo y cuál es su función |
 
 ![Capa 06 — Agentes](https://img.shields.io/badge/Layer-06%20Agents-171717?style=flat-square)
-![4 agentes](https://img.shields.io/badge/Total-4%20agents-404040?style=flat-square)
+![4 agentes de etapa](https://img.shields.io/badge/Total-4%20agents-404040?style=flat-square)
 
 ---
 
@@ -31,16 +31,18 @@ Cuando seleccionas `@archaeologist` en Copilot Chat, Copilot carga las instrucci
 
 Esta inmersión usa dos capas de configuración de Copilot que trabajan juntas:
 
-| Capa | Qué hace | Ubicación |
-|---|---|---|
-| **Kit de persona** (columna) | Define el rol individual: Responsable de Producto, Desarrollador, QA y otros | [`05-personas/`](../05-personas/) |
-| **Agente de etapa** (fila) | Define el contexto de la fase: arqueología, especificación, implementación y evolución | Esta carpeta |
+| Capa | Qué hace | Primitiva | Ubicación |
+|---|---|---|---|
+| **Rol** (columna) | Define la responsabilidad individual: Responsable de Producto, Desarrollador, QA y otros | **Habilidad**, cargada automáticamente a partir de su descripción | [`.github/skills/`](../.github/skills/), documentada en [`05-personas/`](../05-personas/) |
+| **Etapa** (fila) | Define el contexto de la fase y el alcance de las herramientas | **Agente**, seleccionado con `@name` | [`.github/agents/`](../.github/agents/); esta carpeta explica su uso |
 
-La persona responde "¿quién soy en este equipo?" El agente responde "¿en qué fase estamos ahora?" Cada integrante mantiene sus dos personas durante todo el día, mientras que el agente de etapa cambia a medida que avanza el cronograma.
+El rol responde "¿quién soy en este equipo?" El agente responde "¿en qué fase estamos ahora?" Cada integrante mantiene sus dos roles durante todo el día, mientras que el agente de etapa cambia a medida que avanza el cronograma.
+
+Los roles son **habilidades** en lugar de agentes para que se combinen con el agente de etapa que esté activo: mantienes `@builder` seleccionado y el rol de QA se carga solo cuando preguntas por los huecos de cobertura. Hay una excepción. `@dba` sigue siendo un agente porque el ciclo de vida de los datos abarca las cuatro etapas y tiene prompts con alcance de herramientas. Consulta [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
-## Los 4 agentes y el cronograma
+## Los 4 agentes de etapa y el cronograma
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%

@@ -31,6 +31,8 @@ Lee el kit completo de participantes directamente en este repositorio, en GitHub
 
 ![Etapa: descripción general](https://img.shields.io/badge/Stage-Overview-171717?style=flat-square) ![Duración: 8 horas](https://img.shields.io/badge/Duration-8%20hours-737373?style=flat-square) ![Público: todo el equipo](https://img.shields.io/badge/Audience-Whole%20team-A3A3A3?style=flat-square)
 
+Las fechas, los autores y el índice de nombres que respalda este kit están transcritos de las cabeceras de las fuentes en [`01-archaeology/legacy-sifap/CHRONOLOGY.md`](01-archaeology/legacy-sifap/CHRONOLOGY.md), y las divergencias que los documentos de época mantienen a propósito están registradas en [desviación declarada](01-archaeology/legacy-sifap/DECLARED-DRIFT.md). Una guía del kit que contradice la cabecera de una fuente es un defecto y hace fallar el job `chronology` de la CI; un documento de época que la contradice es el ejercicio.
+
 ---
 
 ## Por dónde empezar (elige tu perfil)
@@ -96,6 +98,25 @@ flowchart LR
 - **Transiciones (H1, H2, H3)** = sincronización de cinco minutos entre la pareja que deja una etapa y la que entra en la siguiente
 - **CI en verde** = un pipeline de integración aprobado valida cada pull request
 - **Objetivo final** = una demo en vivo de SIFAP 2.0
+
+---
+
+## El arco narrativo
+
+Las cuatro etapas son un único razonamiento continuo, no cuatro ejercicios inconexos. Cada etapa responde a una pregunta que la etapa anterior volvió inevitable, y en cada una es un modo distinto de Copilot el que justifica su coste.
+
+| Acto | Etapa | La pregunta | Modo de Copilot que lo sostiene | Evidencia que deja |
+|---|---|---|---|---|
+| I — El sistema que nadie entiende | 1 | ¿Qué hace realmente? | **Ask** — leer, explicar, interrogar | Reglas citadas como `file#Lstart-Lend` |
+| II — Decidir qué preservar | 2 | ¿Qué es una regla de negocio y qué es un accidente de 1997? | **Ask + Plan** | Requisitos EARS con `source_legacy:` y ADR |
+| III — Demostrar la equivalencia | 3 | ¿El sistema nuevo se comporta como el antiguo? | **Plan + Agent local** | Pruebas de equivalencia y datos conciliados |
+| IV — Delegar lo repetible | 4 | ¿Qué se puede delegar con seguridad? | **Agente de codificación** — de la issue a la PR | Una PR revisada o un bloqueo registrado |
+| V — El retorno de la migración | 4 | ¿Qué es posible ahora que antes no lo era? | **Agent + revisión humana** | Una capacidad `[GREENFIELD]` justificada |
+
+El Acto V es lo que hace que valga la pena recorrer los Actos I a IV. Una migración que solo reproduce el comportamiento de 1997 ha dedicado un día a llegar donde la organización ya estaba. La regla que lo mantiene honesto: una capacidad cuenta como nueva solo cuando el equipo puede señalar la restricción del legado que la impedía. Consulta la [Etapa 4](04-evolution/GUIDE.md).
+
+> [!NOTE]
+> El método es la parte transferible. SIFAP es Natural/Adabas porque ese es el corpus que incluye este kit, pero los mismos cinco actos se aplican a COBOL/CICS, Delphi, VB6, PL/SQL y a un monolito Java o .NET sin documentar. La correspondencia está en [el método más allá del mainframe](07-concepts/07-method-beyond-mainframe.md).
 
 ---
 
@@ -165,16 +186,18 @@ La justificación completa y las verificaciones de CI: [`.github/copilot-instruc
 
 ---
 
-## Dos capas de agentes, ambas obligatorias
+## Dos capas: agentes de etapa y habilidades de rol
 
-El kit incluye **dos capas** que cubren ejes diferentes (rol x etapa). Usa ambas.
+El kit separa **cuándo** trabajas de **qué rol** cubres. Ambas capas están siempre activas y se combinan en lugar de competir por un mismo selector.
 
-| Capa | Qué es | Cuándo cargarla | Cómo usarla |
+| Capa | Primitiva | Cómo se carga | Qué responde |
 |---|---|---|---|
-| [`05-personas/`](05-personas/) | Tu kit de persona (responsabilidades, prompts, skills) | Una vez, durante la configuración | Lee tus dos archivos `PERSONA.md`; los agentes, prompts y skills ya están consolidados en `.github/` |
-| [`06-stage-agents/`](06-stage-agents/) | El agente de la etapa actual (`@archaeologist` -> `@evolution`) | En cada etapa | Usa el selector de agentes de Copilot Chat |
+| [`06-stage-agents/`](06-stage-agents/) | **Agente** — de `@archaeologist` a `@evolution` | Lo seleccionas una vez por etapa en Copilot Chat | "¿En qué fase está todo el equipo ahora mismo?" |
+| [`05-personas/`](05-personas/) | **Habilidad** — una por rol, en `.github/skills/` | Se carga automáticamente a partir de su descripción | "¿Qué responsabilidad asumo yo?" |
 
-**No son duplicados.** Persona = tu rol individual. Agente = la etapa en la que está todo el equipo en este momento.
+Mantén el agente de etapa seleccionado todo el día y deja que tu habilidad de rol se combine con él. Pedirle a `@builder` los huecos de cobertura carga el rol de QA por sí solo; nunca vuelves a seleccionar nada.
+
+Hay **cinco agentes**: los cuatro agentes de etapa más `@dba`, porque el ciclo de vida de los datos abarca las cuatro etapas y no cabe dentro de una sola. Cualquier otro rol del equipo es una habilidad. La justificación está en [ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 Explicación completa: [`07-concepts/02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md)
 
@@ -285,8 +308,8 @@ Todos los documentos de este kit siguen cinco principios:
 | **EARS** | Notación estándar para escribir requisitos sin ambigüedades; cada requisito sigue una plantilla fija con condición, sujeto, acción y resultado esperado |
 | **ADR** | Registro de decisión de arquitectura: registro formal de una decisión de arquitectura, que incluye contexto, alternativas consideradas y consecuencias |
 | **Spec-Kit** | Kit de herramientas oficial de GitHub para el desarrollo guiado por especificaciones; crea `spec.md`, `plan.md` y `tasks.md` para cada funcionalidad |
-| **Kit de persona** | Conjunto de artefactos de Copilot (agentes, prompts, skills) que configura una persona para la inmersión |
-| **Kit de agente** | Agente de Copilot para la etapa actual; cada etapa tiene un agente dedicado (`@archaeologist`, `@architect`, `@builder`, `@evolution`) |
+| **Kit de persona** | Artefactos de Copilot de un rol: su `PERSONA.md`, su habilidad de rol en `.github/skills/` y sus prompts de comandos de barra |
+| **Kit de agente** | Agente de Copilot para la etapa actual; cada etapa tiene un agente dedicado (`@archaeologist`, `@architect`, `@builder`, `@evolution`), más el agente transversal `@dba` |
 | **source_legacy** | Campo obligatorio en cada requisito EARS que apunta al archivo fuente `.NSP`/`.NSN` o `.ddm`; la CI lo verifica |
 | **Contexto delimitado** | Límite de dominio que agrupa conceptos con un significado coherente (por ejemplo: Pago, Beneficio y Fiscalización en SIFAP) |
 | **CI en verde** | Estado en el que el pipeline de integración continua supera todas las verificaciones; obligatorio antes de integrar una pull request |

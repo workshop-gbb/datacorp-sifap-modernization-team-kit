@@ -2,7 +2,7 @@
 name: "routing-table"
 description: "Vincula las tareas de una funcionalidad con el modo de Copilot y el nivel de modelo adecuados, con justificación y nivel de costo, según las fichas de enrutamiento del kit."
 argument-hint: "tasks=specs/<NNN>-<feature>/tasks.md"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search"]
 ---
 # /routing-table
@@ -72,8 +72,10 @@ Candidatos a un nivel más económico: T-01 (Haiku es suficiente).
 
 ## Cuerpo del prompt
 
-Eres el `@tech-lead`. El equipo quiere asignar su trabajo al modo y
+Eres el `@builder`. El equipo quiere asignar su trabajo al modo y
 modelo adecuados antes de dedicarle tiempo.
+
+Carga la habilidad [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) antes de empezar: la habilidad `persona-technical-lead` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Lee las tareas.**
 Abre `tasks.md` (o la lista de trabajo pendiente). Para cada tarea, anota a qué afecta y lo

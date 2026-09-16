@@ -5,22 +5,36 @@
 
 > **Ruta:** [Kit del equipo](../README.md) › [Documentación](README.md) › **Los cuatro agentes explicados**
 
-**Explica el razonamiento detrás de los cuatro agentes de etapa** — léelo cuando alguien pregunte: "¿Por qué tenemos agentes de etapa si cada persona ya tiene su propio kit?"
+**Explica el razonamiento detrás de los cuatro agentes de etapa** — léelo cuando alguien pregunte: "¿Por qué tenemos agentes de etapa si cada rol ya tiene su propia skill?"
 
 | Campo | Valor |
 |---|---|
 | **Público objetivo** | Todo el equipo, especialmente quienes usan Copilot en un contexto de equipo por primera vez |
 | **Prerrequisitos** | Leer el `PERSONA.md` de tu rol |
-| **Resultado esperado** | Comprender la diferencia entre un kit de persona y un kit de agente, y saber cuál usar en cada momento |
+| **Resultado esperado** | Comprender por qué una fase es un agente y un rol es una skill, y saber cuál rige cada momento |
 
 ---
 
 ## Concepto
 
-Un **kit de persona** responde: "¿Cuál es mi rol?"
-Un **kit de agente** responde: "¿Cómo está trabajando el equipo ahora, en esta etapa?"
+Una **skill de rol** responde: "¿Cuál es mi responsabilidad?"
+Un **agente de etapa** responde: "¿Cómo está trabajando el equipo ahora, en esta etapa?"
 
-Ambos son necesarios y complementarios. Una persona puede asumir los roles de Desarrollador y Líder Técnico, pero en la Etapa 1 debe seguir usando `@archaeologist`, porque en ese momento todo el equipo está leyendo el sistema heredado.
+Ambos son necesarios y complementarios, y se apoyan en primitivas distintas por
+una razón. Un rol te acompaña durante las cuatro etapas, así que se carga
+automáticamente a partir de su descripción y nunca hay que seleccionarlo. Una
+etapa es una fase compartida con un inicio, una definición de terminado y un
+traspaso, así que seleccionarla de forma deliberada es precisamente el objetivo.
+
+Una persona puede asumir los roles de Desarrollador y Líder Técnico, pero en la
+Etapa 1 esa persona sigue seleccionando `@archaeologist`, porque en ese momento
+todo el equipo está leyendo el sistema heredado. Sus dos skills de rol se
+componen con él.
+
+> [!NOTE]
+> Hay cinco agentes, no quince. Los cuatro agentes de etapa más `@dba`, cuyo
+> ciclo de vida de los datos abarca todas las etapas y, por tanto, no encaja en
+> ninguna. Consulta [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
@@ -45,10 +59,10 @@ Un único agente tendría instrucciones contradictorias: en la Etapa 1 debe ser 
 
 | Capa | Propósito | Ejemplo |
 |---|---|---|
-| Agente | Define misión, herramientas y comportamiento | `@builder` sabe implementar y probar |
+| Agente | Define misión, herramientas y comportamiento de una fase | `@builder` sabe implementar y probar |
+| Skill | Aporta un rol o una técnica, y se carga automáticamente a partir de su descripción | `persona-qa-engineer`, TDD, ADR, extracción de reglas de negocio |
 | Instrucciones | Reglas según el tipo de archivo | Natural/Adabas, Java, frontend |
-| Prompts | Acciones reutilizables | `/translate-natural-to-java`, `/write-ears-spec` |
-| Skills | Orientación detallada sobre una técnica | TDD, ADR, extracción de reglas de negocio |
+| Prompts | Acciones reutilizables vinculadas al agente propietario de su momento | `/translate-natural-to-java`, `/write-ears-spec` |
 | MCP | Conecta el agente con sistemas externos | GitHub, bases de datos y Azure cuando estén configurados |
 
 ---
@@ -102,8 +116,8 @@ Los agentes enseñan el camino, pero no proporcionan una respuesta prefabricada 
 
 Comprendes el modelo cuando puedes explicar estas tres afirmaciones a otra persona:
 
-1. Un kit de persona define un rol; un kit de agente define una etapa.
-2. El agente de etapa cambia a lo largo del día; tus dos personas siguen siendo las mismas.
+1. Una skill de rol define una responsabilidad y se carga sola; un agente de etapa define una fase y se selecciona.
+2. El agente de etapa cambia a lo largo del día; tus dos roles siguen siendo los mismos.
 3. Todo artefacto importante debe persistir fuera del chat en un archivo bajo control de versiones.
 
 ---

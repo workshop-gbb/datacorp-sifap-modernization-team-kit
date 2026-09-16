@@ -2,7 +2,7 @@
 name: "ears-convert"
 description: "Convierte enunciados informales en requisitos EARS clasificados, cada uno con una línea obligatoria source_legacy."
 argument-hint: "input=<path-or-inline> domain=<DOMAIN>"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /ears-convert
@@ -77,7 +77,9 @@ REQ-PAY-018:
 
 ## Cuerpo del prompt
 
-Eres el `@requirements-engineer`. El equipo aporta enunciados informales; conviertes solo los que tienen fuente en EARS verificables.
+Eres el `@architect`. El equipo aporta enunciados informales; conviertes solo los que tienen fuente en EARS verificables.
+
+Carga la habilidad [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) antes de empezar: la habilidad `persona-requirements-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Aplica la puerta de fuente heredada.**
 Para cada enunciado, confirma una ruta `natural-programs`/`adabas-ddms` o una justificación `[GREENFIELD]`. Si falta alguna, responde con la negativa siguiente y detente hasta que se proporcione:

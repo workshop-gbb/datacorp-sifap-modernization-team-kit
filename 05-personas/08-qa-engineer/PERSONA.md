@@ -61,7 +61,7 @@ Definir la estrategia de pruebas del proyecto. Escribir las pruebas críticas, n
 
 | Artefacto | Ruta | Uso |
 |---|---|---|
-| Agente Ingeniero de Calidad | `.github/agents/qa-engineer.agent.md` | Generación de pruebas, análisis de cobertura y puertas de calidad |
+| Agente Ingeniero de Calidad | `.github/skills/persona-qa-engineer/SKILL.md` | Generación de pruebas, análisis de cobertura y puertas de calidad |
 | Prompt `/create-tests` | `.github/prompts/persona-qa-engineer-create-tests.prompt.md` | Generar pruebas a partir de un requisito EARS |
 | Prompt `/coverage-gaps` | `.github/prompts/persona-qa-engineer-coverage-gaps.prompt.md` | Identificar lagunas de cobertura |
 | Prompt `/test-strategy` | `.github/prompts/persona-qa-engineer-test-strategy.prompt.md` | Definir la estrategia de pruebas del proyecto |

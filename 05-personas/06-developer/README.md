@@ -30,7 +30,7 @@ Todos los artefactos activos residen en el directorio `.github/` de la raíz del
 | Archivo | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, etapas, prompts y rúbricas del Desarrollador |
-| `.github/agents/implementer.agent.md` | Agente | Implementación, TDD y corrección de errores |
+| `.github/skills/persona-developer/SKILL.md` | Habilidad | Implementación, TDD y corrección de errores |
 | `.github/prompts/persona-developer-implement.prompt.md` | Prompt | `/implement` |
 | `.github/prompts/persona-developer-fix-bug.prompt.md` | Prompt | `/fix-bug` |
 | `.github/prompts/persona-developer-tdd.prompt.md` | Prompt | `/tdd` |

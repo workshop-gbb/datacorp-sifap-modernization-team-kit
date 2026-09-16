@@ -69,12 +69,48 @@ Experimenta con una delegación pequeña y deja evidencia honesta del resultado.
 
 ---
 
+## Concepto: cerrar el arco con algo que el legado no podía hacer
+
+Las Etapas 1 a 3 demuestran que el sistema moderno se comporta como el antiguo.
+Eso es necesario y no es el objetivo. Una migración que solo reproduce el
+comportamiento de 1997 ha empleado un día en llegar adonde la organización ya
+estaba.
+
+La Etapa 4 añade la mitad que falta del argumento: **una capacidad que el sistema
+heredado no podía ofrecer**, entregada con evidencia, en el tiempo restante.
+
+| Etapa | Pregunta que responde | Qué demuestra |
+|---|---|---|
+| 1 — Arqueología | ¿Qué hace realmente el sistema? | El equipo lee evidencia en lugar de suponer |
+| 2 — Especificación | ¿Qué preservamos y qué cambiamos deliberadamente? | El comportamiento es trazable hasta una fuente |
+| 3 — Implementación | ¿El sistema nuevo se comporta como el antiguo? | Equivalencia sobre los datos migrados |
+| **4 — Evolución** | **¿Qué es posible ahora que antes no lo era?** | **La modernización compró algo** |
+
+La regla que mantiene esto honesto: una capacidad es greenfield solo cuando el
+equipo puede **señalar qué la impedía**. Una pantalla fija de 24x80, una ruta de
+salida exclusivamente batch, un patrón de acceso por una sola clave, el ancho de
+un campo: una restricción que alguien leyó realmente en el corpus. «Los
+mainframes son antiguos» no es evidencia, y el agente lo rechaza.
+
+La puerta de trazabilidad ya contempla esto. Un requisito sin equivalente en el
+legado se escribe como `source_legacy: [GREENFIELD]` **más una justificación
+escrita**; sin la justificación, la CI rechaza la PR igual que si faltara la
+fuente. La vía de escape es estrecha a propósito.
+
+> [!WARNING]
+> Una capacidad, deliberadamente pequeña. Este paso nunca debilita un requisito
+> respaldado por el legado para caber en el reloj. Una capacidad delimitada,
+> escrita como requisito y explícitamente aplazada es un resultado válido y
+> honesto.
+
+---
+
 ## Cronograma
 
 | Horario | Actividad | Resultado |
 |---|---|---|
-| 16:10–16:15 | Recibir la transición H3, confirmar el build y seleccionar un pendiente pequeño. | Alcance seguro para delegar o registrar en el backlog. |
-| 16:15–16:25 | Escribir una Issue con contexto, REQ-ID, ruta de la funcionalidad, criterios verificables, elementos fuera del alcance y método de prueba. | Issue creada o borrador listo para crearla. |
+| 16:10–16:15 | Recibir la transición H3, confirmar el build y elegir el elemento de la Etapa 4: una capacidad que el sistema heredado no podía ofrecer o un pendiente pequeño cuando ningún candidato tenga una restricción citable. | Alcance seguro para delegar o registrar en el backlog. |
+| 16:15–16:25 | Delimitar el elemento con [`/greenfield-feature`](../.github/prompts/stage-evolution-greenfield-feature.prompt.md) cuando sea comportamiento nuevo y, después, escribir la Issue con contexto, REQ-ID, ruta de la funcionalidad, criterios verificables, elementos fuera del alcance y método de prueba. | Requisito escrito; Issue creada o borrador listo para crearla. |
 | 16:25–16:35 | Delegar a Copilot Agent, si está disponible, y observar el estado inicial. | Delegación registrada sin esperar la implementación completa. |
 | 16:35–16:45 | Si existe una PR, realizar una revisión humana. De lo contrario, registrar el estado y preparar una revisión posterior a la inmersión. | Comentarios de revisión o un siguiente paso explícito. |
 | 16:45–16:50 | Actualizar el informe de experiencia e informar al equipo para la demo. | Relato basado en hechos de lo que funcionó, falló o sigue pendiente. |
@@ -86,6 +122,8 @@ Usa [`../.github/prompts/stage-evolution-write-github-issue.prompt.md`](../.gith
 ## Paso a paso
 
 - [ ] **Recibe la transición H3.** Confirma el estado del build e identifica un pendiente pequeño y bien delimitado.
+- [ ] **Elige el elemento de la Etapa 4.** Prefiere una capacidad que el sistema heredado no podía ofrecer y cuya restricción bloqueante el equipo pueda citar en el corpus. Recurre a un pendiente cuando ningún candidato cumpla.
+- [ ] **Delimita primero un elemento greenfield.** Ejecuta `/greenfield-feature` para reducirlo y escribe un `REQ-NNN` con `source_legacy: [GREENFIELD]` más su justificación, que la puerta de trazabilidad exige.
 - [ ] **Escribe la Issue.** Usa la lista de verificación de `.github/prompts/stage-evolution-write-github-issue.prompt.md`.
 - [ ] **Verifica que la Issue incluya:** REQ-ID con entradas `source_legacy:` existentes en `spec.md`, criterios de aceptación verificables, alcance limitado y un método de prueba.
 - [ ] **Delega a Copilot Agent.** Registra la hora de inicio y observa el estado inicial.
@@ -101,6 +139,8 @@ Usa [`../.github/prompts/stage-evolution-write-github-issue.prompt.md`](../.gith
 > Estos límites garantizan que la inmersión termine con evidencia real, no con promesas.
 
 - La Issue referencia `specs/<NNN>-<feature>/spec.md`, `plan.md` y `tasks.md` cuando el pendiente proviene de una funcionalidad especificada.
+- **Como máximo una** capacidad greenfield, deliberadamente pequeña, con una restricción del legado citable y un requisito `[GREENFIELD]` justificado. Una segunda es una issue del backlog.
+- Un elemento greenfield nunca debilita un requisito respaldado por el legado para caber en el reloj.
 - Cada rama `impl/<NNN>-<feature>` parte de `develop` y abre una PR hacia `develop`; no existe una rama `stage`.
 - Revisa cada PR del agente como una PR humana. No la integres automáticamente.
 - CI/CD y Terraform son opcionales durante este intervalo. Valida o documenta lo que ya exista. No crees infraestructura solo para cumplir una meta.
@@ -125,6 +165,7 @@ Antes de aprobar una PR generada por el agente, confirma:
 ## Criterios de finalización
 
 - [ ] Se creó una Issue pequeña o se dejó como borrador revisable.
+- [ ] Si el elemento fue una capacidad greenfield, su `REQ-NNN` lleva `source_legacy: [GREENFIELD]` con una justificación que nombra una restricción del legado citable; si se aplazó, se registró el motivo.
 - [ ] Se registró el resultado de la delegación (PR, ejecución en curso, fallo o falta de disponibilidad) sin promesas.
 - [ ] Una PR disponible recibió revisión humana; si no existe una PR, se registró un siguiente paso.
 - [ ] Se completó el informe de experiencia.

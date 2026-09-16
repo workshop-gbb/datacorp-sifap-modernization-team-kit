@@ -61,7 +61,7 @@ Builds reproducibles, un pipeline en verde e infraestructura descrita como códi
 
 | Artefacto | Ruta | Uso |
 |---|---|---|
-| Agente Ingeniero DevOps | `.github/agents/devops-engineer.agent.md` | CI/CD, infraestructura como código, monitoreo y análisis de incidentes |
+| Agente Ingeniero DevOps | `.github/skills/persona-devops-engineer/SKILL.md` | CI/CD, infraestructura como código, monitoreo y análisis de incidentes |
 | Prompt `/pipeline` | `.github/prompts/persona-devops-engineer-pipeline.prompt.md` | Crear o mejorar un workflow de GitHub Actions |
 | Prompt `/iac-module` | `.github/prompts/persona-devops-engineer-iac-module.prompt.md` | Crear un módulo Terraform para un servicio de Azure |
 | Prompt `/incident-rca` | `.github/prompts/persona-devops-engineer-incident-rca.prompt.md` | Análisis de causa raíz de incidentes |

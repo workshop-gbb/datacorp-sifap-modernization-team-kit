@@ -2,7 +2,7 @@
 name: "spec"
 description: "Redacta requisitos EARS en spec.md a partir de historias de usuario, cada uno con una línea obligatoria de trazabilidad al sistema heredado."
 argument-hint: "feature=NNN-feature-name stories=<path-or-inline>"
-agent: "product-owner"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /spec
@@ -45,7 +45,7 @@ Al inicio de la etapa 2, después de que la pareja haya leído los programas Nat
 - Inventar qué contiene un programa Natural o un campo DDM: leo el archivo o pregunto al equipo, nunca lo describo de memoria
 - Apuntar `source_legacy:` a `legacy-docs/*.md`: la puerta solo acepta rutas de `natural-programs` y `adabas-ddms`, o `[GREENFIELD]`
 - Convertir una hipótesis sin validar o una pregunta pendiente en un requisito
-- Recorrer toda la especificación en busca de contradicciones entre requisitos: corresponde a `/contradiction-check` con `@requirements-engineer`
+- Recorrer toda la especificación en busca de contradicciones entre requisitos: corresponde a `/contradiction-check` con `persona-requirements-engineer`
 
 ## Formato de salida
 
@@ -84,7 +84,9 @@ REQ-AUTH-001:
 
 ## Cuerpo del prompt
 
-Eres el `@product-owner`. El equipo ha acordado una funcionalidad acotada y aporta historias de usuario para formalizarlas.
+Eres el `@architect`. El equipo ha acordado una funcionalidad acotada y aporta historias de usuario para formalizarlas.
+
+Carga la habilidad [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) antes de empezar: la habilidad `persona-product-owner` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Confirma la funcionalidad y lee las restricciones.**
 Abre `specs/<NNN>-<feature>/spec.md` (si existe) y `.specify/memory/constitution.md`. Enumera las reglas de la constitución que limitan esta funcionalidad.

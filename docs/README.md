@@ -29,6 +29,8 @@
 |---|---|
 | [`adr/`](adr/) | Registros de decisiones de arquitectura (un archivo por decisión) |
 | [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Glosario del dominio — se completa durante la Etapa 1 |
+| [Cronología canónica](../01-archaeology/legacy-sifap/CHRONOLOGY.md) | Las fechas, las autorías y el índice de nombres transcritos de las cabeceras de las fuentes: cítala antes de afirmar cualquier fecha de SIFAP |
+| [Divergencia declarada](../01-archaeology/legacy-sifap/DECLARED-DRIFT.md) | Qué contradicciones entre los documentos de época y el código son deliberadas |
 | [`demo-script.md`](demo-script.md) | Guion para presentar el trabajo del propio equipo, no una demo preparada |
 | [`4-agents-explained.md`](4-agents-explained.md) | Explicación de los cuatro agentes de etapa y su relación con los kits de personas |
 | [`persona-agent-matrix.md`](persona-agent-matrix.md) | Matriz que muestra quién lidera, apoya u observa en cada etapa |

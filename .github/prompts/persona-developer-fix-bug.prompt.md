@@ -2,7 +2,7 @@
 name: "fix-bug"
 description: "Reproduce, aísla y corrige un defecto con una prueba de regresión, manteniendo spec.md como fuente de verdad."
 argument-hint: "bug=<observed-vs-expected> req=REQ-NNN area=<service-or-page>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /fix-bug
@@ -88,7 +88,9 @@ Refs: BUG-42, REQ-031
 
 ## Cuerpo del prompt
 
-Eres el `@implementer`. Se ha informado de un defecto y el equipo quiere corregir la causa raíz con una prueba de regresión. Lee [`tdd-workflow`](../skills/tdd-workflow/SKILL.md); la misma disciplina rojo-verde se aplica a las correcciones de errores.
+Eres el `@builder`. Se ha informado de un defecto y el equipo quiere corregir la causa raíz con una prueba de regresión. Lee [`tdd-workflow`](../skills/tdd-workflow/SKILL.md); la misma disciplina rojo-verde se aplica a las correcciones de errores.
+
+Carga la habilidad [`persona-developer`](../skills/persona-developer/SKILL.md) antes de empezar: la habilidad `persona-developer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Reproduce primero localmente.**
 Ejecuta el escenario que falla o escribe la prueba más pequeña que refleje el informe. Si no puedes reproducirlo, detente e indica a la persona usuaria exactamente qué falta.

@@ -11,7 +11,18 @@
 | **Etapa** | Etapa 1 — Arqueología |
 | **Resultado esperado** | Comprender el contexto del sistema antes de abrir los archivos `.NSN` |
 
-![Legado](https://img.shields.io/badge/Legacy-SIFAP%201.0-171717?style=flat-square) ![Años en funcionamiento](https://img.shields.io/badge/Operation-29%20years-404040?style=flat-square) ![Lenguaje](https://img.shields.io/badge/Language-Natural%2BAdabas-737373?style=flat-square)
+![Legado](https://img.shields.io/badge/Legacy-SIFAP%201.0-171717?style=flat-square) ![Fuentes fechadas](https://img.shields.io/badge/Dated%20sources-1997--2018-404040?style=flat-square) ![Lenguaje](https://img.shields.io/badge/Language-Natural%2BAdabas-737373?style=flat-square)
+
+> [!IMPORTANT]
+> **Este es un documento dentro de la ficción, no la verdad del kit.** Es el
+> expediente técnico de SIFAP tal como lo habría reunido el equipo de soporte y,
+> por eso, arrastra los errores de atribución, las notas de versión reconstruidas
+> a posteriori y los inventarios parciales propios de un expediente real. Cuando
+> contradice la cabecera de una fuente, gana la cabecera. Para las fechas que
+> respalda el propio kit, lee [`CHRONOLOGY.md`](CHRONOLOGY.md); para las
+> divergencias deliberadas, lee la [divergencia declarada](DECLARED-DRIFT.md).
+> Trata cada afirmación de abajo como una pista que verificar en
+> `natural-programs/` y `adabas-ddms/`, nunca como un hecho establecido.
 
 > **Clasificación:** Documento interno — la organización / SUPDE / DESIF
 > **Versión del sistema:** 4.1.2
@@ -49,6 +60,14 @@ SIFAP es un sistema fundamental para el ciclo de pagos de beneficios y está cla
 
 ## 2. Historia
 
+> [!WARNING]
+> La cronología agrupa el trabajo por el proyecto que lo financió, que es como
+> se suelen escribir las notas de versión y el motivo de que cuatro de sus filas
+> contradigan las fechas de creación de los propios miembros (`DRIFT-01` a
+> `DRIFT-04` en la [divergencia declarada](DECLARED-DRIFT.md)). La cronología de
+> versiones derivada de la evidencia está en
+> [`CHRONOLOGY.md`](CHRONOLOGY.md#5-cronología-canónica-de-versiones).
+
 ### 2.1. Cronología
 
 | Año | Evento | Notas |
@@ -70,6 +89,13 @@ Desde 2018, SIFAP opera en **modo de mantenimiento mínimo**. No hay funcionalid
 ---
 
 ## 3. Equipo original
+
+> [!WARNING]
+> Este listado es memoria institucional y no coincide con los nombres registrados
+> en las cabeceras de las fuentes. Está registrado como `DRIFT-05` y `DRIFT-08`
+> en la [divergencia declarada](DECLARED-DRIFT.md); el índice de nombres que
+> resuelve las dos grafías de un mismo autor está en
+> [`CHRONOLOGY.md`](CHRONOLOGY.md#6-índice-canónico-de-nombres).
 
 A continuación se enumera el equipo que desarrolló y mantuvo SIFAP a lo largo de los años. **La mayoría de sus integrantes se jubilaron o se trasladaron a otras unidades**, lo que genera un riesgo significativo de pérdida de conocimiento.
 
@@ -159,6 +185,15 @@ Las pantallas de SIFAP usan **mapas Natural** en formato 3270 (24 filas × 80 co
 ---
 
 ## 5. Inventario de programas
+
+> [!WARNING]
+> Las columnas de autor, año y último cambio que figuran abajo provienen de la
+> iniciativa de documentación de 2008, no de los propios miembros. Varias filas
+> contradicen las cabeceras `* AUTHOR:` y `* DATE:` de `natural-programs/`. Esto
+> está registrado como `DRIFT-06` y `DRIFT-07` en la
+> [divergencia declarada](DECLARED-DRIFT.md). Usa
+> [`CHRONOLOGY.md`](CHRONOLOGY.md) cuando necesites la atribución que respalda el
+> kit, y abre el miembro cuando necesites la verdad.
 
 ### 5.1. Módulo de registro
 

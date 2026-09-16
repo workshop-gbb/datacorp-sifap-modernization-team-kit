@@ -28,6 +28,11 @@ La **arqueología de software** es la práctica de extraer conocimiento de siste
 
 SIFAP, el Sistema de Fiscalización y Administración de Pagos, lleva 29 años en funcionamiento. La mayor parte del conocimiento sobre sus reglas de negocio está en el código Natural, no en la documentación. Sin leer el código, el equipo escribiría especificaciones basadas en suposiciones, algo que la CI rechaza porque exige un `source_legacy:` válido.
 
+Las fechas y los autores que respalda el kit están transcritos de las cabeceras
+de las fuentes en [`legacy-sifap/CHRONOLOGY.md`](legacy-sifap/CHRONOLOGY.md), y
+las divergencias que los documentos de época mantienen a propósito están
+registradas en la [divergencia declarada](legacy-sifap/DECLARED-DRIFT.md).
+
 ---
 
 ## Dónde encaja en el flujo de la inmersión

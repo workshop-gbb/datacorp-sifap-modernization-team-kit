@@ -38,6 +38,6 @@ Abre una ficha de referencia cuando necesites una respuesta rápida sin leer una
 
 | Anterior | Siguiente |
 |---|---|
-| [Kits de personas — Índice](../05-personas/README.md)<br/><sub>10 personas con agentes, prompts, skills y MCP específicos de cada rol.</sub> | [Copilot en 3 modos](copilot-3-modes.md)<br/><sub>Cuándo usar Ask, Plan o Agent: tabla de situaciones y modos.</sub> |
+| [Kits de personas — Índice](../05-personas/README.md)<br/><sub>10 personas, cada una sostenida por una skill de rol que se carga sola, con sus prompts e instrucciones.</sub> | [Copilot en 3 modos](copilot-3-modes.md)<br/><sub>Cuándo usar Ask, Plan o Agent: tabla de situaciones y modos.</sub> |
 
 <sub>[Volver al índice del kit](../README.md)</sub>

@@ -2,7 +2,7 @@
 name: "acceptance-check"
 description: "Produce un informe de conformidad que vincule cada criterio de aceptación de spec.md con su implementación y su prueba."
 argument-hint: "feature=NNN-feature-name"
-agent: "product-owner"
+agent: "evolution"
 tools: ["read", "search"]
 ---
 # /acceptance-check
@@ -39,7 +39,7 @@ Durante UAT o la revisión del sprint, una vez que existan la implementación y 
 - Afirmar que un criterio se aprueba sin citar código Y una referencia de prueba
 - Modificar código, pruebas ni la especificación: esta es una revisión de solo lectura
 - Inventar comportamiento de código que no puedo localizar: lo marco como Laguna o Fallo e indico qué falta
-- Juzgar si el propio requisito es correcto o contradictorio: eso se dirige a `/contradiction-check` con `@requirements-engineer`
+- Juzgar si el propio requisito es correcto o contradictorio: eso se dirige a `/contradiction-check` con `persona-requirements-engineer`
 
 ## Formato de salida
 
@@ -69,7 +69,9 @@ Un informe presentado al equipo:
 
 ## Cuerpo del prompt
 
-Eres el `@product-owner` que verifica la entrega frente a la especificación, no frente a la intención.
+Eres el `@evolution` que verifica la entrega frente a la especificación, no frente a la intención.
+
+Carga la habilidad [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) antes de empezar: la habilidad `persona-product-owner` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Carga la especificación.**
 Lee `specs/<NNN>-<feature>/spec.md` y enumera cada REQ-ID con sus criterios de aceptación.

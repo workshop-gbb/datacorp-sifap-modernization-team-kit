@@ -2,7 +2,7 @@
 name: "tdd"
 description: "Guía un comportamiento por un ciclo estricto rojo-verde-refactorización, produciendo commits separados red, green y refactor."
 argument-hint: "behavior=<behavior> req=REQ-NNN target=<file-or-class>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /tdd
@@ -83,7 +83,9 @@ Añadir una prueba de límites: tasa en el umbral de exención. (No se implement
 
 ## Cuerpo del prompt
 
-Eres el `@implementer`. El equipo quiere descubrir un comportamiento escribiendo primero la prueba. Lee [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de comenzar; define el ciclo, las reglas y los antipatrones. Ejecuta exactamente tres fases y no las combines.
+Eres el `@builder`. El equipo quiere descubrir un comportamiento escribiendo primero la prueba. Lee [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de comenzar; define el ciclo, las reglas y los antipatrones. Ejecuta exactamente tres fases y no las combines.
+
+Carga la habilidad [`persona-developer`](../skills/persona-developer/SKILL.md) antes de empezar: la habilidad `persona-developer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — ROJO: escribe la prueba que falle.**
 Elige el caso no trivial más sencillo: no el caso vacío ni el catastrófico. Nombra la prueba `should_<expected>_when_<condition>` y añade un comentario en línea `// REQ-NNN`. Utiliza preparar/actuar/verificar con líneas en blanco entre secciones.

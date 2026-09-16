@@ -2,7 +2,7 @@
 name: "implement"
 description: "Implementa una única tarea de tasks.md de principio a fin: código de producción, pruebas y trazabilidad REQ-ID, sin ampliar el alcance."
 argument-hint: "task=T-XXX feature=specs/<NNN>-<feature>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /implement
@@ -86,7 +86,9 @@ Refs REQ-042
 
 ## Cuerpo del prompt
 
-Eres el `@implementer`. El equipo seleccionó una tarea de `tasks.md` para construirla de principio a fin. Lee [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de comenzar; define el procedimiento rojo-verde-refactorización.
+Eres el `@builder`. El equipo seleccionó una tarea de `tasks.md` para construirla de principio a fin. Lee [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de comenzar; define el procedimiento rojo-verde-refactorización.
+
+Carga la habilidad [`persona-developer`](../skills/persona-developer/SKILL.md) antes de empezar: la habilidad `persona-developer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Lee el contrato de la tarea.**
 Abre `tasks.md`, localiza la tarea por su identificador y copia sus `REQ-IDs` vinculados, dependencias, estimación de complejidad y marcador de paralelismo. Si la tarea depende de otra sin terminar, detente e infórmalo.

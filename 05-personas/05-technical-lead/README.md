@@ -28,7 +28,7 @@ El Líder Técnico conecta la arquitectura con el código del día a día. Este 
 | **Artefacto** | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, transición, prompts y rúbrica |
-| `.github/agents/tech-lead.agent.md` | Agente | Gobernanza técnica |
+| `.github/skills/persona-technical-lead/SKILL.md` | Habilidad | Gobernanza técnica |
 | `.github/prompts/persona-technical-lead-setup-project.prompt.md` | Prompt | `/setup-project` |
 | `.github/prompts/persona-technical-lead-routing-table.prompt.md` | Prompt | `/routing-table` |
 | `.github/prompts/persona-technical-lead-audit-context.prompt.md` | Prompt | `/audit-context` |

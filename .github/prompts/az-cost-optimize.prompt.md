@@ -2,7 +2,7 @@
 name: "az-cost-optimize"
 description: "Analiza los recursos de Azure y la IaC de Terraform para identificar ahorros y abre incidencias de seguimiento en GitHub, delegando el flujo de trabajo a la habilidad az-cost-optimize."
 argument-hint: "rg=<resource-group> repo=<owner/name>"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "execute"]
 ---
 # /az-cost-optimize
@@ -65,6 +65,8 @@ Recursos analizados: 7 · Costo actual: $X/mes · Ahorro potencial: $Y/mes · Op
 ## Cuerpo del prompt
 
 La habilidad [`az-cost-optimize`](../skills/az-cost-optimize/SKILL.md) define el procedimiento de descubrimiento, métricas, puntuación y uso de plantillas de incidencias: léela y aplícala al grupo de recursos de destino.
+
+Carga la habilidad [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de empezar: la habilidad `persona-devops-engineer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Descubrir.**
 Enumera los recursos de `rg` y lee el código de Terraform de `infra/` como la configuración prevista.

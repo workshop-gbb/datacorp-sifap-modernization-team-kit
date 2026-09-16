@@ -28,7 +28,7 @@ El Arquitecto Empresarial contempla el sistema dentro de su ecosistema. En SIFAP
 | **Artefacto** | Tipo | Propósito |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, transición, prompts y rúbrica |
-| `.github/agents/enterprise-architect.agent.md` | Agente | Arquitectura y seguridad |
+| `.github/skills/persona-enterprise-architect/SKILL.md` | Habilidad | Arquitectura y seguridad |
 | `.github/prompts/persona-enterprise-architect-create-constitution.prompt.md` | Prompt | `/create-constitution` |
 | `.github/prompts/persona-enterprise-architect-create-adr.prompt.md` | Prompt | `/create-adr` |
 | `.github/prompts/persona-enterprise-architect-architecture-review.prompt.md` | Prompt | `/architecture-review` |

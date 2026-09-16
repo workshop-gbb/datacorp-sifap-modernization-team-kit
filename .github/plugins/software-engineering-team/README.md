@@ -6,7 +6,7 @@ Agente de diseño UX/UI del conjunto de agentes del equipo de ingeniería de sof
 
 | Componente | Tipo | Ubicación |
 |-----------|------|----------|
-| `se-ux-ui-designer` | Agente | [`.github/agents/se-ux-ui-designer.agent.md`](../../agents/se-ux-ui-designer.agent.md) |
+| `ux-research-design` | Habilidad | [`.github/skills/ux-research-design/`](../../skills/ux-research-design/) |
 
 ## Contenido relacionado del kit
 

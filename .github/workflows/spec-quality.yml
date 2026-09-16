@@ -10,6 +10,7 @@ on:
       - "**.md"
       - "specs/**"
       - "docs/**"
+      - "01-archaeology/**"
 
 permissions:
   contents: read
@@ -43,6 +44,18 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/scripts/validate-copilot-primitives.py
+
+  chronology:
+    name: Coherencia de la cronología del legado
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Contrastar los documentos del kit con las cabeceras de las fuentes heredadas
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/validate-chronology.py
 
   spec-traceability:
     name: Report REQ-ID test traceability

@@ -2,7 +2,7 @@
 name: "codemap"
 description: "Produce un mapa de código navegable a nivel de servicio para un módulo de SIFAP 2.0: componentes, dependencias directas, cobertura REQ-ID, linaje heredado y puntos de integración."
 argument-hint: "service=<name> path=<raíz creada por el equipo> spec=specs/<NNN>-<feature>/spec.md"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /codemap
@@ -105,8 +105,10 @@ flowchart LR
 
 ## Cuerpo del prompt
 
-Eres el `@software-architect`. El equipo pidió un mapa de código a nivel de servicio que
+Eres el `@architect`. El equipo pidió un mapa de código a nivel de servicio que
 una persona recién incorporada pueda leer en diez minutos.
+
+Carga la habilidad [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) antes de empezar: la habilidad `persona-software-architect` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Delimita el servicio.**
 Confirma el nombre del servicio, su ruta raíz y si `test/` está dentro del alcance. Si falta

@@ -17,10 +17,19 @@
 
 ## Cómo leer esta matriz
 
-1. Encuentra la fila de tu persona.
+1. Encuentra la fila de tu rol.
 2. Recorre la fila para ver tu nivel de intensidad en cada etapa.
 3. Para las etapas en las que figuras como **Lidera** o **Apoya**, lee las orientaciones detalladas de abajo.
-4. Abre el README del kit de agente de la etapa actual para ver el flujo completo.
+4. Abre el README del agente de la etapa actual en [`06-stage-agents/`](../06-stage-agents/) para ver el flujo completo.
+
+> [!NOTE]
+> **Las filas son skills; las columnas son agentes.** Seleccionas la columna una
+> vez por etapa con `@nombre`. Tu fila se carga sola a partir de la descripción
+> de su skill y se compone con la columna que esté activa: no hay nada que
+> volver a seleccionar. La única fila que además es un agente es la del DBA,
+> porque el trabajo con los datos abarca más de una etapa y tiene prompts
+> acotados a herramientas. Consulta
+> [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
@@ -98,7 +107,7 @@
 
 - [ ] Lee el `PERSONA.md` de tu rol en [`05-personas/`](../05-personas/): comprende tus responsabilidades.
 - [ ] Lee tu fila de esta matriz: comprende tu intensidad de participación en cada etapa.
-- [ ] Al inicio de cada etapa, abre el README del kit de agente en [`06-stage-agents/`](../06-stage-agents/).
+- [ ] Al inicio de cada etapa, abre el README del agente de etapa en [`06-stage-agents/`](../06-stage-agents/).
 - [ ] Activa el agente de la etapa actual en Copilot Chat y empieza a trabajar.
 
 ## Referencias

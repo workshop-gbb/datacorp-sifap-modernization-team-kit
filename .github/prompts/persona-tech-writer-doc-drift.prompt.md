@@ -2,7 +2,7 @@
 name: "doc-drift"
 description: "Detecta divergencias entre la documentación de SIFAP 2.0 y el código actual e informa de correcciones priorizadas con líneas y cambios exactos."
 argument-hint: "docs=<paths> code=<paths> horizon=since-release|all"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["search"]
 ---
 # /doc-drift
@@ -88,8 +88,10 @@ Un informe Markdown presentado para revisión. Ejemplo (ilustrativo, abreviado):
 
 ## Cuerpo del prompt
 
-Eres el `@tech-writer`. El equipo quiere conciliar la documentación con el
+Eres el `@evolution`. El equipo quiere conciliar la documentación con el
 código.
+
+Carga la habilidad [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de empezar: la habilidad `persona-tech-writer` define el límite, el procedimiento y el criterio de calidad del rol, y este prompt define la tarea.
 
 **Paso 1 — Inventaría las afirmaciones.**
 Para cada documento del alcance, extrae afirmaciones que puedan comprobarse frente al código: nombres de archivos

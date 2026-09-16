@@ -35,7 +35,7 @@ Cada integrante elige **una pareja** (dos personas). Las dos personas de una par
 | 4 | **Calidad** | DBA + Ingeniero de Calidad | Implementación (datos + pruebas) |
 | 5 | **Operaciones** | Ingeniero DevOps + Redactor Técnico | Transversal + Evolución |
 
-> Los kits de personas residen juntos en [`05-personas/`](05-personas/) como referencia de los roles. Los artefactos activos ya están consolidados en `.github/`: lee el `PERSONA.md` de tu rol y valida los agentes, prompts y skills en la raíz del repositorio.
+> Los kits de roles residen juntos en [`05-personas/`](05-personas/) como perfil de referencia. Los artefactos activos ya están consolidados en `.github/`: lee el `PERSONA.md` de tu rol y ten en cuenta que cada rol es una **skill** que se carga automáticamente; solo los cuatro agentes de etapa y `@dba` se seleccionan con `@name`. Consulta el [ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ![Distribución de personas por pareja: visión, arquitectura, implementación, calidad y operaciones](assets/personas-team.svg)
 

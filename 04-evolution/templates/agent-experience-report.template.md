@@ -55,10 +55,19 @@ tags: ["template", "retrospective", "evolution", "stage-4"]
 
 `<!-- placeholder: respuesta del equipo -->`
 
+### 6. Qué es posible ahora que antes no lo era
+
+Nombra la capacidad, la restricción del legado que elimina y dónde se ve esa
+restricción en el corpus. Indica con claridad si se entregó o si se delimitó y se
+aplazó. «Todavía nada» es una respuesta válida; una afirmación sin fundamento no
+lo es.
+
+`<!-- placeholder: capacidad, restricción, ruta de la evidencia, entregada o aplazada -->`
+
 ---
 
 > [!IMPORTANT]
-> Definición de terminado: las 5 preguntas respondidas con las propias palabras del equipo; metadatos completos.
+> Definición de terminado: las 6 preguntas respondidas con las propias palabras del equipo; metadatos completos.
 
 ---
 

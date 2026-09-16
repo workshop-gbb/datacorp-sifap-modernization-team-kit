@@ -1,6 +1,6 @@
 # frontend-web-dev
 
-Agente de frontend React y habilidad de generación de pruebas con Playwright.
+Habilidad de frontend React y habilidad de generación de pruebas con Playwright.
 
 ## Qué incluye este complemento
 

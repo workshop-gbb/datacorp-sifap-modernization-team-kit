@@ -10,11 +10,13 @@ Agente de diseño UX/UI del conjunto de agentes del equipo de ingeniería de sof
 
 ## Contenido relacionado del kit
 
-La inmersión distribuye sus propios agentes de persona y de etapa en
-[`.github/agents/`](../../agents/) (por ejemplo, `software-architect`,
-`product-owner`, `tech-writer`, `qa-engineer`). Cubren las funciones que desempeñaban
-los agentes `se-*` del proyecto de origen, por lo que dichos agentes no se presentan
-aquí como sustitutos.
+La inmersión distribuye cuatro agentes de etapa más el `dba` en
+[`.github/agents/`](../../agents/) y lleva todos los demás papeles del equipo
+como habilidades en [`.github/skills/`](../../skills/) (por ejemplo,
+`persona-software-architect`, `persona-product-owner`, `persona-tech-writer`,
+`persona-qa-engineer`). Cubren las funciones que desempeñaban los agentes `se-*`
+del proyecto de origen, por lo que dichos agentes no se presentan aquí como
+sustitutos.
 
 ## Referencias del proyecto de origen no incluidas
 

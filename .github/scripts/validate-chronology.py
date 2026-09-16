@@ -37,6 +37,7 @@ Non-zero when any error is found, with a `::error` annotation per finding.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -61,6 +62,25 @@ YEAR_RE = re.compile(r"\b(19[89]\d|20[0-2]\d)\b")
 FULL_DATE_RE = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
 DRIFT_ID_RE = re.compile(r"`(DRIFT-\d{2})`")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#]+)(?:#[^)]*)?\)")
+
+# The elapsed-span assertion is the one prose string this gate reads, so it needs
+# the wording of the branch it runs on. Paths, section numbers and table data are
+# identical in every edition.
+SPAN_PHRASE = {
+    "en": "{n} calendar years",
+    "pt-br": "{n} anos civis",
+    "es": "{n} años naturales",
+}
+
+
+def branch_language() -> str:
+    metadata = REPO_ROOT / ".github" / "language.json"
+    if not metadata.is_file():
+        return "en"
+    try:
+        return json.loads(metadata.read_text(encoding="utf-8")).get("language", "en")
+    except json.JSONDecodeError:
+        return "en"
 
 
 class Reporter:
@@ -171,8 +191,10 @@ def check_corpus_span(canon: dict[str, tuple[str, str]], reporter: Reporter) -> 
     if years[0] not in section:
         reporter.error(CHRONOLOGY, f"earliest dated source is {years[0]}, which section 2 does not state")
     elapsed = 2026 - int(years[0])
-    if f"{elapsed} calendar years" not in section:
-        reporter.error(CHRONOLOGY, f"span from {years[0]} to reference year 2026 is {elapsed} calendar years")
+    template = SPAN_PHRASE.get(branch_language(), SPAN_PHRASE["en"])
+    phrase = template.format(n=elapsed)
+    if phrase not in section:
+        reporter.error(CHRONOLOGY, f"span from {years[0]} to reference year 2026 is '{phrase}'")
 
 
 def check_drift_register(reporter: Reporter) -> None:

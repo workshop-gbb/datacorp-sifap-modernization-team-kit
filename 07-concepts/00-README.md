@@ -20,7 +20,7 @@
 Cada arquivo desta pasta explica um conceito técnico de forma direta, usando exemplos reais do domínio do SIFAP (Sistema de Fiscalização e Administração de Pagamentos): pagamentos, benefícios e fiscalização. Depois de lê-los, você será capaz de:
 
 - Explicar o ciclo do Spec-Kit sem recorrer à documentação
-- Distinguir um kit de persona de um agente de estágio e saber combiná-los no GitHub Copilot
+- Distinguir uma skill de papel de um agente de estágio e saber como as duas se compõem no GitHub Copilot
 - Escolher o modo certo do Copilot (Ask, Plan ou Agent) para cada situação
 - Escrever ou revisar um requisito EARS com `source_legacy:`
 - Escrever ou avaliar um Architecture Decision Record (ADR)
@@ -55,11 +55,12 @@ flowchart TD
 | # | Documento | Conceito central | Estágio principal |
 |---|---|---|---|
 | 01 | [Spec-Driven Development](01-spec-driven-development.md) | Ciclo do Spec-Kit: specify → plan → tasks → implement | Estágio 2 |
-| 02 | [Agentes e personas](02-agents-and-personas.md) | Kit de persona individual × agente de estágio compartilhado | Todos |
+| 02 | [Agentes e personas](02-agents-and-personas.md) | Skill de papel que carrega sozinha × agente de estágio que você seleciona | Todos |
 | 03 | [Glossário visual](03-visual-glossary.md) | Mais de 30 termos com definição, exemplo do SIFAP e referência | Todos |
 | 04 | [Os 3 modos do Copilot](04-3-copilot-modes.md) | Ask · Plan · Agent — critérios e antipadrões | Todos |
 | 05 | [Notação EARS](05-ears-notation.md) | 6 padrões EARS (5 básicos + Complex), REQ-ID e `source_legacy:` | Estágio 2 |
 | 06 | [Architecture Decision Records](06-architecture-decision-records.md) | Anatomia, quando escrever e o ciclo de vida do ADR | Estágio 2 |
+| 07 | [O método além do mainframe](07-method-beyond-mainframe.md) | Os mesmos quatro estágios aplicados a COBOL, Delphi, VB6, PL/SQL e monólitos sem documentação | Todos |
 
 ---
 
@@ -79,7 +80,7 @@ flowchart TD
 Antes de começar o Estágio 1, confirme que você consegue responder a estas perguntas sem recorrer à documentação:
 
 - [ ] O que é o Spec-Kit e para que serve o comando `/speckit.specify`?
-- [ ] Qual é a diferença entre um kit de persona (em `05-personas/`) e um agente de estágio (em `06-stage-agents/`)?
+- [ ] Qual é a diferença entre uma skill de papel (documentada em `05-personas/`, que vive em `.github/skills/`) e um agente de estágio (em `06-stage-agents/`)?
 - [ ] Quando usar Ask em vez de Agent no Copilot?
 - [ ] O que é EARS e por que o campo `source_legacy:` é obrigatório?
 - [ ] O que é um ADR e em que situação você escreveria um?

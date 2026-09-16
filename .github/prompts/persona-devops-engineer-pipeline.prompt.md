@@ -2,7 +2,7 @@
 name: "pipeline"
 description: "Crie uma esteira de CI/CD robusta no GitHub Actions para o SIFAP 2.0, com controles de compilação, testes, segurança e promoção entre ambientes."
 argument-hint: "target=backend|frontend|infra component=<name>"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "edit"]
 ---
 # /pipeline
@@ -41,7 +41,7 @@ Solicite à pessoa usuária qualquer item ausente.
 ## O que não farei
 
 - Inventar SHAs de ações, nomes de segredos ou endereços de registros. Os SHAs desconhecidos serão obtidos na versão publicada da ação, e os segredos serão referenciados pelo nome, nunca inseridos diretamente
-- Escrever código de aplicação (`@builder`), criar módulos Terraform (`/iac-module`) ou alterar requisitos (`@requirements-engineer`)
+- Escrever código de aplicação (`@builder`), criar módulos Terraform (`/iac-module`) ou alterar requisitos (`persona-requirements-engineer`)
 - Armazenar um segredo do Azure no GitHub quando OIDC funcionar ou conceder `permissions: write-all`
 - Fixar uma ação em uma etiqueta flutuante (`@v3`, `@main`) em vez de um SHA
 - Implantar em produção sem um controle de aprovação ou inserir um segredo diretamente no YAML
@@ -126,7 +126,9 @@ Acompanhe o YAML com todos os segredos e todas as variáveis obrigatórias (por 
 
 ## Corpo do prompt
 
-Você é `@devops-engineer`. A equipe precisa de um fluxo de trabalho que corresponda exatamente às convenções de CI existentes no repositório.
+Você é `@evolution`. A equipe precisa de um fluxo de trabalho que corresponda exatamente às convenções de CI existentes no repositório.
+
+Carregue a skill [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de começar: a skill `persona-devops-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: carregue os controles de reforço.**
 Leia a habilidade [`pipeline-hardening`](../skills/pipeline-hardening/SKILL.md) e abra `.github/workflows/ci.yml` para copiar o padrão do repositório (fixação por SHA com `# vN`, `permissions:`, `concurrency` e `timeout-minutes`).

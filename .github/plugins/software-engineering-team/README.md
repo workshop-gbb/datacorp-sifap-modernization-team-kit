@@ -7,7 +7,7 @@ da equipe de engenharia de software.
 
 | Componente | Tipo | Localização |
 |-----------|------|----------|
-| `se-ux-ui-designer` | Agente | [`.github/agents/se-ux-ui-designer.agent.md`](../../agents/se-ux-ui-designer.agent.md) |
+| `ux-research-design` | Habilidade | [`.github/skills/ux-research-design/`](../../skills/ux-research-design/) |
 
 ## Conteúdo relacionado do kit
 

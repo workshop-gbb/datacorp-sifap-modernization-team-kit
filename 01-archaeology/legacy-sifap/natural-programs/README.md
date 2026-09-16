@@ -33,20 +33,26 @@ Tudo fica em um único diretório porque uma biblioteca Natural é **plana**: `C
 
 ## 1. Os 15 programas atribuídos, distribuídos por dupla
 
-| Dupla | Programa | Autor | Ano | Descrição |
+Autor e ano abaixo são transcritos das próprias linhas `* AUTHOR:` e `* DATE:`
+de cada membro e são mantidos em sincronia com [`CHRONOLOGY.md`](../CHRONOLOGY.md)
+pelo gate de cronologia na integração contínua. Quando outro documento do acervo
+afirmar autor ou ano diferente, você encontrou evidência, não um erro de digitação:
+veja a [divergência declarada](../DECLARED-DRIFT.md).
+
+| Dupla | Programa | Autor no cabeçalho | Criado | Descrição |
 |---|---|---|---|---|
-| **1 · Visão** (PO + RE), cadastro | `CADBENEF.NSP` | Roberto Meirelles | 1997 | Cadastro de beneficiário: inclusão, alteração e exclusão |
-| | `CADDEPEN.NSP` | José A. Lima | 1998 | Cadastro de dependente vinculado ao beneficiário titular |
-| | `CADPROG.NSP` | Fernanda C. Oliveira | 1997 | Cadastro de programa social: parâmetros e faixas de valores |
-| **2 · Arquitetura** (EA + SA), batch | `BATCHPGT.NSP` | José A. Lima | 1999 | Pagamento em batch: gera ciclos mensais de pagamento |
-| | `BATCHREL.NSP` | José A. Lima | 1999 | Relatório em batch: produz relatórios gerenciais |
-| | `BATCHCON.NSP` | Patrícia H. Moura | 2002 | Conciliação em batch: concilia pagamentos com o SIAFI |
-| **3 · Implementação** (TL + Dev), cálculo | `CALCBENF.NSN` | Roberto Meirelles | 1998 | Calcula o valor do benefício por programa e faixa |
+| **1 · Visão** (PO + RE), cadastro | `CADBENEF.NSP` | Carlos Roberto da Silva | 1997 | Cadastro de beneficiário: inclusão, alteração e exclusão |
+| | `CADDEPEN.NSP` | Ana Lucia Pereira | 1998 | Cadastro de dependente vinculado ao beneficiário titular |
+| | `CADPROG.NSP` | Marcos Antonio Ribeiro | 1997 | Cadastro de programa social: parâmetros e faixas de valores |
+| **2 · Arquitetura** (EA + SA), batch | `BATCHPGT.NSP` | Carlos Roberto da Silva | 1997 | Pagamento em batch: gera ciclos mensais de pagamento |
+| | `BATCHREL.NSP` | Patricia Gomes de Souza | 1999 | Relatório em batch: produz relatórios gerenciais |
+| | `BATCHCON.NSP` | Marcos Antonio Ribeiro | 2000 | Conciliação em batch: concilia pagamentos com os retornos bancários |
+| **3 · Implementação** (TL + Dev), cálculo | `CALCBENF.NSN` | Carlos Roberto da Silva | 1997 | Calcula o valor do benefício por programa e faixa |
 | | `CALCCORR.NSP` | Patricia Gomes de Souza | 2001 | Calcula correções retroativas de pagamentos usando índices IPCA |
 | | `CALCDSCT.NSP` | Roberto Mendes Junior | 1999 | Calcula deduções obrigatórias e limites de desconto |
-| **4 · Qualidade** (DBA + QA), validação | `VALBENEF.NSN` | Roberto Meirelles | 1997 | Valida dados cadastrais (CPF, NIS) |
+| **4 · Qualidade** (DBA + QA), validação | `VALBENEF.NSN` | Marcia Helena Oliveira | 1998 | Valida dados cadastrais (CPF, NIS) |
 | | `VALDOCS.NSP` | Ana Lucia Pereira | 1998 | Valida CPF, NIS/PIS, RG, CTPS e documentos comprobatórios |
-| | `VALELEG.NSN` | Fernanda C. Oliveira | 1999 | Valida a elegibilidade segundo as regras do programa |
+| | `VALELEG.NSN` | Jose Ferreira dos Santos | 1999 | Valida a elegibilidade segundo as regras do programa |
 | **5 · Operações** (DevOps + TW), consulta e relatórios | `CONSBENF.NSP` | Marcia Helena Oliveira | 1998 | Consulta dados do beneficiário por CPF ou NIS (tela 3270) |
 | | `RELPGT.NSP` | Ana Lucia Pereira | 1999 | Relatório detalhado de pagamentos por período e programa |
 | | `RELAUDIT.NSP` | Roberto Mendes Junior | 2002 | Relatório da trilha de auditoria com filtros por período e ação |

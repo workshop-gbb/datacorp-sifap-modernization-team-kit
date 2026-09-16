@@ -38,6 +38,6 @@ Abra um cartão de referência quando precisar de uma resposta rápida sem ler u
 
 | Anterior | Próximo |
 |---|---|
-| [Kits de persona — índice](../05-personas/README.md)<br/><sub>10 personas com agentes, prompts, skills e MCP específicos do papel.</sub> | [Copilot em 3 modos](copilot-3-modes.md)<br/><sub>Quando usar Ask, Plan ou Agent — uma tabela de situação para modo.</sub> |
+| [Kits de persona — índice](../05-personas/README.md)<br/><sub>10 personas, cada uma conduzida por uma skill de papel que carrega automaticamente, com seus prompts e instruções.</sub> | [Copilot em 3 modos](copilot-3-modes.md)<br/><sub>Quando usar Ask, Plan ou Agent — uma tabela de situação para modo.</sub> |
 
 <sub>[Voltar ao índice do kit](../README.md)</sub>

@@ -2,7 +2,7 @@
 name: "ears-convert"
 description: "Converta declarações informais em requisitos EARS classificados, cada um com uma linha source_legacy obrigatória."
 argument-hint: "input=<path-or-inline> domain=<DOMAIN>"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /ears-convert
@@ -77,7 +77,9 @@ REQ-PAY-018:
 
 ## Corpo do prompt
 
-Você atua como Especialista em Requisitos (`@requirements-engineer`). A equipe apresenta declarações informais. Converta em EARS testável somente aquelas que tiverem fonte.
+Você atua como Especialista em Requisitos (`@architect`). A equipe apresenta declarações informais. Converta em EARS testável somente aquelas que tiverem fonte.
+
+Carregue a skill [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) antes de começar: a skill `persona-requirements-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: aplique a verificação obrigatória da fonte legada.**
 Para cada declaração, confirme um caminho em `natural-programs`/`adabas-ddms` ou uma justificativa com `[GREENFIELD]`. Se algum estiver ausente, responda com a recusa abaixo e interrompa o trabalho até que seja fornecido:

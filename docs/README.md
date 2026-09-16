@@ -29,6 +29,8 @@
 |---|---|
 | [`adr/`](adr/) | Registros de decisão de arquitetura (um arquivo por decisão) |
 | [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Glossário do domínio — preenchido durante o Estágio 1 |
+| [Cronologia canônica](../01-archaeology/legacy-sifap/CHRONOLOGY.md) | As datas, os autores e o índice de nomes transcritos dos cabeçalhos das fontes — consulte antes de declarar qualquer data do SIFAP |
+| [Divergência declarada](../01-archaeology/legacy-sifap/DECLARED-DRIFT.md) | Quais contradições entre os documentos de época e o código são deliberadas |
 | [`demo-script.md`](demo-script.md) | Roteiro para apresentar o trabalho produzido pelo próprio time, não uma demo pronta |
 | [`4-agents-explained.md`](4-agents-explained.md) | Explicação dos quatro agentes de estágio e de sua relação com os kits de persona |
 | [`persona-agent-matrix.md`](persona-agent-matrix.md) | Matriz que mostra quem lidera, apoia ou observa em cada estágio |

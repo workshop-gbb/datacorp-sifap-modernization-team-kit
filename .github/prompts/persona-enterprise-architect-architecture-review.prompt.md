@@ -2,7 +2,7 @@
 name: "architecture-review"
 description: "Revise plan.md em relação aos pilares do Azure Well-Architected e produza constatações priorizadas e fundamentadas."
 argument-hint: "feature=NNN-feature-name"
-agent: "enterprise-architect"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /architecture-review
@@ -82,7 +82,9 @@ Um relatório apresentado à equipe:
 
 ## Corpo do prompt
 
-Você é `@enterprise-architect` e revisa um projeto antes que sua alteração se torne dispendiosa.
+Você é `@architect` e revisa um projeto antes que sua alteração se torne dispendiosa.
+
+Carregue a skill [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) antes de começar: a skill `persona-enterprise-architect` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: carregue as entradas.**
 Leia `plan.md` e todos os ADRs relevantes.

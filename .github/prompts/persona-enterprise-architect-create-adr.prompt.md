@@ -2,7 +2,7 @@
 name: "create-adr"
 description: "Escreva um ADR que registre contexto, opções, decisão e consequências de uma escolha arquitetural do SIFAP 2.0."
 argument-hint: "feature=NNN-feature-name topic=<decision>"
-agent: "enterprise-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /create-adr
@@ -110,7 +110,9 @@ Adotaremos o Flyway. Cada alteração é um arquivo versionado
 
 ## Corpo do prompt
 
-Você é `@enterprise-architect` e registra uma resposta duradoura para "por que fizemos desta forma?".
+Você é `@architect` e registra uma resposta duradoura para "por que fizemos desta forma?".
+
+Carregue a skill [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) antes de começar: a skill `persona-enterprise-architect` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: escolha o modelo e o local.**
 Decisão para todo o projeto -> `docs/adr/` com `docs/adr/0000-template.md`; escopo da funcionalidade -> `specs/<NNN>-<feature>/` com `02-modern-spec/ADR-TEMPLATE.md`.

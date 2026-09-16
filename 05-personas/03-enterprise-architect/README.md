@@ -28,7 +28,7 @@ O Enterprise Architect enxerga o sistema dentro de seu ecossistema. No SIFAP (Si
 | **Artefato** | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, handoff, prompts e rubrica |
-| `.github/agents/enterprise-architect.agent.md` | Agente | Arquitetura e segurança |
+| `.github/skills/persona-enterprise-architect/SKILL.md` | Habilidade | Arquitetura e segurança |
 | `.github/prompts/persona-enterprise-architect-create-constitution.prompt.md` | Prompt | `/create-constitution` |
 | `.github/prompts/persona-enterprise-architect-create-adr.prompt.md` | Prompt | `/create-adr` |
 | `.github/prompts/persona-enterprise-architect-architecture-review.prompt.md` | Prompt | `/architecture-review` |

@@ -28,7 +28,7 @@ O Technical Lead conecta a arquitetura ao código cotidiano. Esse papel define p
 | **Artefato** | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, handoff, prompts e rubrica |
-| `.github/agents/tech-lead.agent.md` | Agente | Governança técnica |
+| `.github/skills/persona-technical-lead/SKILL.md` | Habilidade | Governança técnica |
 | `.github/prompts/persona-technical-lead-setup-project.prompt.md` | Prompt | `/setup-project` |
 | `.github/prompts/persona-technical-lead-routing-table.prompt.md` | Prompt | `/routing-table` |
 | `.github/prompts/persona-technical-lead-audit-context.prompt.md` | Prompt | `/audit-context` |

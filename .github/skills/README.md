@@ -1,13 +1,39 @@
 # Índice de habilidades
 
-Este diretório contém as habilidades de agentes (Agent Skills) do GitHub Copilot para a imersão: **42** no total, cada uma em seu próprio `<name>/SKILL.md`.
+Este diretório contém as habilidades de agentes (Agent Skills) do GitHub Copilot para a imersão: **53** no total, cada uma em seu próprio `<name>/SKILL.md`.
 
 > [!NOTE]
 > O Copilot descobre arquivos `SKILL.md` em `.github/skills/<name>/` e carrega uma habilidade automaticamente ao comparar semanticamente sua solicitação com a `description`. Essa comparação não é visível para as pessoas, por isso este índice existe. As descrições abaixo são essenciais: cada uma informa *quando usar* a habilidade, portanto mantenha-as precisas.
 
 ## Habilidades por área
 
-Todas as 42 habilidades, agrupadas pelo que fazem. Cada habilidade aparece em apenas um grupo.
+Todas as 53 habilidades, agrupadas pelo que fazem. Cada habilidade aparece em apenas um grupo.
+
+### Papéis da equipe (11 habilidades)
+
+Estas habilidades carregam as responsabilidades que antes eram agentes de persona.
+Elas são ativadas automaticamente dentro do agente de estágio em uso, de modo que
+ninguém precisa selecionar um papel novamente. O raciocínio está no
+[ADR-0002](../../docs/adr/0002-team-roles-as-skills-not-agents.md).
+
+| Habilidade | Descrição |
+| --- | --- |
+| [`persona-product-owner`](persona-product-owner/) | Escopo, prioridades e aceitação: recortar uma fatia fina, escrever o `spec.md` e aceitar resultados de dados migrados. |
+| [`persona-requirements-engineer`](persona-requirements-engineer/) | Transformar o comportamento descoberto em requisitos EARS com REQ-IDs, evidência em `source_legacy:` e verificação de contradições. |
+| [`persona-enterprise-architect`](persona-enterprise-architect/) | Restrições transversais, fronteiras de integração externa, a constituição e ADRs com alternativas reais. |
+| [`persona-software-architect`](persona-software-architect/) | Contextos delimitados, fronteiras de módulo, organização de pacotes, contratos de API e ordem de implementação. |
+| [`persona-technical-lead`](persona-technical-lead/) | Padrões da equipe, o que bloqueia uma integração, curadoria de contexto, roteamento de modos e manutenção da build íntegra. |
+| [`persona-developer`](persona-developer/) | Implementar um item do `tasks.md`, corrigir um defeito ou refatorar em Java 21 e Next.js 15 com rastreabilidade por REQ-ID. |
+| [`persona-qa-engineer`](persona-qa-engineer/) | Estratégia de testes, lacunas de cobertura, triagem de testes instáveis e verificação independente de uma migração de dados. |
+| [`persona-devops-engineer`](persona-devops-engineer/) | Pipelines, Terraform, construção de contêineres, tratamento de segredos, observabilidade e análise de incidentes sem culpabilização. |
+| [`persona-tech-writer`](persona-tech-writer/) | Estrutura da documentação, referências de API e runbooks, o glossário e detecção de desvio em relação ao sistema em execução. |
+| [`ux-research-design`](ux-research-design/) | Jobs-to-be-Done, jornadas de usuário, arquitetura de informação e critérios de aceitação de acessibilidade: pesquisa, nunca código de componente. |
+| [`react-nextjs-frontend`](react-nextjs-frontend/) | Profundidade de frontend: fronteiras entre Server e Client, Server Actions, fluxo de dados, acessibilidade e desempenho de renderização. |
+
+> [!NOTE]
+> O papel de DBA **não** está nesta lista. Ele continua sendo um agente (`@dba`)
+> porque o ciclo de vida dos dados atravessa os quatro estágios e possui prompts
+> com escopo de ferramentas.
 
 ### Imersão, SDD e requisitos (6 habilidades)
 

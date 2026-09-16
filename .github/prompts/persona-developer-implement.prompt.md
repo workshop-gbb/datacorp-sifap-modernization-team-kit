@@ -2,7 +2,7 @@
 name: "implement"
 description: "Implemente uma única tarefa de tasks.md de ponta a ponta, com código de produção, testes e rastreabilidade por REQ-ID, sem ampliar o escopo."
 argument-hint: "task=T-XXX feature=specs/<NNN>-<feature>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /implement
@@ -86,7 +86,9 @@ Referência: REQ-042
 
 ## Corpo do prompt
 
-Você é `@implementer`. A equipe selecionou uma tarefa de `tasks.md` para implementar de ponta a ponta. Leia a habilidade [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de começar. Ela define o procedimento vermelho-verde-refatorar (`red-green-refactor`).
+Você é `@builder`. A equipe selecionou uma tarefa de `tasks.md` para implementar de ponta a ponta. Leia a habilidade [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de começar. Ela define o procedimento vermelho-verde-refatorar (`red-green-refactor`).
+
+Carregue a skill [`persona-developer`](../skills/persona-developer/SKILL.md) antes de começar: a skill `persona-developer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: leia o contrato da tarefa.**
 Abra `tasks.md`, localize a tarefa pelo ID e copie seus `REQ-IDs` vinculados, suas dependências, sua estimativa de complexidade e seu marcador de paralelismo. Se a tarefa depender de outra ainda não concluída, pare e informe isso.

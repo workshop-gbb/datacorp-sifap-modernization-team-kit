@@ -2,7 +2,7 @@
 
 > **Trilha:** [Kit do time](../README.md) › **Personas**
 
-**Guia de integração para as 10 personas da imersão.** Cada persona é um kit do Copilot especializado em um papel do SDLC; cada integrante escolhe e estuda duas personas da mesma dupla.
+**Guia de integração para as 10 personas da imersão.** Cada persona é um kit do Copilot especializado em um papel do SDLC, sustentado por uma skill que carrega sozinha; cada integrante escolhe e estuda duas personas da mesma dupla.
 
 | Campo | Valor |
 |---|---|
@@ -17,7 +17,14 @@
 
 ## Conceito
 
-Uma persona é um kit do Copilot especializado em um papel específico do ciclo de desenvolvimento. Cada kit inclui um agente configurado, prompts para tarefas recorrentes, instruções e skills. A persona orienta como o Copilot responde e quais atalhos de produtividade estão disponíveis.
+Uma persona é um kit do Copilot especializado em um papel específico do ciclo de desenvolvimento. Cada kit inclui uma **skill de papel**, prompts para tarefas recorrentes, instruções e o perfil `PERSONA.md`. A skill orienta como o Copilot responde e carrega **automaticamente** a partir da `description` dela, de modo que você nunca seleciona o seu papel — ele se compõe com o agente de estágio que o time tiver selecionado.
+
+> [!IMPORTANT]
+> Os papeis são skills, e não agentes. O kit tem cinco agentes: os quatro agentes de
+> estágio mais o `@dba`, cujo ciclo de vida dos dados atravessa todos os estágios.
+> Procurar `@product-owner` no seletor de agentes significa que o modelo mudou sob
+> os seus pés — mantenha o agente de estágio selecionado e descreva o trabalho do
+> papel. Consulte o [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 No contexto do SIFAP (Sistema de Fiscalização e Administração de Pagamentos), cada papel tem responsabilidades diretas por artefatos concretos, desde o catálogo de regras Natural/Adabas até os testes de aceitação e o pipeline de CI. Ao estudar a persona, você sabe o que produzir, quem fornece suas entradas e quem recebe suas saídas.
 
@@ -49,10 +56,11 @@ Os artefatos ativos estão consolidados no diretório `.github/` da raiz:
 
 | **Artefato** | Caminho |
 |---|---|
-| Agente do Copilot adaptado ao papel | `.github/agents/*.agent.md` |
+| Skill do papel, carregada automaticamente pela sua `description` | `.github/skills/persona-*/SKILL.md` |
 | Prompts para tarefas recorrentes | `.github/prompts/persona-*.prompt.md` |
-| Skills reutilizáveis | `.github/skills/*/SKILL.md` |
+| Skills de técnica compartilhadas | `.github/skills/*/SKILL.md` |
 | Regras específicas por tipo de arquivo | `.github/instructions/*.instructions.md` |
+| Agentes de estágio mais o `dba` transversal, selecionados com `@nome` | `.github/agents/*.agent.md` |
 
 ---
 

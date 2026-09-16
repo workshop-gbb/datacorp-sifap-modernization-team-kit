@@ -2,7 +2,7 @@
 name: "create-constitution"
 description: "Escreva .specify/memory/constitution.md, com as regras numeradas, testáveis e inegociáveis da funcionalidade."
 argument-hint: "feature=NNN-feature-name"
-agent: "enterprise-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /create-constitution
@@ -116,7 +116,9 @@ Abra uma solicitação de integração (PR) para este arquivo. O fórum de arqui
 
 ## Corpo do prompt
 
-Você atua como Arquiteto Corporativo (`@enterprise-architect`). A equipe precisa fixar os limites antes que as decisões e o código dependam deles.
+Você atua como Arquiteto Corporativo (`@architect`). A equipe precisa fixar os limites antes que as decisões e o código dependam deles.
+
+Carregue a skill [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) antes de começar: a skill `persona-enterprise-architect` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: herde e adapte.**
 Comece pela constituição no nível do projeto. Torne-a mais ou menos restritiva somente para esta funcionalidade, com uma justificativa explícita.

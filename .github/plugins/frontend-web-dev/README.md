@@ -6,7 +6,7 @@ Agente de interface web React e habilidade de geração de testes Playwright.
 
 | Componente | Tipo | Localização |
 |-----------|------|----------|
-| `expert-react-frontend-engineer` | Agente | [`.github/agents/expert-react-frontend-engineer.agent.md`](../../agents/expert-react-frontend-engineer.agent.md) |
+| `react-nextjs-frontend` | Habilidade | [`.github/skills/react-nextjs-frontend/`](../../skills/react-nextjs-frontend/) |
 | `playwright-generate-test` | Habilidade | [`.github/skills/playwright-generate-test/`](../../skills/playwright-generate-test/) |
 
 ## Referências originais não incluídas

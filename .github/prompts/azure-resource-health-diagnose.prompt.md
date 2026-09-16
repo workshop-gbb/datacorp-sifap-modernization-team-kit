@@ -2,7 +2,7 @@
 name: "azure-resource-health-diagnose"
 description: "Diagnostique a integridade de um recurso do Azure com base em logs e telemetria e produza um plano de remediação, delegando o fluxo de trabalho à skill azure-resource-health-diagnose."
 argument-hint: "resource=<name> rg=<resource-group>"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "execute"]
 ---
 # /azure-resource-health-diagnose
@@ -70,6 +70,8 @@ Status: Warning · Analisado em: <timestamp>
 ## Corpo do prompt
 
 A skill [`azure-resource-health-diagnose`](../skills/azure-resource-health-diagnose/SKILL.md) define os diagnósticos específicos por tipo de recurso e as consultas KQL. Leia-a e aplique-a ao recurso de destino.
+
+Carregue a skill [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de começar: a skill `persona-devops-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1 — Identificar.**
 Localize o recurso, seu tipo e suas dependências.

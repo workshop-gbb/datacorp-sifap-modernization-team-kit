@@ -2,7 +2,7 @@
 name: "update-codemap"
 description: "Gere ou atualize docs/CODEMAP.md, um índice curado e navegável da base de código do SIFAP 2.0: módulos, responsáveis, pontos de entrada e testes."
 argument-hint: "mode=update|rebuild root=<repo-root>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["search", "edit"]
 ---
 # /update-codemap
@@ -45,7 +45,9 @@ Nas Etapas 3 ou 4, após adição ou renomeação.
 
 ## Corpo do prompt
 
-Você é `@tech-writer`. Confirme modo e preserve curadoria no update. Localize serviços, rotas e módulos de infraestrutura criados. Registre cinco fatos e persona de `05-personas/`, vincule testes e cite somente linhagem comprovada. Sinalize dependências e ordene jornadas críticas antes da infraestrutura. Limite a 200 linhas ou divida com links. Atualize a data e o rodapé. Não gere automaticamente.
+Você é `@evolution`. Confirme modo e preserve curadoria no update. Localize serviços, rotas e módulos de infraestrutura criados. Registre cinco fatos e persona de `05-personas/`, vincule testes e cite somente linhagem comprovada. Sinalize dependências e ordene jornadas críticas antes da infraestrutura. Limite a 200 linhas ou divida com links. Atualize a data e o rodapé. Não gere automaticamente.
+
+Carregue a skill [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de começar: a skill `persona-tech-writer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

@@ -2,7 +2,7 @@
 name: "api-validate"
 description: "Valide a implementação de uma API em relação ao contrato OpenAPI/AsyncAPI e informe cada divergência com o local explícito da correção."
 argument-hint: "contract=<openapi.yaml|asyncapi.yaml> impl=<controllers path>"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /api-validate
@@ -45,7 +45,9 @@ Tabela `Endpoint | Tipo de divergência | Gravidade | Local da correção`, incl
 
 ## Corpo do prompt
 
-Você é `@software-architect`. Leia contrato e código. Para cada operação, compare path, HTTP, request, response, erros e autenticação. Procure endpoints não documentados. Valide exemplos. Classifique como breaking, additive ou metadata e indique contrato ou código. Não edite nem rebaixe a gravidade.
+Você é `@architect`. Leia contrato e código. Para cada operação, compare path, HTTP, request, response, erros e autenticação. Procure endpoints não documentados. Valide exemplos. Classifique como breaking, additive ou metadata e indique contrato ou código. Não edite nem rebaixe a gravidade.
+
+Carregue a skill [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) antes de começar: a skill `persona-software-architect` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

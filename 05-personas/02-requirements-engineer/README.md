@@ -28,7 +28,7 @@ Requirements Engineer é a pessoa responsável por transformar conversas e desco
 | **Artefato** | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, handoff, prompts e rubrica |
-| `.github/agents/requirements-engineer.agent.md` | Agent | Análise de requisitos |
+| `.github/skills/persona-requirements-engineer/SKILL.md` | Habilidade | Análise de requisitos |
 | `.github/prompts/persona-requirements-engineer-spec-sync.prompt.md` | Prompt | `/spec-sync` |
 | `.github/prompts/persona-requirements-engineer-contradiction-check.prompt.md` | Prompt | `/contradiction-check` |
 | `.github/prompts/persona-requirements-engineer-ears-convert.prompt.md` | Prompt | `/ears-convert` |

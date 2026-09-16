@@ -61,7 +61,7 @@ Definir a estratégia de testes do projeto. Escrever os testes críticos, não p
 
 | Artefato | Caminho | Uso |
 |---|---|---|
-| Agente QA Engineer | `.github/agents/qa-engineer.agent.md` | Geração de testes, análise de cobertura e gates de qualidade |
+| Agente QA Engineer | `.github/skills/persona-qa-engineer/SKILL.md` | Geração de testes, análise de cobertura e gates de qualidade |
 | Prompt `/create-tests` | `.github/prompts/persona-qa-engineer-create-tests.prompt.md` | Gerar testes a partir de um requisito EARS |
 | Prompt `/coverage-gaps` | `.github/prompts/persona-qa-engineer-coverage-gaps.prompt.md` | Identificar lacunas de cobertura |
 | Prompt `/test-strategy` | `.github/prompts/persona-qa-engineer-test-strategy.prompt.md` | Definir a estratégia de testes do projeto |

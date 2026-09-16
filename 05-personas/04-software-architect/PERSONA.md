@@ -63,7 +63,7 @@ flowchart LR
 
 | **Artefato** | Finalidade |
 |---|---|
-| `.github/agents/software-architect.agent.md` | Agente do Copilot configurado para arquitetura de software |
+| `.github/skills/persona-software-architect/SKILL.md` | Agente do Copilot configurado para arquitetura de software |
 | `/codemap` — `persona-software-architect-codemap.prompt.md` | Gera ou atualiza o `CODEMAP.md` do projeto |
 | `/impl-plan` — `persona-software-architect-impl-plan.prompt.md` | Cria o plano técnico de implementação |
 | `/api-validate` — `persona-software-architect-api-validate.prompt.md` | Valida os contratos de API em relação à especificação |

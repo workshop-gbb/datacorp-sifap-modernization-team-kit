@@ -61,7 +61,7 @@ flowchart LR
 
 | **Artefato** | Finalidade |
 |---|---|
-| `.github/agents/product-owner.agent.md` | Agente do Copilot configurado para especificação, backlog e aceitação |
+| `.github/skills/persona-product-owner/SKILL.md` | Agente do Copilot configurado para especificação, backlog e aceitação |
 | `/spec` — `persona-product-owner-spec.prompt.md` | Escreve uma seção de `specs/<NNN>-<feature>/spec.md` com base em histórias de usuário no formato EARS |
 | `/update-spec` — `persona-product-owner-update-spec.prompt.md` | Atualiza a especificação quando uma feature muda |
 | `/acceptance-check` — `persona-product-owner-acceptance-check.prompt.md` | Verifica se o código atende aos critérios de aceitação |

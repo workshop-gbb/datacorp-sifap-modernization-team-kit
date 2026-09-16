@@ -62,7 +62,7 @@ Arquivo: `agents/<id>.agent.md`.
 | `description` | A única chave estritamente exigida pelo portão. |
 | `tools` | Por exemplo, `[read, search, edit]`; adicione `execute` ou `"github/*"` somente quando necessário. |
 | `model` | Opcional. |
-| `handoffs` | Somente agentes de estágio (e somente no VS Code). Agentes de persona nunca a usam. |
+| `handoffs` | Somente agentes de estágio (e somente no VS Code). O agente `dba`, que atravessa os estágios, nunca a usa. |
 | `target`, `user-invocable`, `disable-model-invocation`, `metadata`, `agents` | Opcionais. |
 | `mcp-servers` | Somente GitHub.com e CLI. |
 | `argument-hint` | Somente VS Code. |
@@ -70,7 +70,9 @@ Arquivo: `agents/<id>.agent.md`.
 A chave `infer:` foi aposentada; remova-a.
 
 > [!NOTE]
-> Somente os agentes sequenciais de **estágio** possuem a chave `handoffs`, e apenas quando existe um próximo estágio: `archaeologist -> architect -> builder` passam o trabalho ao próximo, enquanto o agente terminal do Estágio 4 (`evolution`) não possui transição. Nenhum agente de persona possui `handoffs`.
+> Somente os agentes sequenciais de **estágio** possuem a chave `handoffs`, e apenas quando existe um próximo estágio: `archaeologist -> architect -> builder` passam o trabalho ao próximo, enquanto o agente terminal do Estágio 4 (`evolution`) não possui transição. O agente `dba`, que atravessa os estágios, também não possui.
+>
+> Os papéis da equipe são **skills**, não agentes. Uma nova fase é um agente; um novo papel é uma skill. Consulte o [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ### Frontmatter de prompt
 

@@ -30,7 +30,7 @@ Todos os artefatos ativos ficam no diretório `.github/` da raiz do repositório
 | Arquivo | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, estágios, prompts e rubricas de Tech Writer |
-| `.github/agents/tech-writer.agent.md` | Agente | Documentação de API, README, `CODEMAP.md`, changelog e detecção de desvio |
+| `.github/skills/persona-tech-writer/SKILL.md` | Habilidade | Documentação de API, README, `CODEMAP.md`, changelog e detecção de desvio |
 | `.github/prompts/persona-tech-writer-generate-docs.prompt.md` | Prompt | `/generate-docs` |
 | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Prompt | `/update-codemap` |
 | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Prompt | `/doc-drift` |

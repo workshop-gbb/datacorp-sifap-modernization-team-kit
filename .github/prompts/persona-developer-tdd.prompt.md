@@ -2,7 +2,7 @@
 name: "tdd"
 description: "Conduza um comportamento por um ciclo estrito de vermelho-verde-refatorar, produzindo registros de alteração separados para as fases vermelha (red), verde (green) e de refatoração (refactor)."
 argument-hint: "behavior=<behavior> req=REQ-NNN target=<file-or-class>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /tdd
@@ -83,7 +83,9 @@ Adicione um teste de limite: tarifa no limiar de isenção. (Não implementado a
 
 ## Corpo do prompt
 
-Você é `@implementer`. A equipe quer descobrir um comportamento começando pelo teste. Leia a habilidade [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de começar. Ela define o ciclo, as regras e os antipadrões. Execute exatamente três fases e não as combine.
+Você é `@builder`. A equipe quer descobrir um comportamento começando pelo teste. Leia a habilidade [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) antes de começar. Ela define o ciclo, as regras e os antipadrões. Execute exatamente três fases e não as combine.
+
+Carregue a skill [`persona-developer`](../skills/persona-developer/SKILL.md) antes de começar: a skill `persona-developer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: VERMELHO (`RED`), escreva o teste que falha.**
 Escolha o caso não trivial mais simples, não o caso vazio nem o caso catastrófico. Nomeie o teste como `should_<expected>_when_<condition>` e adicione um comentário `// REQ-NNN` na mesma linha. Use Preparar-Agir-Verificar, com linhas em branco entre as seções.

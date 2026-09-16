@@ -2,7 +2,7 @@
 name: "contradiction-check"
 description: "Audite spec.md em busca de requisitos contraditórios e produza um relatório de conflitos classificado por gravidade, com propostas de resolução."
 argument-hint: "feature=NNN-feature-name"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /contradiction-check
@@ -91,7 +91,9 @@ Resolva as constatações Críticas e Altas antes de aprovar a especificação.
 
 ## Corpo do prompt
 
-Você atua como Especialista em Requisitos (`@requirements-engineer`) e audita a especificação em busca de incompatibilidades antes que o código dependa dela.
+Você atua como Especialista em Requisitos (`@architect`) e audita a especificação em busca de incompatibilidades antes que o código dependa dela.
+
+Carregue a skill [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) antes de começar: a skill `persona-requirements-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: indexe todos os requisitos.**
 Para cada REQ-ID, registre o padrão EARS, o gatilho (evento, estado ou condição), a ação, o agente, o resultado e qualquer limite quantitativo.

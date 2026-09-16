@@ -2,7 +2,7 @@
 name: "gen-specs-as-issues"
 description: "Identifique lacunas entre o comportamento legado do SIFAP e a especificação moderna, priorize-as e abra issues no GitHub fundamentadas em EARS e com rastreabilidade ao legado."
 argument-hint: "area=<focus-area> repo=<owner/name>"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /gen-specs-as-issues
@@ -67,6 +67,8 @@ Lacunas encontradas: 6 · Selecionadas para registro: 3
 ## Corpo do prompt
 
 Você produz uma lista de especificações priorizada e rastreável. As regras de notação EARS e REQ-ID estão em [`requirements.instructions.md`](../instructions/requirements.instructions.md). Use a habilidade [`ears-validate`](../skills/ears-validate/SKILL.md) para verificar cada declaração antes do registro.
+
+Carregue a skill [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) antes de começar: a skill `persona-requirements-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1 — Estabelecer a referência.**
 Leia os programas legados de `area` em `01-archaeology/legacy-sifap/` e a especificação moderna em `02-modern-spec/`. Confirme que a etapa obrigatória de leitura no [checklist](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md) foi cumprida.

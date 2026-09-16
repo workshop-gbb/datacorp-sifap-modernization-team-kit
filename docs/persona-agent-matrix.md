@@ -17,10 +17,19 @@
 
 ## Como ler esta matriz
 
-1. Encontre a linha da sua persona.
+1. Encontre a linha do seu papel.
 2. Leia as colunas para ver seu nível de participação em cada estágio.
 3. Nos estágios em que você for **Líder** ou **Apoio**, leia as orientações detalhadas abaixo.
-4. Abra o README do kit de agente do estágio atual para ver o fluxo completo.
+4. Abra o README do agente do estágio atual em [`06-stage-agents/`](../06-stage-agents/) para ver o fluxo completo.
+
+> [!NOTE]
+> **As linhas são skills; as colunas são agentes.** Você seleciona a coluna uma
+> vez por estágio com `@nome`. Sua linha carrega automaticamente a partir da
+> descrição da skill e se compõe com a coluna que estiver ativa — não há nada
+> para selecionar de novo. A única linha que também é um agente é a do DBA,
+> porque o trabalho com dados atravessa mais de um estágio e possui prompts com
+> escopo de ferramentas que uma skill não consegue vincular. Consulte o
+> [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
@@ -98,7 +107,7 @@
 
 - [ ] Leia o `PERSONA.md` do seu papel em [`05-personas/`](../05-personas/) — entenda suas responsabilidades.
 - [ ] Leia sua linha nesta matriz — entenda sua intensidade em cada estágio.
-- [ ] No início de cada estágio, abra o README do kit de agente em [`06-stage-agents/`](../06-stage-agents/).
+- [ ] No início de cada estágio, abra o README do agente de estágio em [`06-stage-agents/`](../06-stage-agents/).
 - [ ] Ative o agente do estágio atual no GitHub Copilot e comece a trabalhar.
 
 ## Referências

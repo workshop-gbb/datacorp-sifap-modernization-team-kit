@@ -2,7 +2,7 @@
 name: "setup-project"
 description: "Inicialize a estrutura de engenharia de contexto do Copilot de um projeto: AGENTS.md, CODEMAP.md e a base de instruções, prompts e agentes em .github."
 argument-hint: "root=<repo-root>"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /setup-project
@@ -44,7 +44,9 @@ Lista de arquivos preparados, mensagem de commit sugerida e três acompanhamento
 
 ## Corpo do prompt
 
-Você é `@tech-lead`. Detecte `package.json`, `pom.xml`, `requirements.txt` e `*.csproj`; pergunte se nada existir. Escreva AGENTS com stack e comandos. Crie CODEMAP com `## Modules`, `## Data Flow`, `## External Integrations`, deixando módulos para `/update-codemap`. Registre linguagem, tom, segurança e ferramentas no copilot-instructions sem repetir o global. Crie instructions com globs como `backend/**/*.java`, nunca `**`, conforme [`instructions/README.md`](../instructions/README.md). Prepare com git sem commit e informe caminhos absolutos, mensagem sugerida e três ações. Não crie protótipo nem placeholder.
+Você é `@builder`. Detecte `package.json`, `pom.xml`, `requirements.txt` e `*.csproj`; pergunte se nada existir. Escreva AGENTS com stack e comandos. Crie CODEMAP com `## Modules`, `## Data Flow`, `## External Integrations`, deixando módulos para `/update-codemap`. Registre linguagem, tom, segurança e ferramentas no copilot-instructions sem repetir o global. Crie instructions com globs como `backend/**/*.java`, nunca `**`, conforme [`instructions/README.md`](../instructions/README.md). Prepare com git sem commit e informe caminhos absolutos, mensagem sugerida e três ações. Não crie protótipo nem placeholder.
+
+Carregue a skill [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) antes de começar: a skill `persona-technical-lead` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

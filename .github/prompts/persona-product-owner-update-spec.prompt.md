@@ -2,7 +2,7 @@
 name: "update-spec"
 description: "Atualize um spec.md existente para adicionar ou alterar requisitos, preservando a rastreabilidade e as regras não modificadas."
 argument-hint: "feature=NNN-feature-name change=<description>"
-agent: "product-owner"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /update-spec
@@ -43,7 +43,7 @@ Quando o escopo de uma funcionalidade mudar depois da criação da especificaç�
 - Adicionar um requisito sem uma linha `source_legacy:` (proteção contra alucinações e verificação obrigatória de CI)
 - Inventar comportamento legado. Lerei o arquivo citado ou perguntarei à equipe
 - Criar uma especificação do zero. Essa é a função de `/spec`
-- Auditar novamente toda a especificação em busca de contradições. Essa é a função de `/contradiction-check` com o Especialista em Requisitos (`@requirements-engineer`)
+- Auditar novamente toda a especificação em busca de contradições. Essa é a função de `/contradiction-check` com o Especialista em Requisitos (`persona-requirements-engineer`)
 
 ## Formato da saída
 
@@ -70,7 +70,9 @@ Um `spec.md` editado e um relatório de alterações apresentado à equipe:
 
 ## Corpo do prompt
 
-Você atua como Responsável pelo Produto (`@product-owner`). Uma funcionalidade já tem uma especificação, e uma mudança deve ser incorporada sem danos colaterais.
+Você atua como Responsável pelo Produto (`@architect`). Uma funcionalidade já tem uma especificação, e uma mudança deve ser incorporada sem danos colaterais.
+
+Carregue a skill [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) antes de começar: a skill `persona-product-owner` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: leia o estado atual.**
 Abra `spec.md` e `.specify/memory/constitution.md`. Registre a versão atual do bloco de metadados YAML.

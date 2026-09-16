@@ -2,7 +2,7 @@
 name: "comment-code-generate-a-tutorial"
 description: "Refatore um arquivo-fonte, adicione comentários didáticos para iniciantes e gere um tutorial README, delegando o fluxo de trabalho à skill comment-code-generate-a-tutorial."
 argument-hint: "file=<path-to-source>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "edit", "search"]
 ---
 # /comment-code-generate-a-tutorial
@@ -68,6 +68,8 @@ Durante as Etapas 3 ou 4, ao preparar uma apresentação guiada para a imersão,
 ## Corpo do prompt
 
 A skill [`comment-code-generate-a-tutorial`](../skills/comment-code-generate-a-tutorial/SKILL.md) define o procedimento de refatoração, comentários e tutorial. Leia-a e aplique-a ao arquivo.
+
+Carregue a skill [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de começar: a skill `persona-tech-writer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1 — Ler e refatorar.**
 Compreenda o arquivo e melhore nomes e estrutura conforme as boas práticas da linguagem, Java 21 ou TypeScript.

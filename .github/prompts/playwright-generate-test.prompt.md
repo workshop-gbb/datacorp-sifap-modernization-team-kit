@@ -2,7 +2,7 @@
 name: "playwright-generate-test"
 description: "Gere um teste de ponta a ponta com Playwright a partir de um cenário usando Playwright MCP, delegando o procedimento à skill playwright-generate-test."
 argument-hint: "scenario=\"<user flow to test>\""
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /playwright-generate-test
@@ -64,6 +64,8 @@ Durante as Etapas 3 ou 4, quando a equipe quiser um teste de regressão de ponta
 ## Corpo do prompt
 
 A skill [`playwright-generate-test`](../skills/playwright-generate-test/SKILL.md) define o procedimento de exploração e geração orientado por MCP. Leia-a e aplique-a ao cenário.
+
+Carregue a skill [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de começar: a skill `persona-qa-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1 — Obter o cenário.**
 Se nenhum cenário foi fornecido, solicite um. Confirme a URL do frontend.

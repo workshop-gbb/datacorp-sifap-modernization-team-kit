@@ -18,23 +18,32 @@
 
 ## Conceito
 
-A imersão usa **dois tipos de agente** no Copilot:
+A imersão usa **duas primitivas que se compõem**, e não dois agentes que competem:
 
-- **Kit de persona** — contexto individual carregado por cada participante a partir de `05-personas/`. Define o papel, as habilidades e os comandos disponíveis daquela pessoa ao longo do dia.
-- **Agente de estágio** — contexto compartilhado, selecionado por todo o time no início de cada estágio. Define o enquadramento temático das conversas do time com o Copilot naquele bloco de trabalho.
+- **Skill de papel** — a responsabilidade que você carrega pessoalmente. Ela vive em `.github/skills/` e carrega **automaticamente** quando o seu pedido casa com a `description` dela. Você nunca a seleciona.
+- **Agente de estágio** — a fase em que todo o time está. Você o seleciona com `@nome` uma vez por estágio, e ele permanece selecionado.
 
-As duas camadas coexistem. Você nunca substitui a sua persona pelo agente de estágio — usa as duas ao mesmo tempo.
+As duas camadas coexistem por desenho. Você mantém o agente de estágio selecionado o dia inteiro, e a skill do seu papel se compõe com ele sempre que o trabalho exigir aquele papel.
+
+> [!IMPORTANT]
+> São **cinco agentes**, não quinze: os quatro agentes de estágio mais o `@dba`. Todo
+> outro papel do time é uma skill, porque um papel atravessa os quatro estágios
+> enquanto um agente marca apenas um. O ciclo de vida dos dados é a exceção que
+> confirma a regra — ele atravessa todos os estágios, então não cabe dentro de um
+> só. Consulte o [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
 ## Por que isso importa
 
-Sem uma persona selecionada, o Copilot responde como um assistente genérico, sem considerar as habilidades nem as restrições do seu papel. Sem um agente de estágio, cada pessoa do time recebe respostas com enquadramentos diferentes, o que torna a consistência impossível.
+Sem um agente de estágio, cada pessoa do time recebe respostas com enquadramentos diferentes, o que torna a consistência impossível. Sem o conhecimento do papel, o Copilot responde como um assistente genérico, que não conhece a sua responsabilidade nem as fronteiras dela.
 
 Com as duas camadas ativas, o Copilot sabe ao mesmo tempo:
 
-- **Quem está perguntando** (papel, habilidades e slash commands disponíveis)
+- **Quem está perguntando** (fronteira do papel, procedimento e critério de qualidade)
 - **Em que contexto o time está** (Estágio 1: arqueologia; Estágio 2: especificação; e assim por diante)
+
+Os papeis são skills porque uma pessoa não troca de papel entre um estágio e outro. Um desenho que obrigava a selecionar o seu papel de novo em cada conversa — e depois selecionar o agente de estágio outra vez para recuperar o contexto do estágio — colocava as duas camadas brigando por um único seletor. As skills eliminam a seleção por completo.
 
 ---
 
@@ -47,9 +56,9 @@ flowchart LR
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
     classDef muted fill:#FAFAFA,stroke:#A3A3A3,color:#404040
 
-    P["Kit de persona<br/><sub>05-personas/0X-name/<br/>PERSONA.md + prompts + skills</sub>"]:::step
-    A["Agente de estágio<br/><sub>@archaeologist | @architect<br/>@builder | @evolution</sub>"]:::step
-   C["GitHub Copilot<br/><sub>Resposta enquadrada pelo papel<br/>E pelo estágio atual</sub>"]:::result
+    P["Skill de papel<br/><sub>.github/skills/persona-*/<br/>carrega automaticamente pela description</sub>"]:::step
+    A["Agente de estágio<br/><sub>@archaeologist | @architect<br/>@builder | @evolution | @dba</sub>"]:::step
+    C["GitHub Copilot<br/><sub>Resposta enquadrada pelo papel<br/>E pelo estágio atual</sub>"]:::result
 
     P --> C
     A --> C
@@ -57,9 +66,9 @@ flowchart LR
 
 ---
 
-## Camada 1 — Personas (kit individual)
+## Camada 1 — Papeis (carregados automaticamente)
 
-Cada participante escolhe **dois papéis** (duas personas) e mantém os dois ao longo da imersão. Os arquivos de cada persona estão em [`05-personas/`](../05-personas/) e já foram consolidados em `.github/` na raiz do repositório.
+Cada participante cobre **dois papeis** e mantém os dois ao longo da imersão. O perfil de referência de cada um está em [`05-personas/`](../05-personas/); o conhecimento operacional é a skill correspondente em `.github/skills/`.
 
 | Persona | Papel na imersão | Estágio de maior atuação |
 |---|---|---|
@@ -74,20 +83,20 @@ Cada participante escolhe **dois papéis** (duas personas) e mantém os dois ao 
 | **DevOps Engineer** | Configura CI/CD, Terraform e Actions | Estágio 4 |
 | **Tech Writer** | Documenta APIs, ADRs e runbooks | Estágios 2 e 4 |
 
-### O que cada persona inclui
-
-O kit de persona contém os seguintes artefatos em `05-personas/0X-name/` e em `.github/`:
+### O que cada papel inclui
 
 | Artefato | Localização | Finalidade |
 |---|---|---|
 | `PERSONA.md` | `05-personas/0X-name/` | Perfil do papel: responsabilidades, entregáveis e slash commands |
-| `*.prompt.md` | `.github/prompts/` | Prompts específicos do papel |
-| `SKILL.md` | `.github/skills/*/` | Conhecimento de domínio ativado automaticamente |
-| `*.instructions.md` | `.github/instructions/` | Regras aplicadas automaticamente a arquivos específicos |
-| `mcp.json` | Raiz do repositório | Servidores MCP disponíveis para o papel |
+| `SKILL.md` | `.github/skills/persona-*/` | Fronteira, procedimento e critério de qualidade do papel — carregados automaticamente |
+| `*.prompt.md` | `.github/prompts/` | Slash commands específicos do papel, vinculados ao agente de estágio dono daquele momento |
+| `*.instructions.md` | `.github/instructions/` | Regras aplicadas automaticamente aos caminhos de arquivo correspondentes |
 
 > [!IMPORTANT]
-> Leia os seus dois arquivos `PERSONA.md` antes de começar qualquer estágio. Os slash commands só funcionam quando o contexto do repositório está carregado no GitHub Copilot.
+> Leia os seus dois arquivos `PERSONA.md` antes de começar qualquer estágio. Você
+> não seleciona a skill do seu papel: descreva o trabalho e ela carrega. Os slash
+> commands só funcionam quando o contexto do repositório está carregado no GitHub
+> Copilot.
 
 ---
 
@@ -114,18 +123,22 @@ No início de cada bloco de trabalho, todo o time seleciona o mesmo agente de es
 
 ## Como selecioná-los
 
-### Persona
+### Skill de papel
 
-1. Abra o GitHub Copilot no VS Code.
-2. Selecione o painel de agentes (o ícone no canto do campo de mensagem).
-3. Escolha na lista a persona que corresponde ao seu papel.
-4. Confirme rodando um slash command do seu `PERSONA.md`. Se funcionar, a persona está ativa.
+Você não a seleciona. Descreva o trabalho com as suas palavras e a skill correspondente carrega a partir da `description` dela. Perguntar ao `@builder` "onde estão as nossas lacunas de cobertura?" carrega o papel de QA sem seleção nenhuma.
+
+Para forçar um papel específico, nomeie-o: "use a skill `persona-qa-engineer`".
 
 ### Agente de estágio
 
 1. No início de cada estágio, o facilitador anuncia qual agente o time vai usar.
-2. Cada participante seleciona o agente no GitHub Copilot da mesma forma que a persona.
-3. A persona individual continua ativa — o agente de estágio é somado ao contexto, não substituído por ele.
+2. Cada participante seleciona esse agente no GitHub Copilot e o mantém selecionado.
+3. Selecionar outro agente **substitui** o ativo; agentes não se empilham. As skills de papel continuam carregando dentro do agente que estiver ativo.
+4. Um prompt pode selecionar o próprio agente por meio de `agent:`; preserve as fronteiras de leitura e escrita do estágio atual.
+
+### A exceção transversal
+
+O `@dba` é um agente, e não uma skill, porque o ciclo de vida dos dados percorre os quatro estágios e possui prompts com escopo de ferramentas. Selecione-o quando o trabalho for migração de dados, reconciliação ou auditoria de consultas, e depois volte ao agente de estágio.
 
 ---
 
@@ -161,7 +174,8 @@ No início de cada bloco de trabalho, todo o time seleciona o mesmo agente de es
 | O Copilot sugere código durante o Estágio 1 | Agente de estágio errado ou ausente | Selecione `@archaeologist` e confirme com o time |
 | O slash command não é reconhecido | Janela do Copilot aberta fora da raiz do repositório | Reabra o VS Code na raiz do repositório |
 | Respostas inconsistentes entre as pessoas do time | Cada pessoa selecionou um agente diferente | Confirme o agente ativo no início de cada estágio |
-| O agente de estágio substituiu a persona | Confusão na seleção | Persona e agente de estágio são seleções independentes no painel |
+| O conhecimento do papel nunca aparece | O pedido foi vago demais para casar com a `description` de uma skill | Nomeie o trabalho, ou nomeie a skill: "use a skill `persona-qa-engineer`" |
+| Procurar `@product-owner` no seletor | Os papeis viraram skills; somente os estágios e o `@dba` são agentes | Mantenha o agente de estágio e descreva o trabalho do papel |
 
 ---
 

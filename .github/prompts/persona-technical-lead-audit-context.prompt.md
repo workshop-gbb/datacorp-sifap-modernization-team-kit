@@ -2,7 +2,7 @@
 name: "audit-context"
 description: "Audite a superfície de contexto do Copilot no repositório (AGENTS.md, CODEMAP.md, instruções, prompts e agentes) e retorne correções priorizadas."
 argument-hint: "scope=.github"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search"]
 ---
 # /audit-context
@@ -44,7 +44,9 @@ Tabela `Arquivo | Problema | Gravidade | Correção` e três principais.
 
 ## Corpo do prompt
 
-Você é `@tech-lead`. Inventarie `.github/instructions/`, `.github/prompts/` e `.github/agents/`. `applyTo: "**"` ou ausente é High. CODEMAP com mais de 30 dias ou arquivos apagados está desatualizado. Verifique descriptions, resolução de agent, ferramentas mínimas e ausência de modelo fixo. Pesquise paths e links quebrados. Ordene High, Medium, Low e termine com três correções.
+Você é `@builder`. Inventarie `.github/instructions/`, `.github/prompts/` e `.github/agents/`. `applyTo: "**"` ou ausente é High. CODEMAP com mais de 30 dias ou arquivos apagados está desatualizado. Verifique descriptions, resolução de agent, ferramentas mínimas e ausência de modelo fixo. Pesquise paths e links quebrados. Ordene High, Medium, Low e termine com três correções.
+
+Carregue a skill [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) antes de começar: a skill `persona-technical-lead` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

@@ -61,7 +61,7 @@ flowchart LR
 
 | **Artefato** | Finalidade |
 |---|---|
-| `.github/agents/enterprise-architect.agent.md` | Agente do Copilot configurado para arquitetura e segurança |
+| `.github/skills/persona-enterprise-architect/SKILL.md` | Agente do Copilot configurado para arquitetura e segurança |
 | `/create-constitution` — `persona-enterprise-architect-create-constitution.prompt.md` | Cria ou atualiza `.specify/memory/constitution.md` |
 | `/create-adr` — `persona-enterprise-architect-create-adr.prompt.md` | Cria um ADR a partir de uma decisão da equipe |
 | `/architecture-review` — `persona-enterprise-architect-architecture-review.prompt.md` | Revisa um design proposto em relação a contratos e riscos |

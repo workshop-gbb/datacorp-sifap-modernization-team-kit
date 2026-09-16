@@ -2,7 +2,7 @@
 name: "acceptance-check"
 description: "Produza um relatório de conformidade que relacione cada critério de aceitação de spec.md à respectiva implementação e ao teste."
 argument-hint: "feature=NNN-feature-name"
-agent: "product-owner"
+agent: "evolution"
 tools: ["read", "search"]
 ---
 # /acceptance-check
@@ -39,7 +39,7 @@ Durante o teste de aceitação pela pessoa usuária (UAT) ou a revisão do ciclo
 - Afirmar que um critério foi aprovado sem citar o código E uma referência de teste
 - Modificar código, testes ou a especificação. Esta é uma revisão somente leitura
 - Inventar o comportamento de um código que não consigo localizar. Marcarei o item como Lacuna ou Reprovado e informarei o que falta
-- Julgar se o requisito está correto ou é contraditório. Encaminharei essa análise para `/contradiction-check` com o Especialista em Requisitos (`@requirements-engineer`)
+- Julgar se o requisito está correto ou é contraditório. Encaminharei essa análise para `/contradiction-check` com o Especialista em Requisitos (`persona-requirements-engineer`)
 
 ## Formato da saída
 
@@ -69,7 +69,9 @@ Um relatório apresentado à equipe:
 
 ## Corpo do prompt
 
-Você atua como Responsável pelo Produto (`@product-owner`) e verifica a entrega em relação à especificação, não à intenção.
+Você atua como Responsável pelo Produto (`@evolution`) e verifica a entrega em relação à especificação, não à intenção.
+
+Carregue a skill [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) antes de começar: a skill `persona-product-owner` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: carregue a especificação.**
 Leia `specs/<NNN>-<feature>/spec.md` e liste cada REQ-ID com seus critérios de aceitação.

@@ -42,7 +42,7 @@ flowchart LR
 | **00** | [`00-SITEMAP.md`](00-SITEMAP.md) | Este arquivo |
 | **00** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) | Branches, PRs, merges |
 | **01** | [`01-archaeology/`](01-archaeology/) | Estágio 1 - ler o SIFAP legado |
-| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 24 membros Natural + quatro DDMs + uma FDT + docs históricos |
+| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 24 membros Natural/JCL + quatro DDMs + uma listagem FDT + docs históricos |
 | **02** | [`02-modern-spec/`](02-modern-spec/) | Estágio 2 - EARS, ADRs, C4 |
 | **03** | [`03-implementation/`](03-implementation/) | Estágio 3 - Java + Next.js + testes |
 | **04** | [`04-evolution/`](04-evolution/) | Estágio 4 - modo Agent + Terraform |
@@ -75,11 +75,12 @@ O kit traz quatro tipos de primitiva do Copilot. Cada uma tem um índice legíve
 |---|---|
 | [`00-README.md`](07-concepts/00-README.md) | Índice e visão geral da pasta |
 | [`01-spec-driven-development.md`](07-concepts/01-spec-driven-development.md) | O que é Spec-Driven Development e por que a imersão usa |
-| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Diferença entre agentes de estágio e personas individuais |
+| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Agentes de estágio que você seleciona e skills de papel que carregam sozinhas |
 | [`03-visual-glossary.md`](07-concepts/03-visual-glossary.md) | Glossário com mais de 30 termos do domínio |
 | [`04-3-copilot-modes.md`](07-concepts/04-3-copilot-modes.md) | Ask, Plan e Agent - quando usar cada modo |
 | [`05-ears-notation.md`](07-concepts/05-ears-notation.md) | Notação EARS para requisitos sem ambiguidade |
 | [`06-architecture-decision-records.md`](07-concepts/06-architecture-decision-records.md) | ADRs - o que são, como escrever, template |
+| [`07-method-beyond-mainframe.md`](07-concepts/07-method-beyond-mainframe.md) | Os mesmos quatro estágios aplicados a COBOL, Delphi, VB6, PL/SQL e monolitos sem documentação |
 
 ---
 

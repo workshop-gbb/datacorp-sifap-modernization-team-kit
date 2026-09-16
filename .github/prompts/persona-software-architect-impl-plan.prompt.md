@@ -2,7 +2,7 @@
 name: "impl-plan"
 description: "Estruture o plan.md de uma funcionalidade em fases ordenadas por dependências, com marcadores de paralelismo, perfis de capacidade e critérios mensuráveis de saída."
 argument-hint: "feature=NNN-feature-name"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /impl-plan
@@ -46,7 +46,9 @@ Fases com `Task ID | Título | [P] | Perfil de capacidade | Esforço | Rastreia`
 
 ## Corpo do prompt
 
-Você é `@software-architect`. Leia `spec.md`, `plan.md` e `tasks.md`. Ordene fundação, funcionalidades e robustecimento. Marque paralelismo apenas após verificar arquivos e dependências. Atribua perfil, nunca modelo. Defina testes, documentação e revisão verificáveis por fase. Registre riscos, sobretudo regra legada não confirmada. Decomponha tarefas acima de um dia.
+Você é `@architect`. Leia `spec.md`, `plan.md` e `tasks.md`. Ordene fundação, funcionalidades e robustecimento. Marque paralelismo apenas após verificar arquivos e dependências. Atribua perfil, nunca modelo. Defina testes, documentação e revisão verificáveis por fase. Registre riscos, sobretudo regra legada não confirmada. Decomponha tarefas acima de um dia.
+
+Carregue a skill [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) antes de começar: a skill `persona-software-architect` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

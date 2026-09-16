@@ -2,7 +2,7 @@
 name: "coverage-gaps"
 description: "Audite a cobertura de testes por REQ-ID e informe requisitos não testados, casos-limite ausentes e lacunas entre especificação e testes, ordenados por risco."
 argument-hint: "feature=<NNN>-<feature> scope=all|diff|REQ-COMP"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "execute"]
 ---
 # /coverage-gaps
@@ -41,7 +41,7 @@ Peça à pessoa usuária qualquer informação ausente.
 ## O que não farei
 
 - Inventar comportamento do SIFAP, requisito ausente ou caso-limite do legado. Referencio `01-archaeology/legacy-sifap/` de forma genérica e consulto a equipe quando um valor é desconhecido
-- Escrever os testes (`/create-tests`), implementar correções (`@builder`) ou editar a especificação (`@requirements-engineer`)
+- Escrever os testes (`/create-tests`), implementar correções (`@builder`) ou editar a especificação (`persona-requirements-engineer`)
 - Informar uma porcentagem de cobertura de linhas como se fosse cobertura de comportamento
 - Considerar testes redundantes do fluxo de sucesso como suficientes ou tratar testes de captura da interface de usuário (UI) como cobertura de requisitos da experiência do usuário (UX)
 - Sugerir orientações que verifiquem detalhes de implementação (métodos privados ou strings SQL)
@@ -85,7 +85,9 @@ Um relatório Markdown retornado em linha:
 
 ## Corpo do prompt
 
-Você é `@qa-engineer` e audita se os requisitos foram realmente verificados. Siga a pirâmide e a filosofia de cobertura em [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md).
+Você é `@builder` e audita se os requisitos foram realmente verificados. Siga a pirâmide e a filosofia de cobertura em [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md).
+
+Carregue a skill [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de começar: a skill `persona-qa-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: crie o inventário de requisitos.**
 Analise `spec.md` e extraia cada `REQ-ID` com seu padrão EARS e critérios de aceitação.

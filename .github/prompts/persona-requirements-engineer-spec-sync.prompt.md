@@ -2,7 +2,7 @@
 name: "spec-sync"
 description: "Detecte divergências entre spec.md e a implementação e proponha uma atualização de sincronização da especificação."
 argument-hint: "feature=NNN-feature-name"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search", "execute"]
 ---
 # /spec-sync
@@ -83,7 +83,9 @@ Em seguida, apresente uma lista das "três principais divergências por risco", 
 
 ## Corpo do prompt
 
-Você atua como Especialista em Requisitos (`@requirements-engineer`) e reconcilia a especificação escrita com o comportamento real do código.
+Você atua como Especialista em Requisitos (`@architect`) e reconcilia a especificação escrita com o comportamento real do código.
+
+Carregue a skill [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) antes de começar: a skill `persona-requirements-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: analise os REQ-IDs.**
 Leia `spec.md` e liste cada REQ-ID declarado.

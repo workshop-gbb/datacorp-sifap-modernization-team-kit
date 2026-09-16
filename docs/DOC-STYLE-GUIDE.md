@@ -25,6 +25,12 @@ sem analogias ao Super Mario e com diagramas Mermaid em tons neutros
 
 ---
 
+Antes de declarar qualquer data, autor ou versão do SIFAP em um arquivo de
+`docs/` ou de uma pasta numerada de estágio, tome o dado de
+[`01-archaeology/legacy-sifap/CHRONOLOGY.md`](../01-archaeology/legacy-sifap/CHRONOLOGY.md);
+o job `chronology` da CI reprova um documento do kit que contradiga um cabeçalho
+de fonte.
+
 ## 2. Vocabulário substituto (Mario → profissional)
 
 | Termo anterior | Novo termo |

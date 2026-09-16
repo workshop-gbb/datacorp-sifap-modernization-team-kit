@@ -9,7 +9,7 @@ Este diretório contém os arquivos de prompt do GitHub Copilot para a imersão.
 | Prefixo | Uso |
 | --- | --- |
 | `stage-<agent>-<task>.prompt.md` | Prompts para agentes de etapa (`archaeologist`, `architect`, `builder`, `evolution`). |
-| `persona-<persona>-<task>.prompt.md` | Prompts para kits de personas (`product-owner`, `developer`, `qa-engineer` etc.). |
+| `persona-<persona>-<task>.prompt.md` | Prompts para papéis da equipe (`product-owner`, `developer`, `qa-engineer` etc.). Cada um se vincula ao agente de estágio dono daquele momento e começa carregando a skill do seu papel. |
 
 ## Prompts de etapa
 

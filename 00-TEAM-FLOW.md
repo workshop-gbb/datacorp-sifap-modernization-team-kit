@@ -35,7 +35,7 @@ Cada pessoa escolhe **uma dupla** (duas personas). As duas personas de uma dupla
 | 4 | **Qualidade** | DBA + QA Engineer | Implementação (dados + testes) |
 | 5 | **Operações** | DevOps Engineer + Tech Writer | Transversal + Evolução |
 
-> Os kits de persona ficam juntos em [`05-personas/`](05-personas/) como referência de papel. Os artefatos ativos já estão consolidados em `.github/`: leia o `PERSONA.md` do seu papel e valide os agentes/prompts/skills na raiz do repositório.
+> Os kits de papel ficam juntos em [`05-personas/`](05-personas/) como perfil de referência. Os artefatos ativos já estão consolidados em `.github/`: leia o `PERSONA.md` do seu papel e observe que cada papel é uma **skill** que carrega automaticamente — somente os quatro agentes de estágio e o `@dba` são selecionados com `@nome`. Consulte o [ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ![Distribuição das personas por dupla: visão, arquitetura, implementação, qualidade e operações](assets/personas-team.svg)
 

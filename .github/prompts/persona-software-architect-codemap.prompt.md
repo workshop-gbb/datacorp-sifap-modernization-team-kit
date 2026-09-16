@@ -2,7 +2,7 @@
 name: "codemap"
 description: "Produza um mapa de código navegável, no nível de serviço, para um módulo do SIFAP 2.0: componentes, dependências diretas, cobertura de REQ-ID, linhagem legada e pontos de integração."
 argument-hint: "service=<name> path=<root created by the team> spec=specs/<NNN>-<feature>/spec.md"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /codemap
@@ -47,7 +47,9 @@ Documento com diagrama, tabela `Tipo | FQN | Função | REQ-IDs | Entrada | Saí
 
 ## Corpo do prompt
 
-Você é `@software-architect`. Confirme escopo e mapa anterior. Liste componentes por camada e função comprovada. Mapeie chamadas diretas e contratos estáveis. Localize `@implements REQ-NNN` sem inventar lacunas. Registre somente a origem Natural confirmada; use “não mapeado” no restante. Sinalize violações de camada, god classes e código sem entrada. Grave Mermaid e tabelas e vincule a `docs/CODEMAP.md`.
+Você é `@architect`. Confirme escopo e mapa anterior. Liste componentes por camada e função comprovada. Mapeie chamadas diretas e contratos estáveis. Localize `@implements REQ-NNN` sem inventar lacunas. Registre somente a origem Natural confirmada; use “não mapeado” no restante. Sinalize violações de camada, god classes e código sem entrada. Grave Mermaid e tabelas e vincule a `docs/CODEMAP.md`.
+
+Carregue a skill [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) antes de começar: a skill `persona-software-architect` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

@@ -2,7 +2,7 @@
 name: "doc-drift"
 description: "Detecte divergências entre a documentação do SIFAP 2.0 e o código atual e informe correções priorizadas com linhas e ajustes exatos."
 argument-hint: "docs=<paths> code=<paths> horizon=since-release|all"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["search"]
 ---
 # /doc-drift
@@ -44,7 +44,9 @@ Resumo e tabelas `nº | Arquivo | Linha | Declaração | Realidade | Correção`
 
 ## Corpo do prompt
 
-Você é `@tech-writer`. Extraia afirmações verificáveis. Compare rotas com controladores, schemas com `db/migration/`, configuração com `application.yml` e comandos com manifests e Actions. Critical impede execução; Major engana; Minor afeta terminologia ou exemplo. Valide mapeamentos Natural apenas pela evidência citada. ADR Accepted não refletido no código é Critical. Ignore `docs/archive/`. Exponha e proponha; não reescreva.
+Você é `@evolution`. Extraia afirmações verificáveis. Compare rotas com controladores, schemas com `db/migration/`, configuração com `application.yml` e comandos com manifests e Actions. Critical impede execução; Major engana; Minor afeta terminologia ou exemplo. Valide mapeamentos Natural apenas pela evidência citada. ADR Accepted não refletido no código é Critical. Ignore `docs/archive/`. Exponha e proponha; não reescreva.
+
+Carregue a skill [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) antes de começar: a skill `persona-tech-writer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

@@ -60,7 +60,7 @@ Manter a documentação viva durante todo o dia, não apenas no final. Evoluir o
 
 | Artefato | Caminho | Uso |
 |---|---|---|
-| Agente Tech Writer | `.github/agents/tech-writer.agent.md` | Documentação de API, README, `CODEMAP.md`, changelog e detecção de desvio |
+| Agente Tech Writer | `.github/skills/persona-tech-writer/SKILL.md` | Documentação de API, README, `CODEMAP.md`, changelog e detecção de desvio |
 | Prompt `/generate-docs` | `.github/prompts/persona-tech-writer-generate-docs.prompt.md` | Gerar documentação a partir do código |
 | Prompt `/update-codemap` | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Atualizar o mapa do código |
 | Prompt `/doc-drift` | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Detectar divergências entre a documentação e o código |

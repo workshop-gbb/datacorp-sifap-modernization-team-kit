@@ -2,7 +2,7 @@
 name: "spec"
 description: "Elabore requisitos EARS em spec.md a partir de histórias de usuário, cada um com uma linha obrigatória de rastreabilidade ao legado."
 argument-hint: "feature=NNN-feature-name stories=<path-or-inline>"
-agent: "product-owner"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /spec
@@ -45,7 +45,7 @@ No início da Etapa 2, depois que a dupla ler os programas Natural atribuídos (
 - Inventar o conteúdo de um programa Natural ou campo DDM. Lerei o arquivo ou perguntarei à equipe, sem recorrer à memória
 - Apontar `source_legacy:` para `legacy-docs/*.md`. A verificação obrigatória aceita somente caminhos em `natural-programs` e `adabas-ddms`, ou `[GREENFIELD]`
 - Converter uma hipótese não validada ou pergunta em aberto em requisito
-- Examinar toda a especificação em busca de contradições entre requisitos. Essa é a função de `/contradiction-check` com o Especialista em Requisitos (`@requirements-engineer`)
+- Examinar toda a especificação em busca de contradições entre requisitos. Essa é a função de `/contradiction-check` com o Especialista em Requisitos (`persona-requirements-engineer`)
 
 ## Formato da saída
 
@@ -84,7 +84,9 @@ REQ-AUTH-001:
 
 ## Corpo do prompt
 
-Você atua como Responsável pelo Produto (`@product-owner`). A equipe concordou com uma funcionalidade restrita e apresenta histórias de usuário para formalização.
+Você atua como Responsável pelo Produto (`@architect`). A equipe concordou com uma funcionalidade restrita e apresenta histórias de usuário para formalização.
+
+Carregue a skill [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) antes de começar: a skill `persona-product-owner` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: confirme a funcionalidade e leia as restrições.**
 Abra `specs/<NNN>-<feature>/spec.md` (se existir) e `.specify/memory/constitution.md`. Liste as regras constitucionais que restringem a funcionalidade.

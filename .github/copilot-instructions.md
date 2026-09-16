@@ -10,9 +10,9 @@ Esta imersão usa uma **cadeia de ferramentas fixa**: VS Code, GitHub Copilot (m
 
 ## Contexto do projeto
 
-Modernização do sistema legado Natural/Adabas **SIFAP** (Sistema de Fiscalização e Administração de Pagamentos), com 29 anos, para Java 21 + Next.js 15. O código legado está em [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/): 24 membros Natural, 4 DDMs `.ddm` e 1 listagem FDT. O README de [`natural-programs/`](../01-archaeology/legacy-sifap/natural-programs/README.md) documenta a divisão entre 15 atribuídos e 9 de apoio.
+Modernização do sistema legado Natural/Adabas **SIFAP** (Sistema de Fiscalização e Administração de Pagamentos), com aproximadamente 30 anos, para Java 21 + Next.js 15; a [cronologia](../01-archaeology/legacy-sifap/CHRONOLOGY.md) é transcrita dos cabeçalhos das fontes e começa em 1997, com 2026 como ano de referência da imersão. Preserve as datas das fontes e cite esse arquivo em vez de repetir uma data. [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/) contém 24 membros Natural/JCL, 4 DDMs `.ddm` e 1 listagem FDT; as [atribuições](../01-archaeology/legacy-sifap/natural-programs/README.md) cobrem 15 membros atribuídos e 9 de apoio.
 
-O kit usa **duas camadas de agentes** (um kit de persona por pessoa + um agente de estágio por equipe). Consulte [`06-stage-agents/README.md`](../06-stage-agents/README.md) para obter detalhes.
+O kit usa **duas camadas**: um agente de estágio por fase da equipe (5 agentes, incluindo o `dba`, que atravessa os estágios) e uma skill de papel por pessoa. Os papéis são skills para que carreguem automaticamente e se combinem com qualquer agente de estágio ativo; consulte [`06-stage-agents/README.md`](../06-stage-agents/README.md) e o [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md). Uma nova fase é um agente; um novo papel é uma skill.
 
 Use as skills em [`.github/skills/`](skills/) para fluxos de trabalho especializados. O Copilot seleciona a skill pertinente por sua descrição; não duplique fluxos especializados nestas instruções globais.
 

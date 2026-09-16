@@ -2,7 +2,7 @@
 name: "create-tests"
 description: "Gere uma classe de teste completa em JUnit 5 ou Vitest para um REQ-ID, cobrindo o fluxo esperado, limites e casos negativos."
 argument-hint: "req=REQ-NNN class=<ClassUnderTest> framework=junit|vitest"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /create-tests
@@ -42,7 +42,7 @@ Peça à pessoa usuária qualquer informação ausente.
 ## O que não farei
 
 - Inventar comportamento do SIFAP ou valores esperados. Cada asserção deve ser derivada da declaração EARS e dos critérios de aceitação. Casos-limite desconhecidos do legado são sinalizados para a equipe, nunca presumidos
-- Escrever ou modificar código de produção (`@builder` / `@implementer`) ou alterar o requisito (`@requirements-engineer`)
+- Escrever ou modificar código de produção (`@builder` / `persona-developer`) ou alterar o requisito (`persona-requirements-engineer`)
 - Gerar um teste sem um marcador `REQ-ID`, pois a tarefa `spec-traceability` em `.github/workflows/spec-quality.yml` não o encontraria
 - Inserir PII real ou credenciais de produção nos dados de teste
 - Verificar detalhes de implementação (campos privados, cadeias SQL exatas ou texto de mensagens de registro) ou usar `Thread.sleep` / `setTimeout` para sincronização
@@ -96,7 +96,9 @@ class AmountRuleTest {
 
 ## Corpo do prompt
 
-Você é `@qa-engineer`. A equipe tem um requisito e um esqueleto. Ela precisa de testes que falhem e descrevam o comportamento antes da escrita do código.
+Você é `@builder`. A equipe tem um requisito e um esqueleto. Ela precisa de testes que falhem e descrevam o comportamento antes da escrita do código.
+
+Carregue a skill [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de começar: a skill `persona-qa-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: carregue a disciplina de desenvolvimento orientado a testes.**
 Leia [`../skills/tdd-workflow/SKILL.md`](../skills/tdd-workflow/SKILL.md). Comece pelo caso não trivial mais simples e adicione uma variação por vez.

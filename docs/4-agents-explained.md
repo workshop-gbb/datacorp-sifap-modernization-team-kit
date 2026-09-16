@@ -5,22 +5,35 @@
 
 > **Trilha:** [Kit do Time](../README.md) › [Documentação](README.md) › **Quatro agentes explicados**
 
-**Explica o raciocínio por trás dos quatro agentes de estágio** — leia quando alguém perguntar: "Por que temos agentes de estágio se cada persona já tem seu próprio kit?"
+**Explica o raciocínio por trás dos quatro agentes de estágio** — leia quando alguém perguntar: "Por que temos agentes de estágio se cada papel já tem sua própria skill?"
 
 | Campo | Valor |
 |---|---|
 | **Público-alvo** | O time inteiro, especialmente quem usa o Copilot em equipe pela primeira vez |
 | **Pré-requisitos** | Leia o `PERSONA.md` do seu papel |
-| **Resultado esperado** | Entender a diferença entre um kit de persona e um kit de agente e saber qual usar em cada momento |
+| **Resultado esperado** | Entender por que um estágio é um agente e um papel é uma skill, e saber qual deles conduz cada momento |
 
 ---
 
 ## Conceito
 
-Um **kit de persona** responde: "Qual é o meu papel?"
-Um **kit de agente** responde: "Como o time está trabalhando agora, neste estágio?"
+Uma **skill de papel** responde: "Qual é a minha responsabilidade?"
+Um **agente de estágio** responde: "Como o time está trabalhando agora, neste estágio?"
 
-Ambos são necessários e complementares. Uma pessoa pode assumir as personas Developer e Technical Lead, mas, no Estágio 1, ainda deve usar `@archaeologist`, pois o time inteiro está lendo o sistema legado naquele momento.
+Ambos são necessários e complementares, e ficam em primitivas diferentes por um
+motivo. Um papel acompanha você nos quatro estágios, por isso ele carrega
+automaticamente a partir da sua descrição e nunca precisa ser selecionado. Um
+estágio é uma fase compartilhada com início, definição de pronto e handoff, por
+isso selecioná-lo deliberadamente é justamente o ponto.
+
+Uma pessoa pode assumir os papéis Developer e Technical Lead, mas, no Estágio 1,
+ainda seleciona `@archaeologist`, pois o time inteiro está lendo o sistema legado
+naquele momento. Suas duas skills de papel se compõem com ele.
+
+> [!NOTE]
+> São cinco agentes, não quinze. Os quatro agentes de estágio mais `@dba`, cujo
+> ciclo de vida dos dados atravessa todos os estágios e, por isso, não cabe em
+> nenhum deles. Consulte o [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
@@ -45,10 +58,10 @@ Um único agente teria instruções conflitantes: no Estágio 1, deve operar som
 
 | Camada | Finalidade | Exemplo |
 |---|---|---|
-| Agente | Define missão, ferramentas e comportamento | `@builder` sabe como implementar e testar |
+| Agente | Define missão, ferramentas e comportamento de uma fase | `@builder` sabe como implementar e testar |
+| Skill | Carrega um papel ou uma técnica e é carregada automaticamente pela descrição | `persona-qa-engineer`, TDD, ADR, extração de regras de negócio |
 | Instruções | Regras sensíveis ao tipo de arquivo | Natural/Adabas, Java, frontend |
-| Prompts | Ações reutilizáveis | `/translate-natural-to-java`, `/write-ears-spec` |
-| Skills | Orientações aprofundadas para uma técnica | TDD, ADR, extração de regras de negócio |
+| Prompts | Ações reutilizáveis vinculadas ao agente dono daquele momento | `/translate-natural-to-java`, `/write-ears-spec` |
 | MCP | Conecta o agente a sistemas externos | GitHub, bancos de dados e Azure, quando configurados |
 
 ---
@@ -102,8 +115,8 @@ Os agentes ensinam o caminho, mas não fornecem uma resposta pronta sem evidênc
 
 Você entende o modelo quando consegue explicar estas três afirmações para outra pessoa:
 
-1. Um kit de persona define um papel; um kit de agente define um estágio.
-2. O agente de estágio muda ao longo do dia; suas duas personas permanecem as mesmas.
+1. Uma skill de papel define uma responsabilidade e se carrega sozinha; um agente de estágio define uma fase e é selecionado.
+2. O agente de estágio muda ao longo do dia; seus dois papéis permanecem os mesmos.
 3. Todo artefato importante deve permanecer fora do chat, em um arquivo versionado.
 
 ---

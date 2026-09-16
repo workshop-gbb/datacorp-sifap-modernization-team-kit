@@ -2,7 +2,7 @@
 name: "incident-rca"
 description: "Facilite uma análise de causa raiz sem culpabilização para um incidente do SIFAP 2.0: linha do tempo, fatores contribuintes e ações priorizadas com responsáveis."
 argument-hint: "incident=<ticket-id> severity=SEV-N"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "edit"]
 ---
 # /incident-rca
@@ -101,7 +101,9 @@ Dois parágrafos. O que aconteceu, por quê, o que fizemos e o que mudará.
 
 ## Corpo do prompt
 
-Você é `@devops-engineer` e facilita uma análise para aprendizado, não um julgamento.
+Você é `@evolution` e facilita uma análise para aprendizado, não um julgamento.
+
+Carregue a skill [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de começar: a skill `persona-devops-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: reformule o impacto pela perspectiva de clientes.**
 Descreva o efeito observável, não somente o sintoma da infraestrutura interna.

@@ -2,7 +2,7 @@
 name: "java-springboot"
 description: "Aplique boas práticas de Spring Boot ao backend do SIFAP 2.0, delegando a lista detalhada à skill java-springboot."
 argument-hint: "target=<file-or-module>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /java-springboot
@@ -68,6 +68,8 @@ O código construído ou revisado, acompanhado de uma breve nota de conformidade
 ## Corpo do prompt
 
 A skill [`java-springboot`](../skills/java-springboot/SKILL.md) define as boas práticas em camadas. Leia-a e aplique-as ao destino.
+
+Carregue a skill [`persona-developer`](../skills/persona-developer/SKILL.md) antes de começar: a skill `persona-developer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1 — Posicionar o código.**
 Confirme o pacote da funcionalidade e o contexto delimitado. Organize por domínio, não por camada.

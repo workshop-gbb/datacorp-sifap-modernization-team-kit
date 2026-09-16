@@ -32,6 +32,13 @@ Os links relativos mantêm você na branch selecionada. Use a tabela acima para 
 
 ![Estágio: visão geral](https://img.shields.io/badge/Est%C3%A1gio-Vis%C3%A3o%20geral-171717?style=flat-square) ![Duração: 8 horas](https://img.shields.io/badge/Dura%C3%A7%C3%A3o-8%20horas-737373?style=flat-square) ![Público: time inteiro](https://img.shields.io/badge/P%C3%BAblico-Time%20inteiro-A3A3A3?style=flat-square)
 
+As datas, os autores e o índice de nomes que este kit sustenta são transcritos dos
+cabeçalhos das fontes em [`01-archaeology/legacy-sifap/CHRONOLOGY.md`](01-archaeology/legacy-sifap/CHRONOLOGY.md),
+e as divergências que os documentos de época carregam de propósito estão registradas
+em [divergência declarada](01-archaeology/legacy-sifap/DECLARED-DRIFT.md). Um guia do
+kit que contradiz o cabeçalho de uma fonte é um defeito e reprova o job de CI
+`chronology`; um documento de época que o contradiz é o exercício.
+
 ---
 
 ## Por onde começar (escolha seu perfil)
@@ -102,6 +109,34 @@ flowchart LR
 
 ---
 
+## O arco narrativo
+
+Os quatro estágios são um único argumento contínuo, não quatro exercícios
+desconectados. Cada estágio responde a uma pergunta que o estágio anterior tornou
+inevitável, e cada um é onde um modo diferente do Copilot justifica seu custo.
+
+| Ato | Estágio | A pergunta | Modo do Copilot que o sustenta | Evidência que deixa |
+|---|---|---|---|---|
+| I — O sistema que ninguém entende | 1 | O que ele faz de fato? | **Ask** — ler, explicar, interrogar | Regras citadas como `file#Lstart-Lend` |
+| II — Decidir o que preservar | 2 | O que é regra de negócio e o que é um acidente de 1997? | **Ask + Plan** | Requisitos EARS com `source_legacy:`, ADRs |
+| III — Provar equivalência | 3 | O sistema novo se comporta como o antigo? | **Plan + Agent local** | Testes de equivalência, dados reconciliados |
+| IV — Delegar o repetível | 4 | O que pode ser delegado com segurança? | **Coding agent** — da issue ao PR | Um PR revisado ou um bloqueio registrado |
+| V — O retorno da migração | 4 | O que passou a ser possível e antes não era? | **Agent + revisão humana** | Uma capacidade `[GREENFIELD]`, justificada |
+
+O Ato V é o que faz os Atos I a IV valerem a pena. Uma migração que apenas reproduz
+o comportamento de 1997 gastou um dia para chegar onde a organização já estava. A
+regra que mantém isso honesto: uma capacidade só conta como nova quando o time
+consegue apontar a restrição do legado que a impedia. Veja o
+[Estágio 4](04-evolution/GUIDE.md).
+
+> [!NOTE]
+> O método é a parte transferível. O SIFAP é Natural/Adabas porque esse é o corpus
+> que este kit entrega, mas os mesmos cinco atos valem para COBOL/CICS, Delphi,
+> VB6, PL/SQL e um monólito Java ou .NET sem documentação. O mapeamento está em
+> [o método além do mainframe](07-concepts/07-method-beyond-mainframe.md).
+
+---
+
 ## Estrutura do kit (ordem de leitura recomendada)
 
 ```text
@@ -168,16 +203,24 @@ A justificativa completa e as verificações de CI: [`.github/copilot-instructio
 
 ---
 
-## Duas camadas de agente, ambas obrigatórias
+## Duas camadas: agentes de estágio e skills de papel
 
-O kit inclui **duas camadas** que cobrem eixos diferentes (papel x estágio). Use as duas.
+O kit separa **quando** você está trabalhando de **qual papel** você cobre. As duas
+camadas ficam sempre ativas e se compõem, em vez de disputar um único seletor.
 
-| Camada | O que é | Quando carregar | Como usar |
+| Camada | Primitiva | Como carrega | O que responde |
 |---|---|---|---|
-| [`05-personas/`](05-personas/) | Seu kit de persona (responsabilidades, prompts, skills) | Uma vez, no setup | Leia seus dois `PERSONA.md`; agentes/prompts/skills já estão consolidados em `.github/` |
-| [`06-stage-agents/`](06-stage-agents/) | O agente do estágio atual (`@archaeologist` -> `@evolution`) | A cada estágio | Use o seletor de agente no GitHub Copilot |
+| [`06-stage-agents/`](06-stage-agents/) | **Agente** — de `@archaeologist` a `@evolution` | Você seleciona uma vez por estágio no GitHub Copilot | "Em qual fase o time inteiro está agora?" |
+| [`05-personas/`](05-personas/) | **Skill** — uma por papel, em `.github/skills/` | Carrega automaticamente a partir da sua `description` | "Qual responsabilidade eu carrego pessoalmente?" |
 
-**Não são duplicatas.** Persona = seu papel individual. Agente = o estágio em que o time inteiro está agora.
+Mantenha o agente de estágio selecionado o dia inteiro e deixe a skill do seu papel
+se compor com ele. Pedir lacunas de cobertura ao `@builder` carrega o papel de QA
+sozinho; você nunca seleciona nada de novo.
+
+São **cinco agentes**: os quatro agentes de estágio mais o `@dba`, porque o ciclo
+de vida dos dados atravessa os quatro estágios e não cabe dentro de um só. Todo
+outro papel do time é uma skill. O raciocínio está no
+[ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 Explicação completa: [`07-concepts/02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md)
 
@@ -288,8 +331,8 @@ Todo documento aqui segue cinco princípios:
 | **EARS** | Notação padrão para escrever requisitos sem ambiguidade; cada requisito segue um template fixo com condição, sujeito, ação e resultado esperado |
 | **ADR** | Architecture Decision Record - registro formal de uma decisão de arquitetura, incluindo contexto, alternativas consideradas e consequências |
 | **Spec-Kit** | Toolkit oficial do GitHub para desenvolvimento guiado por especificação; cria `spec.md`, `plan.md` e `tasks.md` para cada feature |
-| **Persona-kit** | Conjunto de artefatos do Copilot (agentes, prompts, skills) que configura uma persona para a imersão |
-| **Agent-kit** | Agente do Copilot do estágio atual; cada estágio tem um agente dedicado (`@archaeologist`, `@architect`, `@builder`, `@evolution`) |
+| **Persona-kit** | Artefatos do Copilot de um papel: seu `PERSONA.md`, a skill do papel em `.github/skills/` e seus prompts de slash command |
+| **Agent-kit** | Agente do Copilot do estágio atual; cada estágio tem um agente dedicado (`@archaeologist`, `@architect`, `@builder`, `@evolution`), mais o `@dba` transversal |
 | **source_legacy** | Campo obrigatório em cada requisito EARS que aponta para o arquivo `.NSP`/`.NSN` ou `.ddm` de origem; o CI verifica |
 | **Bounded context** | Fronteira de domínio que agrupa conceitos com significado coerente (por exemplo: Pagamento, Benefício, Fiscalização no SIFAP) |
 | **CI verde** | Estado em que o pipeline de integração contínua passa em todas as verificações; obrigatório antes do merge de um Pull Request |

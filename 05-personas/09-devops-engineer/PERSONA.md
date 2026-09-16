@@ -61,7 +61,7 @@ Builds reproduzíveis e pipeline verde. Na imersão: execução local documentad
 
 | Artefato | Caminho | Uso |
 |---|---|---|
-| Agente DevOps Engineer | `.github/agents/devops-engineer.agent.md` | CI/CD, infraestrutura como código, monitoramento e análise de incidentes |
+| Agente DevOps Engineer | `.github/skills/persona-devops-engineer/SKILL.md` | CI/CD, infraestrutura como código, monitoramento e análise de incidentes |
 | Prompt `/pipeline` | `.github/prompts/persona-devops-engineer-pipeline.prompt.md` | Criar ou aprimorar um workflow do GitHub Actions |
 | Prompt `/iac-module` | `.github/prompts/persona-devops-engineer-iac-module.prompt.md` | Criar um módulo Terraform para um serviço do Azure |
 | Prompt `/incident-rca` | `.github/prompts/persona-devops-engineer-incident-rca.prompt.md` | Analisar a causa raiz de um incidente |

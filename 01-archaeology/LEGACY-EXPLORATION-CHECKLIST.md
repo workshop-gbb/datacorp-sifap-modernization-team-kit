@@ -53,7 +53,7 @@ Cada dupla recebe 3 programas. Nenhum programa pode ficar sem leitor.
 
 Para cada programa atribuído à sua dupla, registre notas de leitura suficientes para confirmar que ele foi examinado:
 
-- [ ] **Identifique o programa.** Registre nome, autor e ano da última modificação.
+- [ ] **Identifique o programa.** Registre nome, autor e ano da última modificação a partir do cabeçalho do próprio membro. Resolva o autor no [índice de nomes](legacy-sifap/CHRONOLOGY.md#6-índice-canônico-de-nomes) antes de atribuir qualquer coisa a uma pessoa: as linhas de alteração usam formas abreviadas e duas pessoas podem compartilhar o mesmo primeiro nome.
 - [ ] **Mapeie as entradas.** Quais DDMs ele lê.
 - [ ] **Mapeie as saídas.** Quais DDMs ele escreve.
 - [ ] **Registre as chamadas.** Outros programas chamados por `CALLNAT`.
@@ -105,6 +105,7 @@ Por volta das 13:50, um facilitador confere o trabalho da dupla contra esta matr
 | Verificação | Critério do gate |
 |---|---|
 | Leitura atribuída | Cada dupla confirmou a leitura dos três programas que recebeu. |
+| Cronologia | Toda data ou autoria que a dupla registrou cita uma linha de cabeçalho, e cada discordância com um documento de época é registrada como achado, em vez de conciliada em silêncio. |
 | Catálogo de regras | Toda regra candidata dentro do escopo tem `Programa de origem` preenchido. |
 | Escopo | O relatório de descoberta identifica uma feature pequena e o que foi adiado. |
 | Questões em aberto | As incertezas relevantes foram registradas sem virar requisitos. |

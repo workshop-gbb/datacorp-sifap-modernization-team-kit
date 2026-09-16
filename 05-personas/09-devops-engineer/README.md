@@ -30,7 +30,7 @@ Todos os artefatos ativos ficam no diretório `.github/` da raiz do repositório
 | Arquivo | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, estágios, prompts e rubricas de DevOps Engineer |
-| `.github/agents/devops-engineer.agent.md` | Agente | CI/CD, infraestrutura como código, monitoramento e incidentes |
+| `.github/skills/persona-devops-engineer/SKILL.md` | Habilidade | CI/CD, infraestrutura como código, monitoramento e incidentes |
 | `.github/prompts/persona-devops-engineer-pipeline.prompt.md` | Prompt | `/pipeline` |
 | `.github/prompts/persona-devops-engineer-iac-module.prompt.md` | Prompt | `/iac-module` |
 | `.github/prompts/persona-devops-engineer-incident-rca.prompt.md` | Prompt | `/incident-rca` |

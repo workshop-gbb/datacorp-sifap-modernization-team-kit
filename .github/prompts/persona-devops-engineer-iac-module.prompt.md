@@ -2,7 +2,7 @@
 name: "iac-module"
 description: "Crie ou refatore um módulo Terraform da infraestrutura Azure do SIFAP 2.0 com etiquetas padronizadas, variáveis tipadas, saídas e validação."
 argument-hint: "name=<module> service=<azurerm_resource> reqs=REQ-NNN"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /iac-module
@@ -42,7 +42,7 @@ Solicite à pessoa usuária qualquer item ausente.
 ## O que não farei
 
 - Inventar o preço de uma SKU, a disponibilidade de uma região ou um valor específico do SIFAP. As entradas desconhecidas serão parametrizadas e confirmadas pela equipe
-- Criar a esteira de CI/CD (`/pipeline`), escrever código de aplicação (`@builder`) ou alterar requisitos (`@requirements-engineer`)
+- Criar a esteira de CI/CD (`/pipeline`), escrever código de aplicação (`@builder`) ou alterar requisitos (`persona-requirements-engineer`)
 - Inserir um segredo em uma variável, um valor padrão, uma saída ou o arquivo de estado quando isso puder ser evitado
 - Definir `public_network_access_enabled = true` sem uma exceção documentada em `.specify/memory/constitution.md`
 - Inserir um bloco `provider` no módulo ou aplicar etiquetas somente a parte dos recursos
@@ -121,7 +121,9 @@ Acompanhe o módulo com um relatório de validação (saída de `fmt`, `validate
 
 ## Corpo do prompt
 
-Você é `@devops-engineer`. A equipe precisa de um módulo focado e revisável que respeite as regras de Terraform do repositório.
+Você é `@evolution`. A equipe precisa de um módulo focado e revisável que respeite as regras de Terraform do repositório.
+
+Carregue a skill [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) antes de começar: a skill `persona-devops-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: leia a constituição e a habilidade.**
 Abra `.specify/memory/constitution.md` para consultar as regras inegociáveis e [`../skills/iac-review/SKILL.md`](../skills/iac-review/SKILL.md) para consultar a lista de verificação da revisão. Revise os módulos existentes para identificar os padrões a seguir.

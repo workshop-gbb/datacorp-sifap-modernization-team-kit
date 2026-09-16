@@ -165,7 +165,25 @@ Escala: 1 = Inadequado, 2 = Abaixo das expectativas, 3 = Aceitável, 4 = Bom, 5 
 
 ---
 
-## 10. Comentários adicionais
+## 10. O que agora é possível e antes não era
+
+> A pergunta de encerramento da imersão. Nomeie a capacidade que o sistema
+> legado não conseguia oferecer, a restrição que a impedia e onde essa restrição
+> está visível no corpus. Diga com clareza se ela foi entregue ou se foi
+> delimitada e adiada. "Nada ainda, e eis o porquê" é uma resposta válida; uma
+> afirmação sem restrição citável não é.
+
+| Capacidade | Restrição legada que ela remove | Evidência da restrição | Entregue ou adiada |
+|---|---|---|---|
+| `<!-- preencher -->` | `<!-- preencher -->` | `<!-- path#Lstart-Lend -->` | `<!-- preencher -->` |
+
+**REQ-ID com a justificativa `[GREENFIELD]`:** `<!-- preencher -->`
+
+**Qual modo do Copilot conduziu cada parte (Ask / Plan / Agent):** `<!-- preencher -->`
+
+---
+
+## 11. Comentários adicionais
 
 > Espaço para qualquer observação adicional sobre o uso de IA generativa no desenvolvimento:
 

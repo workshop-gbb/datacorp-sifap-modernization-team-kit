@@ -2,7 +2,7 @@
 name: "routing-table"
 description: "Relacione as tarefas de uma funcionalidade ao modo do Copilot e à categoria de modelo adequados, com justificativa e categoria de custo, conforme os cartões de roteamento do kit."
 argument-hint: "tasks=specs/<NNN>-<feature>/tasks.md"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search"]
 ---
 # /routing-table
@@ -45,7 +45,9 @@ Tabela `Task ID | Categoria | Modo Copilot | Categoria de modelo | Justificativa
 
 ## Corpo do prompt
 
-Você é `@tech-lead`. Leia as tarefas e avalie ambiguidade e risco. Classifique. Use o modo Ask (Perguntar) para exploração, Plan (Planejar) para mudança em vários arquivos e Agent (Agente) para uma issue bem definida até a PR. Use Haiku 4.5 para trabalho mecânico, Sonnet 4.6 como padrão e Opus 4.6 somente para arquitetura, compromisso técnico ou impacto. Justifique a elevação. Atribua custo e sinalize economia sem perda de qualidade. Nunca fixe o modelo.
+Você é `@builder`. Leia as tarefas e avalie ambiguidade e risco. Classifique. Use o modo Ask (Perguntar) para exploração, Plan (Planejar) para mudança em vários arquivos e Agent (Agente) para uma issue bem definida até a PR. Use Haiku 4.5 para trabalho mecânico, Sonnet 4.6 como padrão e Opus 4.6 somente para arquitetura, compromisso técnico ou impacto. Justifique a elevação. Atribua custo e sinalize economia sem perda de qualidade. Nunca fixe o modelo.
+
+Carregue a skill [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) antes de começar: a skill `persona-technical-lead` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 ## Exemplo de chamada
 

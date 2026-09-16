@@ -28,7 +28,7 @@ O Software Architect é responsável pela estrutura interna do sistema. Esse pap
 | **Artefato** | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, handoff, prompts e rubrica |
-| `.github/agents/software-architect.agent.md` | Agente | Arquitetura de software |
+| `.github/skills/persona-software-architect/SKILL.md` | Habilidade | Arquitetura de software |
 | `.github/prompts/persona-software-architect-codemap.prompt.md` | Prompt | `/codemap` |
 | `.github/prompts/persona-software-architect-impl-plan.prompt.md` | Prompt | `/impl-plan` |
 | `.github/prompts/persona-software-architect-api-validate.prompt.md` | Prompt | `/api-validate` |

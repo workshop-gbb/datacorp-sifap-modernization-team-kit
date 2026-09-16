@@ -55,10 +55,18 @@ tags: ["template", "retrospective", "evolution", "stage-4"]
 
 `<!-- preencher: resposta do time -->`
 
+### 6. O que agora é possível e antes não era
+
+Nomeie a capacidade, a restrição legada que ela remove e onde essa restrição está
+visível no corpus. Diga com clareza se ela foi entregue ou se foi delimitada e
+adiada. "Nada ainda" é uma resposta válida; uma afirmação sem fundamento não é.
+
+`<!-- preencher: capacidade, restrição, caminho da evidência, entregue ou adiada -->`
+
 ---
 
 > [!IMPORTANT]
-> Definição de pronto: as cinco perguntas respondidas com as próprias palavras do time; metadados completos.
+> Definição de pronto: as seis perguntas respondidas com as próprias palavras do time; metadados completos.
 
 ---
 

@@ -28,7 +28,7 @@ Product Owner é a pessoa responsável por traduzir as necessidades de negócio 
 | **Artefato** | Tipo | Finalidade |
 |---|---|---|
 | `PERSONA.md` | Perfil | Responsabilidades, handoff, prompts e rubrica |
-| `.github/agents/product-owner.agent.md` | Agent | Assistente de Product Owner para especificação, backlog e aceitação |
+| `.github/skills/persona-product-owner/SKILL.md` | Habilidade | Assistente de Product Owner para especificação, backlog e aceitação |
 | `.github/prompts/persona-product-owner-spec.prompt.md` | Prompt | `/spec`, escreve uma seção de `specs/<NNN>-<feature>/spec.md` com base em histórias de usuário no formato EARS |
 | `.github/prompts/persona-product-owner-update-spec.prompt.md` | Prompt | `/update-spec`, atualiza a especificação quando uma feature muda |
 | `.github/prompts/persona-product-owner-acceptance-check.prompt.md` | Prompt | `/acceptance-check`, verifica se o código atende aos critérios de aceitação |

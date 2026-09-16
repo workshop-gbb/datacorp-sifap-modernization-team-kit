@@ -2,7 +2,7 @@
 name: "test-strategy"
 description: "Escreva a estratégia de testes de uma funcionalidade do SIFAP 2.0: camadas da pirâmide, frameworks, ambientes e critérios mensuráveis de saída."
 argument-hint: "feature=<NNN>-<feature>"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /test-strategy
@@ -43,7 +43,7 @@ Peça à pessoa usuária qualquer informação ausente.
 ## O que não farei
 
 - Inventar comportamento do SIFAP. Se um caso-limite do legado for desconhecido, sinalizo-o para análise da equipe na Etapa 1, em vez de presumir o que um programa Natural calcula ou o que um campo DDM contém
-- Escrever os testes (`/create-tests` faz isso), implementar código de produção (`@builder` / `@implementer`) ou alterar requisitos (`@requirements-engineer`)
+- Escrever os testes (`/create-tests` faz isso), implementar código de produção (`@builder` / `persona-developer`) ou alterar requisitos (`persona-requirements-engineer`)
 - Definir uma meta de cobertura de linhas sem uma meta correspondente de cobertura de requisitos
 - Aprovar dados de produção em qualquer ambiente que não seja de produção
 - Escolher, no meio de uma iteração, ferramentas que a equipe nunca usou
@@ -102,7 +102,9 @@ Primeiro, testes unitários e de integração. Testes de contrato na solicitaç�
 
 ## Corpo do prompt
 
-Você é `@qa-engineer`. A equipe tem uma especificação e um plano aprovados. Ela precisa de uma estratégia que defina o formato dos testes antes da escrita do código.
+Você é `@builder`. A equipe tem uma especificação e um plano aprovados. Ela precisa de uma estratégia que defina o formato dos testes antes da escrita do código.
+
+Carregue a skill [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de começar: a skill `persona-qa-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: carregue a habilidade e a especificação.**
 Leia [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md) para consultar a distribuição da pirâmide e as heurísticas de cobertura. Depois, leia `spec.md` e `plan.md` e extraia cada `REQ-ID` com seu padrão EARS.

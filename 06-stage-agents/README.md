@@ -13,7 +13,7 @@
 | **Resultado esperado** | Saber qual agente usar, quando usá-lo e qual é a função dele |
 
 ![Camada 06 — Agentes](https://img.shields.io/badge/Camada-06%20Agentes-171717?style=flat-square)
-![4 agentes](https://img.shields.io/badge/Total-4%20agentes-404040?style=flat-square)
+![4 agentes de estágio](https://img.shields.io/badge/Total-4%20agentes%20de%20est%C3%A1gio-404040?style=flat-square)
 
 ---
 
@@ -31,16 +31,25 @@ Quando você seleciona `@archaeologist` no GitHub Copilot, o GitHub Copilot carr
 
 Esta imersão usa duas camadas de configuração do GitHub Copilot que funcionam em conjunto:
 
-| Camada | O que faz | Local |
-|---|---|---|
-| **Kit de persona** (coluna) | Define o papel individual: Product Owner, Developer, QA e outros | [`05-personas/`](../05-personas/) |
-| **Agente de estágio** (linha) | Define o contexto da fase: arqueologia, especificação, implementação e evolução | Esta pasta |
+| Camada | O que faz | Primitiva | Local |
+|---|---|---|---|
+| **Papel** (coluna) | Define a responsabilidade individual: Product Owner, Developer, QA e outros | **Skill**, carregada automaticamente a partir da sua `description` | [`.github/skills/`](../.github/skills/), documentada em [`05-personas/`](../05-personas/) |
+| **Estágio** (linha) | Define o contexto da fase e o escopo de ferramentas | **Agente**, selecionado com `@nome` | [`.github/agents/`](../.github/agents/); esta pasta explica o uso |
 
-A persona responde "quem sou eu neste time?". O agente responde "em qual fase estamos agora?". Cada pessoa mantém suas duas personas durante todo o dia, enquanto o agente de estágio muda conforme o cronograma avança.
+O papel responde "quem sou eu neste time?". O agente responde "em qual fase estamos
+agora?". Cada pessoa mantém seus dois papeis durante todo o dia, enquanto o agente
+de estágio muda conforme o cronograma avança.
+
+Os papeis são **skills**, e não agentes, para que se componham com o agente de
+estágio que estiver ativo: você mantém o `@builder` selecionado e o papel de QA
+carrega sozinho quando você pede lacunas de cobertura. Um papel é exceção. O `@dba`
+continua sendo um agente porque o ciclo de vida dos dados atravessa os quatro
+estágios e possui prompts com escopo de ferramentas. Consulte o
+[ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
-## Os 4 agentes e o cronograma
+## Os 4 agentes de estágio e o cronograma
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%

@@ -2,7 +2,7 @@
 name: "java-junit"
 description: "Escreva testes unitários e parametrizados eficazes com JUnit 5, delegando a lista de boas práticas à skill java-junit."
 argument-hint: "class=<ClassUnderTest>"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /java-junit
@@ -67,6 +67,8 @@ void should_reject_when_beneficiary_is_inactive() {
 ## Corpo do prompt
 
 A skill [`java-junit`](../skills/java-junit/SKILL.md) define as convenções para testes comuns e parametrizados. Leia-a e aplique-as à classe em teste.
+
+Carregue a skill [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) antes de começar: a skill `persona-qa-engineer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1 — Mapear o comportamento.**
 Liste cada critério de aceitação dos REQ-IDs relacionados. Cada critério se torna um teste.

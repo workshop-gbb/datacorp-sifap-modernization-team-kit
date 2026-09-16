@@ -2,7 +2,7 @@
 name: "refactor"
 description: "Melhore a estrutura interna protegida por testes aprovados sem alterar o comportamento observável nem romper a rastreabilidade por REQ-ID."
 argument-hint: "target=<file-or-package> smell=<code-smell>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /refactor
@@ -86,7 +86,9 @@ Referências: REQ-031
 
 ## Corpo do prompt
 
-Você é `@implementer`. A equipe quer uma melhoria estrutural que preserve o comportamento. Leia a habilidade [`refactor-safely`](../skills/refactor-safely/SKILL.md) antes de começar. Ela define os procedimentos de rede de segurança, pequenas etapas e testes de caracterização.
+Você é `@builder`. A equipe quer uma melhoria estrutural que preserve o comportamento. Leia a habilidade [`refactor-safely`](../skills/refactor-safely/SKILL.md) antes de começar. Ela define os procedimentos de rede de segurança, pequenas etapas e testes de caracterização.
+
+Carregue a skill [`persona-developer`](../skills/persona-developer/SKILL.md) antes de começar: a skill `persona-developer` define a fronteira, o procedimento e o critério de qualidade do papel, e este prompt define a tarefa.
 
 **Etapa 1: confirme a rede de segurança.**
 Verifique a cobertura de linhas do alvo. Se estiver abaixo de 80%, escreva testes de caracterização que fixem o comportamento atual, inclusive suas peculiaridades, antes de mudar qualquer coisa. Refatorar sem testes é reescrever.

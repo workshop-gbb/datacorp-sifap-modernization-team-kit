@@ -60,7 +60,7 @@ Transformar a spec em código executável usando o Copilot de modo deliberado: m
 
 | Artefato | Caminho | Uso |
 |---|---|---|
-| Agente de implementação | `.github/agents/implementer.agent.md` | Implementação, TDD e correção de bugs |
+| Agente de implementação | `.github/skills/persona-developer/SKILL.md` | Implementação, TDD e correção de bugs |
 | Prompt `/implement` | `.github/prompts/persona-developer-implement.prompt.md` | Iniciar a implementação a partir de uma spec |
 | Prompt `/fix-bug` | `.github/prompts/persona-developer-fix-bug.prompt.md` | Ciclo compreender → reproduzir → corrigir → verificar |
 | Prompt `/tdd` | `.github/prompts/persona-developer-tdd.prompt.md` | Escrever um teste antes da implementação |

@@ -61,7 +61,7 @@ flowchart LR
 
 | **Artefato** | Finalidade |
 |---|---|
-| `.github/agents/requirements-engineer.agent.md` | Agente do Copilot configurado para análise de requisitos |
+| `.github/skills/persona-requirements-engineer/SKILL.md` | Agente do Copilot configurado para análise de requisitos |
 | `/spec-sync` — `persona-requirements-engineer-spec-sync.prompt.md` | Sincroniza a especificação com as mudanças no código |
 | `/contradiction-check` — `persona-requirements-engineer-contradiction-check.prompt.md` | Detecta conflitos entre requisitos |
 | `/ears-convert` — `persona-requirements-engineer-ears-convert.prompt.md` | Converte texto livre para EARS |

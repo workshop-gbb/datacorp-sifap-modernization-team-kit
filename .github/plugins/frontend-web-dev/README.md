@@ -1,6 +1,6 @@
 # frontend-web-dev
 
-React frontend agent and Playwright test-generation skill.
+React frontend skill and Playwright test-generation skill.
 
 ## What this plugin bundles
 

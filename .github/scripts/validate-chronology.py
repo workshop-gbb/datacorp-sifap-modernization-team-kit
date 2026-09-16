@@ -54,8 +54,10 @@ MEMBER_SUFFIXES = (".NSP", ".NSN", ".NSC", ".NSA", ".NSL", ".jcl")
 
 # Natural members use `* AUTHOR:`; JCL uses `//* AUTHOR...:`. One pattern covers
 # both because everything before the keyword is comment punctuation.
-AUTHOR_RE = re.compile(r"^\s*(?://)?\*\s*AUTHOR\.*:\s*(.+?)\s*$", re.IGNORECASE)
-DATE_RE = re.compile(r"^\s*(?://)?\*\s*DATE\.*:\s*(\d{2}/\d{2}/\d{4})\s*$", re.IGNORECASE)
+AUTHOR_RE = re.compile(
+    r"^\s*(?://)?\*\s*AUTHOR\.*:\s*(.+?)\s*$", re.IGNORECASE)
+DATE_RE = re.compile(
+    r"^\s*(?://)?\*\s*DATE\.*:\s*(\d{2}/\d{2}/\d{4})\s*$", re.IGNORECASE)
 HEADER_SCAN_LINES = 20
 
 YEAR_RE = re.compile(r"\b(19[89]\d|20[0-2]\d)\b")
@@ -90,7 +92,8 @@ class Reporter:
         self.errors: list[str] = []
 
     def error(self, file: Path | str, message: str) -> None:
-        rel = file if isinstance(file, str) else file.relative_to(REPO_ROOT).as_posix()
+        rel = file if isinstance(
+            file, str) else file.relative_to(REPO_ROOT).as_posix()
         self.errors.append(f"{rel}: {message}")
         print(f"::error file={rel}::{message}")
 
@@ -113,12 +116,14 @@ def read_header(path: Path) -> tuple[str | None, str | None]:
 def collect_corpus(reporter: Reporter) -> dict[str, tuple[str, str]]:
     """Map every corpus artifact name to its declared (author, dd/mm/yyyy)."""
     canon: dict[str, tuple[str, str]] = {}
-    sources = [p for p in sorted(PROGRAMS.iterdir()) if p.suffix in MEMBER_SUFFIXES]
+    sources = [p for p in sorted(PROGRAMS.iterdir())
+               if p.suffix in MEMBER_SUFFIXES]
     sources += sorted(DDMS.glob("*.ddm"))
     for path in sources:
         author, date = read_header(path)
         if author is None or date is None:
-            reporter.error(path, "header is missing a parseable '* AUTHOR:' or '* DATE:' line")
+            reporter.error(
+                path, "header is missing a parseable '* AUTHOR:' or '* DATE:' line")
             continue
         canon[path.name] = (author, date)
     return canon
@@ -170,15 +175,19 @@ def check_table(
         location = f"{path.relative_to(REPO_ROOT).as_posix()}:{line_no}"
 
         if normalize(author) not in haystack:
-            wrong = sorted(o for o in other_authors if o != normalize(author) and o in haystack)
+            wrong = sorted(o for o in other_authors if o !=
+                           normalize(author) and o in haystack)
             detail = f" (row names '{wrong[0]}')" if wrong else ""
-            reporter.error(location, f"{name} is authored by '{author}' in its header{detail}")
+            reporter.error(
+                location, f"{name} is authored by '{author}' in its header{detail}")
 
         expected = date if full_date else date[-4:]
-        found = FULL_DATE_RE.findall(row) if full_date else YEAR_RE.findall(row)
+        found = FULL_DATE_RE.findall(
+            row) if full_date else YEAR_RE.findall(row)
         if expected not in found:
             kind = "creation date" if full_date else "creation year"
-            reporter.error(location, f"{name} has {kind} {expected} in its header, row states {found or 'none'}")
+            reporter.error(
+                location, f"{name} has {kind} {expected} in its header, row states {found or 'none'}")
         checked += 1
     return checked
 
@@ -187,14 +196,17 @@ def check_corpus_span(canon: dict[str, tuple[str, str]], reporter: Reporter) -> 
     """The stated span must equal the span the corpus actually covers."""
     years = sorted(date[-4:] for _, date in canon.values())
     text = CHRONOLOGY.read_text(encoding="utf-8")
-    section = text.split("## 2.")[1].split("## 3.")[0] if "## 2." in text else ""
+    section = text.split("## 2.")[1].split("## 3.")[
+        0] if "## 2." in text else ""
     if years[0] not in section:
-        reporter.error(CHRONOLOGY, f"earliest dated source is {years[0]}, which section 2 does not state")
+        reporter.error(
+            CHRONOLOGY, f"earliest dated source is {years[0]}, which section 2 does not state")
     elapsed = 2026 - int(years[0])
     template = SPAN_PHRASE.get(branch_language(), SPAN_PHRASE["en"])
     phrase = template.format(n=elapsed)
     if phrase not in section:
-        reporter.error(CHRONOLOGY, f"span from {years[0]} to reference year 2026 is '{phrase}'")
+        reporter.error(
+            CHRONOLOGY, f"span from {years[0]} to reference year 2026 is '{phrase}'")
 
 
 def check_drift_register(reporter: Reporter) -> None:
@@ -204,24 +216,31 @@ def check_drift_register(reporter: Reporter) -> None:
         reporter.error(DRIFT, "duplicate DRIFT- identifier in the register")
     for target in {t for t in LINK_RE.findall(text) if not t.startswith(("http", "mailto"))}:
         if not (DRIFT.parent / target).resolve().exists():
-            reporter.error(DRIFT, f"register links to a missing file: {target}")
+            reporter.error(
+                DRIFT, f"register links to a missing file: {target}")
 
 
 def main() -> int:
     reporter = Reporter()
     canon = collect_corpus(reporter)
     if not canon:
-        reporter.error("01-archaeology/legacy-sifap", "no legacy sources found to validate against")
+        reporter.error("01-archaeology/legacy-sifap",
+                       "no legacy sources found to validate against")
         return 1
 
-    checked = check_table(CHRONOLOGY, r"3\.1\.", canon, reporter, full_date=True)
-    checked += check_table(CHRONOLOGY, r"3\.2\.", canon, reporter, full_date=True)
-    checked += check_table(CHRONOLOGY, r"^## 4\.", canon, reporter, full_date=True)
-    checked += check_table(PROGRAMS_README, r"^## 1\.", canon, reporter, full_date=False)
+    checked = check_table(CHRONOLOGY, r"3\.1\.", canon,
+                          reporter, full_date=True)
+    checked += check_table(CHRONOLOGY, r"3\.2\.", canon,
+                           reporter, full_date=True)
+    checked += check_table(CHRONOLOGY, r"^## 4\.",
+                           canon, reporter, full_date=True)
+    checked += check_table(PROGRAMS_README, r"^## 1\.",
+                           canon, reporter, full_date=False)
     check_corpus_span(canon, reporter)
     check_drift_register(reporter)
 
-    print(f"\nChronology gate: {len(canon)} legacy artifacts parsed, {checked} kit table rows checked.")
+    print(
+        f"\nChronology gate: {len(canon)} legacy artifacts parsed, {checked} kit table rows checked.")
     if reporter.errors:
         print(f"FAIL: {len(reporter.errors)} chronology error(s).")
         for finding in reporter.errors:

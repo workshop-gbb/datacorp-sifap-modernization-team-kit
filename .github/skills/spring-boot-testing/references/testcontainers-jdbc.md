@@ -18,7 +18,7 @@ Testcontainers provides real database instances in Docker containers for integra
 </dependency>
 <dependency>
   <groupId>org.testcontainers</groupId>
-  <artifactId>testcontainers-postgresql</artifactId>
+  <artifactId>postgresql</artifactId>
   <scope>test</scope>
 </dependency>
 ```
@@ -218,7 +218,7 @@ class OrderServiceTest {
 
 | Database | Container Class | Maven Artifact |
 | -------- | --------------- | -------------- |
-| PostgreSQL | PostgreSQLContainer | testcontainers-postgresql |
+| PostgreSQL | PostgreSQLContainer | postgresql (Boot-3.3-managed Testcontainers) |
 | MySQL | MySQLContainer | testcontainers-mysql |
 | MariaDB | MariaDBContainer | testcontainers-mariadb |
 | SQL Server | MSSQLServerContainer | testcontainers-mssqlserver |

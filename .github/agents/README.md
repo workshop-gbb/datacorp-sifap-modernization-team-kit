@@ -1,16 +1,27 @@
 # Agents Index
 
-This directory contains the GitHub Copilot custom agents for the workshop — **17** in total, each in its own `<name>.agent.md`.
+This directory contains the GitHub Copilot custom agents for the workshop — **5** in total, each in its own `<name>.agent.md`.
 
 > [!NOTE]
 > Copilot discovers `*.agent.md` files in `.github/agents/`. Invoke an agent by its `name` with `@<name>` (for example `@archaeologist`). The `name` also binds prompts: a `*.prompt.md` file selects its agent through the `agent:` frontmatter key, so an agent's id is a contract, not a label.
 
-The kit uses **two agent layers** — this is the core mental model, so the agents are grouped by layer rather than listed flat:
+## The two-layer model
 
-- **Stage agents (4)** — one per workshop stage, used sequentially across the day.
-- **Persona agents (10)** — one per team role, used by the pair that owns that role.
+The kit separates **when** you are working from **which role** you are covering.
 
-Three further **specialist agents** sit outside both layers; they add depth for specific work and are listed last.
+| Layer | Primitive | How it loads | Why |
+|---|---|---|---|
+| **Stage** — the phase the whole team is in | Agent, invoked with `@name` | You select it deliberately, once per stage | A stage is a shared ritual with a start, a definition of done, and a handoff |
+| **Role** — the responsibility you personally own | Skill, in [`../skills/`](../skills/) | Loads automatically from its `description` | You carry your role into every stage; nobody should have to remember to re-select it |
+
+One exception carries a dedicated agent: **`dba`**. The data lifecycle spans all
+four stages rather than sitting inside one, so it cannot be a stage agent, and it
+owns tool-scoped prompts that a skill cannot bind. Every other team role is a
+skill.
+
+> [!TIP]
+> Keep the stage agent selected all day and let your role skill compose into it.
+> Selecting `@builder` and asking for coverage gaps loads the QA role on its own.
 
 ## Stage agents
 
@@ -18,44 +29,45 @@ Four sequential agents, one per workshop stage. They chain through the `handoffs
 
 | Stage | Agent | Invoke | Bound prompts | Description |
 | --- | --- | --- | --- | --- |
-| Stage 1 | [`archaeologist`](archaeologist.agent.md) | `@archaeologist` | 5 | Stage 1 agent — reads legacy Natural/Adabas code, extracts business rules, maps dependencies, and records open questions |
-| Stage 2 | [`architect`](architect.agent.md) | `@architect` | 4 | Stage 2 agent — defines bounded contexts, writes EARS specifications, generates ADRs, and designs a Modular Monolith architecture |
-| Stage 3 | [`builder`](builder.agent.md) | `@builder` | 5 | Stage 3 agent — translates Natural to Java, generates JPA from FDTs, writes equivalence tests, and builds REST + Next.js |
-| Stage 4 | [`evolution`](evolution.agent.md) | `@evolution` | 4 | Stage 4 agent — writes GitHub issues for Copilot Agent, reviews AI-generated PRs, and configures CI/CD and IaC |
+| Stage 1 | [`archaeologist`](archaeologist.agent.md) | `@archaeologist` | 6 | Guides actual source/data reading, records coverage, dependencies and unanswered questions |
+| Stage 2 | [`architect`](architect.agent.md) | `@architect` | 16 | Defines bounded contexts, writes EARS specifications, generates ADRs, and designs a Modular Monolith architecture |
+| Stage 3 | [`builder`](builder.agent.md) | `@builder` | 19 | Translates Natural to Java, generates JPA from FDTs, writes equivalence tests, and builds REST + Next.js |
+| Stage 4 | [`evolution`](evolution.agent.md) | `@evolution` | 16 | Writes GitHub issues for the coding agent, reviews AI-generated PRs, closes the arc with one greenfield capability, and validates CI/IaC |
 
-## Persona agents
-
-Ten agents, one per team role. The Developer persona is served by the [`implementer`](implementer.agent.md) agent, so its prompts are named `persona-developer-*` but bind to `agent: "implementer"`.
+## Cross-stage agent
 
 | Agent | Invoke | Bound prompts | Description |
 | --- | --- | --- | --- |
-| [`product-owner`](product-owner.agent.md) | `@product-owner` | 3 | Product Owner assistant for writing specifications, refining the backlog, and validating acceptance with EARS notation and the SDD workflow |
-| [`requirements-engineer`](requirements-engineer.agent.md) | `@requirements-engineer` | 4 | Requirements engineering assistant for EARS notation, specification validation, and legacy-traceable requirements in the SDD workflow |
-| [`enterprise-architect`](enterprise-architect.agent.md) | `@enterprise-architect` | 3 | Enterprise architecture assistant for the Spec-Kit constitution, ADRs, external integration mapping, and cross-cutting design |
-| [`software-architect`](software-architect.agent.md) | `@software-architect` | 3 | Software architecture assistant for CODEMAP, bounded contexts, module topology, and API contracts |
-| [`tech-lead`](tech-lead.agent.md) | `@tech-lead` | 3 | Technical leadership assistant for CODEMAP and context curation, Copilot usage guidance, and code-review standards |
-| [`implementer`](implementer.agent.md) | `@implementer` | 6 | Implementation assistant for Java 21 and Next.js 15 — TDD, bug fixing, and refactoring with REQ-ID traceability |
-| [`dba`](dba.agent.md) | `@dba` | 4 | Database assistant for PostgreSQL migrations, query optimization, indexing strategy, and SQL-injection auditing |
-| [`qa-engineer`](qa-engineer.agent.md) | `@qa-engineer` | 5 | Quality assurance assistant for test generation from specs, coverage-gap analysis, and CI quality gates |
-| [`devops-engineer`](devops-engineer.agent.md) | `@devops-engineer` | 5 | DevOps assistant for GitHub Actions pipelines, Terraform IaC, container builds, observability, and incident analysis |
-| [`tech-writer`](tech-writer.agent.md) | `@tech-writer` | 5 | Technical writing assistant for API docs, runbooks, ADRs, CODEMAP, and Diátaxis-style content with drift detection |
+| [`dba`](dba.agent.md) | `@dba` | 4 | Adabas data discovery, source readiness, PostgreSQL migration and reconciliation, safe schema evolution, and evidence-based query auditing |
 
-## Specialist agents
+## Role skills that replaced persona agents
 
-Three depth specialists that fit neither the Stage nor the persona layer. Each owns **no** prompts; invoke them directly with `@<name>`.
+Nine persona agents and three specialist agents were converted to skills. The
+slash commands did not change; only the agent that hosts them did.
 
-| Agent | Invoke | Bound prompts | Description |
-| --- | --- | --- | --- |
-| [`se-ux-ui-designer`](se-ux-ui-designer.agent.md) | `@se-ux-ui-designer` | 0 | UX/UI research specialist for the SIFAP modern UI — Jobs-to-be-Done, user journeys, and accessibility specs that feed the frontend build. Use for research and design intent; use @expert-react-frontend-engineer or @implementer to write the actual Next.js code. |
-| [`expert-react-frontend-engineer`](expert-react-frontend-engineer.agent.md) | `@expert-react-frontend-engineer` | 0 | Frontend depth specialist for the SIFAP UI — React 19 + Next.js 15 App Router, Server/Client boundaries, Server Actions, optimistic UI, accessibility, and performance. Use for frontend-heavy work; use @implementer for a single traceable tasks.md item or any backend change. |
-| [`java-mcp-expert`](java-mcp-expert.agent.md) | `@java-mcp-expert` | 0 | Greenfield specialist for building Model Context Protocol (MCP) servers in Java with the official MCP Java SDK, Project Reactor, and Spring Boot 3.3. Use when a team extends the toolchain with a custom MCP server; the SIFAP legacy-to-Java modernization itself belongs to @archaeologist, @architect, and @builder. |
+| Former agent | Now this skill | Prompts moved to |
+| --- | --- | --- |
+| `product-owner` | [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) | `@architect`, and `@evolution` for acceptance |
+| `requirements-engineer` | [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) | `@architect` |
+| `enterprise-architect` | [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) | `@architect` |
+| `software-architect` | [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) | `@architect` |
+| `tech-lead` | [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) | `@builder` |
+| `implementer` | [`persona-developer`](../skills/persona-developer/SKILL.md) | `@builder` |
+| `qa-engineer` | [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) | `@builder` |
+| `devops-engineer` | [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) | `@evolution` |
+| `tech-writer` | [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) | `@evolution` |
+| `se-ux-ui-designer` | [`ux-research-design`](../skills/ux-research-design/SKILL.md) | owned no prompts |
+| `expert-react-frontend-engineer` | [`react-nextjs-frontend`](../skills/react-nextjs-frontend/SKILL.md) | owned no prompts |
+| `java-mcp-expert` | [`java-mcp-server-generator`](../skills/java-mcp-server-generator/SKILL.md) | owned no prompts |
+
+The rationale and the trade-offs are recorded in [ADR-0002](../../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ## Prompt ownership
 
-The 59 prompts in [`../prompts/`](../prompts/) bind to an agent through their `agent:` key:
+The 61 prompts in [`../prompts/`](../prompts/) bind to an agent through their `agent:` key:
 
-- All **59** bind to one of the **14** named agents above (Stage + persona) — no prompt is left on the generic built-in `agent: "agent"`. The per-agent counts are in the tables' **Bound prompts** columns.
-- The three specialist agents (`se-ux-ui-designer`, `expert-react-frontend-engineer`, `java-mcp-expert`) own **0** prompts and are invoked directly.
+- All **61** bind to one of the **5** agents above — no prompt is left on the generic built-in `agent: "agent"`. The per-agent counts are in the tables' **Bound prompts** columns.
+- A prompt whose work belongs to a team role opens its body by loading that role's skill, so the role knowledge travels with the task.
 
 Regenerate the counts with `grep -h '^agent:' ../prompts/*.prompt.md | sort | uniq -c`.
 
@@ -63,5 +75,6 @@ Regenerate the counts with `grep -h '^agent:' ../prompts/*.prompt.md | sort | un
 
 - Renaming an agent silently breaks **every** prompt bound to it via `agent:`; rename the agent and all its prompt bindings together, then re-run the validator.
 - `description` is the only frontmatter key the gate strictly requires; `handoffs` is for Stage agents only and only when a next stage exists.
+- Adding a new agent needs a reason the two-layer model does not already cover. A new **role** is a skill; a new **phase** is an agent.
 - The required body sections (`Mission`, `Lead Personas`, `Operating Principles`, `What This Agent Knows`, `What This Agent Does NOT Know`, `Available Prompts`, a `Definition of Done` heading, `Anti-Patterns This Agent Rejects`, `Spec-Kit Integration`) and the full schema are defined in [`../PRIMITIVE-STANDARD.md`](../PRIMITIVE-STANDARD.md) and enforced by [`../scripts/validate-copilot-primitives.py`](../scripts/validate-copilot-primitives.py).
 - When you add an agent, add its row to the correct layer above and, if a prompt should invoke it, set that prompt's `agent:` to this `name`.

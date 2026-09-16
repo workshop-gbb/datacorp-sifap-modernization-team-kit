@@ -30,7 +30,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 | File | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Tech Writer responsibilities, stages, prompts, and rubrics |
-| `.github/agents/tech-writer.agent.md` | Agent | API docs, README, `CODEMAP.md`, changelog, and drift detection |
+| `.github/skills/persona-tech-writer/SKILL.md` | Skill | API docs, README, `CODEMAP.md`, changelog, and drift detection |
 | `.github/prompts/persona-tech-writer-generate-docs.prompt.md` | Prompt | `/generate-docs` |
 | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Prompt | `/update-codemap` |
 | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Prompt | `/doc-drift` |

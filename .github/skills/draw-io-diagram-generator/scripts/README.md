@@ -1,6 +1,8 @@
 # draw-io Scripts
 
-Utility scripts for working with `.drawio` diagram files in the cxp-bu-order-ms project.
+Bundled helpers for `.drawio` files. Run examples from the repository root and
+replace illustrative diagram paths with existing team files. This is not a
+claim that an example architecture diagram already exists.
 
 ## Requirements
 
@@ -16,17 +18,17 @@ Validates the XML structure of a `.drawio` file against required constraints.
 **Usage**
 
 ```bash
-python scripts/validate-drawio.py <path-to-diagram.drawio>
+python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py <path-to-diagram.drawio>
 ```
 
 **Examples**
 
 ```bash
 # Validate a single file
-python scripts/validate-drawio.py docs/architecture.drawio
+python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py docs/architecture.drawio
 
 # Validate all drawio files in a directory
-for f in docs/**/*.drawio; do python scripts/validate-drawio.py "$f"; done
+find docs -name '*.drawio' -exec python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py {} \;
 ```
 
 **Checks performed**
@@ -54,7 +56,7 @@ Adds a new shape (vertex cell) to an existing `.drawio` diagram file.
 **Usage**
 
 ```bash
-python scripts/add-shape.py <diagram.drawio> <label> <x> <y> [options]
+python .github/skills/draw-io-diagram-generator/scripts/add-shape.py <diagram.drawio> <label> <x> <y> [options]
 ```
 
 **Arguments**
@@ -80,15 +82,15 @@ python scripts/add-shape.py <diagram.drawio> <label> <x> <y> [options]
 
 ```bash
 # Add a basic rounded box
-python scripts/add-shape.py docs/flowchart.drawio "New Step" 400 300
+python .github/skills/draw-io-diagram-generator/scripts/add-shape.py docs/flowchart.drawio "New Step" 400 300
 
 # Add a custom styled shape
-python scripts/add-shape.py docs/flowchart.drawio "Decision" 400 400 \
+python .github/skills/draw-io-diagram-generator/scripts/add-shape.py docs/flowchart.drawio "Decision" 400 400 \
   --width 160 --height 80 \
   --style "rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;"
 
 # Preview without writing
-python scripts/add-shape.py docs/architecture.drawio "Service X" 600 200 --dry-run
+python .github/skills/draw-io-diagram-generator/scripts/add-shape.py docs/architecture.drawio "Service X" 600 200 --dry-run
 ```
 
 **Output**
@@ -108,18 +110,18 @@ Added shape id="auto_abc123" to page 0 of docs/flowchart.drawio
 ```bash
 # Validate all diagrams
 find . -name "*.drawio" -not -path "*/node_modules/*" | \
-  xargs -I{} python scripts/validate-drawio.py {}
+  xargs -I{} python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py {}
 ```
 
 ### Quickly add a placeholder node
 
 ```bash
-python scripts/add-shape.py docs/architecture.drawio "TODO: Service" 800 400 \
+python .github/skills/draw-io-diagram-generator/scripts/add-shape.py docs/architecture.drawio "TODO: Service" 800 400 \
   --style "rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;"
 ```
 
 ### Check a template is valid
 
 ```bash
-python scripts/validate-drawio.py .github/skills/draw-io-diagram-generator/templates/flowchart.drawio
+python .github/skills/draw-io-diagram-generator/scripts/validate-drawio.py .github/skills/draw-io-diagram-generator/assets/templates/flowchart.drawio
 ```

@@ -28,7 +28,7 @@ The Requirements Engineer is responsible for transforming conversations and disc
 | **Artifact** | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
-| `.github/agents/requirements-engineer.agent.md` | Agent | Requirements analysis |
+| `.github/skills/persona-requirements-engineer/SKILL.md` | Skill | Requirements analysis |
 | `.github/prompts/persona-requirements-engineer-spec-sync.prompt.md` | Prompt | `/spec-sync` |
 | `.github/prompts/persona-requirements-engineer-contradiction-check.prompt.md` | Prompt | `/contradiction-check` |
 | `.github/prompts/persona-requirements-engineer-ears-convert.prompt.md` | Prompt | `/ears-convert` |
@@ -49,7 +49,7 @@ The active artifacts are consolidated under the root `.github/` directory:
 
 Use this directory as the reference. Active files live only under the root `.github/` directory — edit them there when maintenance is needed.
 
-If the kit includes `mcp.json` and the facilitator requests local MCP, copy only that file to `.vscode/mcp.json`.
+Optional integrations follow the [persona setup guidance](../README.md#how-to-activate-your-persona); verify availability and permissions instead of copying manifests.
 
 ---
 
@@ -77,4 +77,4 @@ If the kit includes `mcp.json` and the facilitator requests local MCP, copy only
 |---|---|
 | [OVERVIEW](../OVERVIEW.md)<br/><sub>Table of the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Profile for this persona.</sub> |
 
-<sub>[Back to the kit index](../README.md)</sub>
+<sub>[Back to the kit index](../../README.md)</sub>

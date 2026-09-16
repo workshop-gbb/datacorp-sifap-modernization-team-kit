@@ -15,17 +15,17 @@ description: "Use when designing a test strategy, choosing the test-pyramid shap
 
 1. **Inventory** the code under test: modules, public APIs, external integrations, and critical paths.
 2. **Classify risk** by module (P0 / P1 / P2) based on the blast radius if it fails.
-3. **Allocate the pyramid**: target 70% unit, 20% integration, and 10% E2E as a starting point; justify deviations.
-4. **Define coverage targets**: a baseline of 80% line coverage, 90% for P0 modules, with branch coverage tracked separately.
-5. **Define the flaky-test budget**: a maximum flaky rate of 1%; anything above it triggers quarantine.
-6. **Choose tools by layer**: unit (Vitest/JUnit/pytest), integration (Testcontainers), E2E (Playwright).
+3. **Allocate tests by risk**: prefer fast focused tests, real persistence integration checks, and only the necessary end-to-end flows; do not invent a mandatory percentage mix.
+4. **Use the kit H3 floors**: 70% backend and 60% frontend line coverage, plus meaningful critical-branch and REQ-ID checks. Stricter targets need a team decision.
+5. **Review flaky tests** under the team-approved policy; no automatic percentage-triggered quarantine or deletion of required verification.
+6. **Reuse existing approved tools**: JUnit 5, Testcontainers, Vitest and Testing Library. Additional tools require a reviewed need and dependency decision.
 7. **Output**: a one-page strategy document with per-layer targets, tools, coverage thresholds, and quarantine rules.
 
 ## Heuristics
 
 - If an E2E test can be rewritten as an integration + contract test, do it—E2E is expensive and flaky.
 - Contract tests beat mocks for anything that crosses a service boundary.
-- Mutation testing (Stryker, PIT) is the only honest way to detect tests that prove nothing.
+- Mutation testing can supplement review of assertions when already approved; it is not the only way to assess test quality or permission to add new tooling.
 
 ## Anti-patterns
 
@@ -41,18 +41,18 @@ description: "Use when designing a test strategy, choosing the test-pyramid shap
 
 | Layer | Target mix | Tools | Coverage target |
 |---|---|---|---|
-| Unit | 70% | JUnit 5 / Vitest | 80% line (90% for P0) |
-| Integration | 20% | Testcontainers | critical paths |
-| E2E | 10% | Playwright | top user journeys |
+| Unit | <risk-based scope> | JUnit 5 / Vitest | <REQ-ID and critical-branch coverage> |
+| Integration | <required persistence/data paths> | Testcontainers | <source-to-target and query checks> |
+| UI / end-to-end | <approved user flows> | <existing approved tools> | <observable acceptance> |
 
-**Flaky-test budget**: <=1% (quarantine above)
+**Flaky-test policy**: <reviewed owner, evidence, review date and replacement verification>
 **Risk classification**: P0 <modules> / P1 <modules> / P2 <modules>
 ```
 
 ## Quality gate
 
 - [ ] Every module is risk-classified (P0/P1/P2) with a coverage target.
-- [ ] The pyramid mix is set per layer, and deviations from 70/20/10 are justified.
+- [ ] The test mix follows actual risk and available tools, not an arbitrary 70/20/10 quota.
 - [ ] Each layer names its tool and threshold.
 - [ ] A flaky-test budget and quarantine rule are defined.
 

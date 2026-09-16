@@ -15,6 +15,10 @@
 
 > [!NOTE]
 > Step-by-step guide: [`GUIDE.md`](GUIDE.md). Be honest. Forced positive feedback does not help anyone.
+> Stage 4 targets one bounded issue or draft, not two issues or guaranteed PRs.
+> Mark unavailable or pending runs as such and leave extra sections not applicable.
+> Record execution status at 16:45-16:50; complete reflection during the
+> scheduled 17:30 retrospective. Do not overwrite existing observations.
 
 ---
 
@@ -38,7 +42,7 @@
 | **Brief description** | `<!-- 1 to 2 sentences -->` |
 | **Time to write the Issue** | `___ min` |
 
-### Issue 2
+### Additional issue (optional)
 
 | Field | Value |
 |---|---|
@@ -62,7 +66,7 @@
 | **Required manual changes** | Yes / No |
 | **Merged** | Yes / No |
 
-### PR 2 (from Issue 2)
+### Additional PR (optional)
 
 | Field | Value |
 |---|---|
@@ -165,7 +169,25 @@ Scale: 1 = Inadequate, 2 = Below expectations, 3 = Acceptable, 4 = Good, 5 = Exc
 
 ---
 
-## 10. Additional comments
+## 10. What is now possible that was not possible before
+
+> The closing question of the workshop. Name the capability the legacy system
+> could not offer, the constraint that prevented it, and where that constraint is
+> visible in the corpus. State plainly whether it shipped or was scoped and
+> deferred. "Nothing yet, and here is why" is a valid answer; a claim with no
+> citable constraint is not.
+
+| Capability | Legacy constraint it removes | Evidence for the constraint | Shipped or deferred |
+|---|---|---|---|
+| `<!-- fill in -->` | `<!-- fill in -->` | `<!-- path#Lstart-Lend -->` | `<!-- fill in -->` |
+
+**REQ-ID with `[GREENFIELD]` justification:** `<!-- fill in -->`
+
+**Which Copilot mode carried each part (Ask / Plan / Agent):** `<!-- fill in -->`
+
+---
+
+## 11. Additional comments
 
 > Space for any additional observation about the use of generative AI in development:
 

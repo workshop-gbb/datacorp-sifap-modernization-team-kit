@@ -2,7 +2,7 @@
 name: "spec"
 description: "Draft EARS requirements in spec.md from user stories, each with a mandatory legacy-traceability line."
 argument-hint: "feature=NNN-feature-name stories=<path-or-inline>"
-agent: "product-owner"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /spec
@@ -35,7 +35,7 @@ At the start of Stage 2, after the pair has read its assigned Natural programs (
 - Read each cited legacy file before wording any requirement
 - Refine raw stories with the [`user-story-refine`](../skills/user-story-refine/SKILL.md) skill (INVEST, vertical slices)
 - Classify each requirement by EARS pattern with the [`ears-validate`](../skills/ears-validate/SKILL.md) skill
-- Assign unique REQ-IDs in the `REQ-<DOMAIN>-NNN` form
+- Assign unique `REQ-NNN` IDs; preserve existing IDs rather than silently renumbering
 - Attach a `source_legacy:` line to every requirement
 - Write Given/When/Then acceptance criteria and mark out-of-scope items
 
@@ -45,28 +45,20 @@ At the start of Stage 2, after the pair has read its assigned Natural programs (
 - Invent what a Natural program or DDM field contains — I read the file or ask the team, never recall it
 - Point `source_legacy:` at `legacy-docs/*.md` — the gate accepts only `natural-programs` and `adabas-ddms` paths, or `[GREENFIELD]`
 - Convert an unvalidated hypothesis or open question into a requirement
-- Sweep the whole spec for cross-requirement contradictions — that is `/contradiction-check` on `@requirements-engineer`
+- Sweep the whole spec for cross-requirement contradictions — that is `/contradiction-check` on the `persona-requirements-engineer` skill
 
 ## Output Format
 
 Append EARS blocks to `specs/<NNN>-<feature>/spec.md`. The `REQ-ID:` key and the `source_legacy:` line within 20 lines of it are what the CI gate parses.
 
 ```yaml
-REQ-PAY-014:
+REQ-NNN:
   pattern: unwanted
-  text: "If a payment line references a beneficiary that is not active, then the system shall reject the line and record the rejection reason."
+  text: "If <evidence-backed unwanted condition>, then the <system> SHALL <one observable response>."
   source_legacy: 01-archaeology/legacy-sifap/natural-programs/<PROGRAM>.NSP#L<start>-L<end>
   acceptance:
-    - "Given an inactive beneficiary, when the batch processes the line, then the line is rejected with reason INACTIVE_BENEFICIARY."
-  priority: P0
-
-REQ-AUTH-001:
-  pattern: unwanted
-  text: "If a user submits invalid credentials three times in a row, then the system shall lock the account for 15 minutes."
-  source_legacy: "[GREENFIELD] Authentication and lockout have no equivalent in the batch-oriented legacy system."
-  acceptance:
-    - "Given three consecutive failed logins, when a fourth attempt occurs, then the system responds 423 Locked."
-  priority: P1
+    - "Given <reviewed precondition>, when <trigger>, then <observable result>."
+  priority: <team-reviewed priority>
 ```
 
 > [!NOTE]
@@ -75,7 +67,7 @@ REQ-AUTH-001:
 ## Definition of Done
 
 - [ ] Every story is expressed as an EARS requirement with exactly one pattern
-- [ ] Every requirement has a unique REQ-ID in `REQ-<DOMAIN>-NNN` (or `REQ-NNN`) form
+- [ ] New requirements use unique `REQ-NNN` IDs; existing references remain stable
 - [ ] Every requirement has a valid `source_legacy:` line within 20 lines of its REQ-ID (a real `natural-programs`/`adabas-ddms` path, or `[GREENFIELD]` + justification)
 - [ ] Every requirement has at least one Given/When/Then acceptance criterion
 - [ ] No requirement contradicts `.specify/memory/constitution.md`
@@ -84,7 +76,9 @@ REQ-AUTH-001:
 
 ## Prompt Body
 
-You are the `@product-owner`. The team has agreed on a narrow feature and brings user stories to formalize.
+You are the `@architect`. The team has agreed on a narrow feature and brings user stories to formalize.
+
+Load the [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) skill before you start: the `persona-product-owner` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Confirm the feature and read the constraints.**
 Open `specs/<NNN>-<feature>/spec.md` (if it exists) and `.specify/memory/constitution.md`. List the constitutional rules that constrain this feature.
@@ -102,7 +96,10 @@ Apply the [`user-story-refine`](../skills/user-story-refine/SKILL.md) skill: INV
 Use the [`ears-validate`](../skills/ears-validate/SKILL.md) patterns. Exactly one pattern per requirement. Split any hidden "and" into separate requirements.
 
 **Step 6 — Assign REQ-IDs and traceability.**
-Give each requirement a unique `REQ-<DOMAIN>-NNN`. Put the `source_legacy:` line directly under the REQ-ID, and add Given/When/Then acceptance criteria.
+Use a unique `REQ-NNN` for each new requirement. Place the unbulleted
+`source_legacy:` line directly below it, then add the evidence-backed EARS
+statement and Given/When/Then criteria. For `[GREENFIELD]`, use the team's
+justification, not an assumption about what a terminal or batch system lacked.
 
 **Step 7 — Flag and defer.**
 Record ambiguities, contradictions with the constitution, and out-of-scope items. Route a full contradiction sweep to `/contradiction-check`.
@@ -112,5 +109,5 @@ No requirement ships without a `source_legacy:` line; the `legacy-traceability` 
 ## Invocation Example
 
 ```
-/spec feature=001-pagamento-beneficio stories=02-modern-spec/user-stories.md
+/spec feature=<NNN>-<feature> stories=<actual-reviewed-story-or-rule-file>
 ```

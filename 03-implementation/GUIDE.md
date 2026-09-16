@@ -83,7 +83,7 @@ mkdir -p backend frontend
 
 ### Step 2 — Create the minimum structure
 
-- **Backend:** Spring Boot 3.3, Java 21, Maven Wrapper, and base package `br.gov.sifap`.
+- **Backend:** Spring Boot 3.3, Java 21, Maven Wrapper, and the base package approved in `plan.md`.
 - **Frontend:** Next.js 15 App Router, strict TypeScript, and Tailwind CSS.
 - **Database:** Flyway migrations in `backend/src/main/resources/db/migration/`.
 
@@ -105,7 +105,7 @@ fixtures nor schema-only migrations replace the source population.
 ## Backend structure
 
 ```text
-src/main/java/br/gov/client/sifap/
+backend/src/main/java/<approved/base/package>/
 └── <feature>/
     ├── domain/
     ├── application/
@@ -129,9 +129,9 @@ src/main/java/br/gov/client/sifap/
 
 - [ ] **Reread the EARS requirement.** Open `spec.md` and reread the REQ-ID to implement.
 - [ ] **Verify the legacy evidence.** Confirm `source_legacy:` and reread the corresponding `.NSN` program.
-- [ ] **Model the behavior.** Define the entity, use cases, and REST contracts in the correct context.
-- [ ] **Create the Flyway migration.** Add `V<N>__description.sql` in `db/migration/`.
-- [ ] **Write the test first.** Create the integration test before implementing (TDD).
+- [ ] **Review the model.** Follow the approved mapping, use cases, and REST contracts; return unresolved decisions to Architecture and DBA.
+- [ ] **Write the test first.** Create the mapping/repository or behavior test before implementing the corresponding change.
+- [ ] **Create the Flyway migration.** Add the reviewed schema change under `backend/src/main/resources/db/migration/`.
 - [ ] **Implement the code.** Controller → Service → Repository, following the layers.
 - [ ] **Run the tests.** `./mvnw test` shall pass with Docker running.
 - [ ] **Commit the change.** Include `Implements REQ-XXX` in the message.
@@ -149,11 +149,12 @@ To implement features with traceability:
 2. Open Copilot in Plan mode.
 3. Describe the change in natural language and request a plan before execution:
    > "Plan the implementation of EARS `REQ-XXX`. List the files involved, risks, and required tests. Do not implement yet."
-4. Review the plan and diff before accepting them. Verify that they follow the architecture.
-5. Run the tests to confirm.
+4. Review the plan against the approved architecture; Plan mode does not itself implement the change.
+5. Authorize local Agent mode or implement manually, then review the diff and run the tests.
 
 > [!TIP]
-> Prefer Plan mode for small features. Copilot Agent mode is better suited to Stage 4, which grants greater scope autonomy.
+> Use Plan for design review and local Agent mode for authorized implementation.
+> Stage 4 explores GitHub's separate issue-to-PR coding agent.
 
 ---
 

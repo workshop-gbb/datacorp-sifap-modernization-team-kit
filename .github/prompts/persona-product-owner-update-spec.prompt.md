@@ -2,7 +2,7 @@
 name: "update-spec"
 description: "Update an existing spec.md to add or change requirements while preserving traceability and unchanged rules."
 argument-hint: "feature=NNN-feature-name change=<description>"
-agent: "product-owner"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /update-spec
@@ -43,7 +43,7 @@ When a feature's scope changes after the spec already exists, before implementat
 - Add a requirement without a `source_legacy:` line (anti-hallucination guardrail and CI gate)
 - Invent legacy behavior — I read the cited file or ask the team
 - Author a brand-new spec from scratch — that is `/spec`
-- Re-audit the whole spec for contradictions — that is `/contradiction-check` on `@requirements-engineer`
+- Re-audit the whole spec for contradictions — that is `/contradiction-check` on the `persona-requirements-engineer` skill
 
 ## Output Format
 
@@ -70,7 +70,9 @@ An edited `spec.md` plus a change report presented to the team:
 
 ## Prompt Body
 
-You are the `@product-owner`. A feature already has a spec, and a change must be folded in without collateral damage.
+You are the `@architect`. A feature already has a spec, and a change must be folded in without collateral damage.
+
+Load the [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) skill before you start: the `persona-product-owner` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Read the current state.**
 Open `spec.md` and `.specify/memory/constitution.md`. Note the current frontmatter version.

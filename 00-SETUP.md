@@ -2,7 +2,7 @@
 
 > **Track:** [Team kit](README.md) › **Setup**
 
-**This guide takes you from "we do not have anything yet" to "repository created, Copilot working, every persona ready" in 45 minutes.**
+**Use this guide to verify laptops, the team repository, Copilot, and source-data readiness before the workshop.** Budget 45 minutes for checks after tools and access are available; installations and source provisioning need separate preparation time.
 
 ![Setup](https://img.shields.io/badge/Setup-00-171717?style=flat-square) ![Duration: 45 min](https://img.shields.io/badge/Duration-45%20min-737373?style=flat-square) ![When: before Day 2](https://img.shields.io/badge/When-Before%20Day%202-A3A3A3?style=flat-square)
 
@@ -11,7 +11,7 @@
 | **Target audience** | Team lead + each member on their own laptop |
 | **Prerequisites** | GitHub account with Copilot enabled |
 | **Estimated time** | 45 minutes |
-| **Expected result** | Protected repository, Copilot active, personas validated, smoke test green, authorized source data ready |
+| **Expected result** | Verified readiness or explicit blockers with owners, not assumed installation or source availability |
 
 > [!WARNING]
 > **Windows users:** terminal blocks with heredoc or `for` assume **Git Bash** or **WSL**. Do not use PowerShell or CMD for those blocks.
@@ -45,7 +45,7 @@ You will work with **two GitHub repositories**:
 
 ```text
 GitHub
-├── <TEMPLATE_ORG>/workshop-preto-00/       (main workshop repository, used once as a template)
+├── workshop-gbb/datacorp-sifap-modernization-team-kit/  (participant template)
 └── <WORKSHOP_ORG>/workshop-team-XX/        (YOUR team's working repository - where you commit)
 ```
 
@@ -57,7 +57,7 @@ On your laptop, you clone only your team's repository:
 
 | Repository | What you do with it | Where it lives |
 |---|---|---|
-| `workshop-preto-00` | Use it once as the template at the beginning | `github.com/<TEMPLATE_ORG>/workshop-preto-00` |
+| `datacorp-sifap-modernization-team-kit` | Use this participant kit as the template | `github.com/workshop-gbb/datacorp-sifap-modernization-team-kit` |
 | `workshop-team-XX` | All of your work goes here | `github.com/<WORKSHOP_ORG>/workshop-team-XX` (private, you create it) |
 
 > [!NOTE]
@@ -79,10 +79,17 @@ On your laptop, you clone only your team's repository:
 | **Git** | 2.40+ | `git --version` | <https://git-scm.com/downloads> |
 | **GitHub account** | - | Sign in at github.com | <https://github.com/signup> |
 | **GitHub CLI** | 2.40+ | `gh --version` | <https://cli.github.com> |
-| **VS Code** | 1.93+ | Help -> About | <https://code.visualstudio.com/download> |
+| **VS Code** | Current supported Stable or Insiders with the required Copilot features | Help -> About; verify Ask, Plan, Agent and custom agents | <https://code.visualstudio.com/download> |
 | **Docker Desktop** | 4.30+ | `docker --version` and open the app | <https://www.docker.com/products/docker-desktop> |
 | **Java 21 JDK** | 21 | `java -version` | <https://learn.microsoft.com/java/openjdk/download> |
-| **Node.js** | 20 LTS | `node --version` | <https://nodejs.org/en/download> |
+| **Node.js** | 20 for compatibility with the shipped CI pin | `node --version` | <https://nodejs.org/en/download> |
+| **pnpm** | 9, matching the shipped frontend CI | `pnpm --version` | <https://pnpm.io/installation> |
+
+These versions are the exercise's compatibility baseline, not a statement
+that every pin is currently supported for production. Evaluate supported
+releases in a separate modernization decision before a real deployment.
+Do not silently use a different package manager: frontend CI expects pnpm 9
+and `frontend/pnpm-lock.yaml`.
 
 > [!CAUTION]
 > Missing most of these items? Install the tools before the workshop starts. This kit does not ship with a prebuilt environment or automatic bootstrap.
@@ -145,13 +152,16 @@ git push -u origin develop
 > [!WARNING]
 > From this point on, never push directly to `main`. Step 4 protects that branch.
 
-`develop` is where everyone's feature branches are integrated. Promotions to `main` happen through PRs after each stage.
+`develop` integrates reviewed work. Promote a verified increment to `main`
+through a reviewed PR; a stage timebox ending is not automatic promotion.
 
 ---
 
 ## Step 4: Protect the `main` branch (lead only)
 
-This prevents anyone, except a repository admin, from pushing directly to `main`. Every change must go through a Pull Request.
+Protect both `main` and `develop`. Require a pull request and another
+participant's review. Do not treat the existence of a workflow as proof that
+its status is required for merging.
 
 > [!NOTE]
 > Because the repository is created in an organization inside the `software-gbb-workshops` Enterprise, branch protection should be available. If you do not see the option, ask a facilitator to verify permissions.
@@ -168,6 +178,11 @@ This prevents anyone, except a repository admin, from pushing directly to `main`
    - **Require approvals** - set it to `1`
    - **Require conversation resolution before merging**
 5. Click **Create**.
+
+Repeat for `develop`. After the first workflow run, enable required status
+checks using the exact job names reported by the repository. Include applicable
+documentation, source-reference, and application checks. Confirm admin bypass
+behavior rather than assuming it.
 
 ### Using the CLI
 
@@ -188,7 +203,10 @@ gh api -X PUT "repos/<WORKSHOP_ORG>/workshop-team-01/branches/main/protection" \
 JSON
 ```
 
-> **Why this matters.** Without this rule, someone on the team eventually pushes a mistake to `main` at minute 90, and final acceptance fails at minute 480. Cost: 30 seconds. Savings: hours.
+> The CLI example creates initial PR/review protection for `main` only and has
+> no required status checks yet (`null`). Do not call setup complete until
+> `develop` is protected and the real required checks are configured. A
+> protection rule reduces merge risk; it does not provide a measured time saving.
 
 ---
 
@@ -212,11 +230,15 @@ JSON
 ### Option B: use the CLI
 
 ```bash
-for user in alice bob carla dani; do
+for user in <MEMBER_1> <MEMBER_2> <MEMBER_3> <MEMBER_4>; do
   gh api -X PUT "repos/<WORKSHOP_ORG>/workshop-team-01/collaborators/${user}" \
-    -f permission=write
+    -f permission=push
 done
 ```
+
+Replace the four placeholder usernames before running; `push` is the API
+permission corresponding to the UI's Write role. Verify identities and the
+target repository before sending invitations.
 
 ---
 
@@ -350,30 +372,14 @@ Do not copy `.github/*` manually. The consolidated repository already includes e
 | DevOps Engineer | `05-personas/09-devops-engineer/PERSONA.md` |
 | Tech Writer | `05-personas/10-tech-writer/PERSONA.md` |
 
-### 8.4 Update the team `copilot-instructions.md`
+### 8.4 Record the role owners
 
-- [ ] **The lead updates `.github/copilot-instructions.md` with the team names.**
+- [ ] **Record each participant's two roles in the team issue or project board.**
+- [ ] **Name an independent reviewer for DBA/QA data checks from another role pair.**
 
-Find the section:
-
-```markdown
-## Active Personas on This Team
-
-- [ ] 01 — Product Owner
-- [ ] 02 — Requirements Engineer
-      ...
-```
-
-Check the boxes and write the name next to each role:
-
-```markdown
-- [ ] 01 — Product Owner — <team member>
-- [ ] 02 — Requirements Engineer — <team member>
-- [ ] 03 — Enterprise Architect — <team member>
-      ...
-```
-
-Commit and push to `develop`. Copilot suggestions now know who is on your team.
+The kit does not contain an "Active Personas on This Team" section in
+`copilot-instructions.md`. Do not add a roster to globally loaded instructions;
+keep them concise and pass the relevant owner context with each task.
 
 ---
 
@@ -390,17 +396,23 @@ uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX
 specify version
 ```
 
-Replace `vX.Y.Z` with the latest version from <https://github.com/github/spec-kit/releases>.
+Replace `vX.Y.Z` with the team-agreed version from
+<https://github.com/github/spec-kit/releases>. Record that version and use it
+consistently. Confirm the command options with its `--help`; they can change
+between releases.
 
 ### 9.2 Initialize it in the team repository
 
-- [ ] **Initialize it at the repository root.**
+- [ ] **The lead initializes once at the repository root, inspects the diff, and shares the reviewed result. Other participants pull it instead of regenerating shared files.**
 
 ```bash
 specify init . --integration copilot
 ```
 
 This creates the `.specify/` configuration, automation scripts, and `/speckit.*` slash commands for GitHub Copilot.
+Use `specify init --help` for the installed release. The command above requires
+a version supporting `--integration copilot`; do not blindly rerun initialization
+over existing team artifacts.
 
 ### 9.3 Verify the commands in Copilot
 
@@ -505,7 +517,7 @@ git push -u origin spec/<NNN>-<feature>
 4. Add at least one reviewer from another persona.
 5. Click **Create pull request**.
 6. Wait for CI green.
-7. After approval, click **Rebase and merge** (not Merge commit, not Squash).
+7. After another participant approves and CI passes, use **Squash and merge**, as specified in [the Git workflow](00-GIT-WORKFLOW.md).
 8. Delete the feature branch when prompted.
 
 ---
@@ -580,6 +592,10 @@ git push -u origin spec/<NNN>-<feature>
 5. Block the merge if coverage drops below 70%
 ```
 
+Use the separate H3 coverage targets: backend at least 70%, frontend at least
+60%, alongside requirement and data-correctness checks. A percentage alone is
+not acceptance. Pair 4 needs another participant to verify its own load results.
+
 ### DevOps Engineer
 
 ```text
@@ -607,7 +623,7 @@ git push -u origin spec/<NNN>-<feature>
 The team lead reads each item aloud. Each person confirms it on their own laptop.
 
 - [ ] Every member cloned `workshop-team-XX`
-- [ ] Every member can run `git checkout develop && git pull origin develop` (write access confirmed)
+- [ ] Every member can fetch/pull `develop`; separately verify their repository write role (pull access alone does not prove write access)
 - [ ] CI ran on the initial template commit - green check in the **Actions** tab
 - [ ] The team confirmed that there is no ready-made prototype: `backend/`, `frontend/`, and Docker/infra files will be created in Stage 3 when needed
 - [ ] Every Copilot Chat answers "What stack are we using in this project?" with the correct answer
@@ -616,12 +632,13 @@ The team lead reads each item aloud. Each person confirms it on their own laptop
 - [ ] Opening **New issue** on GitHub shows three templates (spec, adr, task)
 - [ ] All five team members appear in repo Settings -> Collaborators
 - [ ] Every persona read its card in `05-personas/XX-role/PERSONA.md`
-- [ ] The team lead updated `.github/copilot-instructions.md` with everyone's names
+- [ ] Role owners and a different-person data reviewer are recorded in the team issue or project board
 - [ ] `.github/agents`, `.github/prompts`, `.github/instructions`, and `.github/skills` are present and consolidated
 - [ ] [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) was read aloud once (the day's timeline)
 - [ ] DBA and QA completed the source-data readiness checklist below, with measured evidence
 
-When every item is green, your team is ready for **Stage 1: archaeology**.
+When evidence supports these checks, the team is ready. Offline source reading
+can proceed with source-data access blocked, but the H1 data gate remains blocked.
 
 ---
 
@@ -672,12 +689,15 @@ PostgreSQL seed and call it migrated data.
 
 - Confirm that `uv`, Python 3.11+, and Git are installed.
 - Run `specify version` to confirm that you installed the official CLI.
-- Run `specify init . --integration copilot` again at the repository root.
+- Inspect the installed release's help and the existing `.specify/` and prompt files before rerunning initialization; preserve team edits.
 - Reload VS Code: Command Palette -> **Developer: Reload Window**.
 
 ### CI fails on the first push with "no tests found"
 
-- Expected. The `ci.yml` workflow only runs jobs whose paths changed. When backend or frontend code lands, the relevant jobs run.
+- Inspect which job ran. Docs-only changes should not run application jobs.
+  If backend/frontend paths now exist, a missing test configuration is an
+  actionable setup gap, not an expected green outcome. Record checks as blocked
+  until the team's runner and meaningful tests are configured.
 
 ### Docker is not available when the team needs it
 

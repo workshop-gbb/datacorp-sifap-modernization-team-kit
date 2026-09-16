@@ -13,7 +13,7 @@
 | **Artifacts consumed** | Rule catalog (Archaeology), integration map (EA) |
 | **Handoff to** | Pair 2 (Architecture) in Stage 1; Pair 3 (Implementation) through scope approval |
 
-![Stage 1](https://img.shields.io/badge/Est%C3%A1gio-1%20%C2%B7%20Arqueologia-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Est%C3%A1gio-2%20%C2%B7%20Especifica%C3%A7%C3%A3o-404040?style=flat-square)
+![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
 
 ---
 
@@ -21,9 +21,15 @@
 
 The Product Owner is responsible for translating business needs into executable scope. In the software industry, the PO defines the "why" — which problem the product solves — and decides what is included in or excluded from each delivery cycle.
 
-In a legacy modernization such as SIFAP (Payment Inspection and Administration System), this role is even more critical. Systems that are 29 years old accumulate implicit rules that only make sense when someone knows their history. The PO connects every technical decision to confirmed evidence and priorities. Without this active role, the team risks modernizing code that does not matter to the business.
+In a system with approximately 30 years of history, the PO connects priorities
+to reviewed evidence without inventing historical intent. Follow the
+[chronology policy](../../README.md#scenario-chronology-and-evidence) and
+distinguish a modern policy decision from proof of legacy behavior.
 
-**Concrete SIFAP example:** the `SIFAP001.NSN` program contains calculation logic for rural benefits. The PO decides whether the calculation rounding rule is included in the first version or goes to the backlog — based on real impact, not technical preference.
+**Team exercise:** review a candidate behavior from the participants' actual
+reading. Decide whether it belongs in the thin increment, with its dependencies
+and data coverage, or needs explicit deferral. No completed priority decision
+or source behavior is supplied here.
 
 ---
 
@@ -53,7 +59,7 @@ flowchart LR
 | **1 · Archaeology** | Lead glossary development and capture the "whys" behind the rules. Maintain a list of open business questions. | Glossary + prioritized list of points to clarify |
 | **2 · Specification** | Decide what is included in v1 and what becomes backlog. Cast the final vote on scope. | "Scope and Out of Scope" section of the specification |
 | **3 · Implementation** | Validate that user stories still reflect the business as the code emerges. Unblock functional questions. | Functional acceptance criteria by feature |
-| **4 · Evolution** | Write the two issues the Agent will consume. Validate that the delivered PR solves the business need. | Two well-written issues in `.github/ISSUE_TEMPLATE/` |
+| **4 · Evolution** | Review one bounded issue or draft and any available coding-agent PR. | A GitHub Issue/draft with traceable acceptance; templates are not issue output files |
 
 ---
 
@@ -61,7 +67,7 @@ flowchart LR
 
 | **Artifact** | Purpose |
 |---|---|
-| `.github/agents/product-owner.agent.md` | Copilot agent configured for specification, backlog, and acceptance |
+| `.github/skills/persona-product-owner/SKILL.md` | Role skill that loads automatically for specification, backlog, and acceptance |
 | `/spec` — `persona-product-owner-spec.prompt.md` | Writes a section of `specs/<NNN>-<feature>/spec.md` from user stories in EARS |
 | `/update-spec` — `persona-product-owner-update-spec.prompt.md` | Updates the specification when a feature changes |
 | `/acceptance-check` — `persona-product-owner-acceptance-check.prompt.md` | Checks whether the code meets the acceptance criteria |
@@ -126,7 +132,7 @@ flowchart LR
 | Stuck on prioritization | Compare impact, risk, dependencies, and available time; record the decision |
 | Do not know how to write an issue | Copy the template from [`../../04-evolution/GUIDE.md`](../../04-evolution/GUIDE.md) and adapt it |
 | Team wants everything in scope | Say: "We have 70 minutes for implementation; choose one thin feature" |
-| Business question has no answer | Document it as an assumption and continue |
+| Business question has no answer | Preserve an unconfirmed question, evidence and owner; block affected scope and continue only unrelated supported work |
 
 ---
 

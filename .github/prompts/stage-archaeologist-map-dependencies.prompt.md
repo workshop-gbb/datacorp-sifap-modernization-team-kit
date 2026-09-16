@@ -92,7 +92,10 @@ Within the scope, search for every `INCLUDE` statement. For each one, extract:
 Verify that the copycode exists in the codebase.
 
 **Step 4 — Search for PERFORM calls.**
-Within the scope, search for `PERFORM` statements. They are internal subroutines — record them as intra-program dependencies. They do not create edges in the inter-program graph, but list them in a separate section for completeness.
+Within the scope, find each `PERFORM` and its actual definition. A resolved
+internal subroutine is an intra-program dependency. An external or unresolved
+target needs its own evidence/reference entry; do not assume every `PERFORM`
+is internal or fabricate a missing subroutine.
 
 **Step 5 — Search for data-access statements.**
 Within the scope, search for `READ`, `FIND`, `GET`, `STORE`, `UPDATE`, `DELETE`, and `HISTOGRAM`. For each one, extract:

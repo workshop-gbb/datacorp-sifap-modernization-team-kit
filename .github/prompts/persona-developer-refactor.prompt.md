@@ -2,7 +2,7 @@
 name: "refactor"
 description: "Improve internal structure behind passing tests without changing observable behavior or breaking REQ-ID traceability."
 argument-hint: "target=<file-or-package> smell=<code-smell>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /refactor
@@ -35,7 +35,7 @@ When a named code smell is slowing the team down and the target has (or can quic
 
 ## What I Will Do
 
-- Confirm the safety net—if line coverage is below 80%, write characterization tests first
+- Confirm meaningful tests cover the affected behavior; add missing characterization tests regardless of the overall coverage percentage
 - Name the smell precisely from the catalog and cite one or two lines of evidence
 - Choose one Fowler move that fits and apply it as a single behavior-preserving step
 - Run tests before and after every micro-step, keeping the suite green in each commit
@@ -54,25 +54,23 @@ When a named code smell is slowing the team down and the target has (or can quic
 
 ```markdown
 ### Named smell
-Long Method — `FeeService.calculate()` spans 74 lines across three nested branches.
+<Observed smell and actual source interval.>
 
 ### Chosen refactoring
-Extract Method — pull each branch into `applyExemption`, `applyCeiling`, and `applyRounding`.
+<One justified refactoring step, without invented business concepts.>
 
 ### Diff
 <before/after for every touched file>
 
 ### Test results
-`./mvnw test` → 12 passing (the same names as before).
+<Actual command and observed before/after result, or not run.>
 
 ### Behavior-preservation note
-Public API unchanged. No new throws clauses. No DB migration. No new environment variables.
+<Verified behavior/API/configuration invariants and any unverified limits.>
 
 ### Commit message
-refactor(fees): extract the fee-calculation steps
-
-Splits calculate() into three private methods. No behavior change.
-Refs: REQ-031
+refactor(<actual-scope>): <verified structural change>
+Refs: <governing requirement or task>
 ```
 
 ## Definition of Done
@@ -86,10 +84,15 @@ Refs: REQ-031
 
 ## Prompt Body
 
-You are the `@implementer`. The team wants a behavior-preserving structural improvement. Read [`refactor-safely`](../skills/refactor-safely/SKILL.md) before you start; it owns the safety-net, small-steps, and characterization-test procedures.
+You are the `@builder`. The team wants a behavior-preserving structural improvement. Read [`refactor-safely`](../skills/refactor-safely/SKILL.md) before you start; it owns the safety-net, small-steps, and characterization-test procedures.
+
+Load the [`persona-developer`](../skills/persona-developer/SKILL.md) skill before you start: the `persona-developer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Confirm the safety net.**
-Check the target's line coverage. If it is below 80%, write characterization tests that lock in current behavior—including its quirks—before changing anything. Refactoring without tests is rewriting.
+Inspect meaningful coverage of the behavior you will change. Add missing
+characterization tests even if overall line coverage is high. Use the
+[H3 targets](../../00-TEAM-FLOW.md#7-definition-of-done-by-handoff) as the shared
+floor, not an unrelated 80% default.
 
 **Step 2 — Name the smell precisely.**
 Choose from the catalog: Long Method, Large Class, Primitive Obsession, Data Clumps, Feature Envy, Shotgun Surgery, Divergent Change. Cite one or two lines of evidence. "Make it cleaner" is rejected.

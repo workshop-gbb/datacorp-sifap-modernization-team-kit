@@ -2,7 +2,7 @@
 name: "contradiction-check"
 description: "Audit spec.md for contradictory requirements and produce a severity-rated conflict report with proposed resolutions."
 argument-hint: "feature=NNN-feature-name"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /contradiction-check
@@ -51,29 +51,27 @@ After a batch of requirements exists (end of Stage 2, or before a spec PR merges
 A report presented to the team:
 
 ```markdown
-## Contradiction report — 001-pagamento-beneficio
+## Contradiction report - <actual feature>
 
 ### Summary
-- Requirements analyzed: 27
-- Findings: 1 Critical, 1 Major, 1 Minor
-- Highest severity: REQ-PAY-014 vs REQ-PAY-030 (Critical)
+- Requirements analyzed: <actual count>
+- Findings: <actual findings, including none only when checked>
+- Highest severity: <evidence-backed assessment or not applicable>
 
 ### Findings
 | # | Severity | Type | REQ-A | REQ-B | Evidence | Proposed resolution |
 |---|---|---|---|---|---|---|
-| 1 | Critical | Direct | REQ-PAY-014 | REQ-PAY-030 | 014 rejects inactive lines; 030 pays every imported line | Narrow REQ-030 to active beneficiaries |
-| 2 | Major | Threshold | REQ-PAY-002 | REQ-OPS-005 | 200 ms budget vs three sequential 90 ms checks | Relax the SLO or parallelize the checks |
-| 3 | Minor | State | REQ-BEN-007 | REQ-BEN-012 | "suspended" vs "inactive" used interchangeably | Align terminology in a glossary entry |
+| <ID> | <severity> | <type> | <existing REQ-ID> | <existing REQ-ID> | <actual contradiction and source> | <review option, not automatic approval> |
 
 ### Constitutional conflicts
 | # | REQ | Rule | Conflict |
 |---|---|---|---|
-| — | none found | — | — |
+| <ID> | <existing requirement> | <actual rule> | <finding or not checked> |
 
 ### Legacy regression risks
 | # | REQ | Legacy invariant (path:line) | Conflict |
 |---|---|---|---|
-| 4 | REQ-PAY-021 | <invariant quoted from legacy-docs/…, with line> | REQ changes a rule the legacy enforced |
+| <ID> | <existing requirement> | <actual source evidence> | <observed risk or unverified hypothesis> |
 
 ### Recommended next step
 Resolve Critical and Major findings before approving the specification.
@@ -91,13 +89,16 @@ Resolve Critical and Major findings before approving the specification.
 
 ## Prompt Body
 
-You are the `@requirements-engineer` auditing the spec for incompatibilities before code depends on them.
+Load the [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) skill before you start: the `persona-requirements-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
+
+You are the `@architect` auditing the spec for incompatibilities before code depends on them.
 
 **Step 1 — Index all requirements.**
 For each REQ-ID, capture the EARS pattern, trigger (event/state/condition), action, actor, outcome, and any quantitative limit.
 
 **Step 2 — Scan pairs.**
-Group REQ-IDs by domain (`PAY-*`, `BEN-*`, and so on). Compare each pair within a domain, then check cross-domain pairs.
+Group the actual `REQ-NNN` records by their declared business context, not an
+invented domain ID scheme. Compare relevant pairs within and across contexts.
 
 **Step 3 — Look for the four classic contradictions.**
 
@@ -110,7 +111,11 @@ Group REQ-IDs by domain (`PAY-*`, `BEN-*`, and so on). Compare each pair within 
 Any requirement that violates a constitutional rule contradicts the constitution itself — usually the security, data, or compliance rules.
 
 **Step 5 — Check against legacy invariants.**
-If a REQ contradicts behavior the legacy SIFAP enforced, flag it as a regression risk. Quote the invariant from the actual file in `01-archaeology/legacy-sifap/legacy-docs/` with a line reference; never recall it.
+Compare the requirement with the actual code, data definitions, and dated
+documents. A historical document alone does not establish what later code
+enforced. Preserve contradictions and unavailable runtime evidence rather than
+choosing one source silently. Never narrow the beneficiary population to hide
+a migration discrepancy.
 
 **Step 6 — Rate severity.**
 Critical (no implementation satisfies both), Major (resolvable only by changing a REQ), Minor (terminology mismatch hiding agreement).

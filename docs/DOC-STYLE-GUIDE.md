@@ -3,7 +3,8 @@
 > **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Documentation Style Guide**
 
 This is the **single style contract** for ALL `.md` files in the
-`datacorp-mm-team-kit` repository, **except** those inside `.github/` (do not modify).
+`datacorp-sifap-modernization-team-kit` repository, **except** Copilot primitives
+inside `.github/`, which follow their own structural standard.
 
 Goal: modern, educational, professional, understated documentation—with no emojis,
 no Super Mario analogies, and with Mermaid diagrams in neutral tones
@@ -19,11 +20,19 @@ no Super Mario analogies, and with Mermaid diagrams in neutral tones
 | R2 | **Zero Super Mario / Nintendo analogies.** Remove Mario, Luigi, Peach, Daisy, Rosalina, Toad, Yoshi, Koopa, Goomba, Bowser, princess, castle, mushroom, power-up, world 1-1, green pipe, invincibility star, mana, XP, "raid", "game over", "boss", and "co-op". See §2 for replacement vocabulary. |
 | R3 | **"hackathon"/"hackaton" → "workshop".** This includes example directory names (`hackathon-team-XX` → `workshop-team-XX`), headings, and body text. |
 | R4 | **This guide governs `docs/` and the numbered stage folders — not `.github/`.** Copilot primitives under `.github/` follow their own structural standard (agent, prompt, instruction, and skill templates); a documentation pass must not restructure them as prose. Links *pointing to* `.github/...` remain valid and must be preserved. |
-| R5 | **Do not invent new factual content.** Preserve 100% of the existing technical information, commands, paths, REQ-IDs, file names, and data tables. Changes concern form, educational quality, and organization—not facts. |
+| R5 | **Do not invent facts.** Correct an instructional error only against evidence or an explicit workshop decision. Preserve read-only legacy inputs, source dates, technical identifiers and actual acceptance records. Distinguish historical observations from present measurements and intended exercise outcomes. |
 | R6 | **Do not break links.** When renaming a file, update every link that points to it. Relative paths must remain correct. |
 | R7 | Keep documentation prose in **English on `main` and `develop`**, **Brazilian Portuguese on `portugues-br`**, and **Spanish on `espanol`**. Follow the [repository language policy](../README.md#repository-languages); native language names are allowed in the selector, not duplicated translated sections on `main`. Preserve file names, paths, schemas, technical identifiers, code behavior, and original legacy sources. Copilot primitives are outside this guide's scope; their language and structure follow [`.github/PRIMITIVE-STANDARD.md`](../.github/PRIMITIVE-STANDARD.md). |
 
 ---
+
+Use the [scenario chronology](../README.md#scenario-chronology-and-evidence)
+for current narrative and the [mystery evidence ladder](../01-archaeology/mysteries-checklist.md)
+for exercise difficulty. Neither authoring dates nor document conversions
+update the historical source's effective date. Before stating any SIFAP date,
+author, or version in a `docs/` or stage-folder file, take it from
+[`01-archaeology/legacy-sifap/CHRONOLOGY.md`](../01-archaeology/legacy-sifap/CHRONOLOGY.md);
+the `chronology` CI job fails a kit document that contradicts a source header.
 
 ## 2. Replacement vocabulary (Mario → professional)
 

@@ -28,13 +28,13 @@ The Enterprise Architect views the system within its ecosystem. In SIFAP (Paymen
 | **Artifact** | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
-| `.github/agents/enterprise-architect.agent.md` | Agent | Architecture and security |
+| `.github/skills/persona-enterprise-architect/SKILL.md` | Skill | Architecture and security |
 | `.github/prompts/persona-enterprise-architect-create-constitution.prompt.md` | Prompt | `/create-constitution` |
 | `.github/prompts/persona-enterprise-architect-create-adr.prompt.md` | Prompt | `/create-adr` |
 | `.github/prompts/persona-enterprise-architect-architecture-review.prompt.md` | Prompt | `/architecture-review` |
 | `.github/instructions/security.instructions.md` | Instructions | Security conventions |
 | `.github/instructions/infrastructure.instructions.md` | Instructions | IaC conventions |
-| `hooks.json` | Hooks | Edit blocks for `.specify/memory/constitution.md` |
+| [Primitive standard](../../.github/PRIMITIVE-STANDARD.md) | Governance | Review active rules and actual enforcement; no persona hook is automatically installed |
 
 ---
 
@@ -51,7 +51,7 @@ The active artifacts are consolidated under the root `.github/` directory:
 
 Use this directory as the reference. Active files live only under the root `.github/` directory — edit them there when maintenance is needed.
 
-If the kit includes `mcp.json` and the facilitator requests local MCP, copy only that file to `.vscode/mcp.json`.
+Optional integrations follow the [persona setup guidance](../README.md#how-to-activate-your-persona); verify real configured tools and permissions.
 
 ---
 
@@ -79,4 +79,4 @@ If the kit includes `mcp.json` and the facilitator requests local MCP, copy only
 |---|---|
 | [OVERVIEW](../OVERVIEW.md)<br/><sub>Table of the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Profile for this persona.</sub> |
 
-<sub>[Back to the kit index](../README.md)</sub>
+<sub>[Back to the kit index](../../README.md)</sub>

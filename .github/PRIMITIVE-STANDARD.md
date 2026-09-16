@@ -62,7 +62,7 @@ File: `agents/<id>.agent.md`.
 | `description` | The only key the gate strictly requires. |
 | `tools` | For example `[read, search, edit]`; add `execute` or `"github/*"` only when needed. |
 | `model` | Optional. |
-| `handoffs` | Stage agents only (VS Code only). Persona agents never use it. |
+| `handoffs` | Stage agents only (VS Code only). The cross-stage `dba` agent never uses it. |
 | `target`, `user-invocable`, `disable-model-invocation`, `metadata`, `agents` | Optional. |
 | `mcp-servers` | GitHub.com and CLI only. |
 | `argument-hint` | VS Code only. |
@@ -70,7 +70,9 @@ File: `agents/<id>.agent.md`.
 The `infer:` key is retired — remove it.
 
 > [!NOTE]
-> Only the sequential **Stage** agents carry `handoffs`, and only when a next stage exists: `archaeologist -> architect -> builder` each hand off to the next, while the terminal Stage 4 agent (`evolution`) has none. No persona agent has `handoffs`.
+> Only the sequential **Stage** agents carry `handoffs`, and only when a next stage exists: `archaeologist -> architect -> builder` each hand off to the next, while the terminal Stage 4 agent (`evolution`) has none. The cross-stage `dba` agent has none either.
+>
+> Team roles are **skills**, not agents. A new phase is an agent; a new role is a skill. See [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ### Prompt frontmatter
 

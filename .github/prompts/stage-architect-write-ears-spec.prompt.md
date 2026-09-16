@@ -59,7 +59,7 @@ Append each requirement to `specs/<NNN>-<feature>/spec.md` in this shape (values
 
 If <unwanted condition from the confirmed rule>, then the system SHALL <one observable response>.
 
-- source_legacy: 01-archaeology/legacy-sifap/natural-programs/<PROGRAM>.NSN#L<start>-L<end>
+source_legacy: 01-archaeology/legacy-sifap/natural-programs/<PROGRAM>.NSN#L<start>-L<end>
 - Acceptance (Given/When/Then):
   - Given <precondition the evidence supports>
   - When <trigger>
@@ -104,8 +104,11 @@ For each validated rule, assign the next sequential `REQ-NNN` and write one EARS
 - State-driven — "While [state], the system shall..."
 - Optional — "Where [feature], the system shall..."
 - Unwanted — "If [unwanted condition], then the system shall..."
+- Complex - "While [state], when [event], the system SHALL [one observable response]."
 
 Attach `source_legacy:` with the path and line range. For a capability with no legacy equivalent, write `[GREENFIELD]` followed by the justification the team provided — never one you invented.
+Keep `source_legacy:` on its own unbulleted line within the next 20 lines after
+the REQ declaration. The current CI does not accept `- source_legacy:`.
 
 **Step 4 — Record acceptance criteria.**
 Add Given/When/Then criteria only for behavior the evidence or a recorded scope decision supports. Do not specify acceptance for anything the source does not show.

@@ -30,14 +30,14 @@ All active artifacts live in the repository root `.github/` directory. This fold
 | File | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | QA Engineer responsibilities, stages, prompts, and rubrics |
-| `.github/agents/qa-engineer.agent.md` | Agent | Test generation, coverage analysis, and quality gates |
+| `.github/skills/persona-qa-engineer/SKILL.md` | Skill | Test generation, coverage analysis, and quality gates |
 | `.github/prompts/persona-qa-engineer-create-tests.prompt.md` | Prompt | `/create-tests` |
 | `.github/prompts/persona-qa-engineer-coverage-gaps.prompt.md` | Prompt | `/coverage-gaps` |
 | `.github/prompts/persona-qa-engineer-test-strategy.prompt.md` | Prompt | `/test-strategy` |
 | `.github/instructions/tests.instructions.md` | Instructions | Testing conventions |
 
 > [!TIP]
-> If the facilitator requests a local MCP configuration and this kit has `mcp.json`, copy only that file to `.vscode/mcp.json`.
+> Verify optional tools through the [persona setup guidance](../README.md#how-to-activate-your-persona). Sample hooks and descriptive manifests are not passing test evidence.
 
 ## Where active artifacts live
 

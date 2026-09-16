@@ -14,7 +14,9 @@
 
 ## Why write ADRs
 
-Decisions made under time pressure are forgotten. Your future self will rediscover the same options and lose hours. An ADR takes five minutes to write now and saves 50 minutes later.
+An ADR preserves the context and trade-offs of a decision for later review.
+Its value depends on evidence and clarity; this kit does not claim a measured
+writing-time or rework-saving ratio.
 
 ## When to write an ADR
 
@@ -34,9 +36,12 @@ Do not write an ADR for variable names, formatting configuration, or minor libra
 |---|---|---|---|
 | 0000 | [Template](0000-template.md) | template | 2026-04-29 |
 | 0001 | [Agent instructions single source of truth](0001-agent-instructions-single-source-of-truth.md) | accepted | 2026-08-17 |
+| 0002 | [Team roles as skills, not agents](0002-team-roles-as-skills-not-agents.md) | accepted | 2026-09-15 |
 
 > [!NOTE]
 > Add new ADRs to this table as they are created, first with status `proposed` and then `accepted` after team agreement.
+> ADRs 0001 and 0002 govern maintenance of the kit's Copilot primitives. They are
+> not completed SIFAP exercise decisions or approval of a team's architecture.
 
 ---
 
@@ -46,7 +51,7 @@ Do not write an ADR for variable names, formatting configuration, or minor libra
 - [ ] **Copy the template** — `0000-template.md` → `NNNN-your-title.md` (next sequential number).
 - [ ] **Complete every section** — context, decision, alternatives, consequences, and status.
 - [ ] **Open a pull request** — require at least one review from an architecture persona.
-- [ ] **Merge with status `accepted`** — update this index.
+- [ ] **Record the actual review state** in this index. A proposed ADR may remain a draft; acceptance needs the accountable decision owner's review.
 
 ---
 

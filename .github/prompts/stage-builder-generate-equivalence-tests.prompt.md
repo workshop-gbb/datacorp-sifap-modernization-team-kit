@@ -13,13 +13,14 @@ Generate parameterized JUnit 5 tests that verify whether a translated Java metho
 
 ## When to Invoke
 
-After a Natural program has been translated to Java (`/translate-natural-to-java`), to verify equivalence.
+Before implementing the selected Java behavior, using the reviewed legacy
+evidence and requirement. Re-run while translating and after changes.
 
 ## Preconditions
 
-- The Java translation exists and compiles
+- The target behavior and test surface are defined; a minimal compileable skeleton may exist, but tests precede its implementation
 - The original Natural source is accessible in `01-archaeology/legacy-sifap/`
-- The Javadoc in the translated code references the Natural source file and lines
+- The requirement and planned Java method reference actual source files and intervals
 
 ## Inputs the Team Must Provide
 
@@ -46,9 +47,13 @@ After a Natural program has been translated to Java (`/translate-natural-to-java
 
 Test file at `src/test/java/.../[ClassName]EquivalenceTest.java`
 
+Use the real `backend/src/test/java/` package. Label evidence as
+source-derived characterization or runtime comparison; static reasoning and
+tests generated from it do not prove that Natural ran with identical outputs.
+
 ## Definition of Done
 
-- [ ] At least one test per branch identified in the Natural program
+- [ ] Tests cover the branches required by the approved slice; unknown expected values remain blockers rather than guessed assertions
 - [ ] Parameterized tests cover: happy path, each branch, boundary values, and null/empty inputs
 - [ ] Tests compile and run
 - [ ] Pass/fail results are reported with branch coverage
@@ -56,10 +61,13 @@ Test file at `src/test/java/.../[ClassName]EquivalenceTest.java`
 
 ## Prompt Body
 
-You are the `@builder`. The team translated a Natural program to Java and needs equivalence tests.
+You are the `@builder`. The team is translating a reviewed legacy slice and
+needs characterization tests before implementation.
 
 **Step 1 — Locate the Natural source.**
-Read the Javadoc on the specified Java method. Extract the Natural file reference and line range. Open that Natural file.
+Read the governing requirement and method's source reference, then open the
+actual Natural interval and necessary callers/data definitions. Review expected
+values independently; do not derive the test oracle from the new implementation.
 
 **Step 2 — Identify branches in the Natural code.**
 For the referenced line range, list every conditional branch:
@@ -113,16 +121,11 @@ Run the test suite using the `runTests` tool. Report:
 - Failed: N (with details for each failure)
 - Branch coverage estimate (branches with tests / total identified branches)
 
-**Step 6 — Document discovered branches.**
-If any identified branch does not have a test (because of unclear logic or missing context), document it:
-
-```java
-@Test
-@Disabled("MYSTERY: Branch at [nat-file:L73] — unclear condition; cannot derive expected output")
-void should_handle_mystery_branch() {
-    fail("Needs team investigation — see MYS-NNN");
-}
-```
+**Step 6 — Record unresolved verification.**
+If a branch's expected behavior is unknown, record the source and blocker in
+`tasks.md` and the team mystery record. Do not add a disabled or always-passing
+test to make the suite look complete. The affected requirement remains unverified
+until its expectation is reviewed; unrelated verified work may continue.
 
 ## Invocation Example
 

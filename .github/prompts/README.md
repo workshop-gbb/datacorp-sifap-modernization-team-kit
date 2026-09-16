@@ -9,7 +9,7 @@ This directory contains the GitHub Copilot prompt files for the workshop.
 | Prefix | Use |
 | --- | --- |
 | `stage-<agent>-<task>.prompt.md` | Prompts for stage agents (`archaeologist`, `architect`, `builder`, `evolution`). |
-| `persona-<persona>-<task>.prompt.md` | Prompts for persona kits (`product-owner`, `developer`, `qa-engineer`, etc.). |
+| `persona-<persona>-<task>.prompt.md` | Prompts for team roles (`product-owner`, `developer`, `qa-engineer`, etc.). Each binds to the stage agent that owns its moment and opens by loading its role skill. |
 
 ## Stage Prompts
 

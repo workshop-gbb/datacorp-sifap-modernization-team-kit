@@ -2,7 +2,7 @@
 name: "java-springboot"
 description: "Apply Spring Boot best practices for the SIFAP 2.0 backend, deferring the detailed checklist to the java-springboot skill."
 argument-hint: "target=<file-or-module>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /java-springboot
@@ -66,6 +66,8 @@ The built or reviewed code plus a short conformance note:
 - [ ] Secrets come from the environment (Azure Key Vault), never hardcoded
 
 ## Prompt Body
+
+Load the [`persona-developer`](../skills/persona-developer/SKILL.md) skill before you start: the `persona-developer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`java-springboot`](../skills/java-springboot/SKILL.md) skill owns the layered best practices — read it, then apply them to the target.
 

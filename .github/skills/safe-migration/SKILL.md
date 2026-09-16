@@ -12,7 +12,13 @@ description: "Use when planning an online schema change, a zero-downtime migrati
 
 ## Expand / migrate / contract pattern
 
-Every schema change that affects live traffic goes through **three deployments**, never just one.
+This skill covers target-schema evolution, not the complete Adabas record
+migration. Follow the [data lifecycle](../../../docs/DATA-MIGRATION.md) for
+readiness, source discovery, mappings, loading and independent reconciliation.
+Do not assume production traffic, replicas, monitoring or a source runtime exists.
+
+Use compatible expand/backfill/contract phases when the change requires them;
+plan the actual deployment/recovery boundaries from evidence.
 
 1. **Expand** - add the new shape alongside the old one (new nullable column, new table, new index). No reads or writes use it yet.
 2. **Migrate** - dual-write to the old and new shapes, backfill historical rows, and switch reads to the new shape behind a flag.
@@ -20,19 +26,19 @@ Every schema change that affects live traffic goes through **three deployments**
 
 ## Practical rules
 
-- **Additive changes are always safe**: new nullable column, new index (CONCURRENTLY / ONLINE), new table.
+- **Additive does not mean automatically safe**: assess locks, defaults, validation, index work and application compatibility.
 - **Destructive changes never happen in a single deployment**: drop column, rename column, change type, drop table, add NOT NULL.
-- **Backfills run in batches** with LIMIT, pauses between batches, and idempotency. Never run `UPDATE whole_table SET …` all at once.
+- **Backfills use bounded key-based batches**, explicit transaction boundaries and replay safety. Do not assume PostgreSQL supports an `UPDATE ... LIMIT` syntax or rewrite the entire dataset in one unbounded transaction.
 - **Index construction**: `CREATE INDEX CONCURRENTLY` (Postgres), `ONLINE=ON` (MySQL 8 / SQL Server). Watch for lock escalation.
 - **Renames**: DO NOT rename in place. Add a new column → dual-write → backfill → switch reads → remove the old column.
 
 ## Pre-flight checklist
 
 - [ ] The migration has written **forward** and **rollback** plans.
-- [ ] Duration estimated on a **production copy** (never estimate in development).
+- [ ] Duration/lock impact measured on authorized representative synthetic data, with scale and environment limitations recorded; otherwise measurement remains unavailable.
 - [ ] Lock impact assessed (`pg_locks`, `SHOW ENGINE INNODB STATUS`, `sys.dm_tran_locks`).
-- [ ] Backfill batch size selected based on the replication-lag budget.
-- [ ] Monitoring installed for replica lag, long-running transactions, and deadlocks.
+- [ ] Backfill batch size reflects actual transaction/lock budgets; replication constraints apply only when that topology exists.
+- [ ] Relevant monitoring exists or its absence is a documented blocker; do not invent production evidence.
 - [ ] Feature flag or dual-read path installed before the migrate stage.
 
 ## Red flags - do not ship
@@ -54,7 +60,7 @@ Every schema change that affects live traffic goes through **three deployments**
 | Migration file | backend/src/main/resources/db/migration/V<N>__<desc>.sql |
 | Forward plan | <DDL / backfill> |
 | Rollback plan | <how to reverse independently of the app deploy> |
-| Lock impact | <estimate from a production copy> |
+| Lock impact | <authorized measurement, scale limitations, or not measured> |
 
 ### Backfill
 - Batch size <rows>, pause <ms>, idempotent yes/no
@@ -64,9 +70,10 @@ Every schema change that affects live traffic goes through **three deployments**
 
 - [ ] Destructive changes are split across expand / migrate / contract deployments.
 - [ ] Forward and rollback plans exist and are independent of the app deployment.
-- [ ] Indexes are built with `CREATE INDEX CONCURRENTLY`; no full-table lock ships.
+- [ ] Index creation and any transient locks fit the reviewed budget; concurrent creation has explicit non-transactional execution and recovery handling when needed.
 - [ ] Backfills run in bounded, idempotent batches within the replication-lag budget.
-- [ ] Duration and lock impact were estimated on a production-sized copy.
+- [ ] Duration and lock impact are measured on the authorized available target or clearly marked unverified; no production-copy access is assumed.
+- [ ] Schema history is not presented as source-record migration, complete beneficiary queries, or independent recovery evidence.
 
 ## References
 

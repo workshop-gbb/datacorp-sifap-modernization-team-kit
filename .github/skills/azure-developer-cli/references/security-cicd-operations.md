@@ -65,6 +65,11 @@ Use root hooks for the whole project. Put service-specific hooks under that serv
 
 ## Deployment workflow
 
+The lifecycle below is a reference for a separately authorized deployment,
+not the participant workshop route. The kit does not provision resources.
+Hook paths in examples are illustrative; omit them until the team creates
+and validates the corresponding scripts.
+
 The normal AZD lifecycle is:
 
 1. Package application artifacts.

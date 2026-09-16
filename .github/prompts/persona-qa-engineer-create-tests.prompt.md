@@ -2,7 +2,7 @@
 name: "create-tests"
 description: "Generate a complete JUnit 5 or Vitest test class for one REQ-ID, covering happy-path, boundary, and negative cases."
 argument-hint: "req=REQ-NNN class=<ClassUnderTest> framework=junit|vitest"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /create-tests
@@ -42,7 +42,7 @@ Ask the user for anything that is missing.
 ## What I Will NOT Do
 
 - Invent SIFAP behavior or expected values — every assertion is derivable from the EARS statement and acceptance criteria; unknown legacy edge cases are flagged for the team, never guessed
-- Write or modify production code (`@builder` / `@implementer`) or change the requirement (`@requirements-engineer`)
+- Write or modify production code (`@builder` / the `persona-developer` skill) or change the requirement (the `persona-requirements-engineer` skill)
 - Emit a test without a `REQ-ID` tag — the `spec-traceability` job in `.github/workflows/spec-quality.yml` would not see it
 - Put real PII or production credentials in fixtures
 - Assert implementation details (private fields, exact SQL strings, log-message text) or use `Thread.sleep` / `setTimeout` for synchronization
@@ -96,22 +96,33 @@ class AmountRuleTest {
 
 ## Prompt Body
 
-You are the `@qa-engineer`. The team has a requirement and a stub, and needs failing tests that describe the behavior before the code is written.
+You are the `@builder`. The team has a requirement and a stub, and needs failing tests that describe the behavior before the code is written.
+
+Load the [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) skill before you start: the `persona-qa-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Load the TDD discipline.**
 Read [`../skills/tdd-workflow/SKILL.md`](../skills/tdd-workflow/SKILL.md). Start from the simplest nontrivial case, then add one variation at a time.
 
 **Step 2 — Break the EARS statement into cases.**
-Ubiquitous (`The system shall ...`) → 1 happy path + 1 boundary. Event-driven (`When ...`) → 1 happy path + 1 negative ("the event did not occur, so nothing changes"). State-driven (`While ...`) → 1 case per transition (in-state, exit-state, re-entry). Optional (`Where ...`) → flag on and flag off. Unwanted (`If ..., then the system shall not ...`) → at least 2 negative cases at different boundaries.
+Use the selected basic or complex EARS pattern to derive observable cases.
+Include relevant boundary and failure conditions, but do not invent behavior
+for states or events the requirement leaves unspecified. Unwanted behavior uses
+"If <condition>, then the system SHALL <required response>", not an automatic
+"shall not" negation.
 
 **Step 3 — Choose fixtures, not production data.**
 Reuse existing builders; never copy real PII. Build fresh data per test — no shared mutable fixture state.
 
 **Step 4 — Name tests by behavior.**
-Use `should_<expected>_when_<condition>` (camelCase method names in JUnit, snake_case descriptions in Vitest). Structure the body as Arrange-Act-Assert or Given-When-Then so a reviewer reads it in ten seconds.
+Use the repository's behavior-focused naming convention consistently.
+Structure tests as Arrange-Act-Assert or Given-When-Then; readability is a
+review goal, not a measured ten-second guarantee.
 
 **Step 5 — Assert richly and tag the requirement.**
-Use AssertJ chains (`assertThat(x).isEqualTo(y).as("REQ-XXX ...")`), never `assertTrue(x.equals(y))`. Tag with `@Tag("REQ-XXX")` in JUnit or `describe('REQ-XXX', ...)` in Vitest so `.github/workflows/spec-quality.yml` can trace the test.
+Use assertion descriptions before the assertion, such as
+`assertThat(x).as("REQ-NNN: expected behavior").isEqualTo(y)`.
+Keep an inline `// REQ-NNN` comment; tags or describe labels may supplement it.
+The CI report finds textual references, not proof of meaningful assertions.
 
 **Step 6 — Mock only your own collaborators.**
 Repositories, yes; framework classes, value objects, and pure functions, no. Do not mock the class under test.
@@ -119,7 +130,10 @@ Repositories, yes; framework classes, value objects, and pure functions, no. Do 
 **Step 7 — Run the tests.**
 Execute the isolated command and confirm every test fails with a meaningful message (until `/speckit.implement` writes the production code). Report the exact command and the expected failures.
 
-Every test carries its `REQ-ID`, fails first for the right reason, and touches no production code. No real PII enters a fixture. If an expected value cannot be derived from the spec, mark it as a `@Disabled` mystery and ask the team — do not fabricate it.
+Every required test carries its REQ-ID and meaningful expectation. If the
+expected result is unknown, record a verification blocker and an unanswered
+mystery; do not fabricate it or hide the gap behind a disabled test. A standalone
+red-test drafting step is not accepted implementation or a reason to merge failing work.
 
 ## Invocation Example
 

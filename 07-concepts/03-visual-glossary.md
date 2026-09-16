@@ -58,7 +58,9 @@
 
 ### Adabas
 
-The mainframe database where SIFAP (Payment Inspection and Administration System) has stored data for 29 years. Unlike conventional relational databases, it supports multiple-value fields (MU) and periodic groups (PE). DDMs contain its file definitions. It appears in Stage 1 when inspecting `01-archaeology/legacy-sifap/adabas-ddms/`.
+The database in the approximately 30-year SIFAP scenario. Its multiple-value
+fields (MU), periodic groups (PE), and source definitions require investigation.
+DDM/FDT files describe structure, not proof of a currently populated database.
 
 ### DDM — Data Definition Module
 
@@ -158,7 +160,10 @@ The Java standard for mapping classes to database tables. A class annotated with
 
 ### JWT — JSON Web Token
 
-An encrypted token issued by the backend after successful authentication. The client sends the JWT with every subsequent request in the `Authorization` header. It authenticates API calls without maintaining server-side sessions.
+A token format used in some authentication designs. JWTs are commonly signed,
+not encrypted; a readable payload must not be treated as confidential. Validate
+signature, issuer, audience and expiry at the approved boundary. Do not assume
+the team has already implemented an issuer or authentication flow.
 
 ### Repository (Spring Data)
 
@@ -174,7 +179,9 @@ A Java class that contains business logic. It sits between the Controller (which
 
 ### Swagger UI
 
-A web interface generated automatically by SpringDoc that documents and lets users test API endpoints. It is available at `http://localhost:8080/swagger-ui.html` during local development.
+A web interface that can document and exercise the team's APIs when SpringDoc
+is configured. Verify its actual path, port and access policy after the backend
+exists; the kit does not include a running Swagger endpoint.
 
 ### Testcontainers
 
@@ -186,7 +193,10 @@ A Java library that starts a Docker container running a real PostgreSQL instance
 
 ### CI/CD — Continuous Integration and Continuous Delivery
 
-CI (Continuous Integration): automatically runs tests on every commit. CD (Continuous Delivery): automatically deploys after CI succeeds. In the workshop, it is configured in `.github/workflows/`. A successful CI pipeline is required before merging into `main`.
+CI validates integrated changes through configured jobs and triggers.
+Continuous delivery keeps a release deployable; continuous deployment
+automatically releases eligible changes. The kit supplies validation workflows,
+not an active deployment, and applicable checks gate reviewed merges.
 
 ### DoD — Definition of Done
 
@@ -202,17 +212,21 @@ A GitHub ticket describing a task, feature, or defect. In Stage 4, well-written 
 
 ### PR — Pull Request
 
-A request to incorporate changes from one branch into the main branch. Every PR requires at least one peer review before merging into `main`. CI must be green before the merge.
+A request to integrate one branch into another. Workshop work targets
+`develop`, then a reviewed promotion targets `main`. All work-branch prefixes
+start from `develop`; passing applicable checks and another person's review are required.
 
 ### Terraform
 
-An IaC tool that describes Azure infrastructure in `.tf` files. The `terraform plan` command shows what would be created without making changes; `terraform apply` creates the resources. During workshop validation, run only `terraform plan`—never run a real `apply` without approval.
+An IaC tool for describing infrastructure. `plan` previews proposed changes;
+`apply` modifies resources. During this workshop, use scoped validation and
+planning only; provisioning is out of scope.
 
 ---
 
 ## Traceability chain
 
-![Traceability chain: legacy .NSN/.ddm becomes BR-NNN, then an EARS REQ-ID, then Java code, a Testcontainers test, and a GitHub PR](../assets/traceability-chain.svg)
+![Traceability chain: source evidence, reviewed rule, EARS requirement, test first, implementation and verification, then reviewed PR](../assets/traceability-chain.svg)
 
 This chain is what CI verifies in every PR. Whenever you are unsure about what you are doing, return to the previous link in the chain.
 

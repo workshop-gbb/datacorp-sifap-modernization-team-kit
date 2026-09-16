@@ -12,7 +12,7 @@
     <rect x="0" y="0" width="170" height="4" fill="#737373"/>
     <text x="14" y="34" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">STEP 01 · SOURCE</text>
     <text x="14" y="60" fill="#1A1A1A" font-size="18" font-weight="500">Legacy</text>
-    <text x="14" y="82" fill="#737373" font-size="12">.NSN · .ddm</text>
+    <text x="14" y="82" fill="#737373" font-size="12">Source + DDM/FDT</text>
   </g>
 
   <g transform="translate(233, 140)">
@@ -35,16 +35,16 @@
     <rect width="170" height="100" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="170" height="4" fill="#7FBA00"/>
     <text x="14" y="34" fill="#5A8500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">STEP 04 · STAGE 3</text>
-    <text x="14" y="60" fill="#1A1A1A" font-size="18" font-weight="500">Code</text>
-    <text x="14" y="82" fill="#737373" font-size="12">Service + Controller</text>
+    <text x="14" y="60" fill="#1A1A1A" font-size="18" font-weight="500">Test first</text>
+    <text x="14" y="82" fill="#737373" font-size="12">Reviewed expectations</text>
   </g>
 
   <g transform="translate(797, 140)">
     <rect width="170" height="100" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="170" height="4" fill="#7FBA00"/>
     <text x="14" y="34" fill="#5A8500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">STEP 05 · STAGE 3</text>
-    <text x="14" y="60" fill="#1A1A1A" font-size="18" font-weight="500">Test</text>
-    <text x="14" y="82" fill="#737373" font-size="12">Testcontainers</text>
+    <text x="14" y="60" fill="#1A1A1A" font-size="18" font-weight="500">Code + verify</text>
+    <text x="14" y="82" fill="#737373" font-size="12">Behavior and data checks</text>
   </g>
 
   <g transform="translate(985, 140)">

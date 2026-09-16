@@ -18,7 +18,10 @@ tags: ["template", "retrospective", "evolution", "stage-4"]
 > **Path:** [Team Kit](../../README.md) › [Stage 4](../README.md) › Templates › **agent-experience-report**
 
 > [!NOTE]
-> This file is a TEMPLATE. Copy it to your team's repository and fill it with actual data. Do not edit the original.
+> This file is a TEMPLATE. Use its reflection sections in the existing team
+> report; preserve issue and PR observations. Record Stage 4 status first and
+> collect unanswered reflections during the 17:30 retrospective.
+> Confidence scores are opinions, not evidence of production readiness.
 
 ---
 
@@ -55,10 +58,18 @@ tags: ["template", "retrospective", "evolution", "stage-4"]
 
 `<!-- placeholder: team response -->`
 
+### 6. What is now possible that was not possible before
+
+Name the capability, the legacy constraint it removes, and where that constraint
+is visible in the corpus. State plainly whether it shipped, or was scoped and
+deferred. "Nothing yet" is a valid answer; an unfounded claim is not.
+
+`<!-- placeholder: capability, constraint, evidence path, shipped or deferred -->`
+
 ---
 
 > [!IMPORTANT]
-> Definition of Done: all 5 questions answered in the team's own words; metadata complete.
+> Definition of Done: all 6 questions answered in the team's own words; metadata complete.
 
 ---
 

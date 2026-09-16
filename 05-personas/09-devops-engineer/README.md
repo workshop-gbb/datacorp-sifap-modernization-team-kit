@@ -30,7 +30,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 | File | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | DevOps Engineer responsibilities, stages, prompts, and rubrics |
-| `.github/agents/devops-engineer.agent.md` | Agent | CI/CD, infrastructure as code, monitoring, and incidents |
+| `.github/skills/persona-devops-engineer/SKILL.md` | Skill | CI/CD, infrastructure as code, monitoring, and incidents |
 | `.github/prompts/persona-devops-engineer-pipeline.prompt.md` | Prompt | `/pipeline` |
 | `.github/prompts/persona-devops-engineer-iac-module.prompt.md` | Prompt | `/iac-module` |
 | `.github/prompts/persona-devops-engineer-incident-rca.prompt.md` | Prompt | `/incident-rca` |
@@ -38,7 +38,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 | `.github/instructions/infrastructure.instructions.md` | Instructions | Infrastructure conventions |
 
 > [!TIP]
-> If the facilitator requests a local MCP configuration and this kit has `mcp.json`, copy only that file to `.vscode/mcp.json`.
+> Verify optional integrations through the [persona setup guidance](../README.md#how-to-activate-your-persona); do not overwrite existing configuration or assume a server is available.
 
 ## Where active artifacts live
 

@@ -36,6 +36,35 @@ Do not approve a target schema or resolve mysteries by assumption.
 
 ## Who reads what
 
+### Current reading rules take precedence over inherited tutorials
+
+The corpus includes historical documents and later learning/reference material.
+Keep those inputs unchanged, but use this guide and the
+[current Natural reading instructions](../.github/instructions/natural-adabas.instructions.md)
+for the exercise method:
+
+- An `IF` search is triage, not complete reading. Review declarations,
+  initial values, `DECIDE`, calls/imports, I/O, transaction/error paths and
+  reporting behavior relevant to the selected slice.
+- Do not follow advice to skip all declarations or I/O. Missing dependencies
+  and unread intervals stay visible; equal file counts do not mean equal effort.
+- Derive member identity and attributed header dates from the actual files.
+  Summary tables and old names in documents are not authoritative metadata.
+- Partial historical calculation documentation exists. Its agreement with
+  code or with Copilot is not human approval of the current interpretation.
+- The three Word/Markdown pairs are not text-identical. Record which version
+  you read; compare exact names and dates before relying on a quotation.
+  Neither inherited contact details nor example commands grant current access.
+- Only one physical FDT is supplied. Other physical definitions, operational
+  fixtures, or a runtime may be unavailable; record those gaps instead of
+  inferring a complete database or operational system.
+
+These rules correct reading method without revealing the participants'
+business findings. A historical inconsistency remains source evidence;
+a misleading tutorial shortcut must not become artificial exercise difficulty.
+
+### Assigned source members
+
 | Pair | Assigned programs |
 |---|---|
 | 1 - Vision | `CADBENEF.NSP`, `CADDEPEN.NSP`, `CADPROG.NSP` |
@@ -88,7 +117,14 @@ current database measurements. Keep restricted records outside Git.
 Use the [mystery checklist](mysteries-checklist.md) for the 20 canonical IDs,
 four per pair. The checklist gives areas and reusable reading methods, not
 findings. Readers assign IDs; extra discoveries use `BONUS` and do not change
-the denominator.
+the denominator. These IDs are investigation slots, not proof that exactly
+20 defects exist. Follow the checklist's source-local, cross-source, and
+end-to-end difficulty ladder, without inventing findings to meet a score.
+
+When a clue is already described in a source note, cite it as supplied evidence;
+do not score it as a difficult unaided discovery. Deeper work must connect
+available evidence and explain its limits, not require hidden documents or an
+unstated runtime answer.
 
 Record the question, evidence from all relevant sources, impact, unconfirmed
 hypothesis, owner, and actual status. `/catalog-mysteries` must not answer,

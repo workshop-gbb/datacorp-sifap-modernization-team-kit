@@ -1,33 +1,21 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
-name: sample-app
+# Illustrative future manifest, not a runnable project supplied by the kit.
+# Copy only after the team creates and validates the approved paths.
+name: team-selected-app
 
 infra:
-  provider: bicep
+  provider: terraform
   path: ./infra
-  module: main
 
 services:
   api:
-    project: ./src/api
-    language: ts
+    project: ./backend
+    language: java
     host: appservice
   web:
-    project: ./src/web
-    dist: dist
+    project: ./frontend
     language: ts
-    host: staticwebapp
+    host: appservice
 
-# Add hooks only when the default lifecycle cannot express the requirement.
-# Keep nontrivial commands in scripts/azd and provide both OS variants.
-hooks:
-  preprovision:
-    windows:
-      shell: pwsh
-      run: ./scripts/azd/validate.ps1
-      interactive: false
-      continueOnError: false
-    posix:
-      shell: sh
-      run: ./scripts/azd/validate.sh
-      interactive: false
-      continueOnError: false
+# Packaging, runtime settings and any hooks require the team's actual design.
+# No hook scripts are shipped here. Do not provision/deploy during the workshop.

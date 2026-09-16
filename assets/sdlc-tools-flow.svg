@@ -13,7 +13,7 @@
     <rect x="0" y="0" width="250" height="6" fill="#F25022"/>
     <text x="18" y="38" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">STAGE 01</text>
     <text x="18" y="68" fill="#1A1A1A" font-size="20" font-weight="500">Archaeology</text>
-    <text x="18" y="92" fill="#737373" font-family="JetBrains Mono, monospace" font-size="11">11:00 – 14:00</text>
+    <text x="18" y="92" fill="#737373" font-family="JetBrains Mono, monospace" font-size="11">11:00-12:00 / 13:30-14:00</text>
 
     <line x1="18" y1="110" x2="232" y2="110" stroke="#E5E5E0" stroke-width="1"/>
 
@@ -22,14 +22,15 @@
 
     <text x="18" y="192" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">KEY COMMANDS</text>
     <text x="18" y="212" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/archaeology-kickoff</text>
-    <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/catalog-mysteries</text>
-    <text x="18" y="248" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/extract-business-rules</text>
+    <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/extract-business-rules</text>
+    <text x="18" y="248" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/map-source-data</text>
     <text x="18" y="266" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/map-dependencies</text>
-    <text x="18" y="284" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/discovery-report</text>
+    <text x="18" y="284" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/catalog-mysteries</text>
+    <text x="18" y="302" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/discovery-report</text>
 
-    <text x="18" y="318" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">DELIVERABLE</text>
-    <text x="18" y="338" fill="#737373" font-size="12">Glossary + BR catalog</text>
-    <text x="18" y="356" fill="#737373" font-size="12">+ dependency map + unknowns</text>
+    <text x="18" y="326" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">DELIVERABLE</text>
+    <text x="18" y="346" fill="#737373" font-size="12">Reading, rules, source data</text>
+    <text x="18" y="364" fill="#737373" font-size="12">and unanswered questions</text>
   </g>
 
   <!-- Stage 2 -->
@@ -50,12 +51,12 @@
     <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.clarify</text>
     <text x="18" y="248" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.plan</text>
 
-    <text x="18" y="282" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">KEY COMMANDS</text>
-    <text x="18" y="302" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/write-ears-spec</text>
-    <text x="18" y="320" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/carve-bounded-contexts</text>
-    <text x="18" y="338" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/generate-adr</text>
+    <text x="18" y="266" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.tasks</text>
+    <text x="18" y="284" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.analyze</text>
+    <text x="18" y="316" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">DBA + ARCHITECTURE</text>
+    <text x="18" y="338" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/migration phase=plan</text>
 
-    <text x="18" y="370" fill="#737373" font-size="12">Deliverable: EARS spec + ADRs</text>
+    <text x="18" y="370" fill="#737373" font-size="12">Deliverable: spec + plan + tasks</text>
   </g>
 
   <!-- Stage 3 -->
@@ -72,16 +73,16 @@
     <text x="18" y="158" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">@builder</text>
 
     <text x="18" y="192" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">SPEC-KIT</text>
-    <text x="18" y="212" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.tasks</text>
-    <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.implement</text>
-    <text x="18" y="248" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.analyze</text>
+    <text x="18" y="212" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.implement</text>
+    <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/speckit.analyze</text>
+    <text x="18" y="248" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="11">/migration phase=implement</text>
 
     <text x="18" y="282" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">KEY COMMANDS</text>
-    <text x="18" y="302" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/translate-natural-to-java</text>
+    <text x="18" y="302" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/generate-equivalence-tests</text>
     <text x="18" y="320" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/generate-jpa-from-fdt</text>
-    <text x="18" y="338" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/generate-equivalence-tests</text>
+    <text x="18" y="338" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/translate-natural-to-java</text>
 
-    <text x="18" y="370" fill="#737373" font-size="12">Deliverable: code + tests</text>
+    <text x="18" y="370" fill="#737373" font-size="12">Code + migrated data + evidence</text>
   </g>
 
   <!-- Stage 4 -->
@@ -99,15 +100,15 @@
 
     <text x="18" y="192" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">KEY COMMANDS</text>
     <text x="18" y="212" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/write-github-issue</text>
-    <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/delegate-to-copilot</text>
+    <text x="18" y="230" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/delegate-to-copilot-agent</text>
     <text x="18" y="248" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/review-agent-pr</text>
     <text x="18" y="266" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="12">/final-experience-report</text>
 
-    <text x="18" y="300" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">COPILOT AGENT MODE</text>
-    <text x="18" y="320" fill="#737373" font-size="12">Issue → autonomous PR →</text>
+    <text x="18" y="300" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">GITHUB CODING AGENT</text>
+    <text x="18" y="320" fill="#737373" font-size="12">Issue → PR when available →</text>
     <text x="18" y="338" fill="#737373" font-size="12">human review</text>
 
-    <text x="18" y="370" fill="#737373" font-size="12">Deliverable: Issue + PR + report</text>
+    <text x="18" y="370" fill="#737373" font-size="12">Record outcome and next step</text>
   </g>
 
   <!-- H1, H2, H3 between stages -->

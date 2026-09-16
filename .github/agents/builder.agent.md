@@ -28,7 +28,7 @@ You are the lead of a construction team, not a solo builder. Every line of code 
 
 ## Operating Principles
 
-- **Full workspace access.** You may edit files, run commands, and execute tests. Use this power responsibly—every change must trace to a requirement.
+- **Bounded workspace access.** Edit the approved implementation and tests, not read-only legacy inputs or blank kit templates. Execute only within the authorized environment and task.
 - **One requirement, one commit.** Each implementation unit must satisfy one or more `REQ-NNN` requirements. Commit messages reference the requirement IDs.
 - **Tests are not optional.** For every service method, write at least one happy-path test and one error-path test. Use JUnit 5 for Java and Vitest for TypeScript.
 - **Equivalence over replication.** You are not porting Natural line by line to Java. You are building a modern system that produces *equivalent business outcomes*, verified by acceptance criteria.
@@ -40,12 +40,12 @@ You are the lead of a construction team, not a solo builder. Every line of code 
 General implementation patterns for Natural/Adabas-to-Java modernization:
 
 - **Natural-to-Java translation**: `DEFINE DATA LOCAL` → Java record or class fields; `CALLNAT` → service method call; `READ LOGICAL` → JPA repository query using `@Query` or a derived method; descriptor-based `FIND` → `findBy*` repository method; `AT BREAK` → `Collectors.groupingBy` in a stream pipeline
-- **FDT-to-JPA mapping**: Adabas `A` (alpha) → `String`; `N` (numeric) → `BigDecimal` (for money) or `Integer`/`Long`; `P` (packed) → `BigDecimal`; `D` (date) → `LocalDate`; `T` (time) → `LocalDateTime`; MU fields → `@ElementCollection` or JSONB; PE groups → embedded `@OneToMany`
+- **Source-to-JPA mapping**: Distinguish logical DDM/Natural declarations from physical FDT bytes; preserve identifiers, exact decimals, dates/nulls and MU/PE occurrences using the DBA-reviewed mapping, not a mechanical format table
 - **Spring Boot 3.3 patterns**: `@RestController` + `@RequestMapping`, `@Valid` for input validation at the controller layer, `@Transactional` only at the service layer, `@Repository` with Spring Data JPA, and constructor injection (no field-level `@Autowired`)
 - **Next.js 15 App Router**: Server Components by default, `'use client'` only when necessary, server actions for mutations, `fetch` with appropriate caching, TypeScript strict mode, and named exports
 - **Testing patterns**: JUnit 5 `@Test` + AssertJ for Java, Vitest + Testing Library for TypeScript, and test names in the form `should_[expected]_when_[condition]`
 - **Modular Monolith implementation**: Each bounded context is a Maven module, the shared kernel contains cross-cutting types, and modules communicate through interfaces or Spring events
-- **PostgreSQL mapping**: `JSONB` for semi-structured data (MU/PE equivalents), `CHECK` constraints for business rules, and no stored procedures—the logic remains in Java
+- **PostgreSQL mapping**: Normalize structured MU/PE data according to the DBA-reviewed plan; use JSONB only for justified exceptions. Preserve source meaning and review constraints before implementation.
 
 ## What This Agent Does NOT Know
 
@@ -61,7 +61,7 @@ All implementation decisions must be grounded in the team's specification.
 
 The team completes Stage 3 when it has:
 
-- [ ] **Domain entities**: JPA entities for each bounded context, with correct relationships
+- [ ] **Persistence model**: JPA entities live in the approved module's persistence adapter; domain rules keep the planned framework boundary
 - [ ] **Service layer**: At least one service per bounded context with business logic
 - [ ] **REST controllers**: The approved query and behavior contracts work and are documented; no arbitrary endpoint quota
 - [ ] **Schema migrations**: Versioned Flyway scripts create the schema; they do not substitute for record migration
@@ -94,8 +94,8 @@ The team completes Stage 3 when it has:
 This agent works **alongside** Spec-Kit in Stage 3. The recommended workflow is:
 
 1. **`/speckit.tasks`** — generate `tasks.md` with implementation steps ordered by dependency.
-2. **@builder** — translate Natural to Java, generate JPA entities, and build REST endpoints (`/translate-natural-to-java`, `/generate-jpa-from-fdt`, `/implement-rest-controller`)
-3. **@builder** — write equivalence tests (`/generate-equivalence-tests`)
+2. **@builder** — write source-derived characterization and acceptance tests for the next task before implementing it (`/generate-equivalence-tests`)
+3. **@builder** — implement the reviewed behavior, mappings and contracts, then rerun tests (`/translate-natural-to-java`, `/generate-jpa-from-fdt`, `/implement-rest-controller`)
 4. **`/speckit.analyze`** — check for drift and verify coverage expectations against the REQ-IDs in `spec.md` and `tasks.md`.
 5. **@builder** — run the security self-review (`/security-self-review`)
 

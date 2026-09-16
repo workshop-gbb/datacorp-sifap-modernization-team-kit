@@ -67,7 +67,7 @@ EARS (Easy Approach to Requirements Syntax) is a structured notation for writing
 
 **Why it matters:** natural-language requirements are ambiguous. "The system shall calculate the benefit" does not say when, for whom, or what happens if it fails. EARS notation removes this ambiguity.
 
-**The 5 EARS patterns:**
+**Five basic EARS patterns and their complex combination:**
 
 | Pattern | Keyword | Structure |
 |---|---|---|
@@ -76,6 +76,7 @@ EARS (Easy Approach to Requirements Syntax) is a structured notation for writing
 | **State-driven** | While | While `<state>`, the `<system>` shall `<action>`. |
 | **Unwanted behavior** | If / Then | If `<condition>`, then the `<system>` shall `<handling action>`. |
 | **Optional feature** | Where | Where `<feature is active>`, the `<system>` shall `<action>`. |
+| **Complex** | While + When, or another necessary combination | While `<state>`, when `<event>`, the `<system>` shall `<one response>`. |
 
 Fill these structures only after reading the supporting legacy evidence.
 They are notation templates, not pre-approved SIFAP requirements.
@@ -190,7 +191,7 @@ Pair 2 presents live to Pairs 3 and 4:
 | Symptom | Cause | Correction |
 |---|---|---|
 | Missing `source_legacy:` in `spec.md` | Requirement written without consulting the legacy system | Reread the corresponding `.NSN` program before writing the EARS requirement |
-| `spec.md` contains vague requirements ("the system shall work correctly") | EARS notation was not used | Rewrite with one of the 5 EARS patterns |
+| `spec.md` contains vague requirements ("the system shall work correctly") | EARS notation was not used | Choose the matching basic or complex EARS pattern and an observable response |
 | Empty `plan.md` or one copied from another project | Plan based on assumptions | Run `/speckit.plan` with the feature's actual context |
 | ADR created for every decision | Confusion between an ADR and a code comment | Reserve ADRs for decisions that would block the plan without a record |
 | CI rejects the PR | Missing or invalid `source_legacy:` | Correct the path to the corresponding `.NSN` or `.ddm` file |

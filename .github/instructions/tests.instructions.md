@@ -1,6 +1,6 @@
 ---
 description: "Use when creating or reviewing automated tests, test strategy, specs, coverage gaps, regression tests, and quality gates."
-applyTo: "**/*.test.*,**/*.spec.*,**/tests/**"
+applyTo: "backend/src/test/**,**/*.test.*,**/*.spec.*,**/tests/**"
 ---
 
 # Testing Conventions — JUnit, Vitest, and Traceability
@@ -19,7 +19,9 @@ The [`test-strategy`](../skills/test-strategy/SKILL.md) skill owns pyramid shape
 
 ## Structure: Arrange-Act-Assert
 
-Each test has three visible phases and asserts one behavior. Mock only external boundaries — never the database and never the class under test.
+Each test has three visible phases and asserts one behavior. Unit tests may
+mock repository interfaces to isolate domain behavior. Repository/integration
+tests use real PostgreSQL through Testcontainers; never mock the class under test.
 
 ```java
 @Test
@@ -93,7 +95,14 @@ Every test that verifies a requirement names its REQ-ID in an inline comment. Th
 
 ## Coverage Targets
 
-The repo floor is **≥ 80% line** and **≥ 70% branch**; service and business-logic classes should aim higher (~85% line). CI runs Jacoco (backend) and Vitest `--coverage` (frontend) and reports the numbers; configure the thresholds in `pom.xml` and the Vitest config so `verify`/`test` fail below the floor.
+The workshop H3 targets are **at least 70% backend line coverage** and
+**60% frontend line coverage**, as defined in the
+[handoff contract](../../00-TEAM-FLOW.md#7-definition-of-done-by-handoff).
+These are exercise thresholds, not evidence that business behavior is correct.
+The team configures enforcement in its actual build/test setup; the shipped
+workflow alone does not create JaCoCo instrumentation or those thresholds.
+Cover critical branches and REQ-ID acceptance explicitly. A stricter target
+requires a recorded team decision, not a conflicting default from another prompt.
 
 > [!NOTE]
 > Coverage is a floor, not a goal. A branch with no assertion is untested even when the line is "covered" — assert the behavior, not just the call.
@@ -123,5 +132,5 @@ The repo floor is **≥ 80% line** and **≥ 70% branch**; service and business-
 - [ ] Tests follow Arrange-Act-Assert and the `should_..._when_...` naming
 - [ ] Requirement-driven tests carry an inline `// REQ-NNN` comment
 - [ ] Business logic covers happy path, validation failure, and auth failure
-- [ ] Coverage meets the ≥ 80% line / ≥ 70% branch floor
-- [ ] No external boundary is left unmocked and no real dependency is mocked away
+- [ ] Coverage meets the H3 backend/frontend targets and critical behavior has meaningful assertions
+- [ ] Domain unit tests isolate dependencies; persistence and data reconciliation are independently checked against real PostgreSQL

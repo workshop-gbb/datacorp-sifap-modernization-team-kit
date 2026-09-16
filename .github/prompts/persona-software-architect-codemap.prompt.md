@@ -2,7 +2,7 @@
 name: "codemap"
 description: "Produce a navigable, service-level code map for a SIFAP 2.0 module: components, direct dependencies, REQ-ID coverage, legacy lineage, and integration points."
 argument-hint: "service=<name> path=<root created by the team> spec=specs/<NNN>-<feature>/spec.md"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /codemap
@@ -105,7 +105,9 @@ flowchart LR
 
 ## Prompt Body
 
-You are the `@software-architect`. The team asked for a service-level code map a
+You are the `@architect`. The team asked for a service-level code map a
+
+Load the [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) skill before you start: the `persona-software-architect` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 newcomer can read in ten minutes.
 
 **Step 1 — Scope the service.**

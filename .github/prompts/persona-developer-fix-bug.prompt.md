@@ -2,7 +2,7 @@
 name: "fix-bug"
 description: "Reproduce, isolate, and fix a defect with a regression test, keeping spec.md the source of truth."
 argument-hint: "bug=<observed-vs-expected> req=REQ-NNN area=<service-or-page>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /fix-bug
@@ -88,7 +88,9 @@ Refs: BUG-42, REQ-031
 
 ## Prompt Body
 
-You are the `@implementer`. A defect was reported and the team wants a root-cause fix with a regression test. Read [`tdd-workflow`](../skills/tdd-workflow/SKILL.md); the same red-green discipline applies to bug fixes.
+You are the `@builder`. A defect was reported and the team wants a root-cause fix with a regression test. Read [`tdd-workflow`](../skills/tdd-workflow/SKILL.md); the same red-green discipline applies to bug fixes.
+
+Load the [`persona-developer`](../skills/persona-developer/SKILL.md) skill before you start: the `persona-developer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Reproduce locally first.**
 Run the failing scenario, or write the smallest test that mirrors the report. If you cannot reproduce it, stop and tell the user exactly what is missing.

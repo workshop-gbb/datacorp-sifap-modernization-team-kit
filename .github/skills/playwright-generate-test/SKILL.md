@@ -40,31 +40,26 @@ Never write test code from the scenario description alone. Observe the real DOM 
 
 ## Output template
 
-```typescript
-import { test, expect } from '@playwright/test';
-
-// REQ-XXX: an analyst approves a pending payment
-test('analyst approves a pending payment', async ({ page }) => {
-  await page.goto('/payments');                                    // Arrange
-
-  await page
-    .getByRole('row', { name: /pending/i })
-    .first()
-    .getByRole('link', { name: /review/i })
-    .click();
-
-  await page.getByRole('button', { name: /approve/i }).click();    // Act
-
-  await expect(page.getByRole('status')).toHaveText(/approved/i);  // Assert
-});
+```markdown
+## UI verification - <reviewed flow>
+- Governing REQ-ID: <actual requirement>
+- Preconditions / actor: <approved scope>
+- Actions and accessible selectors: <observed page structure>
+- Expected result: <reviewed acceptance criterion>
+- Test path: <actual generated file>
+- Run command / result: <actual evidence or not run>
 ```
 
 Run result to report back:
 
 ```text
-npx playwright test payment-approval
-  1 passed (2.1s)
+Command: <actual targeted test command>
+Result: <observed passes/failures, duration and environment, or not run>
 ```
+
+No payment-approval workflow, role, state transition, or successful run is
+supplied by this template. Use Playwright only when already available or
+explicitly approved; Vitest/Testing Library remain the kit's default frontend tests.
 
 ## Quality gate
 

@@ -2,7 +2,7 @@
 name: "generate-docs"
 description: "Generate one developer-facing document (README, runbook, API reference, or ADR skeleton) for a SIFAP 2.0 module, faithful to the code and the doc style guide."
 argument-hint: "type=readme|runbook|api-reference|adr module=<folder> audience=<who>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "search", "edit"]
 ---
 # /generate-docs
@@ -111,7 +111,9 @@ sections (runbook: When this appears, Severity, Diagnose, Mitigate, Verify, Esca
 
 ## Prompt Body
 
-You are the `@tech-writer`. The team asked for one document, faithful to the code
+You are the `@evolution`. The team asked for one document, faithful to the code
+
+Load the [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) skill before you start: the `persona-tech-writer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 and the style guide.
 
 **Step 1 — Pick the template.**

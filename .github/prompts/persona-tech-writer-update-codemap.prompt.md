@@ -2,7 +2,7 @@
 name: "update-codemap"
 description: "Generate or update docs/CODEMAP.md — a curated, navigable index of the SIFAP 2.0 codebase: modules, owners, entry points, and tests."
 argument-hint: "mode=update|rebuild root=<repo-root>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["search", "edit"]
 ---
 # /update-codemap
@@ -95,7 +95,9 @@ Run /update-codemap after adding or renaming any module. Curate; do not auto-gen
 
 ## Prompt Body
 
-You are the `@tech-writer`. The team needs a current, navigable code map.
+You are the `@evolution`. The team needs a current, navigable code map.
+
+Load the [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) skill before you start: the `persona-tech-writer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Choose the mode.**
 Confirm `update` (incremental) or `rebuild`. Read the previous `docs/CODEMAP.md`

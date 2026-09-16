@@ -2,7 +2,7 @@
 name: "azure-resource-health-diagnose"
 description: "Diagnose an Azure resource's health from logs and telemetry and produce a remediation plan, deferring the workflow to the azure-resource-health-diagnose skill."
 argument-hint: "resource=<name> rg=<resource-group>"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "execute"]
 ---
 # /azure-resource-health-diagnose
@@ -68,6 +68,8 @@ Status: Warning · Analyzed: <timestamp>
 - [ ] Any fix is expressed against the Terraform in `infra/`
 
 ## Prompt Body
+
+Load the [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) skill before you start: the `persona-devops-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`azure-resource-health-diagnose`](../skills/azure-resource-health-diagnose/SKILL.md) skill owns the resource-type-specific diagnostics and KQL queries — read it, then apply it to the target resource.
 

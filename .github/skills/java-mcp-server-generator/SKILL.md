@@ -59,6 +59,11 @@ my-mcp-server/
 
 ## Maven pom.xml Template
 
+The `reactor-test` version below matches the `reactor-core` dependency published
+by [MCP core 0.14.1](https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp-core/0.14.1/mcp-core-0.14.1.pom).
+Recheck the pair when changing SDK versions; this standalone extension template
+is not a prebuilt SIFAP application.
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -84,6 +89,7 @@ my-mcp-server/
         <slf4j.version>2.0.9</slf4j.version>
         <logback.version>1.4.11</logback.version>
         <junit.version>5.10.0</junit.version>
+        <reactor.version>3.7.0</reactor.version>
     </properties>
 
     <dependencies>
@@ -116,6 +122,7 @@ my-mcp-server/
         <dependency>
             <groupId>io.projectreactor</groupId>
             <artifactId>reactor-test</artifactId>
+            <version>${reactor.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

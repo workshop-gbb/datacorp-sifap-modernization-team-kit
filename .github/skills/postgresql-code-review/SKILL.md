@@ -260,5 +260,5 @@ CREATE INDEX idx_orders_data ON orders USING gin(data);
 - [ ] Every finding carries a severity and concrete evidence (file/line or a plan snippet).
 - [ ] No user input is concatenated into SQL; every parameter is bound (JPQL, derived query, or bound native query).
 - [ ] PostgreSQL-specific types, index types (GIN/GiST/partial), and `CHECK`/`ENUM`/domain constraints are validated.
-- [ ] PII such as CPF or benefit amounts is masked in logs or documented with a column `COMMENT`.
+- [ ] Logs and shared evidence exclude or redact CPF, benefit amounts and other sensitive values; column classification comments are supplementary metadata, never a substitute for masking.
 - [ ] Corrected SQL is paste-ready and any schema change stays rollback-safe (see [`database.instructions.md`](../../instructions/database.instructions.md)).

@@ -2,7 +2,7 @@
 name: "acceptance-check"
 description: "Produce a compliance report mapping each spec.md acceptance criterion to its implementation and test."
 argument-hint: "feature=NNN-feature-name"
-agent: "product-owner"
+agent: "evolution"
 tools: ["read", "search"]
 ---
 # /acceptance-check
@@ -39,7 +39,7 @@ During UAT or sprint review, after implementation and tests exist for the featur
 - Assert a criterion passes without citing code AND a test reference
 - Modify code, tests, or the spec — this is a read-only review
 - Invent behavior for code I cannot locate — I mark it a Gap or Fail and state what is missing
-- Judge whether the requirement itself is correct or contradictory — that routes to `/contradiction-check` on `@requirements-engineer`
+- Judge whether the requirement itself is correct or contradictory — that routes to `/contradiction-check` on the `persona-requirements-engineer` skill
 
 ## Output Format
 
@@ -69,7 +69,9 @@ A report presented to the team:
 
 ## Prompt Body
 
-You are the `@product-owner` verifying delivery against the specification, not against intent.
+Load the [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) skill before you start: the `persona-product-owner` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
+
+You are the `@evolution` verifying delivery against the specification, not against intent.
 
 **Step 1 — Load the spec.**
 Read `specs/<NNN>-<feature>/spec.md` and list every REQ-ID with its acceptance criteria.

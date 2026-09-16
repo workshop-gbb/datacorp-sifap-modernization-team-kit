@@ -12,7 +12,9 @@ tools: ["read", "search", "execute"]
 Optimize a slow PostgreSQL query, index, or schema using PostgreSQL-specific features, backing every recommendation with a measured `EXPLAIN ANALYZE`. The full workflow lives in the [`postgresql-optimization`](../skills/postgresql-optimization/SKILL.md) skill; this prompt applies it to the SIFAP 2.0 database (PostgreSQL 16 via JPA/Hibernate) without restating it.
 
 > [!IMPORTANT]
-> No recommendation ships without a before/after `EXPLAIN ANALYZE`; a plan is evidence, not an opinion.
+> A measured optimization claim requires authorized before/after evidence.
+> Without a safe representative target, report a proposal or blocker, not
+> fabricated timings. `EXPLAIN ANALYZE` executes the statement.
 
 ## When to Invoke
 
@@ -41,7 +43,7 @@ During Stage 3/4, when a query is slow, a report times out, or a schema needs tu
 ## What I Will NOT Do
 
 - Recommend an index without weighing its write cost, or add one for every query
-- Trust `EXPLAIN` without `ANALYZE`, or optimize against dev-sized data
+- Present an estimated `EXPLAIN` as measured performance, or claim a small test dataset represents a larger workload
 - Concatenate user input into SQL, or drift the JPA mapping out of sync
 - Apply a blocking `CREATE INDEX` on a hot table (I use `CONCURRENTLY`)
 
@@ -49,13 +51,14 @@ During Stage 3/4, when a query is slow, a report times out, or a schema needs tu
 
 ```markdown
 ### Bottleneck
-Seq Scan on `payment` (4.0M rows) for a selective status filter.
+<Actual plan, workload, and observed cost, or measurement unavailable.>
 
 ### Recommendation
-CREATE INDEX CONCURRENTLY idx_payment_status ON payment (status) WHERE status <> 'CLOSED';
+<Evidence-backed proposal with correctness, write-cost, locking, and recovery considerations.>
 
 ### EXPLAIN ANALYZE
-Before: Seq Scan, 820 ms. After: Index Scan, 4 ms.
+Before: <actual method and result, or not run>.
+After: <actual method and result, or not run>.
 ```
 
 ## Definition of Done
@@ -70,13 +73,19 @@ Before: Seq Scan, 820 ms. After: Index Scan, 4 ms.
 The [`postgresql-optimization`](../skills/postgresql-optimization/SKILL.md) skill owns the diagnostic workflow, index heuristics, and PostgreSQL feature set — read it, then apply it to the selection.
 
 **Step 1 — Measure.**
-Run `EXPLAIN (ANALYZE, BUFFERS)` on a staging snapshot and read the plan top to bottom.
+Inspect the actual query and authorization first. For an approved read-only
+query on isolated representative data, inspect supplied plans or safely
+measure. Do not run writes or side-effecting functions through `ANALYZE`
+as if it were read-only inspection.
 
 **Step 2 — Apply the skill.**
 Use the skill to choose the fix: index type, query rewrite, JSONB/array operator, window function, or partitioning.
 
 **Step 3 — Respect the kit rules.**
-Target PostgreSQL 16, keep the JPA mapping in sync, and deliver index changes as `CONCURRENTLY` migrations under `db/migration/`.
+Target PostgreSQL 16 and the reviewed mapping. Propose schema changes through
+`/migration phase=plan`, under `backend/src/main/resources/db/migration/`.
+Concurrent index creation needs an explicit non-transactional migration design;
+do not execute it from this read-only audit prompt.
 
 **Step 4 — Prove it.**
 Re-run `EXPLAIN ANALYZE` and paste the before/after timings.
@@ -84,5 +93,5 @@ Re-run `EXPLAIN ANALYZE` and paste the before/after timings.
 ## Invocation Example
 
 ```
-/postgresql-optimization selection="SELECT * FROM payment WHERE status = 'OPEN'"
+/postgresql-optimization selection="<actual-query-file-or-query>"
 ```

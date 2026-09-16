@@ -2,14 +2,17 @@
 name: "create-adr"
 description: "Write an ADR capturing the context, options, decision, and consequences of a SIFAP 2.0 architectural choice."
 argument-hint: "feature=NNN-feature-name topic=<decision>"
-agent: "enterprise-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /create-adr
 
 ## Objective
 
-Produce an Architecture Decision Record using the repository's ADR template, capturing the context, at least three options, the decision, and the consequences of a cross-cutting or feature-scoped SIFAP 2.0 choice. An ADR is immutable after acceptance — corrections come as a new ADR that supersedes it.
+Produce an Architecture Decision Record using the repository's template,
+capturing the context, meaningful alternatives, decision, and consequences of
+the reviewed choice. Do not invent options to fill a quota. Preserve an accepted
+decision's history; a substantive change supersedes it rather than rewriting it.
 
 ## When to Invoke
 
@@ -37,7 +40,7 @@ When a decision blocks `plan.md`, is costly to reverse, affects more than one te
 - Pick a verb-led decision title and the next non-colliding number
 - Set the status correctly: Proposed, Accepted, Superseded by NNNN, or Rejected
 - Write honest context (forces, constraints, prior ADRs)
-- List at least three options, including the status quo, with pros, cons, and a cost/risk profile
+- List meaningful alternatives, including the status quo when relevant, with evidence-backed trade-offs
 - State the decision and rationale, and capture positive AND negative consequences
 - Link REQ-IDs, prior ADRs, and the constitution rules the decision depends on
 - Follow the [`adr-draft`](../skills/adr-draft/SKILL.md) skill for procedure and quality
@@ -55,45 +58,44 @@ When a decision blocks `plan.md`, is costly to reverse, affects more than one te
 A single file following the chosen template. Aligned to `docs/adr/0000-template.md`:
 
 ```markdown
-# ADR-0007: Adopt Flyway for database migrations
+# ADR-NNNN: <team-reviewed decision topic>
 
 | Field | Value |
 |---|---|
-| **Status** | accepted |
-| **Date** | 2026-05-12 |
-| **Authors** | Enterprise Architect — <name> |
-| **Supersedes** | N/A |
+| **Status** | Proposed |
+| **Date** | <actual drafting/review date> |
+| **Authors** | <actual contributors> |
+| **Supersedes** | <existing ADR or not applicable> |
 
 ## Context
 
-The modernization replaces Adabas with PostgreSQL 16 and needs a versioned,
-CI-enforced schema-evolution strategy. Cite the legacy programs the team read
-(`path#Lstart-Lend`) that drive the schema shape; do not assume their contents.
+<Observed problem, constraints, and source evidence. Distinguish current
+behavior from a proposed target. Do not assume an API, tool, or approval exists.>
 
 ## Decision
 
-We will adopt Flyway. Each change is a versioned `V<N>__description.sql` file,
-and CI runs `flyway:migrate` on every PR to `develop`.
+<Proposed direction and rationale. Record an accepted decision only after
+actual human review; cite that review rather than supplying a completed answer.>
 
 ## Alternatives considered
 
 | Alternative | Why it was rejected |
 |---|---|
-| Liquibase | More verbose XML; steeper ramp-up for the workshop |
-| Manual SQL | No traceability, rollback, or CI integration |
+| <real alternative> | <evidence-backed trade-off; pending until reviewed> |
 
 ## Consequences
 
-- **Easier:** every schema change is traceable and CI-verified.
-- **Harder:** applied migrations are immutable; fixes need a new file.
-- **Risks:** editing an applied migration breaks Flyway.
-- **Mitigations:** branch protection on `develop`.
+- **Benefits:** <supported outcomes>
+- **Costs:** <actual trade-offs>
+- **Risks:** <uncertainty and impact>
+- **Mitigations:** <owner and verifiable action>
 
 ## Related
 
-- REQ-IDs: REQ-DATA-003
-- ADRs: ADR-0003
-- Legacy source files: <programs the team cited>
+- REQ-IDs: <existing REQ-NNN identifiers>
+- ADRs: <existing references or none>
+- Legacy source files: <actual sources read by the team>
+- Review evidence: <pending or actual review reference>
 ```
 
 ## Definition of Done
@@ -101,20 +103,23 @@ and CI runs `flyway:migrate` on every PR to `develop`.
 - [ ] The file follows the chosen template and the `NNNN-title-slug` naming, with no number collision
 - [ ] The status is Proposed, Accepted, Superseded by NNNN, or Rejected
 - [ ] The date and approvers are recorded
-- [ ] At least three options are listed, each with pros, cons, and a cost/risk profile
+- [ ] Meaningful alternatives and their trade-offs are recorded without invented options or costs
 - [ ] The decision names the chosen option; consequences include positive effects, negative effects, and risks
 - [ ] Linked REQ-IDs, prior ADRs, and the relevant constitution rules are cited
 - [ ] The ADR is treated as immutable after acceptance — superseded, never rewritten
 
 ## Prompt Body
 
-You are the `@enterprise-architect` recording a durable answer to "why did we do it this way?"
+Load the [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) skill before you start: the `persona-enterprise-architect` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
+
+You are the `@architect` recording a durable answer to "why did we do it this way?"
 
 **Step 1 — Pick the template and location.**
 Project-wide decision -> `docs/adr/` with `docs/adr/0000-template.md`; feature-scoped -> `specs/<NNN>-<feature>/` with `02-modern-spec/ADR-TEMPLATE.md`.
 
 **Step 2 — Choose a precise title and number.**
-Use a verb-led title framed as a decision ("Integrate the legacy Adabas data through a REST adapter"), and the next number that does not collide with existing files.
+Use a verb-led title for the actual decision and the next unused number.
+Do not assume that Adabas exposes a REST adapter or prescribe one without evidence.
 
 **Step 3 — Set the status.**
 Proposed (drafted), Accepted (approved with a date), Superseded by NNNN, or Rejected (recorded to prevent rediscussion).
@@ -122,8 +127,9 @@ Proposed (drafted), Accepted (approved with a date), Superseded by NNNN, or Reje
 **Step 4 — Write the context honestly.**
 Name the forces and constraints (Java 21, PostgreSQL 16, Azure-only, regulatory) and prior ADRs. Cite legacy files the team actually read; never recall their contents.
 
-**Step 5 — List at least three options.**
-Include the status quo or a "do nothing" option. Each option gets a one-line description, up to three pros, up to three cons, and a cost/risk note.
+**Step 5 — Compare meaningful alternatives.**
+Include the status quo when it is a real option. Record benefits, costs and
+risks that the evidence supports, without invented percentages or measurements.
 
 **Step 6 — State the decision and rationale.**
 One paragraph each; refer to the chosen option by name.
@@ -139,5 +145,5 @@ Always list the rejected options, supersede rather than rewrite, and cite legacy
 ## Invocation Example
 
 ```
-/create-adr feature=001-pagamento-beneficio topic="Expose the legacy Adabas data through a REST adapter"
+/create-adr feature=<NNN>-<feature> topic="<decision requiring team review>"
 ```

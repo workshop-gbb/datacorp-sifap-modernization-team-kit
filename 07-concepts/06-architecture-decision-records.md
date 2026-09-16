@@ -28,7 +28,10 @@ An ADR formalizes the reasoning in a Markdown file stored in the repository alon
 
 ## Why it matters in SIFAP
 
-SIFAP is 29 years old. SIFAP 2.0 must last at least as long. Decisions made during the workshop—such as how to represent Adabas periodic groups (PE), structure bounded contexts, or version the API—must be recorded so that future maintainers understand why the system was built this way.
+SIFAP represents approximately 30 years of history. Record reviewed mapping,
+module and contract decisions so future maintainers can understand their
+evidence and trade-offs. The workshop does not establish a 30-year service-life
+requirement for the replacement.
 
 Without ADRs, maintenance costs increase every time the team changes.
 
@@ -167,8 +170,9 @@ What are the three strongest arguments for REJECTING this decision?"
 
 # Resolve a team deadlock
 /speckit.clarify
-"There is no consensus between a Modular Monolith and microservices.
-List objective pros and cons for each in the SIFAP context."
+"Within the required Modular Monolith, compare the team's alternatives
+for this unresolved module or data-ownership boundary.
+Keep the decision pending until the accountable reviewers agree."
 ```
 
 ---

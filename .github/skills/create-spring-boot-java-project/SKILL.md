@@ -40,11 +40,17 @@ Confirm the output reports Java 21.
 
 Download a Maven + Java 21 skeleton from start.spring.io with the kit's dependency set (no Redis, no MongoDB):
 
+Confirm the fixed Boot 3.3 release is still offered before downloading.
+If it is unavailable, record the scaffold blocker and review a compatible
+template source; do not silently upgrade the workshop stack. Replace the
+project-name placeholder and work in an approved new output directory.
+
 ```shell
-curl https://start.spring.io/starter.zip \
-  -d artifactId=${input:projectName:demo-java} \
+PROJECT_NAME="<project-name>"
+curl --fail --show-error --location https://start.spring.io/starter.zip \
+  -d "artifactId=$PROJECT_NAME" \
   -d bootVersion=3.3.5 \
-  -d dependencies=lombok,configuration-processor,web,data-jpa,postgresql,validation,testcontainers \
+  -d dependencies=configuration-processor,web,data-jpa,postgresql,validation,testcontainers,flyway \
   -d javaVersion=21 \
   -d packageName=com.example \
   -d packaging=jar \
@@ -55,10 +61,29 @@ curl https://start.spring.io/starter.zip \
 ## Unzip and clean up
 
 ```shell
-unzip starter.zip -d ./${input:projectName:demo-java}
+unzip starter.zip -d "./$PROJECT_NAME"
 rm -f starter.zip
-cd ${input:projectName:demo-java}
+cd "$PROJECT_NAME"
 ```
+
+Continue only after a successful download. Verify that the generated Maven
+configuration includes `flyway-core` and the PostgreSQL-specific Flyway module
+needed by the Boot-managed version. Add only missing dependencies, without
+duplicating what Initializr generated:
+
+```xml
+<dependency>
+  <groupId>org.flywaydb</groupId>
+  <artifactId>flyway-core</artifactId>
+</dependency>
+<dependency>
+  <groupId>org.flywaydb</groupId>
+  <artifactId>flyway-database-postgresql</artifactId>
+</dependency>
+```
+
+Use Spring Boot dependency management and document the dependency decision.
+Schema support alone does not populate Adabas-origin data.
 
 ## Add springdoc-openapi and ArchUnit
 
@@ -68,7 +93,7 @@ Insert the `springdoc-openapi-starter-webmvc-ui` and `archunit-junit5` dependenc
 <dependency>
   <groupId>org.springdoc</groupId>
   <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-  <version>2.8.6</version>
+  <version>2.6.0</version>
 </dependency>
 <dependency>
   <groupId>com.tngtech.archunit</groupId>
@@ -77,6 +102,11 @@ Insert the `springdoc-openapi-starter-webmvc-ui` and `archunit-junit5` dependenc
   <scope>test</scope>
 </dependency>
 ```
+
+The springdoc 2.6 line aligns with Boot 3.3; verify the
+[compatibility matrix](https://springdoc.org/#what-is-the-compatibility-matrix-of-springdoc-openapi-with-spring-boot)
+and the team's chosen patches before calling a generated build compatible.
+Do not take a newer starter's compatibility for granted.
 
 ## Configure SpringDoc and JPA
 

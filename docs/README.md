@@ -30,6 +30,10 @@
 | [`adr/`](adr/) | Architecture decision records (one file per decision) |
 | [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Domain glossary — completed during Stage 1 |
 | [`DATA-MIGRATION.md`](DATA-MIGRATION.md) | DBA-led source readiness, discovery, migration, reconciliation, and beneficiary consultation |
+| [Scenario chronology](../README.md#scenario-chronology-and-evidence) | Approximately 30 years of history, original source dates, and the 2026 workshop reference year |
+| [Canonical chronology](../01-archaeology/legacy-sifap/CHRONOLOGY.md) | The dates, authors, and name index transcribed from the source headers — cite this before stating any SIFAP date |
+| [Declared drift](../01-archaeology/legacy-sifap/DECLARED-DRIFT.md) | Which contradictions between period documents and the code are deliberate |
+| [Mystery evidence and difficulty](../01-archaeology/mysteries-checklist.md) | Investigation levels, 20 IDs, source comparison, escalation and honest unresolved outcomes |
 | [`data-migration/`](data-migration/) | Blank records for the team's own data evidence and decisions |
 | [`4-agents-explained.md`](4-agents-explained.md) | Explanation of the four stage agents and their relationship to persona kits |
 | [`persona-agent-matrix.md`](persona-agent-matrix.md) | Matrix showing who leads, supports, or observes at each stage |

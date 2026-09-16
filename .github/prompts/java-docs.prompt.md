@@ -2,7 +2,7 @@
 name: "java-docs"
 description: "Apply Javadoc best practices to Java types and members, deferring the full checklist to the java-docs skill."
 argument-hint: "target=<file-or-package>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "edit", "search"]
 ---
 # /java-docs
@@ -66,6 +66,8 @@ The target file(s) with Javadoc added in place, plus a short summary:
 - [ ] All Javadoc is in English and the file still compiles
 
 ## Prompt Body
+
+Load the [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) skill before you start: the `persona-tech-writer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`java-docs`](../skills/java-docs/SKILL.md) skill owns the full Javadoc convention set — read it, then apply it to the target.
 

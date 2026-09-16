@@ -12,11 +12,13 @@ This file activates when you edit Java sources or tests under `backend/`. It tea
 
 ## Layering and Boundaries
 
-Requests flow one direction: `Controller → Service → Repository`. Keep controllers thin (HTTP mapping only) and put every business rule in the service.
+Requests flow through the approved module boundary: controller, application
+service, domain behavior and repository interface/adapter. Keep controllers
+thin and domain invariants out of HTTP and persistence code.
 
 - `@Transactional` lives **only** in the service layer — never in a controller or repository; reads use `@Transactional(readOnly = true)`.
 - Public methods never return `null`; model absence with `Optional`.
-- Keep controllers and services package-private to their module so no other module imports internals.
+- Keep internals private where Java visibility permits. Separate subpackages may require public types within a module; expose only the approved interface to other modules and enforce that boundary with tests.
 
 ## Controllers and REST Endpoints
 
@@ -25,10 +27,13 @@ Paths follow `/api/v1/{resource}` (plural, kebab-case for multi-word resources).
 ```java
 @RestController
 @RequestMapping("/api/v1/resources")
-@RequiredArgsConstructor
 class ResourceController {
 
     private final ResourceService resourceService;
+
+    ResourceController(ResourceService resourceService) {
+        this.resourceService = resourceService;
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED) // 201 on creation
@@ -57,10 +62,13 @@ The service coordinates the transaction, enforces invariants, and translates per
 
 ```java
 @Service
-@RequiredArgsConstructor
 class ResourceService {
 
     private final ResourceRepository resourceRepository;
+
+    ResourceService(ResourceRepository resourceRepository) {
+        this.resourceRepository = resourceRepository;
+    }
 
     @Transactional(readOnly = true)
     ResourceResponse getById(UUID id) {
@@ -89,7 +97,7 @@ class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     ProblemDetail handleNotFound(ResourceNotFoundException ex) {
-        return problem(HttpStatus.NOT_FOUND, ex.getMessage());
+        return problem(HttpStatus.NOT_FOUND, "Resource not found");
     }
 
     private ProblemDetail problem(HttpStatus status, String detail) {

@@ -2,7 +2,7 @@
 name: "routing-table"
 description: "Map a feature's tasks to the right Copilot mode and model tier with rationale and a cost tier, grounded in the kit's routing cards."
 argument-hint: "tasks=specs/<NNN>-<feature>/tasks.md"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search"]
 ---
 # /routing-table
@@ -72,7 +72,9 @@ Cheaper-tier candidates: T-01 (Haiku is sufficient).
 
 ## Prompt Body
 
-You are the `@tech-lead`. The team wants to route its work to the right mode and
+You are the `@builder`. The team wants to route its work to the right mode and
+
+Load the [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) skill before you start: the `persona-technical-lead` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 model before spending time on it.
 
 **Step 1 — Read the tasks.**

@@ -2,7 +2,7 @@
 name: "java-junit"
 description: "Write effective JUnit 5 unit and parameterized tests, deferring the best-practice checklist to the java-junit skill."
 argument-hint: "class=<ClassUnderTest>"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /java-junit
@@ -65,6 +65,8 @@ void should_reject_when_beneficiary_is_inactive() {
 - [ ] Database tests use Testcontainers; `./mvnw test` is green
 
 ## Prompt Body
+
+Load the [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) skill before you start: the `persona-qa-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`java-junit`](../skills/java-junit/SKILL.md) skill owns the standard and parameterized-testing conventions — read it, then apply them to the class under test.
 

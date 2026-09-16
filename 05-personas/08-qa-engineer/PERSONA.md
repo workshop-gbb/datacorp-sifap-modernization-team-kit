@@ -66,7 +66,7 @@ sample-only screens to certify all-beneficiary coverage.
 
 | Artifact | Path | Use |
 |---|---|---|
-| QA Engineer agent | `.github/agents/qa-engineer.agent.md` | Test generation, coverage analysis, and quality gates |
+| QA Engineer agent | `.github/skills/persona-qa-engineer/SKILL.md` | Test generation, coverage analysis, and quality gates |
 | Prompt `/create-tests` | `.github/prompts/persona-qa-engineer-create-tests.prompt.md` | Generate tests from an EARS requirement |
 | Prompt `/coverage-gaps` | `.github/prompts/persona-qa-engineer-coverage-gaps.prompt.md` | Identify coverage gaps |
 | Prompt `/test-strategy` | `.github/prompts/persona-qa-engineer-test-strategy.prompt.md` | Define the project's test strategy |
@@ -90,7 +90,7 @@ sample-only screens to certify all-beneficiary coverage.
 ## How to perform well
 
 - [ ] **Cover the paths that matter.** Use REQ-IDs and legacy evidence, not a coverage percentage.
-- [ ] **Keep the test suite fast.** The full suite must run in under two minutes.
+- [ ] **Measure feedback time.** Use targeted tests and record a team-agreed runtime budget; do not claim an unmeasured two-minute limit.
 - [ ] **Write tests that fail on the first bug.** Tests that always pass do not validate behavior.
 - [ ] **Maintain traceability.** Add `// REQ-NNN` to every test method.
 

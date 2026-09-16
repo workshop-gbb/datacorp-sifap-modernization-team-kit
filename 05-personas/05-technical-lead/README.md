@@ -28,11 +28,11 @@ The Technical Lead connects architecture to everyday code. This role defines imp
 | **Artifact** | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
-| `.github/agents/tech-lead.agent.md` | Agent | Technical governance |
+| `.github/skills/persona-technical-lead/SKILL.md` | Skill | Technical governance |
 | `.github/prompts/persona-technical-lead-setup-project.prompt.md` | Prompt | `/setup-project` |
 | `.github/prompts/persona-technical-lead-routing-table.prompt.md` | Prompt | `/routing-table` |
 | `.github/prompts/persona-technical-lead-audit-context.prompt.md` | Prompt | `/audit-context` |
-| `hooks.json` | Hooks | Scope, linting, and tests |
+| [CI conventions](../../.github/instructions/cicd.instructions.md) | Validation | Use real scoped test/build checks; do not suppress failures through sample hooks |
 
 ---
 
@@ -49,7 +49,7 @@ The active artifacts are consolidated under the root `.github/` directory:
 
 Use this directory as the reference. Active files live only under the root `.github/` directory — edit them there when maintenance is needed.
 
-If the kit includes `mcp.json` and the facilitator requests local MCP, copy only that file to `.vscode/mcp.json`.
+Optional integrations follow the [persona setup guidance](../README.md#how-to-activate-your-persona); preserve existing configuration and verify permissions.
 
 ---
 
@@ -77,4 +77,4 @@ If the kit includes `mcp.json` and the facilitator requests local MCP, copy only
 |---|---|
 | [OVERVIEW](../OVERVIEW.md)<br/><sub>Table of the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Profile for this persona.</sub> |
 
-<sub>[Back to the kit index](../README.md)</sub>
+<sub>[Back to the kit index](../../README.md)</sub>

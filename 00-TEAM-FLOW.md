@@ -19,13 +19,19 @@
 
 ![Flow of the four Day 2 stages: archaeology, modern spec, implementation, and evolution with Agent](assets/stage-flow.svg)
 
-The five pairs work **in parallel inside each stage**, and leadership shifts as the SDLC moves forward. The three handoffs between stages (**H1** legacy -> spec, **H2** spec -> code, **H3** code -> ops) are the points where the day either flows or stalls. No one sits idle. No one repeats work.
+The five role pairs work **in parallel inside each stage**, with one participant
+covering two personas in each pair. Leadership shifts across the SDLC.
+H1 transfers legacy evidence to specification, H2 transfers reviewed design to
+implementation, and H3 transfers verified work to operations. Independent review
+deliberately rechecks evidence; it is not redundant work.
 
 ---
 
 ## 1. The five pairs and their SDLC phases
 
-Each person chooses **one pair** (two personas). The two personas in a pair co-own the work. There is no internal handoff between them. They collaborate continuously.
+Each person chooses **one role pair** (two personas), not a two-person team.
+Switching between your two responsibilities does not create a handoff or an
+independent reviewer. Handoffs and peer reviews involve another participant.
 
 | # | Pair | Personas | SDLC phase led |
 |---|---|---|---|
@@ -35,7 +41,7 @@ Each person chooses **one pair** (two personas). The two personas in a pair co-o
 | 4 | **Quality** | DBA + QA Engineer | Data lifecycle + independent validation, across all stages |
 | 5 | **Operations** | DevOps Engineer + Tech Writer | Cross-cutting + Evolution |
 
-> Persona kits live together in [`05-personas/`](05-personas/) as the role reference. The active artifacts are already consolidated in `.github/`: read your role's `PERSONA.md` and validate the agents/prompts/skills at the repository root.
+> Role kits live together in [`05-personas/`](05-personas/) as the reference profile. The active artifacts are already consolidated in `.github/`: read your role's `PERSONA.md`, and note that each role is a **skill** that loads automatically — only the four stage agents and `@dba` are selected with `@name`. See [ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ![Persona distribution by pair: vision, architecture, implementation, quality, and operations](assets/personas-team.svg)
 
@@ -49,7 +55,8 @@ Each person chooses **one pair** (two personas). The two personas in a pair co-o
 | 4 - Quality | **DBA**: Adabas population and extraction evidence, mappings, PostgreSQL load and recovery | **QA**: independent reconciliation, BDD scenarios, coverage gates, contract tests |
 | 5 - Operations | **DevOps**: Terraform, GitHub Actions, secrets | **TW**: glossary, ADR clarity review, runbook, README |
 
-Rotate inside the pair every ~45 minutes so no one monopolizes knowledge.
+Revisit both of your responsibilities about every 45 minutes so one role does
+not disappear. If people exchange roles, record the new owner and hand off the evidence.
 
 The **DBA is accountable for the data lifecycle**, not only schema creation.
 Before Stage 1, the DBA and DevOps confirm an authorized, populated Adabas source
@@ -57,6 +64,11 @@ and a supported extraction route. PO/RE define population and consultation needs
 EA/SA and DBA design the migration; Developer exposes the migrated data; QA
 independently verifies it. Follow the [data migration guide](docs/DATA-MIGRATION.md).
 Do not replace source records with a freshly generated PostgreSQL seed.
+
+**Independent QA needs another person.** When one participant covers both DBA
+and QA, Pair 2 or Pair 3 independently reruns/reviews the data checks. Record
+the loader and reviewer separately. A role change or a second agent run by the
+same operator is not human independence.
 
 ---
 
@@ -84,7 +96,11 @@ Do not replace source records with a freshly generated PostgreSQL seed.
 | **17:50-18:00** | Wrap-up + final feedback | Facilitator | - |
 
 > [!NOTE]
-> No one stays idle. Pairs that are not leading a stage still have concrete support work. See §4.
+> The eight-hour day includes lunch and shared activities. The four stage
+> timeboxes total 260 minutes; they are work budgets, not proof that a complete
+> production migration can fit. Preserve unfinished work and its blockers.
+> Reduce capability breadth through reviewed scope, never the agreed population
+> or verification standard. See §4.
 
 ---
 
@@ -109,7 +125,7 @@ No pair stays idle. Even when a pair is not leading, it still has explicit suppo
 |---|---|---|---|---|
 | **1 - Vision** | **Leads.** Extracts rules; PO prioritizes scope and the authorized data population. | Validates EARS and beneficiary consultation criteria; signs off at H2. | Clarifies requirements and checks real migrated-data flows. | Accepts reconciled results or records explicit blockers. |
 | **2 - Architecture** | Maps evidence, data ownership, and dependencies relevant to the slice. | **Leads.** `spec.md`, `plan.md`, and `tasks.md`; designs extraction, target mappings, and recovery with DBA. | Reviews contracts and mapping decisions with DBA. | Validates data recovery and IaC against existing decisions. |
-| **3 - Implementation** | Defines conventions (branches, PR template, DoD) and the prototype target skeleton. | Comments on feasibility; estimates complexity. | **Leads.** Code, tests, integration. | **Co-leads.** Agent mode delegation, PR review. |
+| **3 - Implementation** | Reads its assigned programs and records behavior/dependency evidence; reuses kit conventions without writing a target skeleton. | Comments on feasibility; estimates complexity. | **Leads.** Code, tests, integration. | **Co-leads.** Agent delegation, PR review. |
 | **4 - Quality** | DBA profiles populated Adabas and reads DDM/FDT; QA records baseline checks and anomalies. | DBA owns mapping and load plan; QA defines independent reconciliation and BDD scenarios. | **Leads.** Schema, snapshot extraction, staging, PostgreSQL load, reject accounting, and tests. | Reconciles all source records; verifies rerun/recovery and complete beneficiary queries. |
 | **5 - Operations** | Builds the glossary and terms that support the slice. | Reviews clarity and scope decisions. | Drafts the CI pipeline structure. | **Leads.** One small delegation; CI/IaC only if relevant. |
 
@@ -130,7 +146,7 @@ Between **10:00 and 10:45**, **every pair** does the same four actions. Speciali
 |---|---|
 | **1 - Vision** | PO opens [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) and the day schedule; RE opens [`01-archaeology/legacy-sifap/natural-programs/`](01-archaeology/legacy-sifap/natural-programs/) and starts the rule catalog. |
 | **2 - Architecture** | EA opens [`01-archaeology/legacy-sifap/legacy-docs/`](01-archaeology/legacy-sifap/legacy-docs/) and records dependencies that affect the slice; SA prepares boundary questions. |
-| **3 - Implementation** | TL defines branch strategy, PR template, definition of done, and standard paths (`backend/`, `frontend/`, `infra/` when needed). |
+| **3 - Implementation** | Read the three assigned calculation members and record their actual source evidence; target implementation begins only after H2. |
 | **4 - Quality** | DBA opens [`01-archaeology/legacy-sifap/adabas-ddms/`](01-archaeology/legacy-sifap/adabas-ddms/), compares definitions with the measured source population, and records extraction readiness; QA defines independent baseline checks using the [data migration guide](docs/DATA-MIGRATION.md). |
 | **5 - Operations** | DevOps plans the CI/IaC work that the team will create in this repository; TW opens the template at [`01-archaeology/glossary.md`](01-archaeology/glossary.md). |
 
@@ -147,10 +163,9 @@ The rule applies to everyone. Asking for help is not weakness. Staying silent an
 
 | Stuck for | Talk to |
 |---|---|
-| 5 min | Try Copilot Chat with different framing, or check with the person in your pair |
+| 5 min | Try Copilot Chat with different framing and consult the relevant guide |
 | 10 min | Talk to the pair immediately before or after yours (see §3) |
-| 20 min | Talk to Pair 3 (the TL coordinates the team) |
-| 30 min | Raise your hand for a facilitator (blue lanyard) |
+| 20 min | Involve Pair 3 and the workshop support contact; record the blocker if no evidence-based route is available |
 
 ### How to escalate (three-line format)
 
@@ -162,7 +177,9 @@ The rule applies to everyone. Asking for help is not weakness. Staying silent an
 
 Bad: "This is not working."
 
-Good: "Goal: validate CPF in `BeneficioService`. Tried: `@CPF` from Bean Validation and manual validation. Blocker: I need to confirm whether the Payment Inspection and Administration System (SIFAP) accepts CPF for foreign users in a different format."
+Good: "Goal: establish a field's validation behavior. Tried: read its caller and
+the corresponding DDM declaration. Blocker: the two sources disagree and I need
+an accountable review before writing a requirement."
 
 ---
 
@@ -177,9 +194,9 @@ Good: "Goal: validate CPF in `BeneficioService`. Tried: `@CPF` from Bean Validat
 
 | Artifact | Path | Done means |
 |---|---|---|
-| Rule catalog | `01-archaeology/business-rules-catalog.md` | Candidate slice rules have the source `.NSN` or `.ddm` recorded |
+| Rule catalog | `01-archaeology/business-rules-catalog.md` | Candidate slice rules cite actual supported Natural/JCL/DDM/FDT evidence and human review |
 | Discovery report | `01-archaeology/discovery-report.md` | Thin slice, evidence, and open questions for the chosen feature |
-| Supporting materials consulted | `01-archaeology/` | Glossary, dependencies, and mysteries appear only when they help explain the slice |
+| Supporting evidence | `01-archaeology/` | Actual reading, data map/dictionary, dependencies and mystery records distinguish discovered, reviewed, deferred and unknown items |
 | Data discovery and readiness | [Data migration records](docs/data-migration/) | Measured source population, version, DDM/FDT references, anomalies, and supported extraction route; no live-data claims based only on a seed recipe |
 
 ### Handoff H2: spec to code (end of Stage 2, ~15:00)
@@ -223,10 +240,10 @@ migration or quietly shrink the beneficiary population to meet the schedule.
 | Pattern | When | Example |
 |---|---|---|
 | **Stand-up** | At every stage transition (4x) | Two-minute round, one sentence per pair: "We finished X, we are doing Y, we are blocked by Z" |
-| **Pair check-in** | Every 30 minutes inside a stage | "Are the two of us still aligned?" |
+| **Role check-in** | Every 30 minutes inside a stage | "Have I covered both responsibilities, and does another participant need my evidence?" |
 | **Pair-to-pair sync** | During handoffs | Five-minute conversation, no slides |
 | **PR comments** | Async between pairs | Mention the receiving pair explicitly (`@par-3`) |
-| **Quiet hour** | Final 30 minutes of Stage 3 | No meetings; everyone codes or tests |
+| **Focus interval** | Before the final five-minute H3 conversation | Minimize interruptions without skipping review or the handoff |
 
 ---
 
@@ -234,7 +251,7 @@ migration or quietly shrink the beneficiary population to meet the schedule.
 
 | Anti-pattern | Do this instead |
 |---|---|
-| One persona in the pair does everything | Rotate every ~45 minutes so the other person stays warm |
+| One responsibility in a role pair disappears | Revisit both roles; ask another participant for independent review |
 | Skip a handoff | Hold the five-minute pair-to-pair conversation at every transition |
 | Pair 4 (Quality) waits until Stage 3 to start | DBA confirms source readiness before Stage 1; QA profiles data in Stage 1 and writes BDD scenarios as soon as REQ-IDs exist |
 | Pair 5 (Operations) stays idle until Stage 4 | Pair 5 leads glossary work in Stage 1, ADR clarity in Stage 2, and CI scaffold in Stage 3 |

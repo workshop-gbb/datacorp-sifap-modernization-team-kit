@@ -13,7 +13,7 @@
 | **Artifacts consumed** | Rule catalog (Pair 1), integration requirements (RE) |
 | **Handoff to** | Pair 3 (Implementation) and Pair 4 (Quality) in Stage 2; Pair 5 (Operations) for Terraform |
 
-![Stage 1](https://img.shields.io/badge/Est%C3%A1gio-1%20%C2%B7%20Arqueologia-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Est%C3%A1gio-2%20%C2%B7%20Especifica%C3%A7%C3%A3o-404040?style=flat-square)
+![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
 
 ---
 
@@ -21,9 +21,13 @@
 
 The Enterprise Architect views the system within its organizational and technical ecosystem. In the industry, this role ensures that new solutions fit the existing context — contracts with external systems, corporate security standards, and governance requirements.
 
-In SIFAP (Payment Inspection and Administration System), this means SIAFI, Banco do Brasil, INCRA, MDA, and other internal government systems. The EA knows where the contracts are, which are fragile, and which can be touched without triggering a chain of unforeseen effects. Without this mapping, the implementation team can create a service that works locally but fails in production because it breaks an integration contract.
+In SIFAP, investigate external parties and contracts from the supplied sources.
+A name in a historical document does not establish a live integration, current
+ownership, or permission to call it. Record missing contracts as explicit gaps.
 
-**Concrete SIFAP example:** the `SIFAP007.NSN` program calls SIAFI synchronously to confirm payments. The EA identifies this contract, assesses the integration's fragility, and decides whether the coexistence strategy should be synchronous or asynchronous — before code is written.
+**Team exercise:** trace an actual external boundary, its input/output contract,
+and the evidence for its execution model. Review coexistence options only when
+the selected requirement needs them; do not invent an endpoint or source member.
 
 ---
 
@@ -61,7 +65,7 @@ flowchart LR
 
 | **Artifact** | Purpose |
 |---|---|
-| `.github/agents/enterprise-architect.agent.md` | Copilot agent configured for architecture and security |
+| `.github/skills/persona-enterprise-architect/SKILL.md` | Role skill that loads automatically for architecture and security |
 | `/create-constitution` — `persona-enterprise-architect-create-constitution.prompt.md` | Creates or updates `.specify/memory/constitution.md` |
 | `/create-adr` — `persona-enterprise-architect-create-adr.prompt.md` | Creates an ADR from a team decision |
 | `/architecture-review` — `persona-enterprise-architect-architecture-review.prompt.md` | Reviews a proposed design against contracts and risks |

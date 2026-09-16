@@ -4,7 +4,7 @@
 
 **Reference profile for the Developer persona in the SIFAP modernization workshop.**
 
-![Pair 3](https://img.shields.io/badge/Par-3%20%C2%B7%20Implementa%C3%A7%C3%A3o-171717?style=flat-square) ![Leads Stage 3](https://img.shields.io/badge/Lidera-Est%C3%A1gio%203-404040?style=flat-square) ![Supports Stage 4](https://img.shields.io/badge/Apoia-Est%C3%A1gio%204-737373?style=flat-square)
+![Pair 3](https://img.shields.io/badge/Pair-3%20Implementation-171717?style=flat-square) ![Leads Stage 3](https://img.shields.io/badge/Leads-Stage%203-404040?style=flat-square) ![Supports Stage 4](https://img.shields.io/badge/Supports-Stage%204-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
@@ -60,7 +60,7 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 
 | Artifact | Path | Use |
 |---|---|---|
-| Implementation agent | `.github/agents/implementer.agent.md` | Implementation, TDD, and bug fixing |
+| Implementation agent | `.github/skills/persona-developer/SKILL.md` | Implementation, TDD, and bug fixing |
 | Prompt `/implement` | `.github/prompts/persona-developer-implement.prompt.md` | Start implementation from a spec |
 | Prompt `/fix-bug` | `.github/prompts/persona-developer-fix-bug.prompt.md` | Understand → reproduce → fix → verify cycle |
 | Prompt `/tdd` | `.github/prompts/persona-developer-tdd.prompt.md` | Write a test before implementation |
@@ -102,9 +102,9 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 
 | Combination | Note |
 |---|---|
-| **Developer + Technical Lead** | Very common; you implement while the TL reviews and defines standards |
-| **Developer + QA Engineer** | You write the feature and tests in the same session |
-| **Developer + DevOps Engineer** | For small teams; you package and deliver |
+| **Developer + Technical Lead** | Two roles held by one participant in this workshop; another person reviews the implementation |
+| **Developer working with QA** | Cross-pair collaboration on tests and independent checks, not another simultaneous persona assignment |
+| **Developer working with DevOps** | Cross-pair collaboration on actual build/run needs |
 
 ## Ready-to-use prompts
 

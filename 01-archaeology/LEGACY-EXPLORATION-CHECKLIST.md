@@ -16,7 +16,10 @@
 > **Mandatory gate before Stage 2.** No EARS requirement is accepted without a reference to a Natural program or DDM file. Greenfield requirements (with no legacy equivalent) must be marked `[GREENFIELD]` and justified in writing in the spec.
 
 > [!WARNING]
-> In the previous workshop edition, several teams skipped legacy exploration and wrote specs based only on the modernization brief. The result was specifications that did not preserve the real business rules from SIFAP's 29 years as the Payment Inspection and Administration System. This gate is mandatory.
+> A briefing alone cannot establish behavior accumulated over approximately
+> 30 years. Read the assigned sources and follow the
+> [chronology policy](../README.md#scenario-chronology-and-evidence);
+> do not treat a historical document as current runtime proof.
 
 ---
 
@@ -43,20 +46,21 @@ Each pair receives 3 programs. No program may be left without a reader.
 |---|---|---|---|
 | **1 · Vision** (PO + RE) | `CADBENEF.NSP`, `CADDEPEN.NSP`, `CADPROG.NSP` | `SIFAP-M-01` … `M-04` | Registration logic—core entities that become EARS subjects. |
 | **2 · Architecture** (EA + SA) | `BATCHPGT.NSP`, `BATCHREL.NSP`, `BATCHCON.NSP` | `SIFAP-M-05` … `M-08` | Batch flows reveal module boundaries (bounded contexts). |
-| **3 · Implementation** (TL + Dev) | `CALCBENF.NSN`, `CALCCORR.NSP`, `CALCDSCT.NSP`\* | `SIFAP-M-09` … `M-12` | Calculations are where the modern code will live; the team must reproduce them. |
+| **3 · Implementation** (TL + Dev) | `CALCBENF.NSN`, `CALCCORR.NSP`, `CALCDSCT.NSP` | `SIFAP-M-09` … `M-12` | Calculation paths supply behavior and preservation questions. |
 | **4 · Quality** (DBA + QA) | `VALBENEF.NSN`, `VALDOCS.NSP`, `VALELEG.NSN` | `SIFAP-M-13` … `M-16` | Validations become tests; the DBA also maps DDM fields. |
 | **5 · Operations** (DevOps + TW) | `CONSBENF.NSP`, `RELPGT.NSP`, `RELAUDIT.NSP` | `SIFAP-M-17` … `M-20` | Read paths feed the glossary and runbook. |
 
-\* `CALCDSCT.NSP` is **supporting reading** for Pair 3: no canonical mystery lives in it. It is still worth asking why it exists and who calls it.
-
 > [!IMPORTANT]
-> **There are 20 canonical mysteries, 4 per pair**—this is the only numeric target in Stage 1. IDs and areas are in [`mysteries-checklist.md`](mysteries-checklist.md); record them in [`mysteries-found.md`](mysteries-found.md). Findings outside the list count as bonuses and **do not** change the denominator.
+> **There are 20 investigation IDs, four per pair.** The
+> [mystery checklist](mysteries-checklist.md) defines discovery targets and
+> evidence levels, not a catalogue of answers. H1 depends on supported scope,
+> not solving all 20. Additional distinct findings use `BONUS`.
 
 ### Checklist for each program
 
 For each program assigned to your pair, record enough reading notes to confirm it was examined:
 
-- [ ] **Identify the program.** Record its name, author, and year of last modification.
+- [ ] **Identify the program.** Record its name, author, and year of last modification from the member's own header. Resolve the author against the [name index](legacy-sifap/CHRONOLOGY.md#6-canonical-name-index) before attributing anything to a person: change lines use short forms, and two people can share a first name.
 - [ ] **Map inputs.** Which DDMs it reads.
 - [ ] **Map outputs.** Which DDMs it writes.
 - [ ] **Record calls.** Other programs called through `CALLNAT`.
@@ -93,10 +97,13 @@ constraints for mapping and migration planning.
 
 Use [`mysteries-checklist.md`](mysteries-checklist.md) to record open questions without anticipating answers. The record is a catalog of uncertainties, not an answer key or a source of rules.
 
-Record in `mysteries-found.md` only questions that affect the scope. Each record must include:
+Record discovered questions in `mysteries-found.md`, including their effect on
+the selected scope or explicit deferral. Do not lose an out-of-scope finding or
+mark it solved. Each record must include:
 
 | Field | Description |
 |---|---|
+| ID | Reader-assigned ID from the pair's range, or `BONUS` |
 | Open question | Question text without a conclusion |
 | Evidence | `path:line` |
 | Impact | Effect on the scope |
@@ -116,9 +123,10 @@ At approximately 13:50, a facilitator checks the pair's work against this matrix
 |---|---|
 | Assigned reading | Each pair confirmed reading the three programs it received. |
 | Reading evidence | The ledger records actual intervals, readers, and unread supporting sources; file enumeration is not full reading. |
+| Chronology | Every date or author the pair recorded cites a header line, and each disagreement with a period document is logged as a finding rather than silently reconciled. |
 | Rules catalog | Every candidate rule in scope has a non-empty `Source Program`. |
 | Scope | The discovery report identifies a small feature and what was postponed. |
-| Open questions | Relevant uncertainties were recorded without becoming requirements. |
+| Open questions | Unresolved questions have evidence, impact and owners; any that block the selected behavior remain blockers, while unrelated items may be deferred. |
 | Source data | DBA confirmed populated, authorized Adabas and a supported consistent extraction route; QA independently verified baseline evidence. |
 | Source documentation | `/map-source-data` produced the data map and declaration dictionary from actual reading; no prefilled source analyses were used. |
 | Population coverage | PO confirmed all authorized beneficiaries and necessary related data; no sample was substituted for the agreed population. |

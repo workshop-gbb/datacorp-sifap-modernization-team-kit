@@ -26,7 +26,7 @@
 
 | **#** | Persona | Pair | Leads stage | Supports | Primary tool | Default when stuck |
 |---|---|---|---|---|---|---|
-| 01 | [Product Owner](01-product-owner/PERSONA.md) | 1 · Vision | 1 (prioritization), 2 (scope sign-off) | 3, 4 | Copilot Ask + spec.prompt | "We have 3 hours of coding—choose 3 features" |
+| 01 | [Product Owner](01-product-owner/PERSONA.md) | 1 · Vision | 1 (prioritization), 2 (scope sign-off) | 3, 4 | Copilot Ask + spec.prompt | One thin feature; 70 implementation minutes; preserve data and verification gates |
 | 02 | [Requirements Engineer](02-requirements-engineer/PERSONA.md) | 1 · Vision | 2 (EARS) | 1 | `/ears-convert` + Spec-Kit | Trace every requirement to evidence |
 | 03 | [Enterprise Architect](03-enterprise-architect/PERSONA.md) | 2 · Architecture | 2 (C4 + structural ADRs) | 4 | Mermaid + ADR template | Record alternatives in the template |
 | 04 | [Software Architect](04-software-architect/PERSONA.md) | 2 · Architecture | 2 (bounded contexts, modules) | 3 | `/codemap` + impl-plan | Validate assumptions with the team |

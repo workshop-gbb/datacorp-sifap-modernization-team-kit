@@ -25,6 +25,7 @@ The [kit workflow](../../../09-cheat-sheets/spec-kit-workflow.md) is authoritati
 - Read the actual legacy sources before EARS. Keep unresolved mysteries unconfirmed; no requirement is derived from an unanswered question.
 - Official GitHub Spec-Kit uses `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`. Never create `.specs/` or a parallel uppercase document package.
 - All new normative requirements use `REQ-NNN` and `source_legacy:` with a real supported source path or `[GREENFIELD]` plus the team's justification. `SRC-###` is supplementary provenance, never a replacement.
+- Emit `source_legacy:` unbulleted within the next 20 lines after each requirement declaration and before the next one; a Markdown list item is not accepted by the current CI parser.
 - Preserve existing requirement and acceptance IDs. New acceptance IDs may use `AC-REQ-NNN-NN`; generic FR/NFR labels describe categories, not a competing identifier scheme.
 - In the bundled references, FRD/NFRD mean sections of `spec.md`; design/analysis belong in `plan.md`; tasks/testing/checks belong in `tasks.md`. Link supporting ADRs or [data records](../../../docs/DATA-MIGRATION.md) only when needed.
 - Apply the smallest scope. No fixed ten-document package, generated sign-off, or mandatory diagram quota.

@@ -35,7 +35,7 @@ At the beginning of Stage 3, when the team starts implementing bounded contexts 
 - Translate it into idiomatic Java 21 (records for DTOs, sealed interfaces, constructor injection)
 - Generate Javadoc linking to the Natural source file and line range
 - Flag orphan logic (code without a corresponding EARS requirement) for a team decision
-- Create unit test stubs for each translated method
+- Write and run behavior tests before implementing the corresponding approved logic
 
 ## What I Will NOT Do
 
@@ -46,7 +46,8 @@ At the beginning of Stage 3, when the team starts implementing bounded contexts 
 
 ## Output Format
 
-Java files under the appropriate `src/main/java/` package, plus test stubs under `src/test/java/`. Each file includes Javadoc citing the Natural source.
+Java files under the approved `backend/src/main/java/` package and meaningful
+tests under `backend/src/test/java/`, with source and REQ-ID traceability.
 
 ## Definition of Done
 
@@ -54,7 +55,7 @@ Java files under the appropriate `src/main/java/` package, plus test stubs under
 - [ ] Every public method has Javadoc citing the Natural source file and line range
 - [ ] Every business rule from the relevant EARS requirements has a corresponding method
 - [ ] Orphan logic (code without a REQ) is documented with `// ORPHAN: [file:line] - Team decision required`
-- [ ] Unit test stubs exist for every public method
+- [ ] Required behavior tests have meaningful assertions and pass; unimplemented stubs or unresolved expectations are not reported as complete
 - [ ] No line-by-line Natural port — the translation uses Java 21 idioms
 
 ## Prompt Body
@@ -83,7 +84,11 @@ For each identified block, find the EARS requirement it implements. If a block h
 
 Ask the team what to do with orphan logic before proceeding.
 
-**Step 4 — Translate into Java.**
+**Step 4 — Write the test, then translate into Java.**
+Use `/generate-equivalence-tests` to establish source-derived expectations
+independently of the implementation. Write a failing test first; a missing
+test oracle is a blocker, not an invitation to guess.
+
 For each block with a corresponding requirement, write the Java equivalent:
 
 - `DEFINE DATA LOCAL` variables → method parameters or local variables with appropriate types
@@ -115,21 +120,14 @@ Every public method receives Javadoc that includes:
  */
 ```
 
-**Step 6 — Create test stubs.**
-For each public method, generate a test stub in `src/test/java/`:
+**Step 6 — Complete and run the tests.**
+Run the behavior and mapping tests written for this change. Check boundary,
+error, and data-preservation outcomes against reviewed expectations. Do not leave
+`TODO`, `fail(...)`, or disabled stubs and claim translation is complete.
 
-```java
-@Test
-void should_[expected]_when_[condition]() {
-    // Arrange: [describe the setup based on the Natural input parameters]
-    // Act: [call the translated method]
-    // Assert: [verify against the EARS acceptance criteria]
-    fail("TODO: implement — see REQ-NNN acceptance criteria");
-}
-```
-
-**Step 7 — Verify compilation.**
-Try to compile the generated files. Report and fix any compilation errors.
+**Step 7 — Verify the increment.**
+Run the relevant existing build/test commands and record actual results.
+Compilation alone does not prove equivalence or a successful data migration.
 
 If a Natural construct has no clean Java idiom, present two alternatives to the team and let them choose. Do not choose silently.
 

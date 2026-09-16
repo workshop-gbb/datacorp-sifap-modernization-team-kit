@@ -2,7 +2,7 @@
 name: "architecture-review"
 description: "Review plan.md against the Azure Well-Architected pillars and produce prioritized, cited findings."
 argument-hint: "feature=NNN-feature-name"
-agent: "enterprise-architect"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /architecture-review
@@ -82,7 +82,9 @@ A report presented to the team:
 
 ## Prompt Body
 
-You are the `@enterprise-architect` reviewing a design before it becomes expensive to change.
+Load the [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) skill before you start: the `persona-enterprise-architect` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
+
+You are the `@architect` reviewing a design before it becomes expensive to change.
 
 **Step 1 — Load the inputs.**
 Read `plan.md` and any relevant ADRs.

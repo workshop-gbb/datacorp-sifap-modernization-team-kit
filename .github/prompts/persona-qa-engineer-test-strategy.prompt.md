@@ -2,7 +2,7 @@
 name: "test-strategy"
 description: "Write the test strategy for a SIFAP 2.0 feature: pyramid layers, framework choices, environments, and measurable exit criteria."
 argument-hint: "feature=<NNN>-<feature>"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit"]
 ---
 # /test-strategy
@@ -44,7 +44,7 @@ Ask the user for anything that is missing.
 ## What I Will NOT Do
 
 - Invent SIFAP behavior — if a legacy edge case is unknown, I flag it for the team's Stage 1 analysis instead of guessing what a Natural program computes or what a DDM field holds
-- Write the tests (`/create-tests` does that), implement production code (`@builder` / `@implementer`), or change requirements (`@requirements-engineer`)
+- Write the tests (`/create-tests` does that), implement production code (`@builder` / the `persona-developer` skill), or change requirements (the `persona-requirements-engineer` skill)
 - Set a line-coverage target without a matching requirement-coverage target
 - Approve production data in any non-production environment
 - Choose tools the team has never used in the middle of a sprint
@@ -57,38 +57,36 @@ The deliverable is `specs/<NNN>-<feature>/TEST-STRATEGY.md` (under three pages):
 # Test Strategy — <feature>
 
 ## 1. Scope
-In scope: REQ-014, REQ-015, REQ-021
-Out of scope: bulk export (tracked in <NNN+1>)
+In scope: <reviewed REQ-NNN identifiers>
+Out of scope: <explicit deferrals, without silently reducing data coverage>
 
 ## 2. Risk profile
-REQ-014 core calculation — high impact (financial), high probability of use.
+<Risk supported by source/requirement evidence; no pre-assigned SIFAP finding.>
 
 ## 3. Test pyramid
 
 | Layer | Framework | Coverage target | Where it runs |
 |-------|-----------|-----------------|---------------|
-| Unit | JUnit 5 + AssertJ + Mockito | 100% of REQ-014 branches | every push (CI) |
-| Integration | Testcontainers (PostgreSQL 16) | all repository adapters | every push (CI) |
-| Contract | Pact | frontend ↔ backend | PRs to `develop` |
-| E2E | Playwright | 1 critical journey | nightly in `stage` |
-| Non-functional | k6 (load), axe-core (a11y) | p95 < 300 ms | weekly in `prod-shadow` |
+| <layer> | <existing approved framework> | <reviewed requirement coverage> | <available environment and actual trigger> |
 
 ## 4. Data strategy
-Synthetic happy-path data; anonymized legacy snapshots for edge cases; deterministic seeds. No production PII in any environment.
+<Synthetic fixtures for isolated tests; approved Adabas snapshot and independent
+expectations for migration acceptance. Restricted raw evidence stays outside Git.>
 
 ## 5. Environments
-local → dev (CI) → stage (nightly E2E) → prod-shadow (weekly performance).
+<Actual available environments; missing environments remain blocked or not applicable.>
 
 ## 6. Exit criteria
-Every in-scope REQ-ID has a passing primary-layer test; flaky rate < 1%; unit suite < 90 s.
+<Evidence-backed acceptance criteria and team-agreed measurement envelope.
+No invented latency, flaky-rate, or runtime targets.>
 
 ## 7. Risks
 | Risk | Mitigation | Owner | Date |
 |------|-----------|-------|------|
-| Adabas wrapper latency destabilizes contract tests | replace with recorded fixtures | <name> | <date> |
+| <observed risk> | <proposed mitigation and validation> | <owner> | <review date or pending> |
 
 ## 8. Schedule
-Unit and integration first, contract on PR, E2E once the journey stabilizes.
+<Tests before implementation, dependencies, and planned versus executed checks.>
 ```
 
 ## Definition of Done
@@ -104,13 +102,17 @@ Unit and integration first, contract on PR, E2E once the journey stabilizes.
 
 ## Prompt Body
 
-You are the `@qa-engineer`. The team has an approved spec and plan and needs a strategy that fixes the shape of testing before code is written.
+You are the `@builder`. The team has an approved spec and plan and needs a strategy that fixes the shape of testing before code is written.
+
+Load the [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) skill before you start: the `persona-qa-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Load the skill and the spec.**
 Read [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md) for the pyramid allocation and coverage heuristics, then read `spec.md` and `plan.md` and extract every `REQ-ID` with its EARS pattern.
 
 **Step 2 — Classify each REQ-ID by layer.**
-Use the pyramid: **Unit** for pure functions, calculators, and validators; **Integration** for adapters (repositories, queues, external services); **Contract** for API consumer/provider pairs (frontend ↔ backend, backend ↔ the Adabas wrapper); **End-to-end** only for the critical journeys the team names; **Non-functional** for performance, security, accessibility, and observability.
+Use unit tests for pure behavior, integration tests for actual adapters, contract
+tests for defined interfaces, and end-to-end checks for selected journeys.
+Do not assume an Adabas wrapper, queues, or cloud environments exist.
 
 **Step 3 — Choose tools by layer.**
 Use the existing approved stack: JUnit 5 and Testcontainers for backend/PostgreSQL,

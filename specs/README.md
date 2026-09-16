@@ -113,7 +113,7 @@ flowchart LR
 | Symptom | Cause | Correction |
 |---|---|---|
 | CI rejects the PR because `source_legacy:` is missing | Requirement written without consulting the legacy system | Reread the corresponding `.NSN` and add `source_legacy:` |
-| `spec.md` approved without acceptance criteria | EARS requirement written without the correct patterns | Rewrite it using one of the 5 EARS patterns |
+| `spec.md` approved without acceptance criteria | EARS requirement is not verifiable | Choose a basic or complex EARS pattern and evidence-backed acceptance criteria |
 | `tasks.md` has no tests | Tasks created without considering verification | Add at least one test for each business rule |
 | Folder has a generic name (`backend-features`) | Name does not reflect behavior | Rename it to reflect the actual feature |
 

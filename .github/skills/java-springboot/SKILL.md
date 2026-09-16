@@ -75,37 +75,21 @@ Build and review idiomatic Spring Boot 3.3 slices for the SIFAP 2.0 backend (Jav
 
 ## Output template
 
-```java
-// com.sifap.payment — one bounded context per package
-@RestController
-@RequestMapping("/api/v1/payments")
-@RequiredArgsConstructor
-class PaymentController {
-    private final PaymentService service;
-
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Register a payment")
-    PaymentResponse create(@Valid @RequestBody CreatePaymentRequest request) {
-        return service.create(request);
-    }
-}
-
-public record CreatePaymentRequest(@NotBlank String reference, @NotNull @Positive BigDecimal amount) {}
-
-@Service
-@RequiredArgsConstructor
-class PaymentService {
-    private final PaymentRepository repository;
-
-    @Transactional
-    PaymentResponse create(CreatePaymentRequest request) {
-        return PaymentResponse.from(repository.save(Payment.from(request)));
-    }
-}
-
-interface PaymentRepository extends JpaRepository<Payment, UUID> {}
+```markdown
+## Implemented Spring component - <actual task>
+| Concern | Evidence-backed implementation |
+|---|---|
+| Requirement / module | <approved REQ-ID and ownership> |
+| Controller / DTO | <actual path and reviewed contract, if needed> |
+| Validation | <rules from the approved specification, not invented limits> |
+| Service / transaction | <actual boundary and business behavior> |
+| Repository / mapping | <DBA-reviewed data model> |
+| Tests and build | <actual command/result or not run> |
 ```
+
+Generate Java from the team's reviewed design using explicit constructors.
+Do not copy prefilled SIFAP payment rules, endpoints, amounts, or validation
+limits from a syntax example.
 
 ## Quality gate
 

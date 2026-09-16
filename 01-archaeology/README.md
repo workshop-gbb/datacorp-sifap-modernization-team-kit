@@ -26,7 +26,15 @@
 
 **Software archaeology** is the practice of extracting knowledge from legacy systems by systematically reading source code without modifying it. In this workshop, archaeology has a precise objective: gather enough evidence to write traceable requirements in Stage 2.
 
-SIFAP, the Payment Inspection and Administration System, has operated for 29 years. Most knowledge about its business rules is in the Natural code, not in documentation. Without reading the code, the team would write specifications based on assumptions—which CI rejects because it requires a valid `source_legacy:`.
+The SIFAP scenario spans approximately 30 years; see the
+[chronology and evidence policy](../README.md#scenario-chronology-and-evidence).
+Code and dated documents can disagree. Investigate both before specifying
+behavior. The dates and authors the kit stands behind are transcribed from the
+source headers in [`legacy-sifap/CHRONOLOGY.md`](legacy-sifap/CHRONOLOGY.md),
+and the divergences period documents carry on purpose are listed in
+[declared drift](legacy-sifap/DECLARED-DRIFT.md). CI checks source-reference
+structure and file existence; human review must establish whether the cited
+evidence actually supports the requirement.
 
 ---
 

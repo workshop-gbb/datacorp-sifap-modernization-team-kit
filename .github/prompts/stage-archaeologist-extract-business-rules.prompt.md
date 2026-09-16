@@ -99,6 +99,7 @@ For each rule, propose which EARS pattern it matches:
 - **State-driven**: Active while in a state → "While [state], the system shall..."
 - **Optional**: Conditional on a feature/configuration → "Where [condition], the system shall..."
 - **Unwanted**: Error handling or rejection → "If [unwanted condition], then the system shall..."
+- **Complex**: More than one necessary condition/trigger governs a response; record the pattern candidate without writing a formal requirement in Stage 1.
 
 **Step 5 — Cross-reference documentation.**
 Compare the relevant historical documentation with executable evidence.

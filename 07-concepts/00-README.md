@@ -20,10 +20,11 @@
 Each file in this folder explains a technical concept directly, using real examples from the SIFAP (Payment Inspection and Administration System) domain: payments, benefits, and inspections. After reading them, you will be able to:
 
 - Explain the Spec-Kit cycle without referring to documentation
-- Distinguish a persona kit from a stage agent and know how to combine them in Copilot Chat
+- Distinguish a role skill from a stage agent and know how they compose in Copilot Chat
 - Choose the right Copilot mode (Ask, Plan, or Agent) for each situation
 - Write or review an EARS requirement with `source_legacy:`
 - Write or evaluate an Architecture Decision Record (ADR)
+- Apply the same four stages to a legacy system that is not a mainframe
 
 ---
 
@@ -55,11 +56,12 @@ flowchart TD
 | # | Document | Core concept | Main stage |
 |---|---|---|---|
 | 01 | [Spec-Driven Development](01-spec-driven-development.md) | Spec-Kit cycle: specify → plan → tasks → implement | Stage 2 |
-| 02 | [Agents and Personas](02-agents-and-personas.md) | Individual persona kit × shared stage agent | All |
+| 02 | [Agents and Personas](02-agents-and-personas.md) | Role skill that loads itself × stage agent you select | All |
 | 03 | [Visual Glossary](03-visual-glossary.md) | 30+ terms with a definition, SIFAP example, and reference | All |
 | 04 | [Copilot's 3 Modes](04-3-copilot-modes.md) | Ask · Plan · Agent—criteria and anti-patterns | All |
 | 05 | [EARS Notation](05-ears-notation.md) | 6 EARS patterns (5 basic + Complex), REQ-ID, and `source_legacy:` | Stage 2 |
 | 06 | [Architecture Decision Records](06-architecture-decision-records.md) | Anatomy, when to write one, and the ADR lifecycle | Stage 2 |
+| 07 | [The Method Beyond Mainframe](07-method-beyond-mainframe.md) | The same four stages applied to COBOL, Delphi, VB6, PL/SQL, and undocumented monoliths | All |
 
 ---
 
@@ -79,7 +81,7 @@ flowchart TD
 Before starting Stage 1, confirm that you can answer these questions without referring to documentation:
 
 - [ ] What is Spec-Kit, and what is the `/speckit.specify` command for?
-- [ ] What is the difference between a persona kit (in `05-personas/`) and a stage agent (in `06-stage-agents/`)?
+- [ ] What is the difference between a role skill (documented in `05-personas/`, living in `.github/skills/`) and a stage agent (in `06-stage-agents/`)?
 - [ ] When should you use Ask instead of Agent in Copilot?
 - [ ] What is EARS, and why is the `source_legacy:` field mandatory?
 - [ ] What is an ADR, and in what situation would you write one?

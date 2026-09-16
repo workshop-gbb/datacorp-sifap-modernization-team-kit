@@ -28,11 +28,11 @@ The Product Owner is responsible for translating business needs into executable 
 | **Artifact** | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
-| `.github/agents/product-owner.agent.md` | Agent | Product Owner assistant for specification, backlog, and acceptance |
+| `.github/skills/persona-product-owner/SKILL.md` | Skill | Product Owner role guidance for specification, backlog, and acceptance |
 | `.github/prompts/persona-product-owner-spec.prompt.md` | Prompt | `/spec` — writes a section of `specs/<NNN>-<feature>/spec.md` from user stories in EARS |
 | `.github/prompts/persona-product-owner-update-spec.prompt.md` | Prompt | `/update-spec` — updates the specification when a feature changes |
 | `.github/prompts/persona-product-owner-acceptance-check.prompt.md` | Prompt | `/acceptance-check` — checks whether the code meets the acceptance criteria |
-| `mcp.json` | MCP | GitHub servers + Azure DevOps work items manifest |
+| [Optional integration guidance](../README.md#how-to-activate-your-persona) | Reference | Verify real configured tools; no persona manifest is installed |
 
 ---
 
@@ -49,7 +49,7 @@ The active artifacts are consolidated under the root `.github/` directory:
 
 Use this directory as the reference. Active files live only under the root `.github/` directory — edit them there when maintenance is needed.
 
-If the kit includes `mcp.json` and the facilitator requests local MCP, copy only that file to `.vscode/mcp.json`.
+Optional integrations follow the [persona setup guidance](../README.md#how-to-activate-your-persona); never copy a descriptive manifest as executable configuration.
 
 ---
 
@@ -77,4 +77,4 @@ If the kit includes `mcp.json` and the facilitator requests local MCP, copy only
 |---|---|
 | [OVERVIEW](../OVERVIEW.md)<br/><sub>Table of the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Profile for this persona.</sub> |
 
-<sub>[Back to the kit index](../README.md)</sub>
+<sub>[Back to the kit index](../../README.md)</sub>

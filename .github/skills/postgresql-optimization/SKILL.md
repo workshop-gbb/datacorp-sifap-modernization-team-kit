@@ -121,10 +121,10 @@ WHERE u.created_at > '2024-01-01'::date
 GROUP BY u.id, u.name;
 
 -- Identify slow queries from pg_stat_statements
-SELECT query, calls, total_time, mean_time, rows,
+SELECT query, calls, total_exec_time, mean_exec_time, rows,
        100.0 * shared_blks_hit / nullif(shared_blks_hit + shared_blks_read, 0) AS hit_percent
 FROM pg_stat_statements
-ORDER BY total_time DESC
+ORDER BY total_exec_time DESC
 LIMIT 10;
 ```
 
@@ -258,7 +258,7 @@ FROM pg_tables
 ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC;
 
 -- Index usage statistics
-SELECT schemaname, tablename, indexname, idx_scan, idx_tup_read, idx_tup_fetch
+SELECT schemaname, relname, indexrelname, idx_scan, idx_tup_read, idx_tup_fetch
 FROM pg_stat_user_indexes
 WHERE idx_scan = 0;  -- Unused indexes
 ```
@@ -278,13 +278,13 @@ WHERE idx_scan = 0;  -- Unused indexes
 
 ```sql
 -- Identify slow queries
-SELECT query, calls, total_time, mean_time, rows
+SELECT query, calls, total_exec_time, mean_exec_time, rows
 FROM pg_stat_statements
-ORDER BY total_time DESC
+ORDER BY total_exec_time DESC
 LIMIT 10;
 
 -- Check index usage
-SELECT schemaname, tablename, indexname, idx_scan, idx_tup_read, idx_tup_fetch
+SELECT schemaname, relname, indexrelname, idx_scan, idx_tup_read, idx_tup_fetch
 FROM pg_stat_user_indexes
 WHERE idx_scan = 0;
 ```

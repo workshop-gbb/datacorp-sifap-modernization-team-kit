@@ -66,7 +66,7 @@ Use this agent while the team reads legacy code. `@archaeologist` helps the team
 | Dependency map (Mermaid) | `01-archaeology/dependency-map.md` |
 | Source data map and declaration dictionary | `01-archaeology/data-map.md`, `program-data-dictionary.md` (generated through `/map-source-data`) |
 | Actual reading coverage | `01-archaeology/reading-coverage.md` |
-| Open-question list | `01-archaeology/mysteries-found.md`, with reader-assigned IDs |
+| Open-question list | `01-archaeology/mysteries-found.md`: four investigation slots per pair, 20 per team, using the [difficulty/evidence checklist](../../01-archaeology/mysteries-checklist.md) |
 | Selected feature scope | Recorded before the 14:00 handoff |
 
 Use the [blank templates](../../01-archaeology/templates/) and

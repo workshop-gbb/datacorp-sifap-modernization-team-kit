@@ -26,7 +26,10 @@ Build a written map of everything a task touches before any code is written. The
 6. **Assess risk.** Flag public API changes, database migrations, and configuration or secret changes explicitly.
 
 > [!NOTE]
-> In this workshop `backend/` and `frontend/` do not exist until Stage 3, so a map for a new feature lists files to **create**, not only files to modify. `infra/` already exists. Treat everything under `01-archaeology/legacy-sifap/` as read-only evidence and never assert what a legacy program or field contains — cite the reading gate in [`01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md`](../../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md) instead.
+> The kit supplies no `backend/`, `frontend/`, or `infra/` implementation.
+> Inspect actual team-created files before labeling them existing or modified.
+> Otherwise use create/planned/not found. Legacy inputs remain read-only and
+> source meanings require the [reading gate](../../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 
 ## Scope signals
 
@@ -40,30 +43,27 @@ Build a written map of everything a task touches before any code is written. The
 ## Output template
 
 ```markdown
-## Context map: add a status field to Payment
+## Context map: <approved task>
 
 ### Files to create or modify
 | File | Create or modify | Purpose | Change |
 |---|---|---|---|
-| backend/src/main/java/com/sifap/payment/PaymentController.java | modify | REST entry point | Add PATCH `/api/v1/payments/{id}/status` |
-| backend/src/main/java/com/sifap/payment/PaymentStatus.java | create | Status enum | Define allowed values and transitions |
+| <actual or proposed path> | <create / modify / planned> | <verified responsibility> | <reviewed change> |
 
 ### Dependencies to check
 | File | Relationship |
 |---|---|
-| backend/src/main/java/com/sifap/payment/PaymentService.java | Calls the modified controller mapping |
-| frontend/app/payments/page.tsx | Renders the status returned by the API |
+| <located dependent path> | <actual relationship> |
 
 ### Tests
 | Test | Status | Coverage |
 |---|---|---|
-| backend/src/test/java/com/sifap/payment/PaymentControllerTest.java | exists | Extend for the new endpoint |
-| PaymentStatus transition test | to write | New state-machine behavior |
+| <actual or planned test> | <verified status> | <governing requirement / gap> |
 
 ### Reference patterns
 | File | Pattern to follow |
 |---|---|
-| backend/src/main/java/com/sifap/benefit/BenefitController.java | Existing PATCH plus `@Valid` shape |
+| <located reference or not found> | <pattern established by inspection> |
 
 ### Risks
 - [ ] Breaking change to a public `/api/v1` contract

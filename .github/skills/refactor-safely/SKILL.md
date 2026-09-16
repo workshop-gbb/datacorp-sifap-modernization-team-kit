@@ -16,6 +16,12 @@ description: "Use when refactoring legacy code, extracting a service, or making 
 
 ## Workflow
 
+**Kit boundary:** never mutate, execute, delete, route traffic to, or add files
+under `01-archaeology/legacy-sifap/**`. For those inputs, return read-only
+explanations and evidence. The procedures below apply to approved team-owned
+implementation; runtime characterization requires an available authorized
+environment and cannot be inferred from static reading.
+
 1. **Characterize** - write tests that lock in current behavior, including quirks. Do not fix bugs yet; the goal is a safety net, not a correction.
 2. **Take small, reversible steps** - apply one behavior-preserving transformation at a time. Commit after each one.
 3. **Keep it green** - run tests after every step. Revert immediately if they turn red and you do not know why.

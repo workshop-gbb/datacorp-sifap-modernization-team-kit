@@ -25,11 +25,12 @@ DEFINE DATA
 END
 ```
 
-> **In this lab, the decimal separator in a format specification is a period.**
-> Natural Community Edition 9.3.3 compiles `(P9.2)` and `(N3.4)`. It rejects `(P9,2)` with `NAT0165`.
-> Natural installations can vary by decimal-character setting; this workshop follows the Community Edition image.
-> This rule applies only to the *declaration* — **literals still use a period**: `MOVE 1.3500 TO #FATOR`.
-> In arrays, the range is part of the notation: `(A60/1:10)`, `(N3.4/1:27)`, `(N3.6/1:10,1:12)`.
+> The supplied source declarations and the kit's CI format guard use a period,
+> as in `(P9.2)` and `(N3.4)`. This convention is not proof that every supplied
+> program compiled or ran in an available environment. Confirm the actual
+> Natural runtime and decimal-character settings with the source owner.
+> Declaration formats, numeric literals, and array bounds have distinct syntax.
+> Preserve the read-only corpus while recording uncertainties.
 
 Key blocks to recognize:
 
@@ -44,8 +45,8 @@ Key blocks to recognize:
 
 ## CALLNAT vs PERFORM
 
-- **`CALLNAT 'SUBPROG' parm1 parm2`** — calls an external subprogram (a separate source file). Parameters are passed by reference unless marked `(AD=O)` for output-only.
-- **`PERFORM subroutine-name`** — calls an internal subroutine defined with `DEFINE SUBROUTINE ... END-SUBROUTINE` within the same program.
+- **`CALLNAT 'SUBPROG' parm1 parm2`** calls a separate subprogram. Inspect positional parameters, the callee/PDA declaration, and any value-passing modifiers. Do not infer input/output direction from parameter names or display attributes.
+- **`PERFORM subroutine-name`** can invoke an internal or external subroutine. Find its actual definition before classifying the dependency.
 
 When mapping call chains, `CALLNAT` is the important one — it crosses file boundaries.
 
@@ -65,7 +66,8 @@ A Natural library is **flat**: there are no subdirectories, and each member is r
 
 | Extension | Type | Called by |
 |----------|------|-------------|
-| `.NSN` | Program or subprogram | executed by JCL or `CALLNAT` |
+| `.NSP` | Program | invoked by the Natural session or batch input |
+| `.NSN` | Subprogram | `CALLNAT` |
 | `.NSA` | Parameter Data Area (PDA) | `PARAMETER USING` |
 | `.NSL` | Local Data Area (LDA) | `LOCAL USING` |
 | `.NSC` | Copycode | `INCLUDE` |
@@ -84,27 +86,34 @@ Every Adabas file has an FDT that defines its fields. Think of it as the schema:
 |--------|---------|
 | Level | Hierarchical depth (01 = top level, 02+ = children) |
 | Name | Two-character short name (AA, AB, AC...) |
-| Format | `A` = alpha, `N` = numeric, `P` = packed, `B` = binary, `D` = date, `T` = time |
+| Format | Physical Adabas notation, such as `A`, `U`, `P`, or `B`; do not substitute Natural/DDM logical format meanings |
 | Length | Field size in bytes |
 | Descriptor | `DE` = searchable index, `MU` = multi-value (array), `PE` = periodic group (repeating group) |
 
 ### MU (Multiple-Value) Fields
 
-A field marked `MU` can contain multiple values (like an array). In Natural, it is accessed by index: `FIELD(1)`, `FIELD(2)`, etc. The maximum number of occurrences is defined in the FDT.
+A field marked `MU` can contain multiple values. In Natural, it is accessed by
+occurrence, such as `FIELD(1)`. Distinguish the bounds declared in a view from
+physical/source-runtime limits; do not assume they are interchangeable.
 
-**Modern mapping**: `@ElementCollection` in JPA or a JSONB column in PostgreSQL.
+**Stage boundary:** record source structure and occurrence semantics here.
+The DBA and architects decide a normalized target in Stage 2; JSONB needs an
+evidence-backed exception, not a default mapping.
 
 ### PE (Periodic Groups)
 
 A `PE` group is a repeating group of related fields — like a row in an embedded table. For example, an address history in which each occurrence has a street, city, and date.
 
-**Modern mapping**: an `@OneToMany` relationship with an embedded entity, or a JSONB array.
+**Stage boundary:** record the repeated fields together and their occurrence
+order. Do not approve an `@OneToMany`, embedded type, or JSONB representation
+during source discovery.
 
 ### Super-Descriptors
 
 A super-descriptor combines multiple fields into a single searchable key (composite index). Notation such as `SU = AA + AB(1-4)` means "concatenate field AA with the first 4 bytes of AB."
 
-**Modern mapping**: `@Index(columnList = "col_a, col_b")` in JPA.
+**Stage boundary:** a source descriptor suggests an access pattern, not an
+automatic PostgreSQL index. Verify query shape, selectivity, and target design.
 
 ## 1990s Naming Conventions
 
@@ -117,7 +126,7 @@ Legacy Natural codebases use prefix-based names. Common patterns include:
 | `PS-` or `SUB-` | Subprogram (called via CALLNAT) |
 | `AU-` or `AUT-` | Related to authorization or audit |
 | `#` prefix on variables | Local working variable (Natural convention) |
-| `+` prefix on variables | Parameter variable passed by the caller |
+| `+` prefix on variables | Context-independent variable; inspect the declaration and runtime use |
 
 These are conventions, not rules — verify by reading the code rather than assuming.
 
@@ -152,7 +161,11 @@ Packed decimal (`P` format) stores digits efficiently: each byte holds two digit
 
 When mapping to Java: ALWAYS use `BigDecimal`, NEVER `double` or `float`. Packed fields with the `P9.2` format mean 9 integer digits plus 2 decimal places → `BigDecimal` with `scale(2)`.
 
-**On the mainframe, money is packed (`P`), not `N`.** When reading the corpus, a monetary value declared as `N` is a warning sign — it may be an oversight by the original author or a deliberate divergence between the program and DDM. ALWAYS compare the format in the program with the format of the same field in the `.ddm`: type and size mismatches are a classic source of silent truncation and overflow.
+Both unpacked and packed numeric declarations can represent financial values;
+`N` alone does not prove a defect. Compare the actual program, DDM, physical
+storage and operations. Natural `(P9.2)` describes nine integer and two
+fractional digits, whereas physical byte length is a different measurement.
+Verify the supplied notation and runtime before selecting target precision.
 
 ## Reading Strategy
 
@@ -164,18 +177,18 @@ When approaching a legacy program for the first time:
 4. **Look for INCLUDE copycodes** — they expand the data definitions
 5. **Check AT BREAK / AT END OF DATA** — they reveal reporting or processing logic
 6. **Note every ESCAPE or ON ERROR** — these are error-handling paths
-7. **Check `IF NO RECORDS FOUND`** — the `FIND ... IF NO RECORDS FOUND ... END-NOREC` block defines what happens when the search returns nothing; this is where silent defaults hide. Remember that view fields have values only **inside** the `FIND`/`READ` block.
-8. **Check `FIND ... WITH` against the DDM** — searches are possible only on fields marked as descriptors (`D`, `S`, or `H`) in the DDM listing. A search on a non-descriptor field does not compile.
+7. **Check `IF NO RECORDS FOUND` and record-buffer state.** Trace initialization, successful reads, no-record paths and resets. View-buffer contents do not disappear merely because a `FIND`/`READ` block ends; do not infer lexical scope or freshness.
+8. **Check the actual selection/access form and DDM markers.** Distinguish search selection from descriptor-ordered access. Read all markers in the supplied listing and verify statement/runtime constraints; do not declare compilation or runtime failure from a generic descriptor rule alone.
 
 ## Conventions
 
 | Rule | Rationale |
 |---|---|
-| In this lab, Natural declarations use period decimal notation such as `(P9.2)` | Comma notation such as `(P9,2)` fails with `NAT0165` in Natural CE 9.3.3 |
+| Supplied declarations use period decimal notation such as `(P9.2)` | The CI guard checks this text convention; actual runtime compatibility is verified separately |
 | Trace `CALLNAT`, `INCLUDE`, `PARAMETER USING`, and `LOCAL USING` | A Natural member read in isolation is incomplete |
 | Compare program field formats with the matching DDM | Type and size mismatches can cause silent truncation or overflow |
 | Map packed money fields to `BigDecimal` | `double` and `float` lose financial precision |
-| Verify descriptors before interpreting `FIND ... WITH` | Searches compile only on descriptor fields in the DDM |
+| Verify statement form, descriptors and runtime assumptions | Selection validity and ordered access are not interchangeable, and static reading does not prove execution |
 | Treat prefixes as clues, not proof | Legacy naming conventions vary and must be verified in code |
 
 ## Do / Do Not
@@ -186,8 +199,8 @@ When approaching a legacy program for the first time:
 | Find the main `READ` or `FIND` to identify processed data | Assume the program's primary file from its name alone |
 | Trace every `CALLNAT` dependency and `INCLUDE` copycode | Ignore external subprograms, PDAs, LDAs, copycodes, or maps |
 | Check `AT BREAK`, `AT END OF DATA`, `ESCAPE`, and `ON ERROR` paths | Read only the happy path through the program |
-| Check `IF NO RECORDS FOUND` and view-field scope inside `FIND`/`READ` blocks | Assume missing records and view fields behave like normal variables |
-| Check `FIND ... WITH` against DDM descriptors | Assume a non-descriptor field can be searched |
+| Trace view-buffer initialization, reads and no-record paths | Assume the buffer is cleared or out of scope when a block ends |
+| Inspect selection, descriptor ordering and actual listing markers | Assert universal compile/runtime behavior without evidence |
 
 ## Checklist Before Opening a PR
 

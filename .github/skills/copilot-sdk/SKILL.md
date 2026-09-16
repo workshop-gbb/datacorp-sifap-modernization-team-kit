@@ -1,1006 +1,146 @@
 ---
 name: "copilot-sdk"
-description: "Build agentic applications with GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, implementing streaming responses, managing sessions, connecting to MCP servers, or creating custom agents. Triggers on Copilot SDK, GitHub SDK, agentic app, embed Copilot, programmable agent, MCP server, custom agent."
+description: "Build agentic applications with GitHub Copilot SDK. Use when embedding agents, creating custom tools, streaming responses, managing sessions, connecting MCP servers, or creating custom agents. Verify the installed SDK version, user-controlled model configuration, scoped permissions, and cleanup before generating code."
 ---
 # GitHub Copilot SDK
 
-Embed Copilot's agentic workflows in any application using Python, TypeScript, Go, or .NET.
-
-| Area | Sections |
-|---|---|
-| Setup | Prerequisites, Installation, Quick Start |
-| Interaction | Streaming Responses, Interactive CLI Assistant, Common Patterns |
-| Extending the agent | Custom Tools, MCP Server Integration, Custom Agents, System Message |
-| Configuration | Client Configuration, Session Configuration, Session Persistence |
-| Reference | Event Types, Available Models, Best Practices, Architecture |
-
-## Overview
-
-The GitHub Copilot SDK exposes the same engine behind Copilot CLI: a production-tested agent runtime you can invoke programmatically. No need to build your own orchestration - you define agent behavior, Copilot handles planning, tool invocation, file edits, and more.
+Use the official SDK to embed Copilot workflows in an explicitly requested
+application or tool extension. This is not required to use the workshop's
+VS Code stage agents, and does not provide a ready-made SIFAP implementation.
 
 ## When to invoke
 
-- "Embed a Copilot agent in our app with the Copilot SDK."
-- "Add a custom tool the agent can call during a session."
-- "Stream the model's response token by token in our CLI."
-- "Connect the SDK to an MCP server and a custom agent."
-
-> [!NOTE]
-> The SDK drives the GitHub Copilot CLI, which must be installed and authenticated first (see Prerequisites). It is in Technical Preview and may introduce breaking changes — pin versions and re-test on upgrade.
-
-## Prerequisites
-
-1. **GitHub Copilot CLI** installed and authenticated ([Installation guide](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli))
-2. **Language runtime**: Node.js 18+, Python 3.8+, Go 1.21+, or .NET 8.0+
-
-Verify CLI: `copilot --version`
-
-## Installation
-
-### Node.js/TypeScript
-
-```bash
-mkdir copilot-demo && cd copilot-demo
-npm init -y --init-type module
-npm install @github/copilot-sdk tsx
-```
-
-### Python — Installation
-
-```bash
-pip install github-copilot-sdk
-```
-
-### Go — Installation
-
-```bash
-mkdir copilot-demo && cd copilot-demo
-go mod init copilot-demo
-go get github.com/github/copilot-sdk/go
-```
-
-### .NET — Installation
-
-```bash
-dotnet new console -n CopilotDemo && cd CopilotDemo
-dotnet add package GitHub.Copilot.SDK
-```
-
-## Quick Start
-
-### TypeScript — Quick Start
-
-```typescript
-import { CopilotClient, approveAll } from "@github/copilot-sdk";
-
-const client = new CopilotClient();
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-});
-
-const response = await session.sendAndWait({ prompt: "What is 2 + 2?" });
-console.log(response?.data.content);
-
-await client.stop();
-process.exit(0);
-```
-
-Run: `npx tsx index.ts`
-
-### Python — Quick Start
-
-```python
-import asyncio
-from copilot import CopilotClient, PermissionHandler
-
-async def main():
-    client = CopilotClient()
-    await client.start()
-
-    session = await client.create_session({
-        "on_permission_request": PermissionHandler.approve_all,
-        "model": "gpt-4.1",
-    })
-    response = await session.send_and_wait({"prompt": "What is 2 + 2?"})
-
-    print(response.data.content)
-    await client.stop()
-
-asyncio.run(main())
-```
-
-### Go — Quick Start
-
-```go
-package main
-
-import (
-    "fmt"
-    "log"
-    "os"
-    copilot "github.com/github/copilot-sdk/go"
-)
-
-func main() {
-    client := copilot.NewClient(nil)
-    if err := client.Start(); err != nil {
-        log.Fatal(err)
-    }
-    defer client.Stop()
-
-    session, err := client.CreateSession(&copilot.SessionConfig{
-        OnPermissionRequest: copilot.PermissionHandler.ApproveAll,
-        Model:               "gpt-4.1",
-    })
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    response, err := session.SendAndWait(copilot.MessageOptions{Prompt: "What is 2 + 2?"}, 0)
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    fmt.Println(*response.Data.Content)
-    os.Exit(0)
-}
-```
-
-### .NET (C#)
-
-```csharp
-using GitHub.Copilot.SDK;
-
-await using var client = new CopilotClient();
-await using var session = await client.CreateSessionAsync(new SessionConfig
-{
-    OnPermissionRequest = PermissionHandler.ApproveAll,
-    Model = "gpt-4.1",
-});
-
-var response = await session.SendAndWaitAsync(new MessageOptions { Prompt = "What is 2 + 2?" });
-Console.WriteLine(response?.Data.Content);
-```
-
-Run: `dotnet run`
-
-## Streaming Responses
-
-Enable real-time output for better UX:
-
-### TypeScript — Streaming Responses
-
-```typescript
-import { CopilotClient, approveAll, SessionEvent } from "@github/copilot-sdk";
-
-const client = new CopilotClient();
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    streaming: true,
-});
-
-session.on((event: SessionEvent) => {
-    if (event.type === "assistant.message_delta") {
-        process.stdout.write(event.data.deltaContent);
-    }
-    if (event.type === "session.idle") {
-        console.log(); // New line when done
-    }
-});
-
-await session.sendAndWait({ prompt: "Tell me a short joke" });
-
-await client.stop();
-process.exit(0);
-```
-
-### Python — Streaming Responses
-
-```python
-import asyncio
-import sys
-from copilot import CopilotClient, PermissionHandler
-from copilot.generated.session_events import SessionEventType
-
-async def main():
-    client = CopilotClient()
-    await client.start()
-
-    session = await client.create_session({
-        "on_permission_request": PermissionHandler.approve_all,
-        "model": "gpt-4.1",
-        "streaming": True,
-    })
-
-    def handle_event(event):
-        if event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
-            sys.stdout.write(event.data.delta_content)
-            sys.stdout.flush()
-        if event.type == SessionEventType.SESSION_IDLE:
-            print()
-
-    session.on(handle_event)
-    await session.send_and_wait({"prompt": "Tell me a short joke"})
-    await client.stop()
-
-asyncio.run(main())
-```
-
-### Go — Streaming Responses
-
-```go
-session, err := client.CreateSession(&copilot.SessionConfig{
- OnPermissionRequest: copilot.PermissionHandler.ApproveAll,
-    Model:     "gpt-4.1",
-    Streaming: true,
-})
-
-session.On(func(event copilot.SessionEvent) {
-    if event.Type == "assistant.message_delta" {
-        fmt.Print(*event.Data.DeltaContent)
-    }
-    if event.Type == "session.idle" {
-        fmt.Println()
-    }
-})
-
-_, err = session.SendAndWait(copilot.MessageOptions{Prompt: "Tell me a short joke"}, 0)
-```
-
-### .NET — Streaming Responses
-
-```csharp
-await using var session = await client.CreateSessionAsync(new SessionConfig
-{
-    OnPermissionRequest = PermissionHandler.ApproveAll,
-    Model = "gpt-4.1",
-    Streaming = true,
-});
-
-session.On(ev =>
-{
-    if (ev is AssistantMessageDeltaEvent deltaEvent)
-        Console.Write(deltaEvent.Data.DeltaContent);
-    if (ev is SessionIdleEvent)
-        Console.WriteLine();
-});
-
-await session.SendAndWaitAsync(new MessageOptions { Prompt = "Tell me a short joke" });
-```
-
-## Custom Tools
-
-Define tools that Copilot can invoke during reasoning. When you define a tool, you tell Copilot:
-
-1. **What the tool does** (description)
-2. **What parameters it needs** (schema)
-3. **What code to run** (handler)
-
-### TypeScript (JSON Schema)
-
-```typescript
-import { CopilotClient, approveAll, defineTool, SessionEvent } from "@github/copilot-sdk";
-
-const getWeather = defineTool("get_weather", {
-    description: "Get the current weather for a city",
-    parameters: {
-        type: "object",
-        properties: {
-            city: { type: "string", description: "The city name" },
-        },
-        required: ["city"],
-    },
-    handler: async (args: { city: string }) => {
-        const { city } = args;
-        // In a real app, call a weather API here
-        const conditions = ["sunny", "cloudy", "rainy", "partly cloudy"];
-        const temp = Math.floor(Math.random() * 30) + 50;
-        const condition = conditions[Math.floor(Math.random() * conditions.length)];
-        return { city, temperature: `${temp}°F`, condition };
-    },
-});
-
-const client = new CopilotClient();
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    streaming: true,
-    tools: [getWeather],
-});
-
-session.on((event: SessionEvent) => {
-    if (event.type === "assistant.message_delta") {
-        process.stdout.write(event.data.deltaContent);
-    }
-});
-
-await session.sendAndWait({
-    prompt: "What's the weather like in Seattle and Tokyo?",
-});
-
-await client.stop();
-process.exit(0);
-```
-
-### Python (Pydantic)
-
-```python
-import asyncio
-import random
-import sys
-from copilot import CopilotClient, PermissionHandler
-from copilot.tools import define_tool
-from copilot.generated.session_events import SessionEventType
-from pydantic import BaseModel, Field
-
-class GetWeatherParams(BaseModel):
-    city: str = Field(description="The name of the city to get weather for")
-
-@define_tool(description="Get the current weather for a city")
-async def get_weather(params: GetWeatherParams) -> dict:
-    city = params.city
-    conditions = ["sunny", "cloudy", "rainy", "partly cloudy"]
-    temp = random.randint(50, 80)
-    condition = random.choice(conditions)
-    return {"city": city, "temperature": f"{temp}°F", "condition": condition}
-
-async def main():
-    client = CopilotClient()
-    await client.start()
-
-    session = await client.create_session({
-        "on_permission_request": PermissionHandler.approve_all,
-        "model": "gpt-4.1",
-        "streaming": True,
-        "tools": [get_weather],
-    })
-
-    def handle_event(event):
-        if event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
-            sys.stdout.write(event.data.delta_content)
-            sys.stdout.flush()
-
-    session.on(handle_event)
-
-    await session.send_and_wait({
-        "prompt": "What's the weather like in Seattle and Tokyo?"
-    })
-
-    await client.stop()
-
-asyncio.run(main())
-```
-
-### Go — Custom Tools
-
-```go
-type WeatherParams struct {
-    City string `json:"city" jsonschema:"The city name"`
-}
-
-type WeatherResult struct {
-    City        string `json:"city"`
-    Temperature string `json:"temperature"`
-    Condition   string `json:"condition"`
-}
-
-getWeather := copilot.DefineTool(
-    "get_weather",
-    "Get the current weather for a city",
-    func(params WeatherParams, inv copilot.ToolInvocation) (WeatherResult, error) {
-        conditions := []string{"sunny", "cloudy", "rainy", "partly cloudy"}
-        temp := rand.Intn(30) + 50
-        condition := conditions[rand.Intn(len(conditions))]
-        return WeatherResult{
-            City:        params.City,
-            Temperature: fmt.Sprintf("%d°F", temp),
-            Condition:   condition,
-        }, nil
-    },
-)
-
-session, _ := client.CreateSession(&copilot.SessionConfig{
- OnPermissionRequest: copilot.PermissionHandler.ApproveAll,
-    Model:     "gpt-4.1",
-    Streaming: true,
-    Tools:     []copilot.Tool{getWeather},
-})
-```
-
-### .NET (Microsoft.Extensions.AI)
-
-```csharp
-using GitHub.Copilot.SDK;
-using Microsoft.Extensions.AI;
-using System.ComponentModel;
-
-var getWeather = AIFunctionFactory.Create(
-    ([Description("The city name")] string city) =>
-    {
-        var conditions = new[] { "sunny", "cloudy", "rainy", "partly cloudy" };
-        var temp = Random.Shared.Next(50, 80);
-        var condition = conditions[Random.Shared.Next(conditions.Length)];
-        return new { city, temperature = $"{temp}°F", condition };
-    },
-    "get_weather",
-    "Get the current weather for a city"
-);
-
-await using var session = await client.CreateSessionAsync(new SessionConfig
-{
-    OnPermissionRequest = PermissionHandler.ApproveAll,
-    Model = "gpt-4.1",
-    Streaming = true,
-    Tools = [getWeather],
-});
-```
-
-## How Tools Work
-
-When Copilot decides to call your tool:
-
-1. Copilot sends a tool call request with the parameters
-2. The SDK runs your handler function
-3. The result is sent back to Copilot
-4. Copilot incorporates the result into its response
-
-Copilot decides when to call your tool based on the user's question and your tool's description.
-
-## Interactive CLI Assistant
-
-Build a complete interactive assistant:
-
-### TypeScript — Interactive CLI Assistant
-
-```typescript
-import { CopilotClient, approveAll, defineTool, SessionEvent } from "@github/copilot-sdk";
-import * as readline from "readline";
-
-const getWeather = defineTool("get_weather", {
-    description: "Get the current weather for a city",
-    parameters: {
-        type: "object",
-        properties: {
-            city: { type: "string", description: "The city name" },
-        },
-        required: ["city"],
-    },
-    handler: async ({ city }) => {
-        const conditions = ["sunny", "cloudy", "rainy", "partly cloudy"];
-        const temp = Math.floor(Math.random() * 30) + 50;
-        const condition = conditions[Math.floor(Math.random() * conditions.length)];
-        return { city, temperature: `${temp}°F`, condition };
-    },
-});
-
-const client = new CopilotClient();
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    streaming: true,
-    tools: [getWeather],
-});
-
-session.on((event: SessionEvent) => {
-    if (event.type === "assistant.message_delta") {
-        process.stdout.write(event.data.deltaContent);
-    }
-});
-
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-});
-
-console.log("Weather Assistant (type 'exit' to quit)");
-console.log("Try: 'What's the weather in Paris?'\n");
-
-const prompt = () => {
-    rl.question("You: ", async (input) => {
-        if (input.toLowerCase() === "exit") {
-            await client.stop();
-            rl.close();
-            return;
-        }
-
-        process.stdout.write("Assistant: ");
-        await session.sendAndWait({ prompt: input });
-        console.log("\n");
-        prompt();
-    });
-};
-
-prompt();
-```
-
-### Python — Interactive CLI Assistant
-
-```python
-import asyncio
-import random
-import sys
-from copilot import CopilotClient, PermissionHandler
-from copilot.tools import define_tool
-from copilot.generated.session_events import SessionEventType
-from pydantic import BaseModel, Field
-
-class GetWeatherParams(BaseModel):
-    city: str = Field(description="The name of the city to get weather for")
-
-@define_tool(description="Get the current weather for a city")
-async def get_weather(params: GetWeatherParams) -> dict:
-    conditions = ["sunny", "cloudy", "rainy", "partly cloudy"]
-    temp = random.randint(50, 80)
-    condition = random.choice(conditions)
-    return {"city": params.city, "temperature": f"{temp}°F", "condition": condition}
-
-async def main():
-    client = CopilotClient()
-    await client.start()
-
-    session = await client.create_session({
-        "on_permission_request": PermissionHandler.approve_all,
-        "model": "gpt-4.1",
-        "streaming": True,
-        "tools": [get_weather],
-    })
-
-    def handle_event(event):
-        if event.type == SessionEventType.ASSISTANT_MESSAGE_DELTA:
-            sys.stdout.write(event.data.delta_content)
-            sys.stdout.flush()
-
-    session.on(handle_event)
-
-    print("Weather Assistant (type 'exit' to quit)")
-    print("Try: 'What's the weather in Paris?'\n")
-
-    while True:
-        try:
-            user_input = input("You: ")
-        except EOFError:
-            break
-
-        if user_input.lower() == "exit":
-            break
-
-        sys.stdout.write("Assistant: ")
-        await session.send_and_wait({"prompt": user_input})
-        print("\n")
-
-    await client.stop()
-
-asyncio.run(main())
-```
-
-## MCP Server Integration
-
-Connect to MCP (Model Context Protocol) servers for pre-built tools. Connect to GitHub's MCP server for repository, issue, and PR access:
-
-### TypeScript — MCP Server Integration
-
-```typescript
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    mcpServers: {
-        github: {
-            type: "http",
-            url: "https://api.githubcopilot.com/mcp/",
-        },
-    },
-});
-```
-
-### Python — MCP Server Integration
-
-```python
-session = await client.create_session({
-    "on_permission_request": PermissionHandler.approve_all,
-    "model": "gpt-4.1",
-    "mcp_servers": {
-        "github": {
-            "type": "http",
-            "url": "https://api.githubcopilot.com/mcp/",
-        },
-    },
-})
-```
-
-### Go — MCP Server Integration
-
-```go
-session, _ := client.CreateSession(&copilot.SessionConfig{
- OnPermissionRequest: copilot.PermissionHandler.ApproveAll,
-    Model: "gpt-4.1",
-    MCPServers: map[string]copilot.MCPServerConfig{
-        "github": {
-            "type": "http",
-            "url": "https://api.githubcopilot.com/mcp/",
-        },
-    },
-})
-```
-
-### .NET — MCP Server Integration
-
-```csharp
-await using var session = await client.CreateSessionAsync(new SessionConfig
-{
-    OnPermissionRequest = PermissionHandler.ApproveAll,
-    Model = "gpt-4.1",
-    McpServers = new Dictionary<string, McpServerConfig>
-    {
-        ["github"] = new McpServerConfig
-        {
-            Type = "http",
-            Url = "https://api.githubcopilot.com/mcp/",
-        },
-    },
-});
-```
-
-## Custom Agents
-
-Define specialized AI personas for specific tasks:
-
-### TypeScript — Custom Agents
-
-```typescript
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    customAgents: [{
-        name: "pr-reviewer",
-        displayName: "PR Reviewer",
-        description: "Reviews pull requests for best practices",
-        prompt: "You are an expert code reviewer. Focus on security, performance, and maintainability.",
-    }],
-});
-```
-
-### Python — Custom Agents
-
-```python
-session = await client.create_session({
-    "on_permission_request": PermissionHandler.approve_all,
-    "model": "gpt-4.1",
-    "custom_agents": [{
-        "name": "pr-reviewer",
-        "display_name": "PR Reviewer",
-        "description": "Reviews pull requests for best practices",
-        "prompt": "You are an expert code reviewer. Focus on security, performance, and maintainability.",
-    }],
-})
-```
-
-## System Message
-
-Customize the AI's behavior and personality:
-
-### TypeScript — System Message
-
-```typescript
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    systemMessage: {
-        content: "You are a helpful assistant for our engineering team. Always be concise.",
-    },
-});
-```
-
-### Python — System Message
-
-```python
-session = await client.create_session({
-    "on_permission_request": PermissionHandler.approve_all,
-    "model": "gpt-4.1",
-    "system_message": {
-        "content": "You are a helpful assistant for our engineering team. Always be concise.",
-    },
-})
-```
-
-## External CLI Server
-
-Run the CLI in server mode separately and connect the SDK to it. Useful for debugging, resource sharing, or custom environments.
-
-### Start CLI in Server Mode
-
-```bash
-copilot --server --port 4321
-```
-
-### Connect SDK to External Server
-
-#### TypeScript — Connect SDK to External Server
-
-```typescript
-const client = new CopilotClient({
-    cliUrl: "localhost:4321"
-});
-
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-});
-```
-
-#### Python — Connect SDK to External Server
-
-```python
-client = CopilotClient({
-    "cli_url": "localhost:4321"
-})
-await client.start()
-
-session = await client.create_session({
-    "on_permission_request": PermissionHandler.approve_all,
-    "model": "gpt-4.1",
-})
-```
-
-#### Go — Connect SDK to External Server
-
-```go
-client := copilot.NewClient(&copilot.ClientOptions{
-    CLIUrl: "localhost:4321",
-})
-
-if err := client.Start(); err != nil {
-    log.Fatal(err)
-}
-
-session, _ := client.CreateSession(&copilot.SessionConfig{
- OnPermissionRequest: copilot.PermissionHandler.ApproveAll,
- Model:               "gpt-4.1",
-})
-```
-
-#### .NET — Connect SDK to External Server
-
-```csharp
-using var client = new CopilotClient(new CopilotClientOptions
-{
-    CliUrl = "localhost:4321"
-});
-
-await using var session = await client.CreateSessionAsync(new SessionConfig
-{
-    OnPermissionRequest = PermissionHandler.ApproveAll,
-    Model = "gpt-4.1",
-});
-```
-
-**Note:** When `cliUrl` is provided, the SDK will not spawn or manage a CLI process - it only connects to the existing server.
-
-## Event Types
-
-| Event | Description |
-|-------|-------------|
-| `user.message` | User input added |
-| `assistant.message` | Complete model response |
-| `assistant.message_delta` | Streaming response chunk |
-| `assistant.reasoning` | Model reasoning (model-dependent) |
-| `assistant.reasoning_delta` | Streaming reasoning chunk |
-| `tool.execution_start` | Tool invocation started |
-| `tool.execution_complete` | Tool execution finished |
-| `session.idle` | No active processing |
-| `session.error` | Error occurred |
-
-## Client Configuration
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `cliPath` | Path to Copilot CLI executable | System PATH |
-| `cliUrl` | Connect to existing server (e.g., "localhost:4321") | None |
-| `port` | Server communication port | Random |
-| `useStdio` | Use stdio transport instead of TCP | true |
-| `logLevel` | Logging verbosity | "info" |
-| `autoStart` | Launch server automatically | true |
-| `autoRestart` | Restart on crashes | true |
-| `cwd` | Working directory for CLI process | Inherited |
-
-## Session Configuration
-
-| Option | Description |
-|--------|-------------|
-| `model` | LLM to use ("gpt-4.1", "claude-sonnet-4.5", etc.) |
-| `sessionId` | Custom session identifier |
-| `tools` | Custom tool definitions |
-| `mcpServers` | MCP server connections |
-| `customAgents` | Custom agent personas |
-| `systemMessage` | Override default system prompt |
-| `streaming` | Enable incremental response chunks |
-| `availableTools` | Whitelist of permitted tools |
-| `excludedTools` | Blacklist of disabled tools |
-
-## Session Persistence
-
-Save and resume conversations across restarts:
-
-### Create with Custom ID
-
-```typescript
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    sessionId: "user-123-conversation",
-    model: "gpt-4.1"
-});
-```
-
-### Resume Session
-
-```typescript
-const session = await client.resumeSession("user-123-conversation", { onPermissionRequest: approveAll });
-await session.send({ prompt: "What did we discuss earlier?" });
-```
-
-### List and Delete Sessions
-
-```typescript
-const sessions = await client.listSessions();
-await client.deleteSession("old-session-id");
-```
-
-## Error Handling
-
-```typescript
-try {
-    const client = new CopilotClient();
-    const session = await client.createSession({
-        onPermissionRequest: approveAll,
-        model: "gpt-4.1",
-    });
-    const response = await session.sendAndWait(
-        { prompt: "Hello!" },
-        30000 // timeout in ms
-    );
-} catch (error) {
-    if (error.code === "ENOENT") {
-        console.error("Copilot CLI not installed");
-    } else if (error.code === "ECONNREFUSED") {
-        console.error("Cannot connect to Copilot server");
-    } else {
-        console.error("Error:", error.message);
-    }
-} finally {
-    await client.stop();
-}
-```
-
-## Graceful Shutdown
-
-```typescript
-process.on("SIGINT", async () => {
-    console.log("Shutting down...");
-    await client.stop();
-    process.exit(0);
-});
-```
-
-## Common Patterns
-
-### Multi-turn Conversation
-
-```typescript
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-});
-
-await session.sendAndWait({ prompt: "My name is Alice" });
-await session.sendAndWait({ prompt: "What's my name?" });
-// Response: "Your name is Alice"
-```
-
-### File Attachments
-
-```typescript
-await session.send({
-    prompt: "Analyze this file",
-    attachments: [{
-        type: "file",
-        path: "./data.csv",
-        displayName: "Sales Data"
-    }]
-});
-```
-
-### Abort Long Operations
-
-```typescript
-const timeoutId = setTimeout(() => {
-    session.abort();
-}, 60000);
-
-session.on((event) => {
-    if (event.type === "session.idle") {
-        clearTimeout(timeoutId);
-    }
-});
-```
-
-## Available Models
-
-Query available models at runtime:
-
-```typescript
-const models = await client.getModels();
-// Returns: ["gpt-4.1", "gpt-4o", "claude-sonnet-4.5", ...]
-```
-
-## Best Practices
-
-1. **Always cleanup**: Use `try-finally` or `defer` to ensure `client.stop()` is called
-2. **Set timeouts**: Use `sendAndWait` with timeout for long operations
-3. **Handle events**: Subscribe to error events for robust error handling
-4. **Use streaming**: Enable streaming for better UX on long responses
-5. **Persist sessions**: Use custom session IDs for multi-turn conversations
-6. **Define clear tools**: Write descriptive tool names and descriptions
-
-## Architecture
-
-```text
-Your Application
-       |
-  SDK Client
-       | JSON-RPC
-  Copilot CLI (server mode)
-       |
-  GitHub (models, auth)
-```
-
-The SDK manages the CLI process lifecycle automatically. All communication happens via JSON-RPC over stdio or TCP.
+- "Embed a Copilot agent in our app with the SDK."
+- "Add a custom tool with a bounded permission policy."
+- "Stream an agent response in the application."
+- "Connect an approved MCP server and persist sessions safely."
+
+## Scope and prerequisites
+
+- Inspect the requested application, language, installed SDK/CLI versions and
+  existing tests before proposing code. Do not assume an application exists.
+- The SDK uses the Copilot CLI. Confirm its availability and authentication;
+  never copy credentials into application code, prompts, or logs.
+- Check runtime/package compatibility in the selected SDK release. Do not
+  treat an old tutorial's runtime minimum as current support evidence.
+- Follow the kit's approved stack for SIFAP work. A separate tool extension
+  needs its own approved scope and dependency decision.
+- Keep `01-archaeology/legacy-sifap/**` read-only. Do not attach raw source data,
+  production records, secrets, or unrelated workspace files to a session.
+
+## Version-grounded implementation
+
+Use the installed types and official release documentation as the API contract.
+Method signatures, event shapes, transport configuration, permission callbacks,
+and session persistence can change. Do not copy snippets from another language
+binding or version and claim they compile.
+
+| Area | What to establish before implementation |
+|---|---|
+| Client | CLI lifecycle, transport, authentication context and ownership |
+| Session | User-controlled model ID, system instructions, permitted tools and cancellation |
+| Streaming | Actual event names, final/idle/error handling and listener cleanup |
+| Custom tools | Typed schema, input validation, authorization and explicit failures |
+| MCP | Approved server identity, transport, allowed tools and connectivity |
+| Custom agents | Actual configuration schema and inherited permission boundaries |
+| Persistence | Authorized session IDs, tenant/user isolation, retention and deletion |
+| Shutdown | Cleanup after success, failure, cancellation and session-creation failure |
+
+## Permission and data boundaries
+
+Never use blanket `approveAll` as the application's default policy.
+Implement a reviewed permission callback matching the installed SDK:
+
+1. Define the operations and paths the task may access.
+2. Validate each request against that boundary and its authenticated owner.
+3. Deny requests outside it; require explicit human approval when policy calls
+   for it. A model-generated justification is not authorization.
+4. Preserve denials, failures and cancellations as distinct outcomes.
+5. Record sanitized audit metadata, not secrets or raw request/file contents.
+
+Custom tools also enforce authorization internally. A permission callback is
+not a substitute for validating tool arguments, database queries or external
+service access.
+
+Attachments require explicit approval and data classification. Use only
+authorized synthetic or sanitized material. A generic filename such as a CSV
+does not establish permission to read or transmit it.
+
+## Models and configuration
+
+Resolve the model identifier, endpoints, MCP configuration and runtime options
+from user-controlled configuration. Verify availability under the actual account
+and policy; do not hard-code a provider/model or silently fall back to another.
+Missing or invalid configuration is an explicit setup error.
+
+Keep secrets server-side and out of public frontend configuration. Do not log
+model requests or responses wholesale when they may contain sensitive data.
+
+## Client and session lifecycle
+
+For the selected SDK binding:
+
+1. Validate configuration before starting a client.
+2. Establish cleanup around both client startup and session creation.
+3. Create the session with the reviewed permission policy and selected tools.
+4. Register only the listeners needed for the requested interaction.
+5. Send the request using an explicit timeout/cancellation policy.
+6. Handle final response, errors, denials, cancellation and missing response
+   distinctly. Do not print an empty value and call it success.
+7. Unsubscribe listeners and stop/dispose owned sessions and the client on
+   every path, including startup or session-creation failure.
+
+Use `try/finally`, `defer`, or the binding's actual disposal support. Do not
+invent an API or assume process shutdown will clean up background work.
+
+## Tools, streaming and multi-turn work
+
+- Build tool schemas from the actual task boundary, not model-invented input
+  shapes. Return typed results and explicit failures.
+- Keep streaming deltas separate from the final response; an idle signal does
+  not prove the requested operation succeeded.
+- Reuse sessions only within the authorized user/task boundary. Resuming a
+  session must not cross users or tenants.
+- Test cancellation, timeouts, rejected permissions and tool failures as well
+  as the happy path.
+- For MCP connections, test the actual permitted tool subset. Do not expose
+  every server tool or assume an integration exists because it is named.
 
 ## Output template
 
-A delivered integration follows this shape — client, session, optional tools, a run loop, and guaranteed cleanup:
+Generate the requested implementation and its tests, then report:
 
-```typescript
-import { CopilotClient, approveAll } from "@github/copilot-sdk";
-
-// 1. Create the client and a session (add custom tools via `tools: [...]`).
-const client = new CopilotClient();
-const session = await client.createSession({
-    onPermissionRequest: approveAll,
-    model: "gpt-4.1",
-    streaming: true,
-});
-
-// 2. Drive the agent.
-try {
-    const response = await session.sendAndWait({ prompt: "..." }, 30000);
-    console.log(response?.data.content);
-} finally {
-    // 3. Always clean up.
-    await client.stop();
-}
+```markdown
+## Copilot SDK integration - <approved task>
+| Concern | Actual configuration or evidence |
+|---|---|
+| Language / SDK / CLI / runtime | <verified versions> |
+| Model configuration | <user-selected identifier and availability> |
+| Permission boundary | <approved operations/paths; denial behavior> |
+| Tools / MCP | <actual schemas, authorization and configured endpoints, without secrets> |
+| Attachments / persistence | <approved data, isolation and retention> |
+| Streaming / errors / cancellation | <implemented behavior and tests> |
+| Cleanup | <verified success/failure/startup cleanup> |
+| Verification | <actual commands and results, or not run> |
 ```
 
-Report the language and runtime, the models used, any tools or MCP servers wired in, and how the process is cleaned up.
+No model output, successful test, permission grant, or runtime result is
+prefilled. A code sketch is not a verified integration.
 
 ## Quality gate
 
-- [ ] The Copilot CLI is installed and authenticated, and the chosen runtime matches the SDK (Node.js 18+, Python 3.8+, Go 1.21+, or .NET 8.0+).
-- [ ] `client.stop()` is guaranteed on every path (`try/finally`, `defer`, or `await using`).
-- [ ] Long-running calls use `sendAndWait` with a timeout, and errors and `session.error` events are handled.
-- [ ] Custom tools declare a clear name, description, and parameter schema.
-- [ ] Secrets and tokens are never hardcoded; MCP endpoints and models stay configuration.
-- [ ] The integration runs end to end against the target model before it is considered done.
+- [ ] The selected SDK/CLI/runtime contract was inspected before generating code.
+- [ ] Models and endpoints remain user configuration; no blanket permission approval is installed.
+- [ ] Tool and attachment access is explicitly authorized, validated and bounded.
+- [ ] Errors, missing responses, denials and cancellation are not swallowed.
+- [ ] Session isolation, listener cleanup and client disposal work on failure paths.
+- [ ] Tests cover the requested behavior and boundaries using the existing toolchain.
+- [ ] Actual end-to-end evidence is recorded before declaring the integration complete.
 
-## Resources
+## References
 
-- **GitHub Repository**: https://github.com/github/copilot-sdk
-- **Getting Started Tutorial**: https://github.com/github/copilot-sdk/blob/main/docs/tutorials/first-app.md
-- **GitHub MCP Server**: https://github.com/github/github-mcp-server
-- **MCP Servers Directory**: https://github.com/modelcontextprotocol/servers
-- **Cookbook**: https://github.com/github/copilot-sdk/tree/main/cookbook
-- **Samples**: https://github.com/github/copilot-sdk/tree/main/samples
-
-## Status
-
-This SDK is in **Technical Preview** and may have breaking changes. Not recommended for production use yet.
+- [Official SDK repository and releases](https://github.com/github/copilot-sdk)
+- [First application tutorial](https://github.com/github/copilot-sdk/blob/main/docs/tutorials/first-app.md)
+- [Official examples](https://github.com/github/copilot-sdk/tree/main/samples)
+- [GitHub MCP server](https://github.com/github/github-mcp-server)
+- [Kit primitive standard](../../PRIMITIVE-STANDARD.md)

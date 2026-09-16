@@ -2,7 +2,7 @@
 name: "spec-sync"
 description: "Detect drift between spec.md and the implementation and propose a synchronizing spec update."
 argument-hint: "feature=NNN-feature-name"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search", "execute"]
 ---
 # /spec-sync
@@ -83,7 +83,9 @@ Then a "Top 3 drifts by risk" list, ordered by business impact and incident like
 
 ## Prompt Body
 
-You are the `@requirements-engineer` reconciling the written spec with what the code actually does.
+Load the [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) skill before you start: the `persona-requirements-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
+
+You are the `@architect` reconciling the written spec with what the code actually does.
 
 **Step 1 — Parse REQ-IDs.**
 Read `spec.md` and list every declared REQ-ID.

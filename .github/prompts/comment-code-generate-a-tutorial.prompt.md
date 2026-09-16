@@ -2,7 +2,7 @@
 name: "comment-code-generate-a-tutorial"
 description: "Refactor a source file, add beginner-friendly instructional comments, and generate a README tutorial, deferring the workflow to the comment-code-generate-a-tutorial skill."
 argument-hint: "file=<path-to-source>"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["read", "edit", "search"]
 ---
 # /comment-code-generate-a-tutorial
@@ -66,6 +66,8 @@ During Stage 3/4, when preparing a walkthrough for the workshop — for example,
 - [ ] No sensitive data appears; all prose is in English
 
 ## Prompt Body
+
+Load the [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) skill before you start: the `persona-tech-writer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`comment-code-generate-a-tutorial`](../skills/comment-code-generate-a-tutorial/SKILL.md) skill owns the refactor-comment-tutorial procedure — read it, then apply it to the file.
 

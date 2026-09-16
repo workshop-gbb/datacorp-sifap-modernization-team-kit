@@ -3,14 +3,14 @@
 
   <text x="60" y="60" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" letter-spacing="1.9">LEGACY · SIFAP 1.0 · 1997</text>
   <text x="60" y="110" fill="#1A1A1A" font-size="42" font-weight="500" letter-spacing="-0.8">Why SIFAP Must Change</text>
-  <text x="60" y="148" fill="#737373" font-size="20">Four pain points after 29 years in production</text>
+  <text x="60" y="148" fill="#737373" font-size="20">Four modernization risks across about 30 years of history</text>
 
   <g transform="translate(60, 200)">
     <rect width="260" height="240" fill="#FFFFFF" stroke="#CECEC7" stroke-width="1"/>
     <rect x="0" y="0" width="260" height="6" fill="#F25022"/>
     <text x="24" y="50" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">TECH DEBT</text>
-    <text x="24" y="120" fill="#F25022" font-size="72" font-weight="300" letter-spacing="-2">287K</text>
-    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">LINES OF NATURAL</text>
+    <text x="24" y="120" fill="#F25022" font-size="56" font-weight="300" letter-spacing="-2">Code</text>
+    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">READ THE SOURCE</text>
     <text x="24" y="195" fill="#3A3A3A" font-size="14">Business rules buried in</text>
     <text x="24" y="216" fill="#3A3A3A" font-size="14">undocumented routines.</text>
   </g>
@@ -19,30 +19,30 @@
     <rect width="260" height="240" fill="#FFFFFF" stroke="#CECEC7" stroke-width="1"/>
     <rect x="0" y="0" width="260" height="6" fill="#F25022"/>
     <text x="24" y="50" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">KNOWLEDGE LOSS</text>
-    <text x="24" y="120" fill="#F25022" font-size="72" font-weight="300" letter-spacing="-2">0</text>
-    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">ORIGINAL AUTHORS</text>
-    <text x="24" y="195" fill="#3A3A3A" font-size="14">The team that built the system</text>
-    <text x="24" y="216" fill="#3A3A3A" font-size="14">has retired.</text>
+    <text x="24" y="120" fill="#F25022" font-size="56" font-weight="300" letter-spacing="-2">Who?</text>
+    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">VERIFY OWNERSHIP</text>
+    <text x="24" y="195" fill="#3A3A3A" font-size="14">Find an accountable reviewer.</text>
+    <text x="24" y="216" fill="#3A3A3A" font-size="14">Do not invent historical intent.</text>
   </g>
 
   <g transform="translate(620, 200)">
     <rect width="260" height="240" fill="#FFFFFF" stroke="#CECEC7" stroke-width="1"/>
     <rect x="0" y="0" width="260" height="6" fill="#F25022"/>
     <text x="24" y="50" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">TEST COVERAGE</text>
-    <text x="24" y="120" fill="#F25022" font-size="72" font-weight="300" letter-spacing="-2">&lt;5%</text>
-    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">AUTOMATED TESTS</text>
-    <text x="24" y="195" fill="#3A3A3A" font-size="15">Every change is a gamble.</text>
-    <text x="24" y="216" fill="#3A3A3A" font-size="15">Regressions surface</text>
-    <text x="24" y="237" fill="#3A3A3A" font-size="15">in production.</text>
+    <text x="24" y="120" fill="#F25022" font-size="56" font-weight="300" letter-spacing="-2">Tests</text>
+    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">ESTABLISH EVIDENCE</text>
+    <text x="24" y="195" fill="#3A3A3A" font-size="15">Check behavior, not claims.</text>
+    <text x="24" y="216" fill="#3A3A3A" font-size="15">Source reading is not</text>
+    <text x="24" y="237" fill="#3A3A3A" font-size="15">runtime verification.</text>
   </g>
 
   <g transform="translate(900, 200)">
     <rect width="240" height="240" fill="#FFFFFF" stroke="#CECEC7" stroke-width="1"/>
     <rect x="0" y="0" width="240" height="6" fill="#F25022"/>
     <text x="24" y="50" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">VELOCITY</text>
-    <text x="24" y="120" fill="#F25022" font-size="72" font-weight="300" letter-spacing="-2">6w</text>
-    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">PER SMALL FEATURE</text>
-    <text x="24" y="195" fill="#3A3A3A" font-size="14">Business changes wait</text>
-    <text x="24" y="216" fill="#3A3A3A" font-size="14">weeks for delivery.</text>
+    <text x="24" y="120" fill="#F25022" font-size="56" font-weight="300" letter-spacing="-2">Pace</text>
+    <text x="24" y="155" fill="#737373" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.2">MEASURE DELIVERY</text>
+    <text x="24" y="195" fill="#3A3A3A" font-size="14">Choose a bounded increment.</text>
+    <text x="24" y="216" fill="#3A3A3A" font-size="14">Keep time and blockers honest.</text>
   </g>
 </svg>

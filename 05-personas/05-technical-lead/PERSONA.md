@@ -13,7 +13,7 @@
 | **Artifacts consumed** | REQ-IDs, ADRs, C4 (Pair 2) |
 | **Handoff to** | Pair 5 (Operations) in Stage 3 — running code |
 
-![Stage 2](https://img.shields.io/badge/Est%C3%A1gio-2%20%C2%B7%20Especifica%C3%A7%C3%A3o-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Est%C3%A1gio-3%20%C2%B7%20Implementa%C3%A7%C3%A3o-404040?style=flat-square) ![Stage 4](https://img.shields.io/badge/Est%C3%A1gio-4%20%C2%B7%20Evolu%C3%A7%C3%A3o-737373?style=flat-square)
+![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Stage-3%20Implementation-404040?style=flat-square) ![Stage 4](https://img.shields.io/badge/Stage-4%20Evolution-737373?style=flat-square)
 
 ---
 
@@ -61,7 +61,7 @@ flowchart LR
 
 | **Artifact** | Purpose |
 |---|---|
-| `.github/agents/tech-lead.agent.md` | Copilot agent configured for technical governance |
+| `.github/skills/persona-technical-lead/SKILL.md` | Role skill that loads automatically for technical governance |
 | `/setup-project` — `persona-technical-lead-setup-project.prompt.md` | Initializes the project structure |
 | `/routing-table` — `persona-technical-lead-routing-table.prompt.md` | Generates a model-routing table by task |
 | `/audit-context` — `persona-technical-lead-audit-context.prompt.md` | Audits the context sent to Copilot |
@@ -126,7 +126,7 @@ flowchart LR
 | **Situation** | What to do |
 |---|---|
 | Local environment does not start | Check: is port 5432 occupied? Are the Java/Node versions correct? Are old containers interfering? Which error appears in backend logs? |
-| Team is slow | Stop and redistribute: "Dev A handles the endpoint, Dev B handles the migration, QA handles the test. Merge in 45 minutes." |
+| Work does not fit the timebox | Review scope and dependencies across the five actual participants. DBA and Developer own their tasks; another participant reviews evidence. Do not invent extra developers or promise a timed merge |
 | PR has conflicts | `git pull --rebase` and resolve them. Do not let the branch diverge without aligning with your pair |
 | Unsure how to choose a standard | Use the specification, ADRs, and kit instructions as sources; document the decision in the PR |
 

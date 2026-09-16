@@ -13,7 +13,7 @@
 | **Artifacts consumed** | Dependency evidence (EA), REQ-IDs (RE) |
 | **Handoff to** | Pair 3 (Implementation) in Stage 2 — clear `plan.md` and first task |
 
-![Stage 2](https://img.shields.io/badge/Est%C3%A1gio-2%20%C2%B7%20Especifica%C3%A7%C3%A3o-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Est%C3%A1gio-3%20%C2%B7%20Implementa%C3%A7%C3%A3o-404040?style=flat-square)
+![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Stage-3%20Implementation-404040?style=flat-square)
 
 ---
 
@@ -23,9 +23,12 @@ The Software Architect defines the system's internal structure: how modules are 
 
 In the industry, this role is responsible for keeping the system truly modular — meaning that changes in one module do not unexpectedly break others. In a Modular Monolith (a single deployed process with code organized into independent modules), the SA ensures that code modularity is maintained even under deadline pressure.
 
-In SIFAP (Payment Inspection and Administration System), the SA defines the bounded contexts of the modern system (for example, `pagamento`, `beneficiario`, `fiscalizacao`) and how each maps to the legacy Natural programs. This decision guides all of Stage 3.
+The SA and DBA determine the smallest necessary module boundaries from reviewed
+behavior, vocabulary, ownership and data access. This decision guides Stage 3.
 
-**Concrete SIFAP example:** the programs `SIFAP001.NSN` through `SIFAP005.NSN` handle payment logic. The SA determines that these programs belong to the `pagamento` bounded context, creates the `br.gov.sifap.pagamento.{domain,application,infrastructure}` package structure, and documents the decision.
+**Team exercise:** compare the team's boundary hypotheses with actual source
+dependencies and data ownership. Record the accepted alternative and its
+trade-offs in `plan.md`; the kit supplies no predetermined SIFAP context map.
 
 ---
 
@@ -63,7 +66,7 @@ flowchart LR
 
 | **Artifact** | Purpose |
 |---|---|
-| `.github/agents/software-architect.agent.md` | Copilot agent configured for software architecture |
+| `.github/skills/persona-software-architect/SKILL.md` | Role skill that loads automatically for software architecture |
 | `/codemap` — `persona-software-architect-codemap.prompt.md` | Generates or updates the project's `CODEMAP.md` |
 | `/impl-plan` — `persona-software-architect-impl-plan.prompt.md` | Creates the technical implementation plan |
 | `/api-validate` — `persona-software-architect-api-validate.prompt.md` | Validates API contracts against the specification |

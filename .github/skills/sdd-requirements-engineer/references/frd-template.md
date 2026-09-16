@@ -80,7 +80,7 @@ companion_nfrd: "<relative path or not-created>"
 - Priority: <P0|P1|P2|P3>
 - Status: Proposed
 - Source: <SRC-###>
-- source_legacy: <actual supported source path or justified [GREENFIELD]>
+source_legacy: <actual supported source path or justified [GREENFIELD]>
 - Rationale: <why the behavior is needed>
 - Dependencies: <requirement IDs or none>
 

@@ -61,6 +61,7 @@ diagrams and checks relevant to the selected scope.
 - [ ] G4.10 Data quality, lineage, migration, retention, and deletion are covered when applicable.
 - [ ] G4.11 Technology constraints are sourced, justified, and have revisit triggers.
 - [ ] G4.12 For data migration, DBA/QA source readiness, complete beneficiary coverage, reconciliation, and recovery are addressed; seed/schema-only evidence is not accepted.
+- [ ] G4.13 Independent verification is assigned to another named participant, not the DBA changing to their QA persona; execution and sign-off remain planned or blocked until actually evidenced.
 
 ## G5. SDD artifact integrity
 

@@ -2,7 +2,7 @@
 name: "az-cost-optimize"
 description: "Analyze Azure resources and Terraform IaC for cost savings and open tracking GitHub issues, deferring the workflow to the az-cost-optimize skill."
 argument-hint: "rg=<resource-group> repo=<owner/name>"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "execute"]
 ---
 # /az-cost-optimize
@@ -63,6 +63,8 @@ Resources analyzed: 7 · Current: $X/mo · Potential savings: $Y/mo · Opportuni
 - [ ] Each issue carries evidence, risk, and validation steps
 
 ## Prompt Body
+
+Load the [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) skill before you start: the `persona-devops-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`az-cost-optimize`](../skills/az-cost-optimize/SKILL.md) skill owns the discovery, metrics, scoring, and issue-templating procedure — read it, then apply it to the target resource group.
 

@@ -12,7 +12,7 @@ description: "Use when a test is intermittent, CI is unstable, or you need to qu
 
 ## Diagnostic workflow
 
-1. **Reproduce**: run the test in isolation 50× with `--repeat-each 50` (Playwright) or `pytest --count=50`. If it fails <1×, it probably depends on execution order.
+1. **Reproduce** with the existing test runner and an explicit bounded run budget. Record observed failures, seed/order and environment; a passing sample does not identify the cause.
 2. **Categorize** the root cause of the flake:
 
 - **Async/timing** - missing await, race condition, hard-coded sleep
@@ -22,13 +22,13 @@ description: "Use when a test is intermittent, CI is unstable, or you need to qu
 - **Resource contention** - port, file lock, parallel worker collision
 
 3. **Fix the root cause**: replace sleeps with explicit waits, isolate state, set random seeds, and use test-scoped ports.
-4. **Quarantine if it cannot be fixed in <1 day**: move it to a `flaky/` tag, open a tracking issue, and set a 30-day SLA to fix or delete it.
+4. **Consider quarantine only under an approved policy**: record an owner, tracking issue, review date and replacement verification. Do not silently remove acceptance-critical behavior from the gate.
 
 ## Quarantine policy
 
-- Quarantined tests run, but do not fail the build.
-- Delete anything quarantined for >30 days. A test that cannot be fixed is worse than no test.
-- Dashboard: track the flake rate per test across 100 runs. Automatically quarantine anything above 5%.
+- Keep required checks blocking unless an accountable owner approves an explicit temporary exception with replacement verification.
+- Do not automatically delete tests or quarantine them using an invented deadline or percentage.
+- Track failures over actual runs, with environment and sample-size limits; review disposition with QA.
 
 ## Anti-patterns
 
@@ -49,7 +49,7 @@ Record each investigated flake and its disposition:
 | Flake rate | <N>% over <M> runs |
 | Root cause | Async-timing / Order dependency / External dependency / Non-determinism / Resource contention |
 | Fix or quarantine | <PR link, or `flaky/` tag + tracking issue> |
-| SLA | <30-day fix-or-delete date> |
+| Review policy | <approved owner, date, exception and replacement verification> |
 
 ### Evidence
 - <command used to reproduce, e.g. pytest --count=50 path::test>
@@ -58,10 +58,10 @@ Record each investigated flake and its disposition:
 
 ## Quality gate
 
-- [ ] The flake was reproduced in isolation (50+ runs) and its category identified.
+- [ ] The observed runs and evidence are recorded; unconfirmed causes remain hypotheses.
 - [ ] The fix addresses the root cause - no added `sleep`, retry, or assertion loop.
-- [ ] Anything not fixed within one day is quarantined with a tracking issue and a 30-day SLA.
-- [ ] Quarantined tests still run but do not fail the build.
+- [ ] Any quarantine follows an explicit reviewed policy, not an automatic one-day/30-day deadline.
+- [ ] Required behavior remains gated or has approved replacement verification; no test is silently deleted.
 
 ## References
 

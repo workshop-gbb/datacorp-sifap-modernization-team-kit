@@ -5,22 +5,35 @@
 
 > **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Four Agents Explained**
 
-**Explains the reasoning behind the four stage agents** — read this when someone asks: "Why do we have stage agents if each persona already has its own kit?"
+**Explains the reasoning behind the four stage agents** — read this when someone asks: "Why do we have stage agents if each role already has its own skill?"
 
 | Field | Value |
 |---|---|
 | **Target audience** | The entire team, especially people using Copilot in a team context for the first time |
 | **Prerequisites** | Read the `PERSONA.md` for your role |
-| **Expected outcome** | Understand the difference between a persona kit and an agent kit, and know which one to use at each point |
+| **Expected outcome** | Understand why a phase is an agent and a role is a skill, and know which one carries each moment |
 
 ---
 
 ## Concept
 
-A **persona kit** answers: "What is my role?"
-An **agent kit** answers: "How is the team working right now, at this stage?"
+A **role skill** answers: "What is my responsibility?"
+A **stage agent** answers: "How is the team working right now, at this stage?"
 
-Both are necessary and complementary. One person may assume the Developer and Technical Lead personas, but in Stage 1 that person must still use `@archaeologist`, because the entire team is reading the legacy system at that time.
+Both are necessary and complementary, and they sit on different primitives for a
+reason. A role travels with you across all four stages, so it loads automatically
+from its description and never needs selecting. A stage is a shared phase with a
+start, a definition of done, and a handoff, so selecting it deliberately is the
+point.
+
+One person may cover the Developer and Technical Lead roles, but in Stage 1 that
+person still selects `@archaeologist`, because the entire team is reading the
+legacy system at that time. Their two role skills compose into it.
+
+> [!NOTE]
+> There are five agents, not fifteen. The four stage agents plus `@dba`, whose
+> data lifecycle spans every stage and therefore fits in none of them. See
+> [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
@@ -35,7 +48,9 @@ The workshop has four working modes. Each mode requires different Copilot behavi
 | 3 — Implementation | Build and verify | `@builder` | Do not code without a REQ-ID and corresponding test |
 | 4 — Evolution | Delegate and review | `@evolution` | Do not accept an AI-generated pull request without human review |
 
-A single agent would have conflicting instructions: in Stage 1 it must be read-only; in Stage 3 it must edit files and run tests. Separating agents by stage makes the experience safer and easier for learners to understand.
+Stage 1 is read-only **for legacy inputs** but writes the team's discovery
+artifacts. Stage 3 writes reviewed implementation and tests. Separating these
+bounds makes the workflow clearer; it does not mean Stage 1 cannot generate documentation.
 
 ---
 
@@ -45,10 +60,10 @@ A single agent would have conflicting instructions: in Stage 1 it must be read-o
 
 | Layer | Purpose | Example |
 |---|---|---|
-| Agent | Defines mission, tools, and behavior | `@builder` knows how to implement and test |
+| Agent | Defines mission, tools, and behavior for a phase | `@builder` knows how to implement and test |
+| Skill | Carries a role or technique, loaded automatically by description | `persona-qa-engineer`, TDD, ADR, business-rule extraction |
 | Instructions | Rules sensitive to file type | Natural/Adabas, Java, frontend |
-| Prompts | Reusable actions | `/translate-natural-to-java`, `/write-ears-spec` |
-| Skills | In-depth guidance for a technique | TDD, ADR, business-rule extraction |
+| Prompts | Reusable actions bound to the agent that owns their moment | `/translate-natural-to-java`, `/write-ears-spec` |
 | MCP | Connects the agent to external systems | GitHub, databases, and Azure when configured |
 
 ---
@@ -86,9 +101,12 @@ REQ-XXX:
 
 ---
 
-## Rule: no ready-made answer without evidence
+## Rule: no supplied exercise answers
 
-The agents teach the path, but do not provide a ready-made answer without evidence. This protects learning and prevents hallucination.
+Agents guide reading and record participant-reviewed evidence. They do not use
+a worked solution as a substitute for discovery, and they do not answer or
+close mysteries without accountable validation. Persona prompts can select the
+relevant specialist, such as `@dba`, within the current stage's boundaries.
 
 | If you ask... | The agent responds... |
 |---|---|
@@ -102,8 +120,8 @@ The agents teach the path, but do not provide a ready-made answer without eviden
 
 You understand the model when you can explain these three statements to someone else:
 
-1. A persona kit defines a role; an agent kit defines a stage.
-2. The stage agent changes throughout the day; your two personas remain the same.
+1. A role skill defines a responsibility and loads itself; a stage agent defines a phase and is selected.
+2. The stage agent changes throughout the day; your two roles remain the same.
 3. Every important artifact must survive outside chat in a version-controlled file.
 
 ---

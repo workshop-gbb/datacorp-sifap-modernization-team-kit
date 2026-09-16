@@ -20,6 +20,7 @@ After the team has reviewed and approved an issue draft from `/write-github-issu
 - An issue draft exists at `04-evolution/issues/<slug>.md`
 - The team reviewed and approved the draft
 - The team has push access to the GitHub repository
+- The repository and account permit assigning work to GitHub's coding agent; local VS Code Agent mode alone does not establish this
 
 ## Inputs the Team Must Provide
 
@@ -85,7 +86,8 @@ gh issue create --title "[title]" --body-file 04-evolution/issues/<slug>.md --la
 # 2. Click "New Issue"
 # 3. Copy the contents of the draft file
 # 4. Add labels: enhancement, copilot-agent
-# 5. In the issue body, add: @copilot (to assign it to the Copilot Agent)
+# 5. Use the repository's supported "Assign to Copilot" action or Copilot assignee
+#    when available. A mention in the issue body is not assignment.
 ```
 
 Emphasize that the team posts this manually. This is deliberate — delegating work to AI is a skill that requires understanding the handoff.
@@ -97,7 +99,7 @@ Based on the issue's "Files Likely Affected" section, create a watch list:
 - **Expected files modified**: list with paths
 - **Expected tests added**: list test classes and what they should verify
 - **Expected PR size**: estimate (small: <100 lines, medium: 100-300, large: 300+)
-- **Expected time**: Copilot Agent usually responds within minutes
+- **Observed status/time**: record the actual assignment/start state; do not promise a PR within the 40-minute stage
 
 **Step 4 — Write the review guide.**
 Prepare a checklist of typical AI failure modes the team should watch for:

@@ -13,13 +13,15 @@
 | **Expected outcome** | Know which agent to use, when to use it, and its role |
 
 ![Layer 06 — Agents](https://img.shields.io/badge/Layer-06%20Agents-171717?style=flat-square)
-![4 agents](https://img.shields.io/badge/Total-4%20agents-404040?style=flat-square)
+![4 stage agents](https://img.shields.io/badge/Total-4%20stage%20agents-404040?style=flat-square)
 
 ---
 
 ## What is a custom Copilot agent?
 
-A custom GitHub Copilot agent is an instruction profile configured in `.github/copilot-instructions.md` and `skills` files. It guides Copilot on the context, tools, vocabulary, and constraints of a specific task.
+A custom agent is defined in `.github/agents/<name>.agent.md`.
+Global instructions, path-scoped instructions and skills provide additional
+guidance; this numbered folder is documentation, not the agent installation.
 
 When you select `@archaeologist` in Copilot Chat, Copilot loads that agent's instructions and responds within that scope, without requiring you to repeat the context in every message.
 
@@ -31,16 +33,24 @@ When you select `@archaeologist` in Copilot Chat, Copilot loads that agent's ins
 
 This workshop uses two Copilot configuration layers that work together:
 
-| Layer | What it does | Location |
-|---|---|---|
-| **Persona kit** (column) | Defines the individual role: Product Owner, Developer, QA, and others | [`05-personas/`](../05-personas/) |
-| **Stage agent** (row) | Defines the phase context: archaeology, specification, implementation, evolution | This folder |
+| Layer | What it does | Primitive | Location |
+|---|---|---|---|
+| **Role** (column) | Defines the individual responsibility: Product Owner, Developer, QA, and others | **Skill**, loaded automatically from its description | [`.github/skills/`](../.github/skills/), documented in [`05-personas/`](../05-personas/) |
+| **Stage** (row) | Defines phase context and tool scope | **Agent**, selected with `@name` | [`.github/agents/`](../.github/agents/); this folder explains usage |
 
-The persona answers "who am I on this team?" The agent answers "which phase are we in now?" Each person keeps their two personas throughout the day, while the stage agent changes as the schedule advances.
+The role answers "who am I on this team?" The agent answers "which phase are we in
+now?" Each person keeps their two roles throughout the day, while the stage agent
+changes as the schedule advances.
+
+Roles are **skills** rather than agents so they compose into whatever stage agent
+is active: you keep `@builder` selected and the QA role loads itself when you ask
+for coverage gaps. One role is an exception. `@dba` stays an agent because the
+data lifecycle spans all four stages and owns tool-scoped prompts. See
+[ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
-## The 4 agents and schedule
+## The 4 stage agents and schedule
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
@@ -48,10 +58,10 @@ flowchart LR
     classDef step fill:#F5F5F5,stroke:#171717,color:#171717
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
 
-    A["Stage 1<br/>@archaeologist<br/>11:00–14:00"]:::step --> B["Stage 2<br/>@architect<br/>14:00–15:00"]:::step
+    A["Stage 1<br/>@archaeologist<br/>11:00–12:00 + 13:30–14:00"]:::step --> B["Stage 2<br/>@architect<br/>14:00–15:00"]:::step
     B --> C["Stage 3<br/>@builder<br/>15:00–16:10"]:::step
     C --> D["Stage 4<br/>@evolution<br/>16:10–16:50"]:::step
-    D --> E["SIFAP 2.0<br/>running"]:::result
+    D --> E["17:00–17:30<br/>Evidence review<br/>Accepted or blocked"]:::result
 ```
 
 | Stage | Time | Agent | Agent approach | Purpose |
@@ -87,14 +97,17 @@ The **Lead** conducts the conversation with the agent. A **Contributor** partici
 | Requirements Engineer | **Lead** | Contributor | Observer | Observer |
 | Enterprise Architect | Contributor | Contributor | Observer | Observer |
 | Software Architect | Observer | **Lead** | Contributor | Observer |
-| Technical Lead | Observer | Contributor | Contributor | **Lead** |
+| Technical Lead | Contributor | Contributor | Contributor | **Technical co-lead** |
 | Developer | Observer | Observer | **Lead** | Contributor |
-| DBA | Contributor | Observer | Contributor | Observer |
-| QA Engineer | Observer | Observer | Contributor | Contributor |
-| DevOps Engineer | Observer | Observer | Contributor | Contributor |
-| Tech Writer | Contributor | Observer | Observer | Contributor |
+| DBA | **Data lead** | **Data lead** | **Data lead** | **Data lead** |
+| QA Engineer | Contributor | Contributor | Contributor | Contributor |
+| DevOps Engineer | Contributor | Contributor | Contributor | **Stage lead (Pair 5)** |
+| Tech Writer | Contributor | Contributor | Contributor | **Stage lead (Pair 5)** |
 
 For the detailed version, see [docs/persona-agent-matrix.md](../docs/persona-agent-matrix.md).
+Each role pair is one person with two responsibilities. Independent data
+verification requires another participant; every pair still reads its assigned
+sources. Use 16:50-17:00 to prepare evidence for the 17:00-17:30 validation.
 
 ---
 

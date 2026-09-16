@@ -2,7 +2,7 @@
 name: "iac-module"
 description: "Create or refactor one Terraform module for SIFAP 2.0 Azure infrastructure with standard tags, typed variables, outputs, and validation."
 argument-hint: "name=<module> service=<azurerm_resource> reqs=REQ-NNN"
-agent: "devops-engineer"
+agent: "evolution"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /iac-module
@@ -42,7 +42,7 @@ Ask the user for anything that is missing.
 ## What I Will NOT Do
 
 - Invent a SKU price, a region's availability, or a SIFAP-specific value — unknown inputs are parameterized and confirmed by the team
-- Author the pipeline (`/pipeline`), write application code (`@builder`), or change requirements (`@requirements-engineer`)
+- Author the pipeline (`/pipeline`), write application code (`@builder`), or change requirements (the `persona-requirements-engineer` skill)
 - Put a secret in a variable, a default, an output, or the state file when it can be avoided
 - Set `public_network_access_enabled = true` without a documented exception in `.specify/memory/constitution.md`
 - Put a `provider` block inside the module, or tag some resources but not others
@@ -121,7 +121,9 @@ Accompany the module with a validation report (`fmt`, `validate`, `tflint`, `che
 
 ## Prompt Body
 
-You are the `@devops-engineer`. The team needs one focused, reviewable module that respects the repo's Terraform rules.
+You are the `@evolution`. The team needs one focused, reviewable module that respects the repo's Terraform rules.
+
+Load the [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) skill before you start: the `persona-devops-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Read the constitution and the skill.**
 Open `.specify/memory/constitution.md` for non-negotiable rules and [`../skills/iac-review/SKILL.md`](../skills/iac-review/SKILL.md) for the review checklist. Review existing modules for patterns to follow.

@@ -103,7 +103,7 @@ without a source, and record open questions separately.
 ## Definition of Done
 
 - [ ] `spec.md`, `plan.md`, and `tasks.md` exist in `specs/<NNN>-<feature>/`.
-- [ ] Every requirement has `source_legacy:` pointing to `.NSN` or `.ddm`, or `[GREENFIELD]` with a rationale.
+- [ ] Every requirement has an unbulleted `source_legacy:` with an actual supported Natural/JCL/DDM/FDT path or justified `[GREENFIELD]`, following the [exploration gate](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 - [ ] Supporting scope decisions are in `02-modern-spec/`.
 - [ ] The Product Owner reviewed and approved the scope during the 15:00 handoff.
 - [ ] The [SDD skill](../../.github/skills/sdd-requirements-engineer/SKILL.md) was applied without creating `.specs/` or changing `REQ-NNN`/`source_legacy:`.

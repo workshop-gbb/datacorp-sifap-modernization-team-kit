@@ -18,6 +18,11 @@ Use this skill to turn a working script into a teaching artifact. You refactor t
 
 ## Workflow
 
+**Protected inputs:** do not transform or execute
+`01-archaeology/legacy-sifap/**`, or write a neighboring README there. Explain
+those sources read-only, with citations and unknowns. Apply the editing workflow
+only to authorized team-owned code; sample outputs require an actual safe run.
+
 ### 1. Refactor for clarity
 
 - Apply the language style guide (PEP 8 for Python).

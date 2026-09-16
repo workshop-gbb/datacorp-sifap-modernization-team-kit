@@ -156,14 +156,19 @@ VG_ID=$(az pipelines variable-group list --query "[?name=='$VG_NAME'].id" -o tsv
 if [[ -z "$VG_ID" ]]; then
   VG_ID=$(az pipelines variable-group create \
     --name "$VG_NAME" \
-    --variables API_URL=$API_URL API_KEY=$API_KEY \
-    --authorize true \
+    --variables "API_URL=$API_URL" \
+    --authorize false \
     --query "id" -o tsv)
   echo "Created variable group with ID: $VG_ID"
 else
   echo "Variable group already exists with ID: $VG_ID"
 fi
 ```
+
+Ordinary variables must contain only nonsecret configuration. Provide any
+unavoidable secret through a protected secret variable or Key Vault integration
+without printing its value. Authorize only the intended pipeline after review;
+do not grant a variable group to all pipelines.
 
 ### Service Connection Automation
 
@@ -373,7 +378,7 @@ ensure_variable_group() {
     VG_ID=$(az pipelines variable-group create \
       --name "$vg_name" \
       --variables "${variables[@]}" \
-      --authorize true \
+      --authorize false \
       --query "id" -o tsv)
   else
     echo "Variable group exists: $vg_name (ID: $VG_ID)"

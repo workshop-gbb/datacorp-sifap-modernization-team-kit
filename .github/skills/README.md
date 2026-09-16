@@ -1,13 +1,37 @@
 # Skills Index
 
-This directory contains the GitHub Copilot Agent Skills for the workshop — **43** in total, each in its own `<name>/SKILL.md`.
+This directory contains the GitHub Copilot Agent Skills for the workshop — **54** in total, each in its own `<name>/SKILL.md`.
 
 > [!NOTE]
 > Copilot discovers `SKILL.md` files under `.github/skills/<name>/` and auto-loads a skill by semantically matching your request against its `description`. That matching is invisible to people, which is what this index is for. The descriptions below are load-bearing: each states *when to use* the skill, so keep them accurate.
 
 ## Skills by area
 
-All 43 skills, grouped by what they do. Every skill appears in exactly one group.
+All 54 skills, grouped by what they do. Every skill appears in exactly one group.
+
+### Team roles (11 skills)
+
+These carry the responsibilities that used to be persona agents. They load
+automatically into whichever stage agent is active, so nobody has to re-select a
+role. The reasoning is in [ADR-0002](../../docs/adr/0002-team-roles-as-skills-not-agents.md).
+
+| Skill | Description |
+| --- | --- |
+| [`persona-product-owner`](persona-product-owner/) | Scope, priorities, and acceptance — cutting a thin slice, writing `spec.md`, and accepting migrated-data outcomes. |
+| [`persona-requirements-engineer`](persona-requirements-engineer/) | Turning discovered behavior into EARS requirements with REQ-IDs, `source_legacy:` evidence, and contradiction checks. |
+| [`persona-enterprise-architect`](persona-enterprise-architect/) | Cross-cutting constraints, external integration boundaries, the constitution, and ADRs with real alternatives. |
+| [`persona-software-architect`](persona-software-architect/) | Bounded contexts, module boundaries, package layout, API contracts, and implementation order. |
+| [`persona-technical-lead`](persona-technical-lead/) | Team standards, what blocks a merge, context curation, mode routing, and keeping the build green. |
+| [`persona-developer`](persona-developer/) | Implementing one `tasks.md` item, fixing a bug, or refactoring in Java 21 and Next.js 15 with REQ-ID traceability. |
+| [`persona-qa-engineer`](persona-qa-engineer/) | Test strategy, coverage gaps, flaky-test triage, and independent verification of a data migration. |
+| [`persona-devops-engineer`](persona-devops-engineer/) | Pipelines, Terraform, container builds, secret handling, observability, and blameless incident analysis. |
+| [`persona-tech-writer`](persona-tech-writer/) | Documentation structure, API references and runbooks, the glossary, and drift detection against the running system. |
+| [`ux-research-design`](ux-research-design/) | Jobs-to-be-Done, user journeys, information architecture, and accessibility acceptance criteria — research, never component code. |
+| [`react-nextjs-frontend`](react-nextjs-frontend/) | Frontend depth — Server versus Client boundaries, Server Actions, data flow, accessibility, and rendering performance. |
+
+> [!NOTE]
+> The DBA role is **not** in this list. It stays an agent (`@dba`) because the
+> data lifecycle spans all four stages and owns tool-scoped prompts.
 
 ### Workshop, SDD & requirements (7 skills)
 

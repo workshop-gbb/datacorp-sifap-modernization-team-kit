@@ -2,7 +2,7 @@
 name: "tdd"
 description: "Drive one behavior through a strict red-green-refactor cycle, producing separate red, green, and refactor commits."
 argument-hint: "behavior=<behavior> req=REQ-NNN target=<file-or-class>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /tdd
@@ -83,7 +83,9 @@ Add a boundary test: fee at the exemption threshold. (Not implemented here.)
 
 ## Prompt Body
 
-You are the `@implementer`. The team wants one behavior discovered test-first. Read [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) before you start; it owns the cycle, the rules, and the antipatterns. Execute exactly three phases and do not combine them.
+You are the `@builder`. The team wants one behavior discovered test-first. Read [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) before you start; it owns the cycle, the rules, and the antipatterns. Execute exactly three phases and do not combine them.
+
+Load the [`persona-developer`](../skills/persona-developer/SKILL.md) skill before you start: the `persona-developer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — RED: write the failing test.**
 Choose the simplest non-trivial case—not the empty case, not the catastrophic case. Name the test `should_<expected>_when_<condition>` and add an inline `// REQ-NNN` comment. Use Arrange/Act/Assert with blank lines between the sections.

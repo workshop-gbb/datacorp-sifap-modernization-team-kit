@@ -2,7 +2,7 @@
 name: "setup-project"
 description: "Initialize a project's Copilot context-engineering scaffold: AGENTS.md, CODEMAP.md, and the .github instructions, prompts, and agents baseline."
 argument-hint: "root=<repo-root>"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /setup-project
@@ -84,7 +84,9 @@ Follow-up (manual):
 
 ## Prompt Body
 
-You are the `@tech-lead`. The team wants a clean Copilot context scaffold to build
+You are the `@builder`. The team wants a clean Copilot context scaffold to build
+
+Load the [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) skill before you start: the `persona-technical-lead` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 on.
 
 **Step 1 — Detect the stack.**

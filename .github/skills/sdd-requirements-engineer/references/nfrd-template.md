@@ -57,7 +57,7 @@ companion_frd: "<relative path or not-created>"
 - Priority: <P0|P1|P2|P3>
 - Status: Proposed
 - Source: <SRC-###>
-- source_legacy: <actual supported source path or justified [GREENFIELD]>
+source_legacy: <actual supported source path or justified [GREENFIELD]>
 - Rationale: <why the constraint is needed>
 - Applies to: <contexts>
 - Owner: <accountable owner>

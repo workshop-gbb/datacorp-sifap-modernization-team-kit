@@ -13,7 +13,9 @@ Capture the team's honest reflections on using AI agents throughout the workshop
 
 ## When to Invoke
 
-At the end of Stage 4, before the team starts integrated data and application validation.
+At the end of Stage 4 to preserve actual run status, then during the scheduled
+17:30 retrospective to collect the team's reflections. Do not consume data
+validation time to force all answers into the five-minute reporting interval.
 
 ## Preconditions
 
@@ -36,7 +38,7 @@ At the end of Stage 4, before the team starts integrated data and application va
 
 - Write answers for the team — every word in the report must come from the team
 - Summarize or editorialize the team's answers
-- Skip questions — all five must be answered
+- Invent answers for questions the team has not answered; leave them pending for the retrospective
 - Fabricate positive or negative sentiment — the report is an honest reflection
 
 ## Output Format
@@ -100,7 +102,10 @@ Wait for the team's answer. Record it verbatim.
 Wait for the team's answer. Record it verbatim.
 
 **Step 7 — Compile the report.**
-Format all answers in `04-evolution/agent-experience-report.md`. Add metadata: team name, today's date, which stages the team completed, and which agents it used.
+Read the existing `04-evolution/agent-experience-report.md` before updating it.
+Preserve issue/PR status and prior observations; add the reflections from the
+[blank template](../../04-evolution/templates/agent-experience-report.template.md)
+without replacing the report. Use actual dates, completed stages and agent usage.
 
 Do not add commentary, analysis, or recommendations. The team's voice is the content. If the team wants to add raw notes or additional thoughts, include them in an optional "Raw Notes" section.
 

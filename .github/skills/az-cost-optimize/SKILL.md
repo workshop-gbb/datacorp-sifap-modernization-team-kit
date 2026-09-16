@@ -148,17 +148,12 @@ Individual optimization issue:
 
 IaC files detected: <Yes/No>
 
-When IaC files are found, apply the Terraform change (for example, in `infra/app_service.tf` change `sku_name = "S3"` to `sku_name = "B2"`):
+When IaC exists, propose the evidence-backed Terraform change and its validation
+plan in the issue. Do not apply it during the workshop.
 
-```bash
-terraform -chdir=infra apply
-```
-
-When no IaC files are found, use the Azure CLI directly and warn that an authoritative IaC file may exist elsewhere:
-
-```bash
-az appservice plan update --name <plan> --sku B2
-```
+When IaC is absent, identify the owner and authoritative configuration or record
+an explicit planning blocker. Do not substitute imperative Azure CLI provisioning
+or a guessed SKU. Savings remain estimates with stated evidence and assumptions.
 
 ### Evidence
 - Current configuration: <details>

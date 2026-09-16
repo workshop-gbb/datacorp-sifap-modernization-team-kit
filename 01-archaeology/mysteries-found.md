@@ -29,7 +29,9 @@ Use one row per mystery. Enter your pair's **canonical ID** (`SIFAP-M-01` … `S
 
 ### Additional findings (bonus)
 
-Legitimate findings outside the 20 canonical mysteries. They count in the debrief, **do not** change the denominator, and **do not** replace a missing canonical mystery.
+Additional distinct questions beyond the 20 assigned investigation slots.
+They **do not** change the denominator or replace an unfilled assigned slot.
+The IDs organize the exercise; they do not identify a hidden answer catalogue.
 
 | ID | Open question | Evidence (`path:line`) | Impact | Hypothesis (unconfirmed) | Responsible person/area | Status |
 |---|---|---|---|---|---|---|
@@ -44,6 +46,7 @@ Legitimate findings outside the 20 canonical mysteries. They count in the debrie
 - Mark every hypothesis explicitly as **unconfirmed**.
 - Only the responsible person may provide human validation and change the status.
 - Without human evidence, the question remains open.
+- Preserve the initial question and hypothesis. Any later validation or target-policy decision links to its accountable reviewer and evidence; a status word alone is not approval.
 
 ---
 

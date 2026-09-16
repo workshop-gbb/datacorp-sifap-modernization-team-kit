@@ -54,22 +54,24 @@
 
 | Field | Details |
 |---|---|
-| **Symptom** | `/ears-convert`, `/tdd`, or other commands do not appear in the suggestions |
+| **Symptom** | `/write-ears-spec`, `/map-source-data`, or another shipped prompt does not appear |
 | **Likely cause** | VS Code has not reloaded the consolidated `.github/` directory, or the window was opened outside the repository root |
 | **Fix** | Confirm that `.github/prompts/` contains files, then reload the window: `Cmd+Shift+P` → _Developer: Reload Window_ |
 | **How to confirm** | Commands appear when you type `/` in Chat |
 
 > [!CAUTION]
-> Never create parallel copies of agents, prompts, or skills outside `.github/`. It is the only active source and must not be edited.
+> Keep one active copy under `.github/`. Intentional primitive maintenance is
+> allowed through review and the primitive validator; copying a second tree
+> or assuming that guide folders install agents creates drift.
 
 ### "I can't select `@archaeologist` in Chat"
 
 | Field | Details |
 |---|---|
 | **Symptom** | The `@archaeologist` agent does not appear in the Chat selector |
-| **Cause 1** | The `06-stage-agents/` directory is not in the workspace |
+| **Cause 1** | `.github/agents/archaeologist.agent.md` is missing or the workspace root is wrong |
 | **Cause 2** | The GitHub Copilot Chat extension is out of date |
-| **Fix** | Run `ls 06-stage-agents/` to confirm that the directory is present. Update the extension from the VS Code Extensions view |
+| **Fix** | Verify the active agent file under `.github/agents/`, its frontmatter, and the workspace root; then reload or update Copilot |
 | **How to confirm** | The agent appears in the Chat dropdown |
 
 ### Copilot responds without the relevant context
@@ -114,7 +116,7 @@ specify version
 |---|---|
 | **Symptom** | CI blocks the pull request with a traceability error |
 | **Likely cause** | One or more EARS requirements do not include a `source_legacy:` line |
-| **Fix** | Open `specs/<NNN>-<feature>/spec.md`, locate REQ-IDs without `source_legacy:`, and add the field, pointing to `01-archaeology/legacy-sifap/...#L<linha>` or marking it as `[GREENFIELD] <motivo>` |
+| **Fix** | Add an unbulleted `source_legacy:` line within 20 lines after the requirement, with an actual supported source path and optional `#L<start>-L<end>`, or `[GREENFIELD] <team-approved justification>` |
 | **How to confirm** | CI passes on the next run |
 
 See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for the correct format.
@@ -124,8 +126,8 @@ See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for 
 | Field | Details |
 |---|---|
 | **Symptom** | The command asks 10 or more questions |
-| **Cause** | This is not a problem — it is the expected behavior |
-| **Action** | Answer every question. Each answer helps prevent a future bug |
+| **Cause** | The scope or evidence may be too broad or incomplete; command behavior depends on the installed Spec-Kit version |
+| **Action** | Resolve scope-blocking questions from evidence. Do not invent answers; narrow capability scope through review or keep affected work blocked |
 
 ---
 
@@ -146,7 +148,7 @@ See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for 
 |---|---|
 | **Symptom** | A Flyway error occurs when the backend starts |
 | **Likely cause** | An existing migration file was edited after it was applied |
-| **Fix** | Restore the original version using `git log` and create a new `V<N+1>__descricao.sql` file |
+| **Fix** | Compare the applied migration with version history, restore only the verified original through review, and add `V<N+1>__description.sql` |
 | **How to confirm** | The backend starts without Flyway errors |
 
 > [!CAUTION]
@@ -158,7 +160,7 @@ See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for 
 |---|---|
 | **Symptom** | Tests that use Testcontainers fail with a Docker environment error |
 | **Likely cause** | Docker is not running, or the socket uses a nonstandard path |
-| **Fix (macOS)** | `export DOCKER_HOST=unix:///var/run/docker.sock` or `export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` |
+| **Fix (macOS)** | Start the configured container runtime and inspect its actual context/socket. Do not force a guessed socket path or replace integration checks with mocks |
 | **How to confirm** | The tests pass on the next run |
 
 ---
@@ -179,8 +181,8 @@ See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for 
 | Field | Details |
 |---|---|
 | **Symptom** | A module-not-found error occurs when the frontend starts |
-| **Likely cause** | Dependencies are not installed |
-| **Fix** | `cd frontend && npm install` |
+| **Likely cause** | A generated shadcn component or its import alias is missing, or locked dependencies are not installed |
+| **Fix** | Inspect the actual component import and alias. Restore the reviewed component or install existing locked dependencies with pnpm; do not assume `shadcn/ui` is a runtime package |
 | **How to confirm** | The frontend starts without module errors |
 
 ---

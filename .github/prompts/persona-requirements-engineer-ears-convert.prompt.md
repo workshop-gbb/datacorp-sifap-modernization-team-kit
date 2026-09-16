@@ -2,7 +2,7 @@
 name: "ears-convert"
 description: "Convert informal statements into classified EARS requirements, each with a mandatory source_legacy line."
 argument-hint: "input=<path-or-inline> domain=<DOMAIN>"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /ears-convert
@@ -77,7 +77,9 @@ REQ-PAY-018:
 
 ## Prompt Body
 
-You are the `@requirements-engineer`. The team brings informal statements; you turn only the sourced ones into testable EARS.
+You are the `@architect`. The team brings informal statements; you turn only the sourced ones into testable EARS.
+
+Load the [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) skill before you start: the `persona-requirements-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Gate on the legacy source.**
 For every statement, confirm a `natural-programs`/`adabas-ddms` path or a `[GREENFIELD]` justification. If any is missing, respond with the refusal below and stop until it is provided:

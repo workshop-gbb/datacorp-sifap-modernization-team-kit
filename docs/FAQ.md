@@ -38,14 +38,21 @@ Five. Each person assumes two personas (one pair), covering ten personas in tota
 <details>
 <summary><strong>Can I choose my two personas?</strong></summary>
 
-Yes, but coordinate with the team. Pairs 1, 4, and 5 accommodate non-technical profiles. Pairs 2 and 3 require technical experience.
+Yes, but coordinate with the team. Pair 1 can suit a business-focused participant.
+Pairs 2 and 3 need design/development experience. Pair 4 includes a hands-on DBA,
+and Pair 5 includes DevOps; a non-technical participant needs explicit technical
+support for those responsibilities.
 
 </details>
 
 <details>
 <summary><strong>What is SIFAP?</strong></summary>
 
-SIFAP (Payment Inspection and Administration System) is a 29-year-old government payment system written in Natural/Adabas. The workshop simulates modernizing it to Java 21 + Next.js 15. See [`01-archaeology/legacy-sifap/README.md`](../01-archaeology/legacy-sifap/README.md).
+SIFAP (Payment Inspection and Administration System) models a government payment
+system with approximately 30 years of history in Natural/Adabas. The supplied
+history begins in 1997; 2026 is the workshop reference year. See the
+[chronology](../README.md#scenario-chronology-and-evidence). You modernize a
+bounded increment, not the entire system in one day.
 
 </details>
 
@@ -99,7 +106,9 @@ To ensure the team modernized the real system, not only the briefing. CI rejects
 <details>
 <summary><strong>What if the feature is new and has no legacy equivalent?</strong></summary>
 
-Use `source_legacy: "[GREENFIELD] <one-line justification>"`. Example: `"[GREENFIELD] OAuth2 did not exist on a 3270 terminal."`.
+Use `source_legacy: "[GREENFIELD] <team-approved justification>"`. Confirm that
+the selected capability has no supplied legacy equivalent; a terminal type
+alone does not establish which authentication the system used.
 
 </details>
 

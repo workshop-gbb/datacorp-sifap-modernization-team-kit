@@ -2,7 +2,7 @@
 name: "create-spring-boot-java-project"
 description: "Scaffold the SIFAP 2.0 Spring Boot backend skeleton (Java 21 + PostgreSQL 16), deferring the mechanics to the create-spring-boot-java-project skill."
 argument-hint: "projectName=<artifactId>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "edit", "search", "execute"]
 ---
 # /create-spring-boot-java-project
@@ -64,6 +64,8 @@ At the start of Stage 3, when the team creates the `backend/` module for the fir
 - [ ] `./mvnw clean test` passes and no secret is committed
 
 ## Prompt Body
+
+Load the [`persona-developer`](../skills/persona-developer/SKILL.md) skill before you start: the `persona-developer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`create-spring-boot-java-project`](../skills/create-spring-boot-java-project/SKILL.md) skill owns the start.spring.io download and configuration steps — read it, then apply it with the kit overrides below.
 

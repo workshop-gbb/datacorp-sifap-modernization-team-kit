@@ -2,7 +2,7 @@
 name: "doc-drift"
 description: "Detect drift between SIFAP 2.0 documentation and the current code, and report prioritized corrections with exact lines and fixes."
 argument-hint: "docs=<paths> code=<paths> horizon=since-release|all"
-agent: "tech-writer"
+agent: "evolution"
 tools: ["search"]
 ---
 # /doc-drift
@@ -88,7 +88,9 @@ A Markdown report presented for review. Example (illustrative, abbreviated):
 
 ## Prompt Body
 
-You are the `@tech-writer`. The team wants the documentation reconciled with the
+You are the `@evolution`. The team wants the documentation reconciled with the
+
+Load the [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) skill before you start: the `persona-tech-writer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 code.
 
 **Step 1 — Inventory the claims.**

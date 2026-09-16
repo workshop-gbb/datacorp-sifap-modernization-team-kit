@@ -40,7 +40,7 @@ Classify a statement as complex only when more than one EARS keyword is necessar
 - Priority: <P0|P1|P2|P3>
 - Status: <proposed|ready-for-review|approved|implemented|verified|retired>
 - Source: <optional supplementary SRC-NNN>
-- source_legacy: <actual supported source path or [GREENFIELD] with justification>
+source_legacy: <actual supported source path or [GREENFIELD] with justification>
 - Rationale: <why this behavior is needed>
 
 > <Canonical EARS statement.>

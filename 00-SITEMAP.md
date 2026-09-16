@@ -42,7 +42,7 @@ flowchart LR
 | **00** | [`00-SITEMAP.md`](00-SITEMAP.md) | This file |
 | **00** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) | Branches, PRs, merges |
 | **01** | [`01-archaeology/`](01-archaeology/) | Stage 1 - read legacy SIFAP |
-| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 15 `.NSN` programs + four DDMs + historical docs |
+| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 24 Natural/JCL members + four DDMs + one FDT listing + historical docs |
 | **02** | [`02-modern-spec/`](02-modern-spec/) | Stage 2 - EARS, ADRs, C4 |
 | **03** | [`03-implementation/`](03-implementation/) | Stage 3 - Java + Next.js + tests |
 | **04** | [`04-evolution/`](04-evolution/) | Stage 4 - Agent mode + Terraform |
@@ -75,11 +75,12 @@ The kit ships four kinds of Copilot primitive. Each has a human-readable index; 
 |---|---|
 | [`00-README.md`](07-concepts/00-README.md) | Index and overview of the folder |
 | [`01-spec-driven-development.md`](07-concepts/01-spec-driven-development.md) | What Spec-Driven Development is and why the workshop uses it |
-| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Difference between stage agents and individual personas |
+| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Stage agents you select and role skills that load themselves |
 | [`03-visual-glossary.md`](07-concepts/03-visual-glossary.md) | Glossary with 30+ domain terms |
 | [`04-3-copilot-modes.md`](07-concepts/04-3-copilot-modes.md) | Ask, Plan, and Agent - when to use each mode |
 | [`05-ears-notation.md`](07-concepts/05-ears-notation.md) | EARS notation for unambiguous requirements |
 | [`06-architecture-decision-records.md`](07-concepts/06-architecture-decision-records.md) | ADRs - what they are, how to write them, template |
+| [`07-method-beyond-mainframe.md`](07-concepts/07-method-beyond-mainframe.md) | The same four stages applied to COBOL, Delphi, VB6, PL/SQL, and undocumented monoliths |
 
 ---
 

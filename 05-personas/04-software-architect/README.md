@@ -28,7 +28,7 @@ The Software Architect owns the system's internal structure. This role defines h
 | **Artifact** | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
-| `.github/agents/software-architect.agent.md` | Agent | Software architecture |
+| `.github/skills/persona-software-architect/SKILL.md` | Skill | Software architecture |
 | `.github/prompts/persona-software-architect-codemap.prompt.md` | Prompt | `/codemap` |
 | `.github/prompts/persona-software-architect-impl-plan.prompt.md` | Prompt | `/impl-plan` |
 | `.github/prompts/persona-software-architect-api-validate.prompt.md` | Prompt | `/api-validate` |
@@ -50,7 +50,7 @@ The active artifacts are consolidated under the root `.github/` directory:
 
 Use this directory as the reference. Active files live only under the root `.github/` directory — edit them there when maintenance is needed.
 
-If the kit includes `mcp.json` and the facilitator requests local MCP, copy only that file to `.vscode/mcp.json`.
+Optional integrations follow the [persona setup guidance](../README.md#how-to-activate-your-persona); no persona manifest is an installable server configuration.
 
 ---
 
@@ -78,4 +78,4 @@ If the kit includes `mcp.json` and the facilitator requests local MCP, copy only
 |---|---|
 | [OVERVIEW](../OVERVIEW.md)<br/><sub>Table of the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Profile for this persona.</sub> |
 
-<sub>[Back to the kit index](../README.md)</sub>
+<sub>[Back to the kit index](../../README.md)</sub>

@@ -85,8 +85,11 @@ az pipelines variable-group show --id {group-id}
 az pipelines variable-group create \
   --name {group-name} \
   --variables key1=value1 key2=value2 \
-  --authorize true
+  --authorize false
 ```
+
+Authorize only the intended pipeline after review; do not expose a variable
+group to all pipelines by default. Ordinary variables must not contain secrets.
 
 ### Update Variable Group
 

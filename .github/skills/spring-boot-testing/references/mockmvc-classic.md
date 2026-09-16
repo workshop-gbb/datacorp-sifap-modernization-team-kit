@@ -203,4 +203,4 @@ See [mockmvc-tester.md](mockmvc-tester.md) for the full modern API.
 2. **Use `andDo(print())` during debugging** — remove before committing
 3. **Prefer `jsonPath()` over `content().string()`** — more precise field-level assertions
 4. **Static imports are required** — IDE can auto-add them
-5. **Migrate to MockMvcTester** when upgrading to Spring Boot 3.2+ for better readability
+5. **Keep classic MockMvc for Boot 3.3.** MockMvcTester requires Spring Framework 6.2 / Boot 3.4 or later and belongs only in a separately reviewed upgrade.

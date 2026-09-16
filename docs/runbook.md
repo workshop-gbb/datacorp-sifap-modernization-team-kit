@@ -53,13 +53,13 @@ git status
 - [ ] **Run backend tests** (when `backend/` exists):
 
 ```bash
-cd backend && ./mvnw test
+(cd backend && ./mvnw test)
 ```
 
 - [ ] **Run frontend tests** (when `frontend/` exists):
 
 ```bash
-cd frontend && pnpm test
+(cd frontend && pnpm test)
 ```
 
 ---
@@ -90,12 +90,14 @@ not substitute for the migrated population.
 
 ## CI — Understand the workflows
 
-CI runs automatically on pushes to `main`, `develop`, `spec/**`, and `impl/**`.
+Use the actual workflow definitions as the source of truth for triggers and
+commands. Application jobs are path-filtered; a green docs-only run does not
+prove that a backend, frontend, or migration was tested.
 
 | Workflow file | What it verifies | When it runs |
 |---|---|---|
-| `ci.yml` | Backend `mvn verify`, frontend lint + test + typecheck, Terraform fmt + validate | Every push and PR |
-| `spec-quality.yml` | markdownlint and REQ-ID traceability | When `.md` files or `specs/` change |
+| [`ci.yml`](../.github/workflows/ci.yml) | Natural-format guard; conditional backend `./mvnw -B verify`, pnpm frontend checks, Terraform validation | Configured branch pushes and PRs; application jobs depend on changed paths |
+| [`spec-quality.yml`](../.github/workflows/spec-quality.yml) | Markdown/primitive validation, blocking source-reference gate, non-blocking test-reference report | Configured branch pushes and path-filtered PRs |
 
 - [ ] **When CI fails** — open the Actions tab on GitHub, select the failed run, and read the log.
 - [ ] **Fix locally** — reproduce the error with the commands for the prototype created by the team before pushing again.
@@ -109,7 +111,7 @@ If the team's scope includes infrastructure, follow the [Stage 4 guide](../04-ev
 
 - [ ] Record the modules and configuration files that actually exist.
 - [ ] Record validation commands and the plan review outcome.
-- [ ] Confirm permissions and limits before deploying.
+- [ ] Record planning permissions and limits; do not deploy or provision during this workshop.
 - [ ] Describe authentication without committing secrets, tokens or state files.
 - [ ] If nothing was deployed, state that limitation instead of presenting an environment as ready.
 
@@ -119,9 +121,9 @@ If the team's scope includes infrastructure, follow the [Stage 4 guide](../04-ev
 
 | Symptom | Likely cause | Fix | How to confirm |
 |---|---|---|---|
-| Local environment hangs | Port 5432, 8080, or 3000 is already in use | Run `lsof -i :5432` and stop the process | Service starts without a port error |
+| Local environment hangs | A required port may be in use | Identify the process owner and approved port configuration; do not stop another participant's process | The selected service starts without a port error |
 | `mvn verify` fails in Testcontainers | Docker is not running | Start Docker Desktop | Tests pass on the next run |
-| `pnpm test` fails on snapshots | Component was intentionally changed | Run `pnpm test -- -u` to update snapshots | Tests pass after the update |
+| `pnpm test` fails on snapshots | An intentional behavior change or a regression | Compare with the approved requirement; update only reviewed expectations, never bulk-accept to force green | Tests and review confirm the intended behavior |
 | Infrastructure plan is rejected | Configuration does not meet the team's authorized limits or policies | Read the diagnostic and review the plan before deploying | The reviewed plan passes validation |
 | GitHub Actions cannot access Azure | Authentication does not match the team's repository, branch or environment | Check the authorized OIDC configuration and ask the access owner for help | The workflow authenticates without committed secrets |
 
@@ -133,7 +135,7 @@ If the team's scope includes infrastructure, follow the [Stage 4 guide](../04-ev
 - [ ] Azure subscription appears to be suspended.
 - [ ] Any irreversible action was run by mistake, such as `terraform destroy`.
 
-Use the three-line escalation format described in [`00-TEAM-FLOW.md §4`](../00-TEAM-FLOW.md).
+Use the three-line escalation format in [the 20-minute rule](../00-TEAM-FLOW.md#6-the-20-minute-rule).
 
 ---
 

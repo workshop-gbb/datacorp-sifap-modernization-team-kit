@@ -2,7 +2,7 @@
 name: "gen-specs-as-issues"
 description: "Identify gaps between the SIFAP legacy behavior and the modern spec, prioritize them, and open EARS-backed GitHub issues with legacy traceability."
 argument-hint: "area=<focus-area> repo=<owner/name>"
-agent: "requirements-engineer"
+agent: "architect"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /gen-specs-as-issues
@@ -65,6 +65,8 @@ Gaps found: <measured count> · Selected to file: <approved count>
 - [ ] Issues are created via `gh` only after the team confirms the list
 
 ## Prompt Body
+
+Load the [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) skill before you start: the `persona-requirements-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 You produce a prioritized, traceable specification backlog. Use the [`ears-validate`](../skills/ears-validate/SKILL.md) skill to check notation and REQ-IDs before filing; the executable traceability rules live in [`spec-quality.yml`](../workflows/spec-quality.yml).
 

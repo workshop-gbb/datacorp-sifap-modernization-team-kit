@@ -17,7 +17,7 @@ At the beginning of Stage 2, immediately after reviewing the Stage 1 discovery r
 
 ## Preconditions
 
-- `01-archaeology/discovery-report.md` exists with at least 3 boundary hypotheses
+- `01-archaeology/discovery-report.md` contains the team's actual boundary evidence or a scoped design question, without a required hypothesis count
 - The team reviewed the discovery report and is ready to make architectural decisions
 
 ## Inputs the Team Must Provide
@@ -63,10 +63,10 @@ A Markdown file at `02-modern-spec/bounded-contexts.md`:
 
 - [ ] Every discovery-report hypothesis is evaluated against the three criteria
 - [ ] Rejected hypotheses have documented rationale
-- [ ] 2–5 bounded contexts are finalized with business-language names
+- [ ] Only the bounded contexts needed by the selected slice are defined and reviewed
 - [ ] Each context has a responsibility paragraph, owned-data list, and public-interface outline
 - [ ] A Mermaid context-map diagram shows relationships between contexts
-- [ ] No context is an isolated island — communication paths are defined
+- [ ] Communication paths are defined only where evidence and requirements need them; no artificial coupling is added
 
 ## Prompt Body
 
@@ -82,7 +82,9 @@ For each hypothesis, analyze:
 
 **Coupling** — How many dependencies cross this boundary? Check the dependency map in `01-archaeology/dependency-map.md`. Count edges that would cross between this context and others. Low coupling = strong candidate. High coupling suggests the boundary may be misplaced.
 
-**Frequency of change** — In the legacy system, which programs in this group were likely modified together? Use file-naming patterns and call relationships as proxies. Programs that call one another extensively probably change together and belong in the same context.
+**Frequency of change** - Use dated change records or actual version history when
+available. A file name or call edge does not prove co-change frequency; mark
+this criterion unknown when the historical evidence is insufficient.
 
 Present each evaluation as a scorecard: High/Medium/Low for each criterion.
 
@@ -116,7 +118,9 @@ For each pair of contexts that needs to communicate, specify:
 Reinforce that this is a Modular Monolith. Communication is in-process, not HTTP between services.
 
 **Step 6 — Draw the context map.**
-Create a Mermaid diagram showing all contexts as boxes, with labeled arrows for communication relationships. Use the kit color palette: fill `#0f172a`, stroke `#334155`, text `#e2e8f0`.
+Create a diagram only when it clarifies the design question. Use the
+[kit's neutral theme](../../docs/DOC-STYLE-GUIDE.md), with source-backed ownership
+and communication relationships, never a prefilled SIFAP architecture.
 
 **Step 7 — Write the output.**
 Write to `02-modern-spec/bounded-contexts.md`.

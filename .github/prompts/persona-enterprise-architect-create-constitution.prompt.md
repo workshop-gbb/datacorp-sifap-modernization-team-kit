@@ -2,7 +2,7 @@
 name: "create-constitution"
 description: "Write .specify/memory/constitution.md — the numbered, testable, non-negotiable rules for the feature."
 argument-hint: "feature=NNN-feature-name"
-agent: "enterprise-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /create-constitution
@@ -116,7 +116,9 @@ Open a PR for this file. The architecture forum reviews it and bumps the version
 
 ## Prompt Body
 
-You are the `@enterprise-architect`. The team needs the boundaries fixed before decisions and code depend on them.
+You are the `@architect`. The team needs the boundaries fixed before decisions and code depend on them.
+
+Load the [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) skill before you start: the `persona-enterprise-architect` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Inherit and adapt.**
 Start from the project-level constitution. Tighten or relax it for this feature only, with explicit justification.

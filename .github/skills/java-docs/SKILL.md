@@ -62,26 +62,28 @@ A record's Javadoc lives on the type; document each component with `@param`. Do 
 
 ```java
 /**
- * Registers a payment resource and returns its stored representation.
- *
- * <p>The label must be unique; a duplicate is rejected rather than merged.
+ * Performs the behavior defined by the reviewed method contract.
  *
  * @param request the validated creation request; must not be {@code null}
  * @return the persisted resource as a response DTO
- * @throws ResourceConflictException if a resource with the same label already exists
+ * @throws ResourceConflictException when the reviewed conflict condition holds
  * @since 1.0.0
  * @see ResourceService#getById(java.util.UUID)
  */
 ResourceResponse create(CreateResourceRequest request);
 
 /**
- * Immutable creation request for a payment resource.
+ * Immutable request for the reviewed operation.
  *
- * @param label  a unique, human-readable label (max 120 characters)
- * @param amount the positive monetary amount to register
+ * @param label the value defined by the reviewed contract
+ * @param amount the exact amount whose semantics and bounds come from the specification
  */
 public record CreateResourceRequest(String label, BigDecimal amount) {}
 ```
+
+This is a documentation shape, not a SIFAP business contract. Replace generic
+types and conditions with inspected code and reviewed requirements; do not
+invent uniqueness, positivity, length limits, method existence, or successful generation.
 
 ## Quality gate
 

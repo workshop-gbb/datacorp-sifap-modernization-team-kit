@@ -14,7 +14,7 @@ The target system is a single Spring Boot application with clear internal module
 Why a Modular Monolith rather than microservices:
 
 - **Workshop constraint**: 8 hours is not enough time to manage distributed systems, service discovery, and inter-service communication.
-- **Complexity budget**: A monolith with strong module boundaries provides 80% of the benefits of microservices (team autonomy, clear ownership) at 20% of the operational cost.
+- **Complexity budget**: One deployable avoids distributed-service coordination while the team establishes ownership and migration behavior. This is a design rationale, not a measured cost/benefit percentage.
 - **Migration path**: A well-structured Modular Monolith can be decomposed into microservices later if necessary. The reverse is much harder.
 
 ## Package-by-Feature Structure
@@ -24,11 +24,9 @@ Organize code by business capability, not by technical layer:
 ```
 src/main/java/com/example/app/
 ├── <feature>/                  # Bounded context defined by the team
-│   ├── <Feature>Controller.java
-│   ├── <Feature>Service.java
-│   ├── <Feature>Repository.java
-│   ├── <Feature>.java
-│   └── <Feature>Dto.java
+│   ├── domain/                # Behavior and owned interfaces
+│   ├── application/           # Use cases and orchestration
+│   └── infrastructure/        # REST, JPA and other adapters
 ├── shared/                     # Shared kernel
 │   ├── audit/                  # Cross-cutting: audit trail
 │   └── exception/              # Cross-cutting: error handling
@@ -39,15 +37,15 @@ Rules:
 
 - A module MUST **NEVER** directly import internal classes from another module. Use interfaces or events.
 - The `shared/` package contains only cross-cutting concerns (audit, exceptions, base entities).
-- Each module has its own `*Repository`, `*Service`, and `*Controller`.
+- Add repositories, services and controllers only where the approved module behavior needs them.
 
 ## Bounded Context Boundaries
 
 When deciding where to draw module boundaries, ask:
 
 1. **Who owns this data?** If two features share the same table, they may belong to the same context.
-2. **What changes together?** Features modified in the same sprint belong together.
-3. **What can fail independently?** If Feature A failing MUST NOT break Feature B, they belong to separate contexts.
+2. **What changes together?** Actual change history can inform a boundary; a shared sprint or naming prefix does not establish one.
+3. **What must be isolated?** Distinguish semantic ownership from runtime failure isolation; two packages in one process do not guarantee independent availability.
 
 Treat Adabas file identifiers (FNRs) as source inventory, not predetermined bounded
 contexts. The architects and DBA establish data ownership from program access
@@ -83,21 +81,18 @@ coverage and Developer exposes the migrated records through API and UI.
 | `T` (time/datetime) | `LocalDateTime` | `@Column` |
 | `B` (binary) | `byte[]` | `@Column` / `@Lob` |
 
-### MU (Multiple-Value) Fields → JSONB
+### MU fields: normalized mapping first
 
-```java
-@Column(columnDefinition = "jsonb")
-@JdbcTypeCode(SqlTypes.JSON)
-private List<String> alternateNames;  // Was MU field in Adabas
-```
-
-Or use `@ElementCollection` if query capability is required:
+Use a related table or `@ElementCollection` when the reviewed value semantics fit:
 
 ```java
 @ElementCollection
 @CollectionTable(name = "person_alternate_names")
 private List<String> alternateNames;
 ```
+
+JSONB is an exception requiring reviewed evidence, not the automatic equivalent
+of every MU field. Preserve occurrence identity/order where behavior needs it.
 
 ### PE (Periodic Groups) → @OneToMany
 
@@ -111,7 +106,7 @@ Where `AddressHistory` is an `@Entity` with its own table.
 
 ## Spring Boot 3.3 Conventions
 
-- **Constructor injection**: No field-level `@Autowired`. Use `@RequiredArgsConstructor` (Lombok) or explicit constructors.
+- **Constructor injection**: Use explicit constructors. Do not introduce Lombok without a dependency decision.
 - **Records for DTOs**: `public record ResourceDto(Long id, String label) {}`
 - **Validation in the controller layer**: `@Valid @RequestBody ResourceDto dto` with Bean Validation annotations on the DTO.
 - **@Transactional only in the service layer**: NEVER in repositories, NEVER in controllers.
@@ -143,7 +138,9 @@ When the modern system must coexist with the legacy system:
 3. **Legacy path**: Unmigrated features are proxied to the legacy system
 4. **Gradual migration**: As each feature is migrated, its route switches from legacy to modern
 
-This pattern applies even within the workshop scope: teams may not migrate everything, and that is acceptable. The architecture MUST support partial migration gracefully.
+Document the coexistence boundary for the selected increment. Do not invent
+an available legacy HTTP proxy or implement a facade the requirements do not
+need. A planned integration is not an executed production cutover.
 
 ## Conventions
 

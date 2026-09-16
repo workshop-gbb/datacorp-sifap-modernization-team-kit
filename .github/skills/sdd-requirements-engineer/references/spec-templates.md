@@ -95,7 +95,7 @@ and linked from the three formal artifacts.
 - Pattern: <EARS pattern>
 - Priority: <P0-P3>
 - Source: <SRC-###>
-- source_legacy: <actual supported source path or [GREENFIELD] with team justification>
+source_legacy: <actual supported source path or [GREENFIELD] with team justification>
 - Status: Proposed
 > <EARS statement>
 
@@ -274,8 +274,8 @@ Name the tiers, what each proves, and where the evidence lands.
 
 ## References
 
-- [SPECIFICATION.md](SPECIFICATION.md)
-- [TASKS.md](TASKS.md)
+- [spec.md](spec.md)
+- [tasks.md](tasks.md)
 ````
 
 Every additional Mermaid block uses the same universal theme directive. Add the
@@ -348,7 +348,7 @@ flowchart TD
 ## Completion Gate
 - [ ] Every task has evidence.
 - [ ] No requirement or test is orphaned.
-- [ ] Verification results are recorded in `VERIFICATION.md`.
+- [ ] Actual verification results or blockers are recorded in `tasks.md`.
 
 ## Execution log (<YYYY-MM-DD>)
 Task closure: **0 of 2**. No task is checked until acceptance evidence exists.
@@ -361,9 +361,9 @@ Task closure: **0 of 2**. No task is checked until acceptance evidence exists.
 
 ## References
 
-- `SPECIFICATION.md`
-- `DESIGN.md`
-- `TESTING.md`
+- `spec.md`
+- `plan.md`
+- `tasks.md` (including actual verification evidence)
 ````
 
 Use `[P]` only when the dependency graph and change surfaces both permit
@@ -471,7 +471,7 @@ Change `Planned` to a stronger status only after evidence exists.
 
 ## Optional artifacts
 
-- `IMPLEMENTATION_PLAN.md`: use when strategy, rollout, migration, or cross-team sequencing needs more detail than `TASKS.md`.
+- Migration or rollout support: link justified records from `plan.md` and `tasks.md`; do not create an automatic parallel implementation-plan tree.
 - `TEST_PLAN.md`: use when test environments, data, ownership, non-functional measurement, or release qualification needs a dedicated plan.
 - Machine-readable test manifest: use only when repository automation consumes a documented schema.
 

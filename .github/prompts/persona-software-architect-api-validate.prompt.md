@@ -2,7 +2,7 @@
 name: "api-validate"
 description: "Validate an API implementation against its OpenAPI/AsyncAPI contract and report every drift with an explicit fix location."
 argument-hint: "contract=<openapi.yaml|asyncapi.yaml> impl=<controllers path>"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search"]
 ---
 # /api-validate
@@ -73,7 +73,9 @@ A Markdown table presented for review. Example (illustrative):
 
 ## Prompt Body
 
-You are the `@software-architect`. The team wants to know whether an API and its
+You are the `@architect`. The team wants to know whether an API and its
+
+Load the [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) skill before you start: the `persona-software-architect` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 contract still agree.
 
 **Step 1 — Load both sides.**

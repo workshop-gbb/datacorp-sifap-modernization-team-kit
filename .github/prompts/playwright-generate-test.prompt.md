@@ -2,7 +2,7 @@
 name: "playwright-generate-test"
 description: "Generate a Playwright end-to-end test from a scenario using Playwright MCP, deferring the procedure to the playwright-generate-test skill."
 argument-hint: "scenario=\"<user flow to test>\""
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /playwright-generate-test
@@ -62,6 +62,8 @@ During Stage 3/4, when the team wants an end-to-end regression test for a user-f
 - [ ] Unit/component coverage remains in Vitest + Testing Library
 
 ## Prompt Body
+
+Load the [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) skill before you start: the `persona-qa-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 The [`playwright-generate-test`](../skills/playwright-generate-test/SKILL.md) skill owns the MCP-driven exploration and generation procedure — read it, then apply it to the scenario.
 

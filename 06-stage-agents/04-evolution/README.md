@@ -53,7 +53,8 @@ Use this agent when the prototype exists and the team needs to turn local work i
 | Stage 3 backend/frontend | `backend/`, `frontend/` |
 | Known pending work | Stage 3 handoff notes |
 | Feature `spec.md` | `specs/<NNN>-<feature>/spec.md` |
-| ADRs and technical plan | `02-modern-spec/` or `docs/adr/` |
+| Technical plan | `specs/<NNN>-<feature>/plan.md` |
+| Supporting ADRs | Actual records linked from the plan |
 
 ---
 
@@ -64,8 +65,8 @@ Use this agent when the prototype exists and the team needs to turn local work i
 | Issue for Agent mode | Repository GitHub Issues |
 | PR review (if available) | GitHub Pull Requests |
 | CI/CD workflow (if relevant) | `.github/workflows/` |
-| Runbook (if relevant) | `docs/runbook/` |
-| Agent experience report | `docs/agent-experience-report.md` |
+| Runbook (if relevant) | `docs/runbook.md` |
+| Agent experience report | `04-evolution/agent-experience-report.md` |
 
 ---
 
@@ -103,6 +104,7 @@ outcome. Do not invent requirements, architecture, or criteria.
 - [ ] An available PR received human review; if no PR exists, the next step is documented.
 - [ ] CI/IaC status was recorded without creating infrastructure only to meet a target.
 - [ ] The Agent mode experience report is complete.
+- [ ] DBA/QA hand off actual post-change reconciliation, query and recovery evidence, or blockers, to the 17:00-17:30 integrated validation; no premature final acceptance.
 
 ---
 

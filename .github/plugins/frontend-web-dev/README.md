@@ -6,7 +6,7 @@ React frontend agent and Playwright test-generation skill.
 
 | Component | Type | Location |
 |-----------|------|----------|
-| `expert-react-frontend-engineer` | Agent | [`.github/agents/expert-react-frontend-engineer.agent.md`](../../agents/expert-react-frontend-engineer.agent.md) |
+| `react-nextjs-frontend` | Skill | [`.github/skills/react-nextjs-frontend/`](../../skills/react-nextjs-frontend/) |
 | `playwright-generate-test` | Skill | [`.github/skills/playwright-generate-test/`](../../skills/playwright-generate-test/) |
 
 ## Upstream references not included

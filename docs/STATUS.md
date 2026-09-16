@@ -63,7 +63,7 @@
 | First increment implemented | One | — |
 | Backend test coverage | At least 70% | — |
 | Frontend test coverage | At least 60% | — |
-| Issues created for Agent mode | At least one | — |
+| Coding-agent issue or reviewable draft | One bounded item; actual availability recorded | — |
 | PRs merged into `develop` | — | — |
 | Source records accounted for | Complete agreed snapshot; no unexplained loss | — |
 | Beneficiaries queryable through the modern application | All authorized beneficiaries; no unresolved gaps | — |
@@ -90,8 +90,8 @@ Check each milestone as it is achieved:
 - [ ] **CI green on the first Pull Request** — integration pipeline approved.
 - [ ] **First REST endpoint working** and visible through Swagger.
 - [ ] **Backend test coverage at or above 70%**.
-- [ ] **First Agent-mode Pull Request reviewed and merged**.
-- [ ] **Terraform plan completed without errors**.
+- [ ] **Coding-agent outcome recorded**: review an available PR or document the pending/unavailable state; merging is not guaranteed.
+- [ ] **Scoped Terraform validation recorded**, if applicable; no deployment is required or authorized.
 - [ ] **DBA/QA reconciliation and complete beneficiary consultation verified**.
 - [ ] **PO acceptance recorded**, or blockers explicitly retained.
 

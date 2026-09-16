@@ -1,4 +1,4 @@
-# Team Git workflow: each persona on its own branch
+# Team Git workflow: branches by work item and stage
 
 > **Track:** [Team kit](README.md) › **Git workflow**
 
@@ -160,9 +160,11 @@ gh pr create \
 
 - [ ] **Merge after approval.** Click **"Merge pull request"** on GitHub (or use `gh pr merge`). Use **squash merge** to keep history clean.
 
-### Step 7: At the end of the stage, the lead opens the `develop -> main` PR
+### Step 7: Promote a verified increment through `develop -> main`
 
-- [ ] **The lead opens the integration PR.** Only the team lead performs this merge. It is the control point for each stage.
+- [ ] **The lead opens the integration PR when gates pass.** Another participant
+  reviews it. The stage schedule or end of day does not authorize an unreviewed
+  merge or acceptance of incomplete data migration.
 
 ---
 
@@ -173,7 +175,7 @@ gh pr create \
 >
 > 1. Never commit directly to `main`. Always go through a PR.
 > 2. Never use `git push --force` on a shared branch. Use `--force-with-lease` only if absolutely necessary.
-> 3. Every commit message cites the REQ-ID: `feat: Implements REQ-XXX: ...`.
+> 3. Behavior changes cite the governing REQ-ID. Discovery, setup, and documentation work cite their task or issue; do not invent requirements for Stage 1.
 > 4. CI red does not merge. Fix it first.
 > 5. A PR without a description does not merge. Describe *what* changed and *why*.
 

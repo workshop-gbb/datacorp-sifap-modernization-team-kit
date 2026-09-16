@@ -112,7 +112,9 @@ flowchart TD
 - [ ] **Set boundaries**—what Agent should and should NOT change.
 - [ ] **Identify relevant files**—`"read docs/adr/001.md before starting"`.
 
-**Monitoring:** Do not interfere while Agent is running. Let it finish. Check progress every 10 minutes if needed.
+**Monitoring:** Keep execution within the authorized task. Intervene or stop
+when actions are unsafe, blocked, or out of scope. Use actual tool/run status
+instead of assuming a fixed completion time or repeatedly polling.
 
 **Reviewing Agent's PR:** Review it exactly as you would a human PR. A fast review is still a review.
 

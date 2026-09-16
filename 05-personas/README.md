@@ -2,7 +2,7 @@
 
 > **Track:** [Team Kit](../README.md) › **Personas**
 
-**Onboarding guide for the workshop's 10 personas.** Each persona is a Copilot toolkit specialized for an SDLC role; each team member chooses and studies 2 personas from the same pair.
+**Onboarding guide for the workshop's 10 personas.** Each persona is a Copilot toolkit specialized for an SDLC role, carried by an auto-loading skill; each team member chooses and studies 2 personas from the same pair.
 
 | Field | Value |
 |---|---|
@@ -17,7 +17,18 @@
 
 ## Concept
 
-A persona is a Copilot toolkit specialized for a specific role in the development lifecycle. Each kit includes a configured agent, prompts for recurring tasks, instructions, and skills. The persona guides how Copilot responds and which productivity shortcuts are available.
+A persona is a Copilot toolkit specialized for a specific role in the development
+lifecycle. Each kit includes a **role skill**, prompts for recurring tasks,
+instructions, and the `PERSONA.md` profile. The skill guides how Copilot responds
+and loads **automatically** from its description, so you never select your role —
+it composes into whichever stage agent the team has selected.
+
+> [!IMPORTANT]
+> Roles are skills, not agents. The kit has five agents: the four stage agents
+> plus `@dba`, whose data lifecycle spans every stage. Looking for
+> `@product-owner` in the agent picker means the model has changed under you —
+> keep the stage agent selected and describe the role's work instead. See
+> [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 In the SIFAP (Payment Inspection and Administration System) context, each role has direct responsibilities for concrete artifacts—from the Natural/Adabas rule catalog to acceptance tests and the CI pipeline. By studying the persona, you know what to produce, who provides your inputs, and who receives your outputs.
 
@@ -43,16 +54,17 @@ The workshop team has 5 people, each using 2 personas from the same pair. This c
 |---|---|
 | `PERSONA.md` | Complete profile: responsibilities, handoffs, prompts, and evaluation criteria |
 | `README.md` | Inventory of Copilot artifacts (paths under `.github/`) |
-| `mcp.json` | Recommended MCP servers for the role (when available) |
+| Optional integrations | Use only approved, actually configured tools; no executable MCP or hook configuration is installed from persona folders |
 
 Active artifacts are consolidated in the root `.github/` directory:
 
 | **Artifact** | Path |
 |---|---|
-| Copilot agent tailored to the role | `.github/agents/*.agent.md` |
+| Role skill, loaded automatically by its description | `.github/skills/persona-*/SKILL.md` |
 | Prompts for recurring tasks | `.github/prompts/persona-*.prompt.md` |
-| Reusable skills | `.github/skills/*/SKILL.md` |
+| Shared technique skills | `.github/skills/*/SKILL.md` |
 | File-type-specific rules | `.github/instructions/*.instructions.md` |
+| Stage agents plus the cross-stage `dba`, selected with `@name` | `.github/agents/*.agent.md` |
 
 ---
 
@@ -75,7 +87,7 @@ Active artifacts are consolidated in the root `.github/` directory:
 
 ## How to activate your persona
 
-![Five steps for using your persona: read PERSONA.md, review README, validate .github, copy mcp.json if needed, reload Copilot](../assets/persona-onboarding.svg)
+![Five steps: read the profile, review the guide, verify .github, review optional permissions, reload Copilot](../assets/persona-onboarding.svg)
 
 > [!IMPORTANT]
 > Complete [00-SETUP.md](../00-SETUP.md) before proceeding.
@@ -88,13 +100,11 @@ Active artifacts are consolidated in the root `.github/` directory:
   ls .github/agents .github/prompts .github/instructions .github/skills
   ```
 
-- [ ] **Copy the MCP configuration only if needed.** The facilitator will tell you when:
-
-  ```bash
-  [ -f 05-personas/06-developer/mcp.json ] && \
-    mkdir -p .vscode && \
-    cp 05-personas/06-developer/mcp.json .vscode/mcp.json
-  ```
+- [ ] **Review optional tool availability.** Persona folders do not contain
+  runnable MCP or hook manifests. If a task needs an integration, verify its
+  approved transport, permissions, credentials handling, and connectivity.
+  Do not overwrite an existing `.vscode/mcp.json` or confuse a capability list
+  with the VS Code `servers` configuration.
 
 - [ ] **Reload Copilot.** Open the Command Palette and run **Developer: Reload Window**.
 - [ ] **Verify agents and prompts.** Type `@` in the Copilot panel and confirm the agents. Type `/` and confirm the slash commands.
@@ -115,7 +125,7 @@ Active artifacts are consolidated in the root `.github/` directory:
 
 - [ ] Both `PERSONA.md` profiles for the pair have been read.
 - [ ] The consolidated `.github/` contains agents, prompts, instructions, and skills.
-- [ ] `mcp.json` copied to `.vscode/` when available.
+- [ ] Optional integrations were verified if needed; unavailable tools remain explicit, and no persona manifest was copied as configuration.
 - [ ] VS Code reloaded.
 - [ ] Agents appear when typing `@` in Copilot Chat.
 - [ ] Prompts appear when typing `/` in Copilot Chat.

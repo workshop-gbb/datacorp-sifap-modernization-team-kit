@@ -29,9 +29,52 @@ Relative links keep you on the selected branch. Use the table above to change th
 
 ![SIFAP modernization journey: from Natural and Adabas to Java 21 and Next.js 15](assets/hero-sifap-journey.svg)
 
-**The mission in one sentence:** you and four teammates have **eight hours** to modernize the 29-year-old **Payment Inspection and Administration System (SIFAP)**, moving from legacy Natural/Adabas to Java 21 + Next.js 15, with full traceability from the modern code back to the original business rules.
+**The mission in one sentence:** you and four teammates use one workshop day to modernize a bounded slice of **SIFAP (Payment Inspection and Administration System)**, a Natural/Adabas system with approximately **30 years of history**, into Java 21 + Next.js 15 with evidence-backed behavior and data migration.
 
 ![Stage: overview](https://img.shields.io/badge/Stage-Overview-171717?style=flat-square) ![Duration: 8 hours](https://img.shields.io/badge/Duration-8%20hours-737373?style=flat-square) ![Audience: whole team](https://img.shields.io/badge/Audience-Whole%20team-A3A3A3?style=flat-square)
+
+---
+
+## Scenario, chronology, and evidence
+
+The exercise models a long-lived payment system, not a complete production
+migration in eight hours. Its supplied architecture and source history begin
+in **1997**. At the **2026** workshop reference year, that spans 29 calendar
+years, or approximately three decades. "30-year-old" is rounded scenario
+language, not a reason to change source dates to 1996 or move the event to 2027.
+
+| Date or period | What it identifies | What it does not establish |
+|---|---|---|
+| 1997 | The original architecture and early source history in the [legacy documents](01-archaeology/legacy-sifap/legacy-docs/) | That every supplied member is the original 1997 version |
+| 1998 | Production launch as stated by the historical overview | Independently verified deployment evidence or 30 completed years in production |
+| 2008 / 2012 | Dated manual and business-rule snapshots in the same corpus | Current rules or proof that later code still agrees |
+| Later source/FDT timestamps | The version or historical observation stated by each artifact | A measurement of today's database or approval of a target model |
+| 2026 | This workshop edition and its modern tooling | A historical date to insert into archived documents |
+| Current execution time | A team's measured source snapshot, test run, or review | A result that can be copied from a template |
+
+Keep the legacy inputs unchanged. Compare the meaning, date, and scope of each
+source; record discrepancies as questions rather than silently reconciling them.
+Modern learning guides and tooling notes are not historical source evidence.
+Use only authorized synthetic records, never assumed production data.
+
+The dates, authors, and name index this kit stands behind are transcribed from
+the source headers in [`01-archaeology/legacy-sifap/CHRONOLOGY.md`](01-archaeology/legacy-sifap/CHRONOLOGY.md),
+and the divergences that period documents carry on purpose are registered in
+[declared drift](01-archaeology/legacy-sifap/DECLARED-DRIFT.md). A kit guide that
+contradicts a source header is a defect and fails the `chronology` CI job; a
+period document that contradicts one is the exercise.
+
+The collection includes later annotations, illustrative input periods and
+document exports. A batch period is not an execution timestamp; a document
+revision is not necessarily a system release. Word package metadata is from
+2026, and matching Word/Markdown basenames do not prove identical content.
+Cite the representation actually read and do not count two exports as
+independent corroboration.
+
+The day includes breaks and handoffs. Stage timeboxes are planning budgets,
+not a promise of a production-ready system. A team may finish with a verified
+increment and explicit blockers; it must not label an incomplete migration
+accepted to fit the clock.
 
 ---
 
@@ -109,6 +152,34 @@ flowchart LR
 
 ---
 
+## The narrative arc
+
+The four stages are one continuous argument, not four disconnected exercises.
+Each stage answers a question the previous stage made unavoidable, and each one
+is where a different Copilot mode earns its cost.
+
+| Act | Stage | The question | Copilot mode that carries it | Evidence it leaves |
+|---|---|---|---|---|
+| I — The system nobody understands | 1 | What does it actually do? | **Ask** — read, explain, interrogate | Rules cited as `file#Lstart-Lend` |
+| II — Deciding what to preserve | 2 | What is a business rule, and what is a 1997 accident? | **Ask + Plan** | EARS requirements with `source_legacy:`, ADRs |
+| III — Proving equivalence | 3 | Does the new system behave like the old one? | **Plan + local Agent** | Equivalence tests, reconciled data |
+| IV — Delegating the repeatable | 4 | What can be handed off safely? | **Coding agent** — issue to PR | A reviewed PR, or a recorded blocker |
+| V — The return on the migration | 4 | What is now possible that was not possible before? | **Agent + human review** | One `[GREENFIELD]` capability, justified |
+
+Act V is what makes Acts I to IV worth doing. A migration that only reproduces
+1997 behavior has spent a day arriving where the organization already was. The
+rule that keeps it honest: a capability counts as new only when the team can
+point at the legacy constraint that prevented it. See
+[Stage 4](04-evolution/GUIDE.md#concept-closing-the-arc-with-something-the-legacy-could-not-do).
+
+> [!NOTE]
+> The method is the transferable part. SIFAP is Natural/Adabas because that is
+> the corpus this kit ships, but the same five acts apply to COBOL/CICS, Delphi,
+> VB6, PL/SQL, and an undocumented Java or .NET monolith. The mapping is in
+> [the method beyond mainframe](07-concepts/07-method-beyond-mainframe.md).
+
+---
+
 ## Kit structure (recommended reading order)
 
 ```text
@@ -169,22 +240,30 @@ Details for each role: [`05-personas/OVERVIEW.md`](05-personas/OVERVIEW.md)
 | **Official Spec-Kit** (`Specify CLI`) | Kiro, alternative SDD frameworks |
 | **GitHub** (Issues, PRs, Actions) | - |
 | **Docker / Docker Compose** | Legacy containerization from another repository |
-| **Terraform** (Azure provider) | `terraform apply` without review (use only `plan` until Stage 4) |
+| **Terraform** (Azure provider, optional planning) | `terraform apply` during the workshop; provisioning is outside this exercise |
 
 The full rationale and the CI checks: [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
 
 ---
 
-## Two agent layers, both required
+## Two layers: stage agents and role skills
 
-The kit includes **two layers** that cover different axes (role x stage). Use both.
+The kit separates **when** you are working from **which role** you cover. Both are
+always active, and they compose instead of competing for one selector.
 
-| Layer | What it is | When to load it | How to use it |
+| Layer | Primitive | How it loads | What it answers |
 |---|---|---|---|
-| [`05-personas/`](05-personas/) | Your persona kit (responsibilities, prompts, skills) | Once during setup | Read your two `PERSONA.md` files; agents/prompts/skills are already consolidated in `.github/` |
-| [`06-stage-agents/`](06-stage-agents/) | The current stage agent (`@archaeologist` -> `@evolution`) | At every stage | Use the agent picker in Copilot Chat |
+| [`06-stage-agents/`](06-stage-agents/) | **Agent** — `@archaeologist` to `@evolution` | You select it once per stage in Copilot Chat | "Which phase is the whole team in right now?" |
+| [`05-personas/`](05-personas/) | **Skill** — one per role, in `.github/skills/` | Loads automatically from its description | "Which responsibility do I personally carry?" |
 
-**They are not duplicates.** Persona = your individual role. Agent = the stage the whole team is in right now.
+Keep the stage agent selected all day and let your role skill compose into it.
+Asking `@builder` for coverage gaps loads the QA role on its own; you never
+re-select anything.
+
+There are **five agents**: the four stage agents plus `@dba`, because the data
+lifecycle spans all four stages and cannot sit inside one. Every other team role
+is a skill. The reasoning is in
+[ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 Full explanation: [`07-concepts/02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md)
 
@@ -192,7 +271,10 @@ Full explanation: [`07-concepts/02-agents-and-personas.md`](07-concepts/02-agent
 
 ## Git: each persona on its own branch
 
-Each pair works on **its own branch**, opens a **Pull Request** to `develop`, gets a review from the downstream pair, and merges. At the end of the day, the lead merges `develop -> main`.
+Use a branch per work item and stage, not a separate branch for every persona.
+Open a PR to `develop` and obtain review from another person before merging.
+The lead proposes `develop -> main` only when the increment passes its gates;
+the end of the day does not authorize merging incomplete work.
 
 ```text
 spec/<NNN>-<feature>  <- Stage 2 (RE + SA)
@@ -262,7 +344,10 @@ ls .github/agents .github/prompts .github/skills
 
 ## Why this matters
 
-Most modernization projects fail not because the team does not know how to write Java, but because it writes Java for the **wrong problem**. Teams modernize the brief, not the system. They lose 29 years of business rules buried in code that nobody reads.
+A modernization can implement the **wrong behavior** even when the Java code
+compiles. Reading only the brief risks losing business rules accumulated over
+approximately three decades. The team must investigate evidence before deciding
+what to preserve or deliberately change.
 
 ![Four pain points in legacy SIFAP](assets/sifap-pain-points.svg)
 
@@ -282,7 +367,7 @@ Every document here follows five principles:
 
 1. **Context first** - where the concept fits in the SDLC and why it matters
 2. **Executable step by step** - commands, checklist, or a clear sequence
-3. **Concrete example** - always SIFAP examples, never abstractions
+3. **Concrete investigation** - source-reading tasks and clearly marked generic syntax, never completed SIFAP exercise answers
 4. **Definition of done** - how to know the step is complete
 5. **Troubleshooting** - where there is operational risk, there is a troubleshooting section
 
@@ -295,8 +380,8 @@ Every document here follows five principles:
 | **EARS** | Standard notation for writing unambiguous requirements; each requirement follows a fixed template with condition, subject, action, and expected result |
 | **ADR** | Architecture Decision Record - a formal record of an architecture decision, including context, alternatives considered, and consequences |
 | **Spec-Kit** | Official GitHub toolkit for specification-driven development; it creates `spec.md`, `plan.md`, and `tasks.md` for each feature |
-| **Persona-kit** | Set of Copilot artifacts (agents, prompts, skills) that configures a persona for the workshop |
-| **Agent-kit** | Copilot agent for the current stage; each stage has a dedicated agent (`@archaeologist`, `@architect`, `@builder`, `@evolution`) |
+| **Persona-kit** | A role's Copilot artifacts: its `PERSONA.md`, its role skill in `.github/skills/`, and its slash-command prompts |
+| **Agent-kit** | Copilot agent for the current stage; each stage has a dedicated agent (`@archaeologist`, `@architect`, `@builder`, `@evolution`), plus the cross-stage `@dba` |
 | **source_legacy** | Required field in each EARS requirement that points to the source `.NSP`/`.NSN` or `.ddm` file; CI checks it |
 | **Bounded context** | Domain boundary that groups concepts with a coherent meaning (for example: Payment, Benefit, Inspection in SIFAP) |
 | **CI green** | State in which the continuous integration pipeline passes all checks; required before merging a Pull Request |

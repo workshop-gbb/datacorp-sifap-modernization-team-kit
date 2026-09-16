@@ -38,6 +38,6 @@ Open a reference card when you need a quick answer without reading a complete gu
 
 | Previous | Next |
 |---|---|
-| [Persona Kits — Index](../05-personas/README.md)<br/><sub>10 personas with role-specific agents, prompts, skills, and MCP.</sub> | [Copilot in 3 Modes](copilot-3-modes.md)<br/><sub>When to use Ask, Plan, or Agent—a situation-to-mode table.</sub> |
+| [Persona Kits — Index](../05-personas/README.md)<br/><sub>10 personas, each carried by an auto-loading role skill with its prompts and instructions.</sub> | [Copilot in 3 Modes](copilot-3-modes.md)<br/><sub>When to use Ask, Plan, or Agent—a situation-to-mode table.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

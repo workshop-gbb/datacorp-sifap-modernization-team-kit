@@ -2,14 +2,24 @@
   "name": "frontend-web-dev",
   "description": "Essential prompts, instructions, and chat modes for modern frontend web development including React, Angular, Vue, TypeScript, and CSS frameworks.",
   "version": "1.0.0",
-  "author": { "name": "Awesome Copilot Community" },
+  "author": {
+    "name": "Awesome Copilot Community"
+  },
   "repository": "https://github.com/github/awesome-copilot",
   "license": "MIT",
-  "keywords": ["frontend", "web", "react", "typescript", "javascript", "css", "html", "angular", "vue"],
-  "agents": [
-    "../../agents/expert-react-frontend-engineer.agent.md"
+  "keywords": [
+    "frontend",
+    "web",
+    "react",
+    "typescript",
+    "javascript",
+    "css",
+    "html",
+    "angular",
+    "vue"
   ],
   "skills": [
+    "../../skills/react-nextjs-frontend/",
     "../../skills/playwright-generate-test/"
   ]
 }

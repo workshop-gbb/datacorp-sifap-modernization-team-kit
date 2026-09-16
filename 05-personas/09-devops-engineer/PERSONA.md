@@ -19,7 +19,9 @@
 
 ## What this persona is
 
-The DevOps Engineer owns the path from a code commit to something that runs reliably. In the SIFAP (Payment Inspection and Administration System) modernization, this persona ensures that any team machine can start the local environment in under 60 seconds, GitHub Actions validates every PR with linting, tests, and image builds, and Terraform describes the target Azure topology even when it is not applied during the workshop.
+The DevOps Engineer owns reproducible execution and relevant CI checks for the
+team-created increment. Verify actual commands and timings; do not promise
+sub-minute startup, an image registry, or deployed Azure resources.
 
 Why it matters: a fragile pipeline or ambiguous local environment creates friction for every pair. The Developer loses time to environment errors, the QA Engineer lacks a stable test foundation, and integrated acceptance risks operational rather than functional failure.
 
@@ -45,13 +47,16 @@ flowchart LR
 | Stage | Responsibility | Deliverable |
 |---|---|---|
 | **1 — Archaeology** | Validate local tools and plan what the prototype needs for local execution | Validated work environment |
-| **2 — Specification** | Write the deployment strategy ADR (ADR 005) and participate in infrastructure design | ADR 005 + Terraform draft |
-| **3 — Implementation** | Maintain GitHub Actions for builds and tests, publish Docker images, and maintain Terraform | Green pipeline + valid `terraform plan` |
+| **2 — Specification** | Review actual execution constraints; record an ADR only when an unresolved decision needs one | Reviewed plan and optional supporting decision, not a preassigned ADR |
+| **3 — Implementation** | Maintain scoped build/test checks and local execution; container/IaC work only if required | Actual run evidence and relevant CI results |
 | **4 — Evolution** | Validate Copilot Agent PRs that change the pipeline or infrastructure | Pipeline remains green after the Agent |
 
 ## Core responsibility
 
-Reproducible builds, a green pipeline, and infrastructure described as code. In the workshop: documented local execution that starts the application and database in under 60 seconds once the prototype exists, CI that checks linting, tests, and image builds, and an error-free `terraform plan`.
+Document reproducible local execution and relevant validation for the approved
+slice. Terraform planning is optional and provisioning is outside the workshop.
+Performance goals need an agreed measurement envelope; no startup-time result
+is supplied by the kit.
 
 ## Key skills
 
@@ -65,7 +70,7 @@ Reproducible builds, a green pipeline, and infrastructure described as code. In 
 
 | Artifact | Path | Use |
 |---|---|---|
-| DevOps Engineer agent | `.github/agents/devops-engineer.agent.md` | CI/CD, infrastructure as code, monitoring, and incident analysis |
+| DevOps Engineer agent | `.github/skills/persona-devops-engineer/SKILL.md` | CI/CD, infrastructure as code, monitoring, and incident analysis |
 | Prompt `/pipeline` | `.github/prompts/persona-devops-engineer-pipeline.prompt.md` | Create or improve a GitHub Actions workflow |
 | Prompt `/iac-module` | `.github/prompts/persona-devops-engineer-iac-module.prompt.md` | Create a Terraform module for an Azure service |
 | Prompt `/incident-rca` | `.github/prompts/persona-devops-engineer-incident-rca.prompt.md` | Incident root-cause analysis |
@@ -89,9 +94,9 @@ Reproducible builds, a green pipeline, and infrastructure described as code. In 
 
 ## How to perform well
 
-- [ ] **Start the local environment in under 60 seconds.** Once the prototype exists: application + database with one command.
-- [ ] **Require lint + test + image build on `main`.** None of these steps is optional.
-- [ ] **Keep `terraform plan` error-free.** Even when it is not applied that day.
+- [ ] **Verify documented local startup**, recording actual duration and blockers after the prototype exists.
+- [ ] **Require applicable build/test checks through `develop` and reviewed promotion to `main`**; image publishing is not mandatory.
+- [ ] **Validate scoped Terraform only when relevant**, without provisioning.
 - [ ] **Add structured logs and health checks in Stage 3.** Do not leave them for Stage 4.
 
 ## Common mistakes and how to avoid them
@@ -139,7 +144,7 @@ Reproducible builds, a green pipeline, and infrastructure described as code. In 
 
 - **Rubric A3 — Technical Integrity:** local execution works, CI is green
 - **Rubric A4 — Copilot:** Agent used for multi-step pipelines
-- **Criterion:** reproducible build—any team machine runs the documented local environment in under 60 seconds
+- **Criterion:** another participant can reproduce the documented execution, with actual timing and limitations recorded
 
 ---
 

@@ -28,7 +28,7 @@ If Python is unavailable, install it via your package manager (`brew install pyt
 ```bash
 terraform plan -out=plan.tfplan                 # 1. capture the plan
 terraform show -json plan.tfplan > plan.json    # 2. export it as JSON
-python scripts/analyze_plan.py plan.json        # 3. classify the diffs
+python .github/skills/terraform-azurerm-set-diff-analyzer/scripts/analyze_plan.py plan.json
 ```
 
 The analyzer reads the JSON plan, inspects Set-type attributes on supported AzureRM resources, and reports which resources show only order-only (false-positive) changes versus real additions, removals, or modifications.

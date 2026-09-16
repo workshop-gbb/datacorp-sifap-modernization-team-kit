@@ -19,9 +19,15 @@
 
 ---
 
-## Concept: GitHub Copilot Agent mode
+## Concept: local Agent mode and GitHub coding agent
 
-GitHub Copilot Agent mode provides autonomous delegation. You supply an Issue with enough context, and the Agent reads the repository, writes code, creates tests, and opens a pull request.
+VS Code Agent mode performs authorized actions in the local workspace.
+GitHub's coding agent is a separate issue-to-PR workflow that requires repository
+availability and permissions. Selecting Agent mode locally does not assign a
+GitHub issue or automatically create a remote PR.
+
+Stage 4 explores the coding agent when available. Otherwise, record a reviewed
+issue draft and an explicit continuation step; do not invent a remote run.
 
 **Why it matters:** the Agent does not invent requirements. It reads what you wrote in the Issue and `spec.md`. If the Issue is vague, the PR will be vague. If the Issue is precise, the PR has a chance of approval without major changes.
 
@@ -31,7 +37,8 @@ GitHub Copilot Agent mode provides autonomous delegation. You supply an Issue wi
 |---|---|---|
 | **Ask** | Questions, explanations, and targeted inquiries | Total |
 | **Plan** | Plan a change before execution | High |
-| **Agent** | Delegate a well-defined task with autonomy | Post-execution review |
+| **Agent (local)** | Implement an authorized workspace task | Tool approvals and diff/test review |
+| **Coding agent (GitHub)** | Delegate an issue in the repository | Separate availability checks and human PR review |
 
 **Issue → Agent → PR → Review cycle:**
 
@@ -74,12 +81,46 @@ This is participant validation, not a presentation or an instructor exercise.
 
 ---
 
+## Concept: closing the arc with something the legacy could not do
+
+Stages 1 to 3 prove the modern system behaves like the old one. That is necessary
+and it is not the point. A migration that only reproduces 1997 behavior has spent
+a day to arrive where the organization already was.
+
+Stage 4 adds the missing half of the argument: **one capability the legacy system
+could not offer**, delivered on evidence, in the time that remains.
+
+| Stage | Question it answers | What it proves |
+|---|---|---|
+| 1 — Archaeology | What does the system actually do? | The team reads evidence instead of assuming |
+| 2 — Specification | What do we preserve, and what do we deliberately change? | Behavior is traceable to a source |
+| 3 — Implementation | Does the new system behave like the old one? | Equivalence on migrated data |
+| **4 — Evolution** | **What is now possible that was not possible before?** | **The modernization bought something** |
+
+The rule that keeps this honest: a capability is greenfield only when the team can
+**point at what prevented it**. A fixed 24x80 screen, a batch-only output path, a
+single-key access pattern, a field width — a constraint somebody actually read in
+the corpus. "Mainframes are old" is not evidence, and the agent rejects it.
+
+The traceability gate already supports this. A requirement with no legacy
+equivalent is written as `source_legacy: [GREENFIELD]` **plus a written
+justification**; without the justification, CI rejects the PR exactly as it would
+for a missing source. The escape hatch is narrow on purpose.
+
+> [!WARNING]
+> One capability, deliberately small. This step never displaces data acceptance,
+> and it never weakens a legacy-backed requirement to fit the clock. A capability
+> that was scoped, written as a requirement, and explicitly deferred is a valid
+> and honest outcome.
+
+---
+
 ## Timed schedule
 
 | Time | Activity | Outcome |
 |---|---|---|
-| 16:10–16:15 | Receive the H3 handoff, confirm the build, and select a small pending item. | Safe scope to delegate or record in the backlog. |
-| 16:15–16:25 | Write an Issue with context, REQ-IDs, feature path, verifiable criteria, out-of-scope items, and test method. | Issue created or draft ready for creation. |
+| 16:10–16:15 | Receive the H3 handoff, confirm the build, and choose the Stage 4 item: a capability the legacy system could not offer, or a small pending item when no candidate has a citable constraint. | Safe scope to delegate or record in the backlog. |
+| 16:15–16:25 | Scope the item with [`/greenfield-feature`](../.github/prompts/stage-evolution-greenfield-feature.prompt.md) when it is new behavior, then write the Issue with context, REQ-IDs, feature path, verifiable criteria, out-of-scope items, and test method. | Requirement written; Issue created or draft ready. |
 | 16:25–16:35 | Delegate to Copilot Agent, if available, and observe the initial status. | Delegation recorded without waiting for full implementation. |
 | 16:35–16:45 | If a PR exists, conduct a human review. Otherwise, record the status and prepare a post-workshop review. | Review comments or an explicit next step. |
 | 16:45–16:50 | Update the experience report and inform the team for integrated acceptance. | Factual account of what worked, failed, or remains pending. |
@@ -91,6 +132,8 @@ Use [`../.github/prompts/stage-evolution-write-github-issue.prompt.md`](../.gith
 ## Step by step
 
 - [ ] **Receive the H3 handoff.** Confirm build status, populated PostgreSQL, DBA/QA reconciliation evidence, and beneficiary query coverage; identify a small, well-bounded pending item.
+- [ ] **Choose the Stage 4 item.** Prefer a capability the legacy system could not offer and whose blocking constraint the team can cite in the corpus. Fall back to a pending item when no candidate qualifies.
+- [ ] **Scope a greenfield item first.** Run `/greenfield-feature` to shrink it and write one `REQ-NNN` with `source_legacy: [GREENFIELD]` plus its justification, which the traceability gate requires.
 - [ ] **Write the Issue.** Use the checklist in `.github/prompts/stage-evolution-write-github-issue.prompt.md`.
 - [ ] **Verify that the Issue includes:** REQ-IDs with existing `source_legacy:` entries in `spec.md`, verifiable acceptance criteria, limited scope, and a test method.
 - [ ] **Delegate to Copilot Agent.** Record the start time and observe the initial status.
@@ -107,6 +150,8 @@ Use [`../.github/prompts/stage-evolution-write-github-issue.prompt.md`](../.gith
 > These limits ensure that the workshop ends with real evidence, not promises.
 
 - The Issue references `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` when the pending item comes from a specified feature.
+- **At most one** greenfield capability, deliberately small, with a citable legacy constraint and a justified `[GREENFIELD]` requirement. A second one is a backlog issue.
+- A greenfield item never displaces data acceptance, and never weakens a legacy-backed requirement to fit the clock.
 - Every `impl/<NNN>-<feature>` branch starts from `develop` and opens a PR into `develop`; there is no `stage` branch.
 - Review every Agent PR as a human PR. Do not merge automatically.
 - CI/CD and Terraform are optional during this interval. Validate or document what already exists. Do not create infrastructure only to meet a target.
@@ -131,6 +176,7 @@ Before approving a PR generated by the Agent, confirm:
 ## Completion criteria
 
 - [ ] A small Issue was created or left as a reviewable draft.
+- [ ] If the item was a greenfield capability, its `REQ-NNN` carries `source_legacy: [GREENFIELD]` with a justification naming a citable legacy constraint; if it was deferred, the reason is recorded.
 - [ ] The delegation outcome (PR, in-progress execution, failure, or unavailability) was recorded without promises.
 - [ ] An available PR received human review; if no PR exists, a next step is recorded.
 - [ ] The experience report was completed.

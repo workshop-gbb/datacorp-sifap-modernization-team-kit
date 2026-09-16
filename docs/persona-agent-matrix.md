@@ -17,10 +17,17 @@
 
 ## How to read this matrix
 
-1. Find the row for your persona.
+1. Find the row for your role.
 2. Read across to see your intensity level at each stage.
 3. For stages where you are the **Lead** or **Support**, read the detailed guidance below.
-4. Open the README for the current stage's agent kit to see the complete flow.
+4. Open the README for the current stage's agent in [`06-stage-agents/`](../06-stage-agents/) to see the complete flow.
+
+> [!NOTE]
+> **Rows are skills; columns are agents.** You select the column once per stage
+> with `@name`. Your row loads automatically from its skill description and
+> composes into whichever column is active — there is nothing to re-select. The
+> one row that is also an agent is the DBA, because its lifecycle spans every
+> column. See [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
@@ -32,12 +39,12 @@
 | 02 | Requirements Engineer | **Lead** | Support | Observer | Observer |
 | 03 | Enterprise Architect | Support | Support | Observer | Observer |
 | 04 | Software Architect | Observer | **Lead** | Support | Observer |
-| 05 | Technical Lead | Observer | Support | Support | **Lead** |
+| 05 | Technical Lead | Support | Support | Support | **Technical co-lead** |
 | 06 | Developer | Observer | Observer | **Lead** | Support |
 | 07 | DBA | **Data lead** | **Data lead** | **Data lead** | **Data lead** |
 | 08 | QA Engineer | Support | Support | Support | Support |
-| 09 | DevOps Engineer | Observer | Observer | Support | Support |
-| 10 | Tech Writer | Support | Observer | Observer | Support |
+| 09 | DevOps Engineer | Support | Support | Support | **Lead (Pair 5)** |
+| 10 | Tech Writer | Support | Support | Support | **Lead (Pair 5)** |
 
 **Lead** — directs use of the agent and is responsible for stage deliverables.
 **Support** — contributes actively and works with the lead.
@@ -61,7 +68,7 @@ accepts coverage and consultation results.
 | Enterprise Architect (Support) | Focuses on the big picture: which external systems does the legacy code call? Where do batch inputs originate? Starts drafting the system context. |
 | DBA (Data lead) | Confirms source readiness and supported extraction, profiles the measured population with QA, and documents DDM/FDT fields, MU/PE occurrences, relationships, and anomalies. |
 | Product Owner (Observer) | Listens and validates. When the team proposes an interpretation of a business rule, confirms or challenges it based on domain knowledge. |
-| Other personas (Observers) | Follow the chat. Contribute when someone asks about a pattern in your area, such as a Developer recognizing a calculation. |
+| Other personas | Every participant reads their assigned sources and records evidence. "Observer" refers to the specialist discussion, not exemption from Stage 1 reading. |
 
 ### Stage 2 — @architect
 
@@ -91,11 +98,11 @@ accepts coverage and consultation results.
 
 | Persona | What you do |
 |---|---|
-| **Technical Lead (Lead)** | Writes GitHub Issues for Copilot Agent. Reviews AI-generated pull requests. Decides what to merge and reject. Owns integration and acceptance readiness. |
-| DevOps Engineer (Support) | Writes the GitHub Actions workflow and Terraform modules. Ensures correct tags, secret management, and resource configuration. |
+| **Technical Lead (Technical co-lead)** | Prepares a bounded issue and reviews an available coding-agent PR; preserves actual status and integration gates. |
+| DevOps Engineer (Stage lead, Pair 5) | Coordinates the stage and validates scoped CI/IaC if relevant; no provisioning is required or authorized. |
 | QA Engineer (Support) | Validates that CI includes every quality gate: lint, build, and test. Reviews test results for AI-generated pull requests. |
 | Developer (Support) | Reviews AI-generated code for correctness. Knows the codebase and detects logical errors that automated checks may miss. |
-| Tech Writer (Support) | Refines the README, documents sanitized validation evidence, and ensures retrospective notes capture team learning. |
+| Tech Writer (Stage lead, Pair 5) | Records actual outcomes and sanitized evidence; prepares later retrospective notes without generating participants' answers. |
 | DBA (Data lead) | With QA, verifies reconciliation, rerun/recovery, and query coverage across all authorized beneficiaries; unresolved data gaps block acceptance. |
 | Product Owner (Support) | Checks real listing/search/detail results and records acceptance or explicit blockers without silently reducing the population. |
 | Other personas (Observers) | Contribute retrospective observations: what surprised them and what they would do differently. |
@@ -106,7 +113,7 @@ accepts coverage and consultation results.
 
 - [ ] Read the `PERSONA.md` for your role in [`05-personas/`](../05-personas/) — understand your responsibilities.
 - [ ] Read your row in this matrix — understand your intensity at each stage.
-- [ ] At the start of each stage, open the agent-kit README in [`06-stage-agents/`](../06-stage-agents/).
+- [ ] At the start of each stage, open the stage agent's README in [`06-stage-agents/`](../06-stage-agents/).
 - [ ] Activate the current stage agent in Copilot Chat and begin working.
 
 ## References

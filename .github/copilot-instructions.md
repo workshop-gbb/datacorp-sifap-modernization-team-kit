@@ -10,9 +10,9 @@ This workshop uses a **fixed toolchain**: VS Code, GitHub Copilot (Ask + Plan + 
 
 ## Project Context
 
-Modernization of the 29-year-old Natural/Adabas **SIFAP** legacy system (Payment Inspection and Administration System) to Java 21 + Next.js 15. Legacy code is in [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/): 24 Natural members, 4 `.ddm` DDMs, and 1 FDT listing. The [`natural-programs/`](../01-archaeology/legacy-sifap/natural-programs/README.md) README documents the 15-assigned / 9-supporting split.
+Modernization of the approximately 30-year-old Natural/Adabas **SIFAP** system (Payment Inspection and Administration System) to Java 21 + Next.js 15; [chronology](../01-archaeology/legacy-sifap/CHRONOLOGY.md) is transcribed from source headers and starts in 1997, with a 2026 workshop reference year. Preserve source dates and cite that file rather than restating a date. [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/) contains 24 Natural/JCL members, 4 `.ddm` DDMs, and 1 FDT listing; [assignments](../01-archaeology/legacy-sifap/natural-programs/README.md) cover 15 assigned and 9 supporting members.
 
-The kit uses **two agent layers** (one persona kit per person + one stage agent per team). See [`06-stage-agents/README.md`](../06-stage-agents/README.md) for details.
+The kit uses **two layers**: a stage agent per team phase (5 agents, including the cross-stage `dba`) and a role skill per person. Roles are skills so they load automatically and compose into whichever stage agent is active; see [`06-stage-agents/README.md`](../06-stage-agents/README.md) and [ADR-0002](../docs/adr/0002-team-roles-as-skills-not-agents.md). A new phase is an agent; a new role is a skill.
 
 Use the skills in [`.github/skills/`](skills/) for specialized workflows. Copilot selects the relevant skill from its description; do not duplicate specialized workflows in these global instructions.
 

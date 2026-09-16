@@ -30,14 +30,14 @@ All active artifacts live in the repository root `.github/` directory. This fold
 | File | Type | Purpose |
 |---|---|---|
 | `PERSONA.md` | Profile | Developer responsibilities, stages, prompts, and rubrics |
-| `.github/agents/implementer.agent.md` | Agent | Implementation, TDD, and bug fixing |
+| `.github/skills/persona-developer/SKILL.md` | Skill | Implementation, TDD, and bug fixing |
 | `.github/prompts/persona-developer-implement.prompt.md` | Prompt | `/implement` |
 | `.github/prompts/persona-developer-fix-bug.prompt.md` | Prompt | `/fix-bug` |
 | `.github/prompts/persona-developer-tdd.prompt.md` | Prompt | `/tdd` |
 | `.github/prompts/persona-developer-refactor.prompt.md` | Prompt | `/refactor` |
 
 > [!TIP]
-> If the facilitator requests a local MCP configuration and this kit has `mcp.json`, copy only that file to `.vscode/mcp.json`.
+> Optional tools follow the [persona setup guidance](../README.md#how-to-activate-your-persona). No executable MCP configuration ships in this persona folder.
 
 ## Where active artifacts live
 

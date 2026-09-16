@@ -45,18 +45,22 @@
 - [ ] **11:45** — Every pair has recorded evidence and questions from its assigned programs.
 
 > [!TIP]
-> **Mysteries use a denominator of 20** (four per pair). Record the team's evidence without anticipating answers. If a pair is blocked for more than 40 minutes, ask for a hint to continue the investigation.
+> **Mysteries use 20 investigation IDs** (four per pair). Check the
+> [difficulty and evidence ladder](../01-archaeology/mysteries-checklist.md),
+> not guessed answers. Apply the 20-minute escalation rule.
 
 ### 13:30–14:00 · Stage 1 — Synthesis and Handoff H1
 
 - [ ] **13:35** — The catalog contains sources for rules considered for the scope.
-- [ ] **13:40** — Mystery score consolidated: **≥16/20**, with no pair below 2/4.
+- [ ] **13:40** — Record actual discovery coverage against the 16/20 practice target, including missing IDs and evidence levels; do not confuse this with H1 acceptance.
 - [ ] **13:45** — Product Owner has selected one thin feature and recorded deferrals.
 - [ ] **13:50** — Facilitator has validated `LEGACY-EXPLORATION-CHECKLIST.md`.
 - [ ] **14:00** — **Handoff H1**: Pair 1 delivers `discovery-report.md` to Pair 2.
 
 > [!WARNING]
-> If any rule lacks a `Source Program` at 13:50, pause everything and complete it. CI rejects pull requests without this field.
+> A candidate rule without source evidence cannot be promoted. Record it as
+> unconfirmed or deferred rather than inventing a citation. Human review checks
+> the catalogue; CI checks `source_legacy:` on formal requirements, not this table.
 
 ### 14:00–15:00 · Stage 2 — Modern Specification
 
@@ -73,7 +77,7 @@
 - [ ] **15:05** — The team has selected `@builder`.
 - [ ] **15:30** — DBA has applied the planned schema and started the approved snapshot load; QA checks record accounting.
 - [ ] **15:50** — One or more REST endpoints work through Swagger.
-- [ ] **16:00** — At least one test passes.
+- [ ] **16:00** — Review the selected REQ-ID and data checks, including failures and checks not run; one passing test does not establish acceptance.
 - [ ] **16:10** — **Handoff H3**: code integrated, CI green, and DBA/QA reconciliation and beneficiary consultation evidence reviewed.
 
 > [!WARNING]
@@ -109,7 +113,8 @@
 3. Is the next handoff (H1/H2/H3) on schedule?
 ```
 
-Any negative answer requires immediate intervention.
+Intervene if someone is blocked beyond 20 minutes, CI fails, or a handoff is
+at risk. Keep source or data gaps visible instead of forcing a green result.
 
 ---
 
@@ -119,7 +124,7 @@ Any negative answer requires immediate intervention.
 |---|---|
 | Pair lacks direction for 15 minutes | Sit with them and ask: "What is the objective right now?" |
 | CI has failed for 30 minutes | Stop other work and focus the team on the fix |
-| Product Owner changes scope after H2 | Reject the change. Scope freezes at H2. |
+| New evidence requires a scope change after H2 | Stop affected implementation, review the change with PO/Architecture/DBA/QA, update spec/plan/tasks and repeat the affected gate; never hide a data loss by shrinking scope |
 | Developer wants to refactor without an existing test | Reject it. Abort refactoring without coverage. |
 | Agent generates a low-quality pull request | Do not merge. Request changes or implement manually. |
 | Thirty minutes remain and reconciliation fails | Record the blocker and owner; prioritize the defect without hiding data loss or claiming migration success. |

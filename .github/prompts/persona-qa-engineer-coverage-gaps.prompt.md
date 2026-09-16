@@ -2,7 +2,7 @@
 name: "coverage-gaps"
 description: "Audit test coverage by REQ-ID and report untested requirements, missing edge cases, and spec-to-test gaps ranked by risk."
 argument-hint: "feature=<NNN>-<feature> scope=all|diff|REQ-COMP"
-agent: "qa-engineer"
+agent: "builder"
 tools: ["read", "search", "execute"]
 ---
 # /coverage-gaps
@@ -41,7 +41,7 @@ Ask the user for anything that is missing.
 ## What I Will NOT Do
 
 - Invent SIFAP behavior, a missing requirement, or a legacy edge case — I reference `01-archaeology/legacy-sifap/` generically and ask the team when a value is unknown
-- Write the tests (`/create-tests`), implement fixes (`@builder`), or edit the spec (`@requirements-engineer`)
+- Write the tests (`/create-tests`), implement fixes (`@builder`), or edit the spec (the `persona-requirements-engineer` skill)
 - Report a line-coverage percentage as if it were behavior coverage
 - Count redundant happy-path tests as sufficient, or treat UI snapshot tests as UX requirement coverage
 - Suggest recipes that assert implementation details (private methods, SQL strings)
@@ -85,7 +85,9 @@ A Markdown report returned inline:
 
 ## Prompt Body
 
-You are the `@qa-engineer` auditing whether requirements are truly verified. Follow the pyramid and coverage philosophy in [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md).
+Load the [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) skill before you start: the `persona-qa-engineer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
+
+You are the `@builder` auditing whether requirements are truly verified. Follow the pyramid and coverage philosophy in [`../skills/test-strategy/SKILL.md`](../skills/test-strategy/SKILL.md).
 
 **Step 1 — Build the requirements inventory.**
 Parse `spec.md` and extract each `REQ-ID` with its EARS pattern and acceptance criteria.

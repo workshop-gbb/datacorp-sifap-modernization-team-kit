@@ -21,9 +21,14 @@
 
 The Requirements Engineer transforms rules discovered in the legacy system into formal, testable requirements. In the industry, this professional ensures that the system being built solves the right problem — and that there is an objective way to verify that it was built correctly.
 
-In SIFAP (Payment Inspection and Administration System), business rules are tacitly encoded in Natural — without up-to-date documentation, comments, or a manual. The RE extracts these rules from the `.NSN` programs, classifies them (business rule, validation, calculation, integration), and converts them to EARS (Easy Approach to Requirements Syntax) with explicit traceability through `source_legacy:`.
+SIFAP has source comments and partial historical documentation, not a verified
+current specification. Compare them with actual Natural behavior, then promote
+only reviewed findings into EARS with `source_legacy:`.
 
-**Concrete SIFAP example:** the `SIFAP003.NSN` program contains a beneficiary CPF validation routine. The RE reads the Natural code, identifies the rule, assigns a REQ-ID (for example, `REQ-042`), and writes the requirement in EARS: "The system SHALL validate the beneficiary's CPF before processing the payment." With `source_legacy: 01-archaeology/legacy-sifap/natural-programs/SIFAP003.NSN`.
+**Team exercise:** choose a candidate rule from the actual assigned source,
+record the observed condition and response, and validate its interpretation.
+Only then assign a `REQ-NNN` and evidence-backed acceptance criteria. No
+program behavior, source citation, or finished requirement is supplied here.
 
 ---
 
@@ -61,7 +66,7 @@ flowchart LR
 
 | **Artifact** | Purpose |
 |---|---|
-| `.github/agents/requirements-engineer.agent.md` | Copilot agent configured for requirements analysis |
+| `.github/skills/persona-requirements-engineer/SKILL.md` | Role skill that loads automatically for requirements analysis |
 | `/spec-sync` — `persona-requirements-engineer-spec-sync.prompt.md` | Synchronizes the specification with code changes |
 | `/contradiction-check` — `persona-requirements-engineer-contradiction-check.prompt.md` | Detects conflicts between requirements |
 | `/ears-convert` — `persona-requirements-engineer-ears-convert.prompt.md` | Converts free text into EARS |

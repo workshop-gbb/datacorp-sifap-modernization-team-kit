@@ -123,11 +123,11 @@ You have **two personas**. Read the `PERSONA.md` for each one:
 
 Read only:
 
-- The **"Timed walkthrough"** section (Stage 1 deliverables)
+- The **"Schedule and generation flow"** section (Stage 1 activities)
 - The **"Who reads what"** table (which three Natural programs your pair reads)
 - The **11:00-12:00 + 13:30-14:00** schedule (what your pair does in Stage 1)
 
-- [ ] **Read the "Timed walkthrough" section of the Stage 1 `GUIDE.md`.**
+- [ ] **Read "Schedule and generation flow" and "Documentation generated during archaeology" in the Stage 1 guide.**
 
 ### 5b. Open the cheat sheet for Copilot's three modes
 
@@ -137,9 +137,9 @@ This saves you 30 minutes of confusion. Copilot has three modes:
 
 | Mode | When to use it | Payment Inspection and Administration System (SIFAP) example |
 |---|---|---|
-| **Ask** | You want to understand something | *"Explain this section of the Natural program SIFAP0001.NSN"* |
+| **Ask** | You want to understand something | *"Read this selected Natural source interval with me and separate observation from assumption."* |
 | **Plan** | You want to change code carefully | *"Plan CPF validation. Show me the plan before you make changes."* |
-| **Agent** | You want to delegate a whole feature | Stage 4 issue for the Copilot Agent |
+| **Agent** | You want authorized workspace changes | Implement a reviewed task locally; Stage 4 separately explores GitHub's issue-to-PR coding agent |
 
 - [ ] **Open the cheat sheet in a tab.**
 
@@ -170,7 +170,7 @@ If everything is checked, **you are ready**. Go to the technical setup (`00-SETU
 If you have never opened VS Code, Docker, or Copilot, this literal walkthrough gets you ready in 60 minutes. Follow it **in order**, without skipping steps.
 
 > [!TIP]
-> Do it with someone from your pair next to you. Two people get through setup issues in half the time.
+> Ask another participant to help with setup. Your role pair is two responsibilities held by one person, not a second teammate.
 
 | Minute | Action | How to know it worked |
 |---:|---|---|

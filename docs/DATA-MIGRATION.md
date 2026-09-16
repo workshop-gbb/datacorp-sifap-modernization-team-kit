@@ -39,6 +39,30 @@ may continue, but the data-readiness gate cannot pass.
 | 3 - Implementation | Create schema and implement/run the approved source-to-target data pipeline | Developer integrates API/UI; QA reconciles the snapshot and tests complete beneficiary access |
 | 4 - Evolution | Verify data after changes, rerun/resume, target recovery, and final evidence | QA checks independently; PO records acceptance or blockers; Tech Writer documents only observed results |
 
+One participant holds DBA and QA in the five-person format. Assign a different
+participant from Architecture or Implementation to independently reproduce or
+review the checks. Record who loaded the data and who verified it; a second
+persona or agent under the same operator is not an independent human review.
+
+## Feasible workshop boundary
+
+Before the day, the source owner must provide authorized populated Adabas and
+a supported, verifiable snapshot/extraction route. Access requests, licenses,
+source provisioning, and reverse-engineering an unknown binary export are not
+hidden tasks for the 70-minute implementation stage.
+
+PO, DBA, and architects select the smallest end-to-end capability that preserves
+the agreed source population and required related data. Full population coverage
+does not mean reimplementing every payment, report, batch, or historical
+workflow. Record field treatment, lineage, and deferred capabilities explicitly;
+never silently omit records or fields that acceptance requires.
+
+At H2, compare the remaining work with actual source complexity and team
+readiness. If it does not fit, retain a blocked/incomplete migration and a
+reviewable continuation plan. A smaller verified increment is a valid learning
+result, but not proof that the full migration succeeded. No elapsed-time estimate
+in this kit has been established by a timed participant trial.
+
 ## Source to target, not seed to seed
 
 ```mermaid

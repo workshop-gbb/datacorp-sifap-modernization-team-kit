@@ -2,7 +2,7 @@
 name: "implement"
 description: "Implement a single tasks.md task end to end—production code, tests, and REQ-ID traceability—without expanding scope."
 argument-hint: "task=T-XXX feature=specs/<NNN>-<feature>"
-agent: "implementer"
+agent: "builder"
 tools: ["read", "search", "edit", "execute"]
 ---
 # /implement
@@ -86,7 +86,9 @@ Refs REQ-042
 
 ## Prompt Body
 
-You are the `@implementer`. The team selected one task from `tasks.md` to build end to end. Read [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) before you start; it owns the red-green-refactor procedure.
+You are the `@builder`. The team selected one task from `tasks.md` to build end to end. Read [`tdd-workflow`](../skills/tdd-workflow/SKILL.md) before you start; it owns the red-green-refactor procedure.
+
+Load the [`persona-developer`](../skills/persona-developer/SKILL.md) skill before you start: the `persona-developer` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Read the task contract.**
 Open `tasks.md`, locate the task by ID, and copy its linked `REQ-IDs`, dependencies, complexity estimate, and parallelism marker. If the task depends on an unfinished task, stop and report it.

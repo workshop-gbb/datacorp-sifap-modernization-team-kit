@@ -56,9 +56,10 @@ Update only `01-archaeology/mysteries-found.md` with this structure:
 ```
 
 In `ID`, use the canonical identifier provided by the person (`SIFAP-M-01` … `SIFAP-M-20`)
-or `BONUS` for a finding outside the canonical list. There are **20 canonical mysteries, 4 per
-pair** — see `01-archaeology/mysteries-checklist.md`. Do not infer or assign the ID
-independently: the person reading the code decides which mystery the evidence corresponds to.
+or `BONUS` for an additional distinct finding. There are **20 investigation IDs,
+four per pair**; they are not a hidden list of known answers. The reader chooses
+an unused ID in their assigned range after establishing the question. Follow
+the evidence and difficulty rules in `01-archaeology/mysteries-checklist.md`.
 
 Do not add classifications, severity, answers, examples, or recommendations.
 
@@ -92,7 +93,10 @@ Copy the supporting evidence verbatim as `path:line` (for example, `01-archaeolo
 Record the impact, the explicitly unconfirmed hypothesis, the responsible person/area, and the status exactly as the person supplies them. Mark the hypothesis as unconfirmed. Do not treat it as fact or change its status on your own.
 
 **Step 4 — Assign the ID the reader chose.**
-Enter the canonical ID the person assigned (`SIFAP-M-01` … `SIFAP-M-20`) or `BONUS` for a finding outside the canonical list. Do not infer or invent an ID — the reader decides which mystery the evidence matches. There are 20 canonical mysteries, 4 per pair; see `01-archaeology/mysteries-checklist.md`.
+Enter the ID the reader chose from their assigned range (`SIFAP-M-01` through
+`SIFAP-M-20`), or `BONUS` for an additional distinct question. Preserve existing
+IDs. Never pretend an ID proves a known answer, split one finding to fill slots,
+or count two representations of the same source as independent evidence.
 
 **Step 5 — Write the row.**
 Append one row to `01-archaeology/mysteries-found.md` with all seven fields,

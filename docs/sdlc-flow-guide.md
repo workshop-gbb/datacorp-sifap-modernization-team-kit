@@ -21,7 +21,7 @@ flowchart LR
     classDef hand fill:#FFFFFF,stroke:#525252,color:#171717
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
 
-    E1["Stage 1<br/>Archaeology<br/>11:00–14:00"]:::step
+    E1["Stage 1<br/>11:00–12:00<br/>13:30–14:00"]:::step
     H1["Handoff H1<br/>14:00"]:::hand
     E2["Stage 2<br/>Modern Specification<br/>14:00–15:00"]:::step
     H2["Handoff H2<br/>15:00"]:::hand
@@ -80,7 +80,10 @@ migration acceptance, even when the build passes.
 
 ## Traceability
 
-Before writing EARS, the owner reads the assigned legacy source. Every REQ-ID in `spec.md` includes `source_legacy:` pointing to the corresponding `.NSN` or `.ddm` file, or `[GREENFIELD]` with a justification. CI blocks pull requests to `develop` when this contract is violated.
+Before EARS, read the assigned sources and verify the selected behavior.
+Every `REQ-NNN` needs an unbulleted `source_legacy:` within the next 20 lines,
+using an actual supported Natural/JCL/DDM/FDT path or justified `[GREENFIELD]`.
+CI checks this syntax and file existence, not human reading or behavioral truth.
 
 ---
 

@@ -30,13 +30,13 @@ description: "Use when validating requirements against EARS notation patterns. T
 - [ ] No implementation details ("use Redis"), only behavior.
 - [ ] Includes a REQ-ID in the `REQ-NNN` format.
 - [ ] Includes at least one acceptance criterion.
-- [ ] **Includes a non-empty `source_legacy:` pointing to `01-archaeology/legacy-sifap/natural-programs/*.NSN`, `01-archaeology/legacy-sifap/adabas-ddms/*.ddm`, or `[GREENFIELD] + justification`.**
+- [ ] **Includes an unbulleted `source_legacy:` within the next 20 lines, citing an actual supported Natural/JCL/DDM/FDT file or `[GREENFIELD]` with team justification.** Check the exact accepted forms in [spec-quality.yml](../../workflows/spec-quality.yml); do not exclude valid `.NSP`, `.NSC`, `.NSA`, `.NSL`, `.jcl` or FDT `.txt` evidence.
 
 ## Common defects
 
 | Defect | Example | Correction |
 |---|---|---|
-| Ambiguous | "The system must be fast." | "When a user submits a form, the system shall respond within 500ms." |
+| Ambiguous | "The system must be fast." | Specify a reviewed metric, workload and evidence-backed target, or record a blocker; do not invent 500 ms. |
 | Compound | "Log in and send an email." | Split into two requirements. |
 | Not testable | "The system shall be easy to use." | Replace with a measurable UX metric. |
 | Passive | "Login shall be supported." | "The system shall accept username/password authentication." |

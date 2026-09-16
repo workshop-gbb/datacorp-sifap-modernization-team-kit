@@ -5,7 +5,7 @@
 
 > **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Lessons Learned**
 
-**A record of the ten most common mistakes observed in previous teams**, with their consequences and remedies.
+**Ten failure patterns to watch for**, with plausible consequences and preventive actions. These are learning risks, not measured frequency or timing results.
 
 | Field | Value |
 |---|---|
@@ -19,7 +19,7 @@
 
 ### 1. "We do not need to inspect the legacy system — the briefing is enough"
 
-- **Consequence:** the team writes EARS without `source_legacy:`. CI rejects the pull request at 14:30. The team loses an hour redoing the work.
+- **Consequence:** requirements can lack valid evidence; CI rejects missing/invalid citations, and reviewers may find unsupported behavior even when syntax passes.
 - **Remedy:** enforce the Stage 1 hard gate — the facilitator validates it at 13:50. See [`01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md`](../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 
 ### 2. "I will start coding while someone else writes the specification"
@@ -30,7 +30,7 @@
 ### 3. The Product Owner approves everything and nothing becomes out of scope
 
 - **Consequence:** the team tries to implement 12 features in three hours and completes none.
-- **Remedy:** the Product Owner declines requests at least three times during the day. Decision rule: _"Does it affect the monthly payment cycle? Yes → v1. No → backlog."_
+- **Remedy:** PO and architects choose a thin, evidence-backed capability with DBA/QA. Defer unrelated work explicitly; do not preselect the payment cycle or invent a rejection quota.
 
 ### 4. Everyone uses Copilot differently
 
@@ -39,8 +39,8 @@
 
 ### 5. Skipping `/speckit.clarify` to save time
 
-- **Consequence:** ambiguities become bugs in Stage 3. Thirty minutes of questions now prevents two hours of rework later.
-- **Remedy:** each `clarify` question represents a bug avoided. Answer all of them.
+- **Consequence:** unresolved ambiguities can become implementation errors; this kit does not assign a measured time saving to clarification.
+- **Remedy:** resolve questions that block the selected behavior using evidence. Leave unavailable answers blocked or defer affected scope through review.
 
 ### 6. Running `git push --force` on `develop`
 
@@ -55,7 +55,7 @@
 ### 8. Delegating a vague Issue to Copilot Agent
 
 - **Consequence:** the generated pull request is unusable and the work is discarded.
-- **Remedy:** link the Issue to evidence and write verifiable acceptance criteria before delegating. A well-written Issue produces a usable pull request.
+- **Remedy:** link the Issue to evidence and verifiable acceptance criteria. Clear input improves reviewability but does not guarantee a correct or timely PR.
 
 ### 9. Running `terraform apply` instead of `plan`
 
@@ -82,8 +82,8 @@
 ## The fundamental rule
 
 > **Modernization is digital archaeology, not a greenfield project.**
-> A team that treats SIFAP as a new system loses 29 years of business rules.
-> A team that performs the archaeology first delivers a SIFAP 2.0 that can truly replace version 1.0.
+> Treating SIFAP as greenfield risks losing behavior accumulated over approximately 30 years. Preserve the [historical evidence](../README.md#scenario-chronology-and-evidence) before making modern decisions.
+> Archaeology supports a defensible increment; production replacement still requires evidence beyond this timeboxed exercise.
 
 ---
 

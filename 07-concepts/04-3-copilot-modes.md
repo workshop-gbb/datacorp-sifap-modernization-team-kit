@@ -67,9 +67,9 @@ flowchart TD
 
 | Criterion | Ask | Plan | Agent |
 |---|---|---|---|
-| **What it does** | Answers questions in text | Proposes a change plan without executing it | Implements autonomously and opens a PR |
-| **Autonomy** | None | Low (you approve each step) | High (runs without intervention) |
-| **Time cost** | Low | Medium | High—justified only for large tasks |
+| **What it does** | Explains selected context | Proposes a plan without implementing | Performs authorized local workspace actions; not automatic GitHub issue assignment |
+| **Autonomy** | No requested workspace changes | Planning only | Bounded by task, permissions, and human review |
+| **Time cost** | Depends on scope | Includes plan review | Includes implementation, tool execution and verification |
 | **When to use** | Explore, understand, answer questions | Multi-file change with human review | Fully specified Issue with context and acceptance criteria |
 | **Prerequisite** | None | Context for what to change | Issue containing context, REQ-IDs, acceptance criteria, and traceability |
 | **Rework risk** | None | Low | High if the Issue is incomplete |
@@ -81,8 +81,9 @@ flowchart TD
 ### Ask — explore the legacy system
 
 ```text
-"Explain line by line what CALCPGTO.NSN does.
-Focus on business decisions. Ignore I/O routines."
+"Read the selected source interval with me.
+Include declarations, dependencies, I/O and error/transaction paths
+that affect the observed behavior. Keep unknowns explicit."
 ```
 
 ```text
@@ -93,28 +94,31 @@ are mandatory, and which are multiple-value fields (MU)?"
 ### Plan — implement a requirement with review
 
 ```text
-"Plan: implement REQ-042 (calculate the net benefit amount).
+"Plan the implementation of the team's selected REQ-NNN.
 List the files to create or modify, the order of changes,
 and the required integration tests.
 DO NOT implement yet—I am waiting for team approval."
 ```
 
 ```text
-"Plan: create Flyway migration V3 to add the
-status_pagamento column to the beneficiario table.
-Show the SQL script and the required JPA entity changes."
+"Plan the next reviewed schema change from the DBA mapping.
+Inspect existing Flyway versions and the actual query contract.
+Do not invent a target field or resolve a source-data ambiguity."
 ```
 
-### Agent — delegate a complete task (Stage 4)
+### Local Agent and GitHub coding agent
 
 ```text
-[Create a GitHub Issue containing:]
-- Title: Implement endpoint GET /api/v1/beneficiarios/{id}
-- Context: REQ-042 specified in Stage 2 and mapped to BeneficiarioService
-- Acceptance criteria: returns 200 with a DTO, returns 404 when not found,
-  validates the UUID in the path, and includes Testcontainers tests for both scenarios
-- Traceability: REQ-042 › CALCPGTO.NSN#L120-L198
-[Select Agent mode and reference the Issue]
+[For a local reviewed task:]
+- Governing requirement and task: <actual references>
+- Allowed files/actions: <reviewed scope>
+- Source evidence: <actual paths and intervals>
+- Verification: <approved acceptance tests>
+
+[For Stage 4 issue-to-PR work:]
+Verify GitHub coding-agent availability and assign the reviewed issue
+through the repository's supported action. Selecting local Agent mode
+does not assign an issue. Record unavailability instead of inventing a run.
 ```
 
 ---
@@ -133,13 +137,10 @@ Show the SQL script and the required JPA entity changes."
 
 ## Estimated time cost
 
-Use these estimates to choose a mode during the workshop. Actual time varies with task complexity:
-
-| Mode | Simple task | Medium task | Complex task |
-|---|---|---|---|
-| Ask | 1–2 min | 3–5 min | 5–10 min |
-| Plan | 5–10 min (including review) | 15–20 min | 30+ min |
-| Agent | Not recommended | 20–30 min (including PR review) | 45–90 min |
+Measure the team's actual work. Local reasoning, tool execution, remote-agent
+queues and peer review have different costs; no fixed duration follows from
+the mode name. Use the stage budgets and 20-minute escalation rule without
+weakening evidence requirements.
 
 > [!WARNING]
 > Agent time includes review of the generated PR. PRs with incomplete context may require multiple iterations.

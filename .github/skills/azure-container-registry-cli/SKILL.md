@@ -86,24 +86,27 @@ Read the relevant reference file based on the task. Each contains complete comma
 
 ## Output template
 
-Deliver a runnable command plan with the identity model made explicit:
+Deliver a scoped plan with the identity model and actual authorization explicit.
+Registry and RBAC definitions adopted by this kit belong in Terraform, not
+imperative provisioning commands. The workshop does not provision or publish
+images to an assumed registry.
 
-```bash
-az acr create --resource-group rg-sifap --name sifapregistry --sku Standard
-az acr build --registry sifapregistry --image sifap-backend:$(git rev-parse --short HEAD) .
-az acr repository show-tags --name sifapregistry --repository sifap-backend --output table
-az role assignment create \
-  --assignee <aks-kubelet-identity-object-id> \
-  --role AcrPull \
-  --scope $(az acr show --name sifapregistry --query id --output tsv)
+```markdown
+## Registry plan - <approved scope>
+| Concern | Evidence or planned decision |
+|---|---|
+| Registry / SKU | <verified existing resource or Terraform proposal> |
+| Build / image | <actual context and approved task, not an assumed publication> |
+| Identity / RBAC | <least-privilege reviewed Terraform design> |
+| Validation / execution | <actual result or not run> |
 ```
 
 Summarize what was done and the security posture:
 
 ```text
-Registry: sifapregistry (Standard) in rg-sifap
-Image: sifap-backend:<git-sha> built in Azure (no local Docker)
-Access: AcrPull granted to the AKS kubelet managed identity; admin user disabled
+Registry: <actual resource or proposed configuration>
+Image: <actual digest/run evidence or not built>
+Access: <reviewed identity and permissions, not a prefilled grant>
 ```
 
 ## Quality gate

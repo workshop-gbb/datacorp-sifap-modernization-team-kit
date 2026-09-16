@@ -1,20 +1,21 @@
 # software-engineering-team
 
-UX/UI designer agent from the software engineering team set.
+UX/UI research skill from the software engineering team set.
 
 ## What this plugin bundles
 
 | Component | Type | Location |
 |-----------|------|----------|
-| `se-ux-ui-designer` | Agent | [`.github/agents/se-ux-ui-designer.agent.md`](../../agents/se-ux-ui-designer.agent.md) |
+| `ux-research-design` | Skill | [`.github/skills/ux-research-design/`](../../skills/ux-research-design/) |
 
 ## Related kit content
 
-The workshop ships its own persona and stage agents under
-[`.github/agents/`](../../agents/) (for example `software-architect`,
-`product-owner`, `tech-writer`, `qa-engineer`). They cover the roles the
-upstream `se-*` agents addressed, so those upstream agents are not referenced
-here as substitutes.
+The workshop ships four stage agents plus `dba` under
+[`.github/agents/`](../../agents/), and carries every other team role as a
+skill under [`.github/skills/`](../../skills/) (for example
+`persona-software-architect`, `persona-product-owner`, `persona-tech-writer`,
+`persona-qa-engineer`). They cover the roles the upstream `se-*` agents
+addressed, so those upstream agents are not referenced here as substitutes.
 
 ## Upstream references not included
 

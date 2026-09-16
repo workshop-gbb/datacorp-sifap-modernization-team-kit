@@ -4,7 +4,7 @@
 
 **Reference profile for the Tech Writer persona in the SIFAP modernization workshop.**
 
-![Pair 5](https://img.shields.io/badge/Par-5%20%C2%B7%20Opera%C3%A7%C3%B5es-171717?style=flat-square) ![Leads Stage 4](https://img.shields.io/badge/Lidera-Est%C3%A1gio%204-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Atua%C3%A7%C3%A3o-Transversal-737373?style=flat-square)
+![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-171717?style=flat-square) ![Leads Stage 4](https://img.shields.io/badge/Leads-Stage%204-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Scope-Cross--cutting-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
@@ -51,7 +51,7 @@ Keep documentation alive throughout the day—not only at the end. Grow the READ
 ## Key skills
 
 - Technical writing in the Diátaxis style: tutorials, how-to guides, reference, explanation
-- ADR formalization: context, decision, consequences—no more and no less
+- ADR formalization: status, context, alternatives, decision, consequences and review evidence, following the actual template
 - Documentation-to-code traceability: real endpoints, commands, and environment variables
 - Drift detection between documentation and code using `/doc-drift`
 - Glossary maintenance and consistent terminology across the project
@@ -60,7 +60,7 @@ Keep documentation alive throughout the day—not only at the end. Grow the READ
 
 | Artifact | Path | Use |
 |---|---|---|
-| Tech Writer agent | `.github/agents/tech-writer.agent.md` | API docs, README, `CODEMAP.md`, changelog, and drift detection |
+| Tech Writer agent | `.github/skills/persona-tech-writer/SKILL.md` | API docs, README, `CODEMAP.md`, changelog, and drift detection |
 | Prompt `/generate-docs` | `.github/prompts/persona-tech-writer-generate-docs.prompt.md` | Generate documentation from code |
 | Prompt `/update-codemap` | `.github/prompts/persona-tech-writer-update-codemap.prompt.md` | Update the code map |
 | Prompt `/doc-drift` | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Detect divergence between docs and code |
@@ -90,13 +90,15 @@ The Tech Writer is the team's most cross-cutting persona. To avoid waiting for s
 | 14:00–15:00 | Review `spec.md`, `plan.md`, and `tasks.md` for clarity; record the scope decision | Consistent formal artifacts |
 | 15:00–16:10 | Document real endpoints and commands created by the prototype | Updated factual documentation |
 | 16:10–16:50 | Follow the Agent and write `agent-experience-report.md` in real time | Completed honest report |
+| 16:50-17:30 | Organize evidence, then record actual integrated data/application validation | Acceptance or explicit blockers |
+| 17:30-17:50 | Capture the team's retrospective responses, without generating answers | Reviewed reflections |
 
 > [!NOTE]
 > If you have nothing to document after 30 minutes, ask the stage-leading pair: _"What did you decide in the last 30 minutes that has not been written down yet?"_ There is almost always something.
 
 ## How to perform well
 
-- [ ] **Give every ADR context, decision, and consequences.** No more, no less.
+- [ ] **Follow the ADR template**, including alternatives and actual approval state; do not omit required evidence to meet a section-count rule.
 - [ ] **Evolve the README every hour.** Not only at the end of the day.
 - [ ] **Keep terminology consistent from start to finish.** If the project uses "cycle," do not use "round" in the next paragraph.
 - [ ] **Write an honest Stage 4 report.** Do not sell the Agent; document what worked and what failed.
@@ -128,9 +130,9 @@ The Tech Writer is the team's most cross-cutting persona. To avoid waiting for s
 
 | Situation | What to do |
 |---|---|
-| ADR format is unknown | Open `02-modern-spec/ADR-TEMPLATE.md` and copy and complete the three required sections |
+| ADR format is unknown | Follow the actual template, including alternatives and review state; do not invent decisions |
 | README is empty | Start with: (1) what the system is, (2) how to run it, (3) available endpoints |
-| Glossary is blocked | Ask Copilot: _"List every abbreviation found in the SIFAP `.NSN` files and expand each one."_ |
+| Glossary is blocked | Record abbreviations from actual source reading; expand only evidence-backed meanings, leaving unknown terms as questions |
 | Agent report is empty | Open `04-evolution/agent-experience-report.md`; the template has ready-to-fill sections |
 
 ## Dependencies

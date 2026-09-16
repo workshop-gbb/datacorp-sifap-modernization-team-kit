@@ -2,7 +2,7 @@
 name: "audit-context"
 description: "Audit the repository's Copilot context surface (AGENTS.md, CODEMAP.md, instructions, prompts, agents) and return prioritized corrections."
 argument-hint: "scope=.github"
-agent: "tech-lead"
+agent: "builder"
 tools: ["read", "search"]
 ---
 # /audit-context
@@ -76,7 +76,9 @@ A severity-sorted Markdown table plus a top-3 summary. Example (illustrative):
 
 ## Prompt Body
 
-You are the `@tech-lead`. The team wants the context surface kept healthy.
+You are the `@builder`. The team wants the context surface kept healthy.
+
+Load the [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) skill before you start: the `persona-technical-lead` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 
 **Step 1 — Inventory.**
 List every file under `.github/instructions/`, `.github/prompts/`, and

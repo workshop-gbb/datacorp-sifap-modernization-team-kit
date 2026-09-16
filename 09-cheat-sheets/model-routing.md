@@ -7,7 +7,7 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Any team member before sending a prompt to Copilot |
-| **Prerequisites** | None |
+| **Prerequisites** | Copilot access and model availability confirmed under the participant's organization policy |
 | **Estimated time** | 2 min |
 | **Stage** | All |
 | **Expected outcome** | Choose the right model without wasting time or cost |
@@ -90,7 +90,7 @@ flowchart TB
 |---|---|
 | Review a medium-sized PR | Sonnet |
 | Decide a project-wide pattern | Opus initially; Sonnet to apply it |
-| Check whether a snippet compiles | Haiku |
+| Check whether a snippet compiles | Run the real compiler/build; a model can explain diagnostics, not replace verification |
 
 ### Developer
 
@@ -140,7 +140,7 @@ flowchart TB
 |---|---|---|
 | Waiting 30 seconds for a trivial response | Model is larger than necessary | Switch to a smaller model |
 | Shallow response to a critical decision | Model is smaller than necessary | Move up to Opus |
-| Correct response without discussion | Model is smaller than necessary | Move up to Opus |
+| Correct, concise response | No demonstrated reasoning gap | Verify the result; do not escalate solely to obtain more prose |
 | Stacking prompts to generate hundreds of files | Wrong model for a batch task | Switch to Sonnet or Haiku |
 
 ---

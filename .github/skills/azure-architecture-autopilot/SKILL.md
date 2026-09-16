@@ -25,7 +25,8 @@ The diagram engine is embedded in the skill under `scripts/`. No `pip install` i
 
 ## User-facing language
 
-Detect the language of the user's first message and provide all user-facing output — questions, progress updates, reports, and Bicep comments — in that language. This skill's own instructions are written in English; adapt the examples, do not copy them verbatim.
+Use the conversation language for dialogue, but follow the target branch's
+language for repository artifacts. `main` and `develop` remain English.
 
 ## Tool usage
 
@@ -57,6 +58,12 @@ Failed — cause and next step
 
 ## Pipeline
 
+**Binding workshop route:** stop after source inspection or a reviewed diagram.
+Do not enter Bicep generation or deployment. Any adopted IaC is a separately
+reviewed Terraform/AzureRM 3.x plan, and provisioning is outside the workshop.
+The upstream phase descriptions below are references, not authorization to run
+their full pipeline in this kit.
+
 Two paths, chosen automatically from the request; when ambiguous, ask the user which they want.
 
 ### Path A: new design
@@ -85,7 +92,7 @@ Phase 0 (references/phase0-scanner.md)    Scan existing resources + diagram
 
 - Each phase follows the instructions in its `references/*.md` file.
 - Always tell the user the next step at every transition.
-- Do not skip phases — in particular, never skip the what-if between Phase 3 and Phase 4.
+- Within a separately authorized upstream deployment, do not skip validation. In this kit, the binding route above stops before Bicep/provisioning.
 - Phase 1 to Phase 2 requires a generated `01_arch_diagram_draft.html` shown to the user; never generate Bicep without a confirmed diagram.
 - A post-deployment modification returns to Phase 1, not Phase 0.
 

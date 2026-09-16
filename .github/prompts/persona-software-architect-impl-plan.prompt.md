@@ -2,7 +2,7 @@
 name: "impl-plan"
 description: "Structure a feature's plan.md into dependency-ordered phases with parallelism markers, capability profiles, and measurable exit criteria."
 argument-hint: "feature=NNN-feature-name"
-agent: "software-architect"
+agent: "architect"
 tools: ["read", "search", "edit"]
 ---
 # /impl-plan
@@ -87,7 +87,9 @@ Exit criteria: acceptance tests pass for REQ-014 and REQ-015.
 
 ## Prompt Body
 
-You are the `@software-architect`. The team needs the feature's work sequenced
+You are the `@architect`. The team needs the feature's work sequenced
+
+Load the [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) skill before you start: the `persona-software-architect` skill owns the role's boundary, procedure, and quality gate, and this prompt owns the task.
 into an executable plan.
 
 **Step 1 — Read the feature artifacts.**

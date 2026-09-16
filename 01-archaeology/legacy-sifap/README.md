@@ -11,7 +11,17 @@
 | **Stage** | Stage 1—Archaeology |
 | **Expected outcome** | Understand the system context before opening the `.NSN` files |
 
-![Legacy](https://img.shields.io/badge/Legacy-SIFAP%201.0-171717?style=flat-square) ![Years in operation](https://img.shields.io/badge/Operation-29%20years-404040?style=flat-square) ![Language](https://img.shields.io/badge/Language-Natural%2BAdabas-737373?style=flat-square)
+![Legacy](https://img.shields.io/badge/Legacy-SIFAP%201.0-171717?style=flat-square) ![Dated sources](https://img.shields.io/badge/Dated%20sources-1997--2018-404040?style=flat-square) ![Language](https://img.shields.io/badge/Language-Natural%2BAdabas-737373?style=flat-square)
+
+> [!IMPORTANT]
+> **This is an in-fiction document, not kit truth.** It is the SIFAP technical
+> dossier as the support team would have assembled it, and it therefore carries
+> the attribution errors, retro-fitted release notes, and partial inventories
+> that real dossiers carry. Where it disagrees with a source header, the header
+> wins. For the dates the kit itself stands behind, read
+> [`CHRONOLOGY.md`](CHRONOLOGY.md); for the divergences that are deliberate,
+> read [declared drift](DECLARED-DRIFT.md). Treat every claim below as a lead to
+> verify against `natural-programs/` and `adabas-ddms/`, never as a settled fact.
 
 > **Classification:** Internal Document—the organization / SUPDE / DESIF
 > **System version:** 4.1.2
@@ -49,6 +59,13 @@ SIFAP is a foundational system for the benefit-payment cycle and is classified a
 
 ## 2. History
 
+> [!WARNING]
+> The timeline groups work by the project that funded it, which is how release
+> notes are usually written and why four of its rows disagree with the creation
+> dates in the members themselves (`DRIFT-01` to `DRIFT-04` in
+> [declared drift](DECLARED-DRIFT.md)). The evidence-derived release chronology
+> is in [`CHRONOLOGY.md`](CHRONOLOGY.md#5-canonical-release-chronology).
+
 ### 2.1. Timeline
 
 | Year     | Event                                          | Notes                                                                                                                                                                                                               |
@@ -70,6 +87,12 @@ Since 2018, SIFAP has operated in **minimal maintenance mode**. No new features 
 ---
 
 ## 3. Original Team
+
+> [!WARNING]
+> This roster is institutional memory, and it does not match the names recorded
+> in the source headers. Registered as `DRIFT-05` and `DRIFT-08` in
+> [declared drift](DECLARED-DRIFT.md); the name index that resolves the two
+> spellings of a single author is in [`CHRONOLOGY.md`](CHRONOLOGY.md#6-canonical-name-index).
 
 The team that developed and maintained SIFAP over the years is listed below. **Most members have retired or transferred to other units**, creating a significant risk of knowledge loss.
 
@@ -159,6 +182,14 @@ SIFAP screens use **Natural maps** in 3270 format (24 rows × 80 columns), acces
 ---
 
 ## 5. Program Inventory
+
+> [!WARNING]
+> The author, year, and last-change columns below come from the 2008
+> documentation effort, not from the members themselves. Several rows disagree
+> with the `* AUTHOR:` and `* DATE:` headers in `natural-programs/`. This is
+> registered as `DRIFT-06` and `DRIFT-07` in [declared drift](DECLARED-DRIFT.md).
+> Use [`CHRONOLOGY.md`](CHRONOLOGY.md) when you need the attribution the kit
+> stands behind, and open the member when you need the truth.
 
 ### 5.1. Registration Module
 
@@ -356,6 +387,6 @@ Field names are limited to **20 characters** and use standardized abbreviations:
 
 | Previous | Next |
 |---|---|
-| [Stage 1 GUIDE](../GUIDE.md)<br/><sub>Timed 90-minute walkthrough.</sub> | [How to Read Natural](HOW-TO-READ-NATURAL.md)<br/><sub>Syntax tutorial for non-developers.</sub> |
+| [Stage 1 GUIDE](../GUIDE.md)<br/><sub>Timed 90-minute walkthrough.</sub> | [Chronology](CHRONOLOGY.md)<br/><sub>The dates, authors, and name index the kit stands behind.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

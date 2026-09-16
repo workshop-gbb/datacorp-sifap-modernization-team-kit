@@ -1,6 +1,6 @@
 # frontend-web-dev
 
-Agente de interface web React e habilidade de geração de testes Playwright.
+Habilidade de interface web React e habilidade de geração de testes Playwright.
 
 ## O que esta extensão reúne
 

@@ -11,11 +11,13 @@ da equipe de engenharia de software.
 
 ## Conteúdo relacionado do kit
 
-A imersão fornece seus próprios agentes de persona e estágio em
-[`.github/agents/`](../../agents/) (por exemplo, `software-architect`,
-`product-owner`, `tech-writer`, `qa-engineer`). Eles cobrem os papéis atendidos
-pelos agentes `se-*` originais, portanto esses agentes originais não são
-referenciados aqui como substitutos.
+A imersão fornece quatro agentes de estágio mais o `dba` em
+[`.github/agents/`](../../agents/) e carrega todos os demais papéis da equipe
+como habilidades em [`.github/skills/`](../../skills/) (por exemplo,
+`persona-software-architect`, `persona-product-owner`, `persona-tech-writer`,
+`persona-qa-engineer`). Eles cobrem os papéis atendidos pelos agentes `se-*`
+originais, portanto esses agentes originais não são referenciados aqui como
+substitutos.
 
 ## Referências originais não incluídas
 

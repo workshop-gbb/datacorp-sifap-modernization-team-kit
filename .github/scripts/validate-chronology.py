@@ -1,38 +1,38 @@
 #!/usr/bin/env python3
-"""Validate that kit documents agree with the SIFAP legacy source headers.
+"""Valida se os documentos do kit concordam com os cabeçalhos dos fontes do SIFAP.
 
-Why this gate exists
---------------------
-The corpus has two layers. Period documents about SIFAP are *allowed* to
-contradict the code: documentation drift is the lesson of Stage 1, and every
-deliberate divergence is registered in DECLARED-DRIFT.md. The kit's own guides
-are *not* allowed to contradict the code: a guide that misattributes a program
-sends a pair to the wrong evidence and breaks the exercise it is supposed to
-teach.
+Por que este gate existe
+------------------------
+O acervo tem duas camadas. Documentos de época sobre o SIFAP *podem* contradizer
+o código: o desvio da documentação é a lição do Estágio 1, e cada divergência
+deliberada está registrada em DECLARED-DRIFT.md. Os guias do próprio kit *não*
+podem contradizer o código: um guia que atribui um programa à pessoa errada
+manda a dupla para a evidência errada e quebra o exercício que deveria ensinar.
 
-This script turns that distinction into a build gate. It reads the `* AUTHOR:`
-and `* DATE:` headers straight out of the read-only corpus, then checks the
-tables in the kit-truth documents against them.
+Este script transforma essa distinção em um gate de build. Ele lê os cabeçalhos
+`* AUTHOR:` e `* DATE:` diretamente do acervo somente leitura e depois confere
+as tabelas dos documentos de verdade do kit contra eles.
 
-What it checks
---------------
-1. Every Natural member, JCL, and DDM carries a parseable AUTHOR and DATE header.
-2. The canonical tables in 01-archaeology/legacy-sifap/CHRONOLOGY.md match those
-   headers exactly (author and full creation date).
-3. The pair-assignment table in natural-programs/README.md matches them
-   (author and creation year).
-4. The corpus span asserted in CHRONOLOGY.md equals the span actually present.
-5. DECLARED-DRIFT.md has unique IDs and every document it names exists.
-
-Design constraints
+O que é verificado
 ------------------
-Python 3.11+, standard library only, so CI needs no `pip install`. Only tables
-sitting under a named heading are checked, which keeps prose and derived
-narrative tables out of scope by construction.
+1. Todo membro Natural, JCL e DDM tem cabeçalho AUTHOR e DATE analisável.
+2. As tabelas canônicas em 01-archaeology/legacy-sifap/CHRONOLOGY.md coincidem
+   exatamente com esses cabeçalhos (autoria e data completa de criação).
+3. A tabela de atribuição por dupla em natural-programs/README.md coincide com
+   eles (autoria e ano de criação).
+4. O intervalo do acervo afirmado em CHRONOLOGY.md é igual ao intervalo real.
+5. DECLARED-DRIFT.md tem identificadores únicos e cita apenas arquivos existentes.
 
-Exit status
------------
-Non-zero when any error is found, with a `::error` annotation per finding.
+Restrições de projeto
+---------------------
+Python 3.11+, apenas biblioteca padrão, para que a integração contínua não
+precise de `pip install`. Só são conferidas tabelas situadas sob um título
+nomeado, o que mantém prosa e tabelas narrativas derivadas fora de escopo por
+construção.
+
+Código de saída
+---------------
+Diferente de zero quando há qualquer erro, com uma anotação `::error` por achado.
 """
 
 from __future__ import annotations
@@ -52,10 +52,13 @@ PROGRAMS_README = PROGRAMS / "README.md"
 
 MEMBER_SUFFIXES = (".NSP", ".NSN", ".NSC", ".NSA", ".NSL", ".jcl")
 
-# Natural members use `* AUTHOR:`; JCL uses `//* AUTHOR...:`. One pattern covers
-# both because everything before the keyword is comment punctuation.
-AUTHOR_RE = re.compile(r"^\s*(?://)?\*\s*AUTHOR\.*:\s*(.+?)\s*$", re.IGNORECASE)
-DATE_RE = re.compile(r"^\s*(?://)?\*\s*DATE\.*:\s*(\d{2}/\d{2}/\d{4})\s*$", re.IGNORECASE)
+# Membros Natural usam `* AUTHOR:`; o JCL usa `//* AUTHOR...:`. Um único
+# padrão cobre os dois, porque tudo antes da palavra-chave é pontuação de
+# comentário.
+AUTHOR_RE = re.compile(
+    r"^\s*(?://)?\*\s*AUTHOR\.*:\s*(.+?)\s*$", re.IGNORECASE)
+DATE_RE = re.compile(
+    r"^\s*(?://)?\*\s*DATE\.*:\s*(\d{2}/\d{2}/\d{4})\s*$", re.IGNORECASE)
 HEADER_SCAN_LINES = 20
 
 YEAR_RE = re.compile(r"\b(19[89]\d|20[0-2]\d)\b")
@@ -63,9 +66,9 @@ FULL_DATE_RE = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
 DRIFT_ID_RE = re.compile(r"`(DRIFT-\d{2})`")
 LINK_RE = re.compile(r"\[[^\]]*\]\(([^)#]+)(?:#[^)]*)?\)")
 
-# The elapsed-span assertion is the one prose string this gate reads, so it needs
-# the wording of the branch it runs on. Paths, section numbers and table data are
-# identical in every edition.
+# A afirmação sobre o intervalo decorrido é a única frase em prosa que este
+# gate lê, então precisa da redação da branch em que roda. Caminhos, números
+# de seção e dados das tabelas são idênticos em todas as edições.
 SPAN_PHRASE = {
     "en": "{n} calendar years",
     "pt-br": "{n} anos civis",
@@ -84,19 +87,20 @@ def branch_language() -> str:
 
 
 class Reporter:
-    """Collects findings and prints GitHub Actions annotations."""
+    """Reúne os achados e imprime anotações do GitHub Actions."""
 
     def __init__(self) -> None:
         self.errors: list[str] = []
 
     def error(self, file: Path | str, message: str) -> None:
-        rel = file if isinstance(file, str) else file.relative_to(REPO_ROOT).as_posix()
+        rel = file if isinstance(
+            file, str) else file.relative_to(REPO_ROOT).as_posix()
         self.errors.append(f"{rel}: {message}")
         print(f"::error file={rel}::{message}")
 
 
 def normalize(text: str) -> str:
-    """Fold case, punctuation, and accents-free spacing so names compare equal."""
+    """Normaliza caixa, pontuação e espaços para comparar nomes com segurança."""
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
@@ -111,21 +115,23 @@ def read_header(path: Path) -> tuple[str | None, str | None]:
 
 
 def collect_corpus(reporter: Reporter) -> dict[str, tuple[str, str]]:
-    """Map every corpus artifact name to its declared (author, dd/mm/yyyy)."""
+    """Mapeia cada artefato do acervo para sua (autoria, dd/mm/aaaa) declarada."""
     canon: dict[str, tuple[str, str]] = {}
-    sources = [p for p in sorted(PROGRAMS.iterdir()) if p.suffix in MEMBER_SUFFIXES]
+    sources = [p for p in sorted(PROGRAMS.iterdir())
+               if p.suffix in MEMBER_SUFFIXES]
     sources += sorted(DDMS.glob("*.ddm"))
     for path in sources:
         author, date = read_header(path)
         if author is None or date is None:
-            reporter.error(path, "header is missing a parseable '* AUTHOR:' or '* DATE:' line")
+            reporter.error(
+                path, "o cabeçalho não tem uma linha '* AUTHOR:' ou '* DATE:' analisável")
             continue
         canon[path.name] = (author, date)
     return canon
 
 
 def table_under_heading(path: Path, heading_pattern: str) -> list[tuple[int, str]]:
-    """Return the first Markdown table that follows a heading, as (line_no, row)."""
+    """Devolve a primeira tabela Markdown após um título, como (linha, conteúdo)."""
     heading_re = re.compile(heading_pattern)
     lines = path.read_text(encoding="utf-8").splitlines()
     rows: list[tuple[int, str]] = []
@@ -154,7 +160,7 @@ def check_table(
     *,
     full_date: bool,
 ) -> int:
-    """Assert every artifact row in one table matches the corpus headers."""
+    """Confere se cada linha de artefato da tabela bate com os cabeçalhos."""
     checked = 0
     other_authors = {normalize(author) for author, _ in canon.values()}
     for line_no, row in table_under_heading(path, heading_pattern):
@@ -170,64 +176,78 @@ def check_table(
         location = f"{path.relative_to(REPO_ROOT).as_posix()}:{line_no}"
 
         if normalize(author) not in haystack:
-            wrong = sorted(o for o in other_authors if o != normalize(author) and o in haystack)
-            detail = f" (row names '{wrong[0]}')" if wrong else ""
-            reporter.error(location, f"{name} is authored by '{author}' in its header{detail}")
+            wrong = sorted(o for o in other_authors if o !=
+                           normalize(author) and o in haystack)
+            detail = f" (a linha cita '{wrong[0]}')" if wrong else ""
+            reporter.error(
+                location, f"{name} tem autoria '{author}' em seu cabeçalho{detail}")
 
         expected = date if full_date else date[-4:]
-        found = FULL_DATE_RE.findall(row) if full_date else YEAR_RE.findall(row)
+        found = FULL_DATE_RE.findall(
+            row) if full_date else YEAR_RE.findall(row)
         if expected not in found:
-            kind = "creation date" if full_date else "creation year"
-            reporter.error(location, f"{name} has {kind} {expected} in its header, row states {found or 'none'}")
+            kind = "data de criação" if full_date else "ano de criação"
+            reporter.error(
+                location, f"{name} tem {kind} {expected} em seu cabeçalho; a linha diz {found or 'nada'}")
         checked += 1
     return checked
 
 
 def check_corpus_span(canon: dict[str, tuple[str, str]], reporter: Reporter) -> None:
-    """The stated span must equal the span the corpus actually covers."""
+    """O intervalo declarado precisa ser igual ao que o acervo realmente cobre."""
     years = sorted(date[-4:] for _, date in canon.values())
     text = CHRONOLOGY.read_text(encoding="utf-8")
-    section = text.split("## 2.")[1].split("## 3.")[0] if "## 2." in text else ""
+    section = text.split("## 2.")[1].split("## 3.")[
+        0] if "## 2." in text else ""
     if years[0] not in section:
-        reporter.error(CHRONOLOGY, f"earliest dated source is {years[0]}, which section 2 does not state")
+        reporter.error(
+            CHRONOLOGY, f"o fonte datado mais antigo é {years[0]}, que a seção 2 não declara")
     elapsed = 2026 - int(years[0])
     template = SPAN_PHRASE.get(branch_language(), SPAN_PHRASE["en"])
     phrase = template.format(n=elapsed)
     if phrase not in section:
-        reporter.error(CHRONOLOGY, f"span from {years[0]} to reference year 2026 is '{phrase}'")
+        reporter.error(
+            CHRONOLOGY, f"o intervalo de {years[0]} até o ano de referência 2026 é '{phrase}'")
 
 
 def check_drift_register(reporter: Reporter) -> None:
     text = DRIFT.read_text(encoding="utf-8")
     ids = DRIFT_ID_RE.findall(text)
     if len(ids) != len(set(ids)):
-        reporter.error(DRIFT, "duplicate DRIFT- identifier in the register")
+        reporter.error(DRIFT, "identificador DRIFT- duplicado no registro")
     for target in {t for t in LINK_RE.findall(text) if not t.startswith(("http", "mailto"))}:
         if not (DRIFT.parent / target).resolve().exists():
-            reporter.error(DRIFT, f"register links to a missing file: {target}")
+            reporter.error(
+                DRIFT, f"o registro aponta para um arquivo inexistente: {target}")
 
 
 def main() -> int:
     reporter = Reporter()
     canon = collect_corpus(reporter)
     if not canon:
-        reporter.error("01-archaeology/legacy-sifap", "no legacy sources found to validate against")
+        reporter.error("01-archaeology/legacy-sifap",
+                       "nenhum fonte legado encontrado para servir de referência")
         return 1
 
-    checked = check_table(CHRONOLOGY, r"3\.1\.", canon, reporter, full_date=True)
-    checked += check_table(CHRONOLOGY, r"3\.2\.", canon, reporter, full_date=True)
-    checked += check_table(CHRONOLOGY, r"^## 4\.", canon, reporter, full_date=True)
-    checked += check_table(PROGRAMS_README, r"^## 1\.", canon, reporter, full_date=False)
+    checked = check_table(CHRONOLOGY, r"3\.1\.", canon,
+                          reporter, full_date=True)
+    checked += check_table(CHRONOLOGY, r"3\.2\.", canon,
+                           reporter, full_date=True)
+    checked += check_table(CHRONOLOGY, r"^## 4\.",
+                           canon, reporter, full_date=True)
+    checked += check_table(PROGRAMS_README, r"^## 1\.",
+                           canon, reporter, full_date=False)
     check_corpus_span(canon, reporter)
     check_drift_register(reporter)
 
-    print(f"\nChronology gate: {len(canon)} legacy artifacts parsed, {checked} kit table rows checked.")
+    print(
+        f"\nGate de cronologia: {len(canon)} artefatos legados lidos, {checked} linhas de tabela conferidas.")
     if reporter.errors:
-        print(f"FAIL: {len(reporter.errors)} chronology error(s).")
+        print(f"FALHOU: {len(reporter.errors)} erro(s) de cronologia.")
         for finding in reporter.errors:
             print(f"  - {finding}")
         return 1
-    print("PASS: every kit table agrees with the source headers.")
+    print("APROVADO: toda tabela do kit concorda com os cabeçalhos dos fontes.")
     return 0
 
 

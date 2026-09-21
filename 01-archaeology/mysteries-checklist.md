@@ -1,40 +1,40 @@
-# Checklist de Questões em Aberto — Estágio 1
+# Checklist de questões em aberto: Estágio 1
 
-> **Trilha:** [Kit do Time](../README.md) › [Estágio 1](README.md) › **Checklist de Questões em Aberto**
+> **Trilha:** [Kit do Time](../README.md) › [Estágio 1](README.md) › **Checklist de questões em aberto**
 
-**Rastreabilidade das incertezas antes do Estágio 2.** Garante que toda questão em aberto seja registrada com evidência, hipótese marcada como não confirmada e responsável identificado.
+**Rastreie as incertezas antes do Estágio 2.** Este checklist garante que cada questão em aberto seja registrada com evidências, uma hipótese marcada como não confirmada e uma pessoa responsável identificada.
 
 | Campo | Valor |
 |---|---|
-| **Público-alvo** | Todas as duplas — preencher durante o Estágio 1 |
+| **Público-alvo** | Todas as duplas; preencher durante o Estágio 1 |
 | **Pré-requisitos** | Ler os programas atribuídos |
-| **Estágio** | Estágio 1 — Arqueologia |
-| **Resultado esperado** | Lista de perguntas sem conclusão, com rastreabilidade e responsável |
+| **Estágio** | Estágio 1: Arqueologia |
+| **Resultado esperado** | Uma lista de questões sem resposta, com rastreabilidade e uma pessoa responsável |
 
 > [!IMPORTANT]
-> **Gate de rastreabilidade.** Uma pergunta continua em aberto até receber validação humana explícita, apoiada em evidência. Ela não pode virar resposta, regra ou requisito sem essa validação.
+> **Gate de rastreabilidade.** Uma questão permanece em aberto até receber validação humana explícita sustentada por evidências. Sem essa validação, ela não pode se tornar uma resposta, regra ou requisito.
 
 ---
 
 ## O denominador é 20
 
-O SIFAP, o Sistema de Fiscalização e Administração de Pagamentos, contém **20 mistérios canônicos** — regras de negócio, contradições e decisões que nunca foram documentadas e existem apenas no código. São **4 por dupla**, seguindo a escada **2 Óbvios + 1 Médio + 1 Difícil**.
+O SIFAP, o Sistema de Fiscalização e Administração de Pagamentos, contém **20 questões em aberto canônicas**: regras de negócio, contradições e decisões que nunca foram documentadas e existem apenas no código. São **quatro por dupla**, seguindo a progressão de **duas Óbvias + uma Média + uma Difícil**.
 
 | Regra | Valor |
 |---|---|
-| Total de mistérios canônicos na turma | **20** (`SIFAP-M-01` … `SIFAP-M-20`) |
+| Total de questões em aberto canônicas do grupo | **20** (`SIFAP-M-01` … `SIFAP-M-20`) |
 | Por dupla | **4** |
 | Dupla completa | 4 de 4 |
-| Turma completa | **≥16 de 20**, sem nenhuma dupla abaixo de 2 |
+| Grupo completo | **≥16 de 20**, sem nenhuma dupla abaixo de 2 |
 
 > [!NOTE]
-> **Por que usar um número fixo.** Sem denominador, cada dupla reportava uma quantidade diferente depois de ler exatamente o mesmo material — uma variação de mais de 30 itens dependendo da granularidade de agregação e de quantos artefatos cada pessoa abriu. O denominador **não muda**: achados fora da lista são **bônus** reconhecidos no debrief, mas não substituem um mistério canônico que ficou faltando, e os facilitadores não criam IDs canônicos durante a imersão.
+> **Por que usar um número fixo.** Sem um denominador, cada dupla relatou uma quantidade diferente depois de ler exatamente o mesmo material, uma variação superior a 30 itens dependendo da granularidade da agregação e de quantos artefatos cada pessoa abriu. O denominador **não muda**: descobertas fora da lista são **bônus** reconhecidos no debrief, mas não substituem uma questão em aberto canônica ausente, e a facilitação não cria IDs canônicos durante a imersão.
 
-Oito dos vinte são **de dois lados**: só contam com as duas evidências (código **e** DDM, ou código **e** documento legado). Comparar fontes não é opcional.
+Oito das 20 são **bilaterais**: elas só contam com as duas evidências (código **e** DDM, ou código **e** documento legado). A comparação das fontes é obrigatória.
 
-### Onde procurar — por dupla
+### Onde procurar por dupla
 
-Os rótulos indicam a **área** do mistério, nunca o achado.
+Os rótulos indicam a **área** da questão em aberto, nunca a descoberta.
 
 | Dupla | Domínio | IDs | Programas |
 |---|---|---|---|
@@ -44,21 +44,21 @@ Os rótulos indicam a **área** do mistério, nunca o achado.
 | 4 | Validação | `M-13` … `M-16` | `VALBENEF`, `VALDOCS`, `VALELEG` |
 | 5 | Consultas e relatórios | `M-17` … `M-20` | `CONSBENF`, `RELPGT`, `RELAUDIT` |
 
-\* `CALCDSCT.NSP` é leitura de apoio para a Dupla 3 — nenhum mistério canônico mora nele. Vale perguntar por que ele existe.
+\* `CALCDSCT.NSP` é uma leitura de apoio para a Dupla 3. Ele não contém nenhuma questão em aberto canônica, mas vale perguntar por que ele existe.
 
 > [!TIP]
-> **Se você ficar travado por mais de 40 minutos, peça uma dica ao facilitador.** Uma dica não custa pontos; continuar travado tira você do exercício.
+> **Se você ficar bloqueado por mais de 40 minutos, peça uma dica à facilitação.** Uma dica não custa pontos; permanecer bloqueado tira você do exercício.
 
 ---
 
 ## Para cada questão em aberto
 
-- [ ] A pergunta foi registrada sem resposta nem conclusão.
+- [ ] A questão está registrada sem resposta ou conclusão.
 - [ ] A evidência contém `path:line`.
-- [ ] O impacto foi registrado.
-- [ ] A hipótese está explicitamente marcada como **não confirmada**.
-- [ ] Uma pessoa ou área responsável foi identificada.
-- [ ] O status foi registrado.
+- [ ] O impacto está registrado.
+- [ ] A hipótese está marcada explicitamente como **não confirmada**.
+- [ ] Uma pessoa ou área responsável está identificada.
+- [ ] O status está registrado.
 
 ---
 
@@ -66,38 +66,38 @@ Os rótulos indicam a **área** do mistério, nunca o achado.
 
 | Questão em aberto | Evidência (`path:line`) | Impacto | Hipótese (não confirmada) | Pessoa/área responsável | Status |
 |---|---|---|---|---|---|
-| <!-- preencher --> | <!-- preencher: path:line --> | <!-- preencher --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher: aberta / aguardando validação humana / fechada após validação humana --> |
+| <!-- preencher --> | <!-- preencher: path:line --> | <!-- preencher --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher: open / awaiting human validation / closed after human validation --> |
 
 ---
 
 ## Placar da dupla
 
-Preencha com os IDs da sua dupla (por exemplo, a Dupla 2 preenche de `M-05` a `M-08`).
+Preencha esta tabela com os IDs da sua dupla (por exemplo, a Dupla 2 preenche `M-05` a `M-08`).
 
-| ID canônico | Encontrado | Registrado em `mysteries-found.md` |
+| ID canônico | Encontrada | Registrada em `mysteries-found.md` |
 |---|---|---|
 | `SIFAP-M-__` | [ ] | [ ] |
 | `SIFAP-M-__` | [ ] | [ ] |
 | `SIFAP-M-__` | [ ] | [ ] |
 | `SIFAP-M-__` | [ ] | [ ] |
 
-**Achados adicionais (bônus):** <!-- liste aqui; não mudam o denominador -->
+**Descobertas adicionais (bônus):** <!-- liste aqui; não mudam o denominador -->
 
 ---
 
-## Métodos para encontrar mistérios
+## Métodos para encontrar questões em aberto
 
-Nenhuma destas dicas revela um achado — todas são técnicas reutilizáveis de leitura de código legado.
+Nenhuma destas dicas revela uma descoberta. Todas são técnicas reutilizáveis de leitura de código legado.
 
-1. **Leia os comentários antes do código.** Em código de 29 anos, o comentário costuma ser o único lugar onde alguém tentou explicar o *porquê*. Um comentário com nome e data é ouro.
+1. **Leia os comentários antes do código.** Em um código com 29 anos, muitas vezes um comentário é o único lugar onde alguém tentou explicar o *porquê*. Um comentário com nome e data é especialmente valioso.
 2. **Leia o cabeçalho do programa.** Linhas como `* CHANGED: yyyy-mm-dd - NAME - reason` contam a história do sistema em ordem cronológica.
-3. **Compare código com documentação.** Quando `legacy-docs/` e o código discordam, você encontrou alguma coisa.
-4. **Compare código com o DDM.** Tipo, tamanho e domínio de valores precisam bater entre o programa e `adabas-ddms/` — e nem sempre batem.
-5. **Procure literais numéricos.** Todo número sem explicação em um cálculo levanta perguntas: de onde ele veio, quem decidiu e o que quebra se ele mudar?
-6. **Pergunte "quem escreve neste campo?".** Escolha um campo do DDM e encontre todos os programas que escrevem nele. Às vezes a resposta é: nenhum.
-7. **Leia o código comentado.** Blocos desativados revelam o que o sistema já fez — e por que parou.
-8. **Desconfie de `ESCAPE`, de `IF` sem `ELSE` e de atribuição incondicional.** Saídas antecipadas e regras que valem sempre escondem decisões que ninguém registrou.
-9. **Cruze os três programas da dupla.** Vários mistérios só aparecem quando você compara dois arquivos.
+3. **Compare o código com a documentação.** Quando `legacy-docs/` e o código divergem, você encontrou algo.
+4. **Compare o código com o DDM.** Tipo, tamanho e domínio de valores devem coincidir entre o programa e `adabas-ddms/`, mas nem sempre coincidem.
+5. **Procure literais numéricos.** Todo número sem explicação em um cálculo levanta questões: de onde veio, quem o decidiu e o que deixa de funcionar se ele mudar?
+6. **Pergunte: "Quem grava neste campo?"** Escolha um campo do DDM e encontre todos os programas que gravam nele. Às vezes, a resposta é nenhum.
+7. **Leia o código comentado.** Blocos desabilitados revelam o que o sistema fazia antes e por que parou.
+8. **Questione `ESCAPE`, um `IF` sem `ELSE` e atribuições incondicionais.** Saídas antecipadas e regras que sempre se aplicam ocultam decisões que ninguém registrou.
+9. **Faça uma verificação cruzada dos três programas da dupla.** Várias questões em aberto só aparecem quando você compara dois arquivos.
 
 ---
 
@@ -105,6 +105,6 @@ Nenhuma destas dicas revela um achado — todas são técnicas reutilizáveis de
 
 | Anterior | Próximo |
 |---|---|
-| [GUIDE do Estágio 1](GUIDE.md)<br/><sub>Cronograma passo a passo.</sub> | [Registro de Questões em Aberto](mysteries-found.md)<br/><sub>Registro detalhado com evidência e responsável.</sub> |
+| [Guia do Estágio 1](GUIDE.md)<br/><sub>Cronograma passo a passo.</sub> | [Registro de questões em aberto](mysteries-found.md)<br/><sub>Registro detalhado com evidências e uma pessoa responsável.</sub> |
 
-<sub>[Voltar ao índice do kit](../README.md)</sub>
+<sub>[Voltar ao índice do Kit do Time](../README.md)</sub>

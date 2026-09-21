@@ -1,56 +1,163 @@
-# Registro de Questões em Aberto — Estágio 1
+# Questões em aberto - Etapa 1
 
-> **Trilha:** [Kit do Time](../README.md) › [Estágio 1](README.md) › **Questões em Aberto**
+> **Trilha:** [Kit da equipe](../README.md) > [Etapa 1](README.md) > **Questões em aberto**
 
-**Registro rastreável das incertezas do Estágio 1.** Cada entrada documenta uma pergunta sem resposta, com evidência, hipótese marcada como não confirmada e responsável pela validação.
+**Questões das fontes preservadas com disposições de H1, responsáveis e critérios de reabertura aprovados.**
 
-| Campo | Valor |
-|---|---|
-| **Público-alvo** | Todas as duplas |
-| **Pré-requisitos** | Ler os programas atribuídos |
-| **Estágio** | Estágio 1 — Arqueologia |
-| **Resultado esperado** | Perguntas sem conclusão, com evidência e responsável identificado |
+Data da leitura e do encerramento de H1: 2026-09-10. O usuário solicitante autorizou as
+decisões restantes e informou a aceitação de tudo na conversa com o Copilot. As
+[disposições de H1](#h1-dispositions) registram como cada questão é tratada no escopo
+isolado de CPF/NIS; elas não confirmam as hipóteses. O status original das questões e
+os revisores de domínio propostos abaixo são mantidos como o retrato da leitura. A
+responsabilidade é atribuída a papéis do repositório, não a pessoas inventadas; o
+usuário solicitante é o contato de escalonamento até que a equipe identifique quem
+ocupa cada papel.
 
-> [!IMPORTANT]
-> Uma pergunta só vira regra de negócio, requisito ou conclusão depois de validação humana explícita e com a evidência preservada como `path:line`. Este registro não é uma resposta e não substitui essa validação.
+## Limite dos IDs canônicos
 
----
+A [lista de verificação canônica](mysteries-checklist.md) fornece intervalos de quatro
+IDs por dupla, mas não enumera o mapeamento individual entre questão e ID. Portanto,
+as chaves locais `BONUS-Qnn` abaixo não reivindicam uma atribuição canônica, não
+substituem o denominador de 20 nem informam que alguma questão foi resolvida. O
+facilitador e a equipe devem validar explicitamente o mapeamento de `SIFAP-M-01` a
+`SIFAP-M-20`.
 
-## Registro
+H1 aceita o registro local vinculado às fontes para a funcionalidade selecionada. A
+Dupla 1 (Engenheiro de Requisitos) é responsável pela conciliação canônica com o
+facilitador antes de informar uma pontuação canônica. Não se declara a conclusão
+canônica, e nenhum pré-requisito ou pontuação é silenciosamente marcado como concluído
+por esta disposição.
 
-Use uma linha por mistério. Preencha com o **ID canônico** da sua dupla (`SIFAP-M-01` … `SIFAP-M-20` — veja o [checklist](mysteries-checklist.md)) ou `BONUS` para achados fora da lista.
+## Question register
 
-| ID | Questão em aberto | Evidência (`path:line`) | Impacto | Hipótese (não confirmada) | Pessoa/área responsável | Status |
-|---|---|---|---|---|---|---|
-| `SIFAP-M-__` | <!-- preencher: uma pergunta real terminada em ponto de interrogação --> | <!-- preencher: path:line --> | <!-- preencher: o que quebra na migração para Java --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher: aberta / aguardando validação humana / fechada após validação humana --> |
-| `SIFAP-M-__` | <!-- preencher --> | <!-- preencher: path:line --> | <!-- preencher --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher --> |
-| `SIFAP-M-__` | <!-- preencher --> | <!-- preencher: path:line --> | <!-- preencher --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher --> |
-| `SIFAP-M-__` | <!-- preencher --> | <!-- preencher: path:line --> | <!-- preencher --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher --> |
+| Chave local | Questão em aberto | Evidência (caminho e linha física) | Impacto | Hipótese não confirmada | Responsável proposto pela validação | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| BONUS-Q01 | Qual implementação de CPF rege resultados conflitantes de dígito verificador e de valor composto apenas por zeros? | [CADBENEF.NSP](legacy-sifap/natural-programs/CADBENEF.NSP#L152), 152-168, 344-413; [VALBENEF.NSN](legacy-sifap/natural-programs/VALBENEF.NSN#L237), 237-245; [SUBVALCP.NSN](legacy-sifap/natural-programs/SUBVALCP.NSN#L56), 56-78 | A aceitação no cadastro e na consulta pode divergir | Não confirmada: cópias legadas podem preservar políticas de exceção diferentes | Responsável pelo cadastro + QA | Awaiting human validation |
+| BONUS-Q02 | O que autoriza a suspensão acima de 75 anos e qual status as atualizações aos 75 anos ou menos devem preservar? | [CADBENEF.NSP](legacy-sifap/natural-programs/CADBENEF.NSP#L241), 241-252, 306-318 | A elegibilidade ou o status existente pode mudar | Não confirmada: uma política histórica de revisão pode estar incompleta no fluxo de atualização | Responsável por benefícios | Awaiting human validation |
+| BONUS-Q03 | Qual comprimento de endereço é pretendido na entrada, no armazenamento e na exibição? | [CADBENEF.NSP](legacy-sifap/natural-programs/CADBENEF.NSP#L58), 58; [atribuição](legacy-sifap/natural-programs/CADBENEF.NSP#L276), 276-281; [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L58), 58-62 | Perda ou exibição inconsistente do texto do endereço | Não confirmada: a tela pode ter preservado um campo legado mais amplo | Responsável pelo cadastro + DBA | Awaiting human validation |
+| BONUS-Q04 | O limite de dependentes é três, cinco, seis ou as dez posições declaradas? | [CADDEPEN.NSP](legacy-sifap/natural-programs/CADDEPEN.NSP#L117), 117-120, 191-194; [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L87); [2012 RN-004](legacy-sifap/legacy-docs/BUSINESS-RULES-2012.md#L78), 78-82 | Diferentes tamanhos de família podem ser aceitos | Não confirmada: um limite de negócio pode diferir da capacidade de armazenamento e da implementação nos limites | Responsável por benefícios + DBA | Awaiting human validation |
+| BONUS-Q05 | Qual vocabulário de códigos de parentesco é válido? | [CADDEPEN.NSP](legacy-sifap/natural-programs/CADDEPEN.NSP#L152), 152-156; [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L91), 91-92 | Interpretação incorreta de dependentes existentes | Não confirmada: o código e o DDM podem representar revisões diferentes | Responsável por benefícios | Awaiting human validation |
+| BONUS-Q06 | Quais atributos do dependente devem ser persistidos e inicializados, incluindo documento, sexo, status e deficiência? | [CADDEPEN.NSP](legacy-sifap/natural-programs/CADDEPEN.NSP#L122), 122-129, 191-203; [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L87), 87-94 | Os dados capturados e as contagens de ativos podem divergir | Não confirmada: alguns campos da tela ou a inicialização de estado podem pertencer a um processo ausente | Responsável pelo cadastro + DBA | Awaiting human validation |
+| BONUS-Q07 | Qual é a procedência de .347215 e a relação entre K local, DDM FACTOR-K e o ajuste posterior? | [CADPROG.NSP](legacy-sifap/natural-programs/CADPROG.NSP#L124), 124-139; [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L262); [SOCPROG.ddm](legacy-sifap/adabas-ddms/SOCPROG.ddm#L47), 47-52 | Equivalência monetária e responsabilidade pelos parâmetros | Não confirmada: os identificadores podem descrever fatores históricos diferentes | Responsável por programas/benefícios | Awaiting human validation |
+| BONUS-Q08 | Qual data de referência e convenção de século o reprocessamento de elegibilidade e pagamentos deve usar? | [BATCHPGT.NSP](legacy-sifap/natural-programs/BATCHPGT.NSP#L339), 339-348; [VALELEG.NSN](legacy-sifap/natural-programs/VALELEG.NSN#L68), 68-97; [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L225), 225-252 | Decisões baseadas em idade diferem conforme o fluxo de execução | Não confirmada: datas históricas em YY e o recálculo pelo ano atual podem exigir regras separadas explícitas | Responsável por benefícios + QA | Awaiting human validation |
+| BONUS-Q09 | Quais verificações de calendário são pretendidas para fevereiro em anos não bissextos e para datas futuras dentro do ano corrente? | [VALBENEF.NSN](legacy-sifap/natural-programs/VALBENEF.NSN#L104); [auxiliar de data](legacy-sifap/natural-programs/VALBENEF.NSN#L302), 302-313 | Aceitação da data de nascimento | Não confirmada: a tabela fixa de meses pode não expressar a política de calendário pretendida | Responsável pelo cadastro + QA | Awaiting human validation |
+| BONUS-Q10 | O que autoriza o caminho de sucesso antecipado para a região 99 e quais verificações ele pode ignorar? | [VALELEG.NSN](legacy-sifap/natural-programs/VALELEG.NSN#L114), 114-128; [seção 4.2 de 2012](legacy-sifap/legacy-docs/BUSINESS-RULES-2012.md#L199), 199-205 | Exceções de elegibilidade e controle | Não confirmada: pode existir um caso de negócio especial ou um caminho histórico de teste | Responsável por benefícios + responsável por controle | Awaiting human validation |
+| BONUS-Q11 | O teto de renda se aplica por domicílio ou por pessoa? | [VALELEG.NSN](legacy-sifap/natural-programs/VALELEG.NSN#L174), 174-180; [SOCPROG.ddm](legacy-sifap/adabas-ddms/SOCPROG.ddm#L56); [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L78), 78-80 | Limites de elegibilidade | Não confirmada: a fonte pode usar uma medida de renda diferente do rótulo do campo | Responsável por programas | Awaiting human validation |
+| BONUS-Q12 | Qual é a gramática completa dos códigos de elegibilidade e como a consulta por NIS deve obter um contexto de registro válido? | [VALELEG.NSN](legacy-sifap/natural-programs/VALELEG.NSN#L224), 224-267; [SOCPROG.ddm](legacy-sifap/adabas-ddms/SOCPROG.ddm#L65) | Verificações opcionais de elegibilidade e compatibilidade em tempo de execução | Não confirmada: apenas parte da gramática pretendida pode ter sido implementada | Responsável por programas + especialista em Natural | Awaiting human validation |
+| BONUS-Q13 | Qual componente é responsável pelo cálculo, pelos identificadores e pelo armazenamento de pagamentos quando tanto o chamado quanto o chamador gravam? | [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L309), 309-328; [BATCHPGT.NSP](legacy-sifap/natural-programs/BATCHPGT.NSP#L381), 381-489; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L34) | Gravações duplicadas, identificadores zerados/não atribuídos e tratamento de códigos de retorno | Não confirmada: a conversão em subprograma pode ter mantido ativos a persistência e o cálculo local | Responsável por pagamentos + DBA | Awaiting human validation |
+| BONUS-Q14 | Como os pagamentos confirmados são conciliados com falha no arquivo de trabalho e reinício no mesmo período? | [BATCHPGT.NSP](legacy-sifap/natural-programs/BATCHPGT.NSP#L488), 488-502, 572-582; [SIFAPJ01.jcl](legacy-sifap/natural-programs/SIFAPJ01.jcl#L24), 24-33 | Transmissão bancária ausente ou duplicada após reinício | Não confirmada: a recuperação operacional pode depender de uma etapa externa de conciliação | Operações + responsável por pagamentos | Awaiting human validation |
+| BONUS-Q15 | Qual fator se aplica acima do teto da última faixa de renda quando nenhum ramo atribui um valor? | [BATCHPGT.NSP](legacy-sifap/natural-programs/BATCHPGT.NSP#L585), 585-592; [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L347), 347-354 | Cálculo para renda alta e dependência de estado | Não confirmada: pode estar ausente um limite de domínio anterior ou uma alternativa explícita | Responsável por benefícios + QA | Awaiting human validation |
+| BONUS-Q16 | O décimo terceiro pagamento deve usar o fator de idade, a proporção de meses ativos ou outra regra? | [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L271), 271-293; [seção 2.1 de 2012](legacy-sifap/legacy-docs/BUSINESS-RULES-2012.md#L129), 129-136 | Equivalência monetária em dezembro | Não confirmada: o comentário da fórmula pode ser histórico, e não atual | Responsável por benefícios | Awaiting human validation |
+| BONUS-Q17 | Uma dedução não judicial posterior deve limitar valores judiciais anteriores, e o valor líquido deve ser recalculado após atualizações das deduções? | [CALCDSCT.NSP](legacy-sifap/natural-programs/CALCDSCT.NSP#L127), 127-188; [2012 RN-021/023](legacy-sifap/legacy-docs/BUSINESS-RULES-2012.md#L156), 156-174 | Deduções sensíveis à ordem e totais armazenados inconsistentes | Não confirmada: a isenção/prioridade pretendida pode não corresponder a um limite sobre o total acumulado | Responsável por pagamentos/jurídico + QA | Awaiting human validation |
+| BONUS-Q18 | Como os códigos de dedução de três caracteres do DDM são mapeados para o processamento local de um caractere? | [CALCDSCT.NSP](legacy-sifap/natural-programs/CALCDSCT.NSP#L125), 125-167; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L51); [SOCPROG.ddm](legacy-sifap/adabas-ddms/SOCPROG.ddm#L78) | Tipos de dedução classificados incorretamente ou ignorados | Não confirmada: uma camada de mapeamento ou codificação legada pode estar ausente | Responsável por pagamentos + DBA | Awaiting human validation |
+| BONUS-Q19 | A correção deve acumular vários meses e quais índices abrangem anos fora de 2010-2012? | [CALCCORR.NSP](legacy-sifap/natural-programs/CALCCORR.NSP#L86), 86-128, 229-239; [seção 3.3.2 de 2008](legacy-sifap/legacy-docs/TECHNICAL-MANUAL-SIFAP-2008.md#L309), 309-322 | Escopo de correção incorreto ou índices ausentes | Não confirmada: uma tabela histórica ou um processo de atualização pode estar incompleto | Responsável por cálculos | Awaiting human validation |
+| BONUS-Q20 | A ordenação por CPF justifica encerrar a correção no primeiro período posterior ao fim solicitado? | [CALCCORR.NSP](legacy-sifap/natural-programs/CALCCORR.NSP#L174), 174-188; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L35), 35-38, 127-128 | Os registros elegíveis podem depender da ordem dentro do CPF | Não confirmada: a ordem cronológica pode ter sido presumida sem o descritor composto | DBA + QA | Awaiting human validation |
+| BONUS-Q21 | O que confirma a auditoria final da correção e a mantém consistente com o pagamento já confirmado? | [CALCCORR.NSP](legacy-sifap/natural-programs/CALCCORR.NSP#L204), 204-226; [CCAUDIT.NSC](legacy-sifap/natural-programs/CCAUDIT.NSC#L57), 57-58, 98 | Durabilidade da auditoria e consistência transacional | Não confirmada: pode ter sido presumido um commit do chamador ou da sessão | DBA + responsável por auditoria | Awaiting human validation |
+| BONUS-Q22 | Por que a identidade bancária interpretada não é usada na atualização de conciliação bem-sucedida? | [BATCHCON.NSP](legacy-sifap/natural-programs/BATCHCON.NSP#L140), 140-147, 204-212; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L72) | Atribuição bancária e formatação alfanumérica | Não confirmada: talvez apenas um banco tivesse suporte operacional | Responsável pela integração bancária | Awaiting human validation |
+| BONUS-Q23 | Códigos de retorno desconhecidos devem contar como conciliados e permitir o retorno bem-sucedido do job? | [BATCHCON.NSP](legacy-sifap/natural-programs/BATCHCON.NSP#L201), 201-235, 290-294 | Resultados bancários não tratados podem ser ocultados pelos contadores | Não confirmada: códigos desconhecidos podem precisar de uma categoria de exceção separada | Responsável pela integração bancária + operações | Awaiting human validation |
+| BONUS-Q24 | Quais significados das ações de auditoria e qual política de registro de consultas regem CO, CN e DV entre gravadores e relatórios? | [CONSBENF.NSP](legacy-sifap/natural-programs/CONSBENF.NSP#L168), 168-179; [BATCHCON.NSP](legacy-sifap/natural-programs/BATCHCON.NSP#L311), 311-343; [RELAUDIT.NSP](legacy-sifap/natural-programs/RELAUDIT.NSP#L163), 163-182; [AUDIT.ddm](legacy-sifap/adabas-ddms/AUDIT.ddm#L39), 39-49, 134-140 | Interpretação e integridade da auditoria | Não confirmada: várias gerações de códigos de ação podem coexistir | Responsável por auditoria/controle | Awaiting human validation |
+| BONUS-Q25 | O que faz do histórico de consulta os doze pagamentos mais recentes, em vez dos doze primeiros na ordem por CPF? | [CONSBENF.NSP](legacy-sifap/natural-programs/CONSBENF.NSP#L264), 264-288; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L35), 35-38, 127-128 | Ordenação enganosa do histórico | Não confirmada: a ordem cronológica dentro do CPF pode ter sido presumida | Responsável por consultas + DBA | Awaiting human validation |
+| BONUS-Q26 | Qual máscara de CPF deve ser aplicada de forma consistente a identificadores com zeros à esquerda, telas e relatórios? | [CONSBENF.NSP](legacy-sifap/natural-programs/CONSBENF.NSP#L298), 298-311; [RELPGT.NSP](legacy-sifap/natural-programs/RELPGT.NSP#L163), 163-167 | Divulgação inconsistente de dados pessoais | Não confirmada: políticas históricas diferentes de exibição podem precisar de uma única regra aprovada | Responsável por privacidade/auditoria | Awaiting human validation |
+| BONUS-Q27 | Os subtotais por programa ficam completos quando os registros são lidos na ordem do período? | [RELPGT.NSP](legacy-sifap/natural-programs/RELPGT.NSP#L123), 123-149; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L129), 129-130 | Totais fragmentados ou enganosos | Não confirmada: o relatório pode presumir grupos contíguos de programas não garantidos pelo descritor selecionado | Responsável por relatórios + DBA | Awaiting human validation |
+| BONUS-Q28 | Quem autoriza a exclusão incondicional de eventos de exclusão, inclusive em pesquisas explícitas por EX? | [RELAUDIT.NSP](legacy-sifap/natural-programs/RELAUDIT.NSP#L130), 130-141; [AUDIT.ddm](legacy-sifap/adabas-ddms/AUDIT.ddm#L138), 138-140 | Integridade do relatório de auditoria | Não confirmada: pode existir uma política histórica de controle ou uma solução de contorno | Responsável por auditoria/controle | Awaiting human validation |
+| BONUS-Q29 | O histograma de datas deve usar todos os eventos ou a população filtrada do relatório? | [RELAUDIT.NSP](legacy-sifap/natural-programs/RELAUDIT.NSP#L136), 136-157, 256-266 | Totais de populações diferentes podem ser comparados incorretamente | Não confirmada: histograma e detalhes podem responder intencionalmente a perguntas diferentes | Responsável por relatórios/auditoria | Awaiting human validation |
+| BONUS-Q30 | Quais prefixos especiais podem apagar erros anteriores de CPF/RG e por que a validação de NIS ainda é executada depois? | [VALDOCS.NSP](legacy-sifap/natural-programs/VALDOCS.NSP#L58), 58-65, 98-116, 228-241 | Isenções de validação | Não confirmada: as isenções podem ser específicas de cada documento, em vez de universais | Responsável por documentos/benefícios | Awaiting human validation |
+| BONUS-Q31 | O que valida CTPS/título de eleitor e persiste IND-DOCS-OK para a elegibilidade? | [VALDOCS.NSP](legacy-sifap/natural-programs/VALDOCS.NSP#L67), 67-125; [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L83); [VALELEG.NSN](legacy-sifap/natural-programs/VALELEG.NSN#L196) | O resultado da validação pode não chegar à entrada de elegibilidade armazenada | Não confirmada: pode existir um fluxo de aprovação manual ou externo | Responsável por cadastro/documentos | Awaiting human validation |
+| BONUS-Q32 | O preenchimento de largura fixa satisfaz o teste de nome e sobrenome para um nome de uma só palavra? | [VALBENEF.NSN](legacy-sifap/natural-programs/VALBENEF.NSN#L18); [auxiliar](legacy-sifap/natural-programs/VALBENEF.NSN#L316), 316-331 | Validação de nome e aceitação pelo usuário | Não confirmada: a verificação original pode depender de uma semântica de strings ainda não caracterizada | Responsável pelo cadastro + QA | Awaiting human validation |
+| BONUS-Q33 | Quais semânticas de arredondamento/truncamento regem o cálculo em comparação com os totais por região, status e geral? | [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L264), 264-266; [BATCHREL.NSP](legacy-sifap/natural-programs/BATCHREL.NSP#L165), 165-198; [2012 RN-014](legacy-sifap/legacy-docs/BUSINESS-RULES-2012.md#L127) | Conciliação financeira | Não confirmada: atribuições de inteiros e campos compactados podem alterar o efeito da expressão de arredondamento | Responsável por finanças + especialista em Natural | Awaiting human validation |
+| BONUS-Q34 | Qual vocabulário de regiões rege os cálculos e onde regiões desconhecidas, ausentes ou especiais devem aparecer nos relatórios? | [LDASIFAP.NSL](legacy-sifap/natural-programs/LDASIFAP.NSL#L34), 34-46; [BATCHREL.NSP](legacy-sifap/natural-programs/BATCHREL.NSP#L141), 141-163; [SOCPROG.ddm](legacy-sifap/adabas-ddms/SOCPROG.ddm#L84), 84-91 | Fatores regionais ou classificação incorretos | Não confirmada: os esquemas de índice por estado e macrorregião podem ter sido combinados indevidamente | Responsável por benefícios/relatórios | Awaiting human validation |
+| BONUS-Q35 | Quais vocabulários de status e tipo de pagamento se aplicam aos dados armazenados e aos rótulos exibidos? | [BATCHCON.NSP](legacy-sifap/natural-programs/BATCHCON.NSP#L204), 204-227; [RELPGT.NSP](legacy-sifap/natural-programs/RELPGT.NSP#L170), 170-195; [PAYMENT.ddm](legacy-sifap/adabas-ddms/PAYMENT.ddm#L60), 60-80 | Tradução incorreta do ciclo de vida ou da categoria de pagamento | Não confirmada: revisões históricas dos dados podem exigir mapeamentos explícitos | Responsável por pagamentos + DBA | Awaiting human validation |
+| BONUS-Q36 | Qual extrato é a referência para os campos de representante legal presentes no DDM, mas ausentes no FDT fornecido? | [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L139), 139-140; [FDT](legacy-sifap/adabas-ddms/FDT-150-BENEFICIARY.txt#L81), 81-95 | Cobertura do esquema e fidelidade da extração | Não confirmada: uma listagem pode omitir alterações físicas posteriores | DBA | Awaiting human validation |
+| BONUS-Q37 | Quais processos preenchem os campos restantes de controle, biometria, óbito/bloqueio, correlação e perfil de auditoria? | [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L103), 103-140; [AUDIT.ddm](legacy-sifap/adabas-ddms/AUDIT.ddm#L74), 74-94; [CCAUDIT.NSC](legacy-sifap/natural-programs/CCAUDIT.NSC#L82), 82-98 | Responsabilidade não mapeada pelos dados e controles ausentes | Não confirmada: o corpus fornecido pode excluir gravadores externos ou procedimentos operacionais | DBA + responsáveis por controle/integração | Awaiting human validation |
+| BONUS-Q38 | As partições históricas de auditoria documentadas existem e devem ser incluídas nos relatórios solicitados? | [AUDIT.ddm](legacy-sifap/adabas-ddms/AUDIT.ddm#L142), 142-145; [RELAUDIT.NSP](legacy-sifap/natural-programs/RELAUDIT.NSP#L111), 111-123 | Integridade histórica da auditoria | Não confirmada: o FNR 153 sozinho pode representar apenas parte do histórico pretendido | DBA + responsável por auditoria | Awaiting human validation |
+| BONUS-Q39 | O que envia notificações de falha de job, parametriza o período e concilia RC 4/8 com a condição de sucessor documentada? | [SIFAPJ01.jcl](legacy-sifap/natural-programs/SIFAPJ01.jcl#L13), 13-33, 69-93; [SIFAPJ02.jcl](legacy-sifap/natural-programs/SIFAPJ02.jcl#L13), 13-21 | Agendamento e recuperação operacional | Não confirmada: o agendador ou ferramentas operacionais fora do JCL fornecido podem oferecer essas funções | Responsável por operações | Awaiting human validation |
+| BONUS-Q40 | O que implementa o hyperexit 03 e a semântica fonética/de chaves derivadas necessária fora da fonte fornecida? | [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L144), 144-153; [FDT](legacy-sifap/adabas-ddms/FDT-150-BENEFICIARY.txt#L89), 89-95 | Equivalência das consultas derivadas | Não confirmada: extensões no nível do banco de dados podem exigir uma implementação fornecida separadamente | DBA de Adabas | Awaiting human validation |
+| BONUS-Q41 | Como conciliar os comprimentos decimais do DDM, os formatos Natural e os comprimentos físicos em bytes compactados? | [BENEFIC.ddm](legacy-sifap/adabas-ddms/BENEFIC.ddm#L78), 78-80; [FDT](legacy-sifap/adabas-ddms/FDT-150-BENEFICIARY.txt#L44), 44-46; [CALCBENF.NSN](legacy-sifap/natural-programs/CALCBENF.NSN#L60), 60-68 | Comportamento de precisão, intervalo e estouro | Não confirmada: convenções de notação ou listagens reconstruídas podem divergir | Especialista em Natural + DBA | Awaiting human validation |
 
-### Achados adicionais (bônus)
+## H1 dispositions
 
-Achados legítimos fora dos 20 mistérios canônicos. Contam no debrief, **não** mudam o denominador e **não** substituem um mistério canônico que ficou faltando.
+Autoridade da decisão: a autorização e a aceitação do usuário solicitante informadas
+em 2026-09-10; o escopo e a procedência estão registrados no
+[relatório de descoberta](discovery-report.md). `Scoped decision` define apenas qual
+comportamento da fonte foi selecionado para a primeira funcionalidade. `Deferred`
+aceita o adiamento porque o comportamento afetado foi excluído, não porque seu risco
+foi resolvido. Uma decisão de escopo e 40 adiamentos abrangem exatamente uma vez cada
+uma das 41 questões locais.
 
-| ID | Questão em aberto | Evidência (`path:line`) | Impacto | Hipótese (não confirmada) | Pessoa/área responsável | Status |
-|---|---|---|---|---|---|---|
-| `BONUS` | <!-- preencher --> | <!-- preencher: path:line --> | <!-- preencher --> | <!-- preencher: não confirmada --> | <!-- preencher --> | <!-- preencher --> |
+Os responsáveis usam os [papéis existentes da equipe](../00-TEAM-FLOW.md): a Dupla 1
+é responsável pela interpretação de negócio; a Dupla 3, pela tradução técnica; a
+Dupla 4, por dados/qualidade; e a Dupla 5, pelos controles operacionais. A Dupla 2
+recebe este registro para a arquitetura. O papel responsável obtém a revisão de
+domínio indicada acima antes de qualquer ampliação do escopo.
 
----
+| Questão | Disposição de H1 | Ação aprovada para a primeira funcionalidade | Papel responsável | Critério de reabertura |
+| --- | --- | --- | --- | --- |
+| BONUS-Q01 | Scoped decision | Usar somente SUBVALCP com CCVALCPF e SUBVALNI por meio de PDAVALID. Preservar a precedência de erros; não substituir nem unificar CADBENEF, VALBENEF ou VALDOCS. A autoridade histórica permanece em aberto fora deste limite. | Pair 1 / Requirements Engineer | Before integrar um chamador, revisar os resultados divergentes com o responsável pelo negócio e exigir testes vinculados às fontes. |
+| BONUS-Q02 | Deferred | Excluir alterações de status do beneficiário e suspensão baseada em idade. | Pair 1 / Product Owner | Before atualizar cadastros, aprovar uma tabela de transição de status e exemplos dos limites de idade. |
+| BONUS-Q03 | Deferred | Excluir captura, armazenamento e exibição de endereço. | Pair 4 / DBA | Before migrar endereços, aprovar com cadastro o tratamento de comprimento/estouro e dados de exemplo. |
+| BONUS-Q04 | Deferred | Excluir cadastro e contagem de dependentes; não escolher um novo limite. | Pair 1 / Product Owner | Before incluir dependentes no escopo, aprovar o máximo de negócio separadamente da capacidade de armazenamento. |
+| BONUS-Q05 | Deferred | Não traduzir os códigos de parentesco. | Pair 1 / Requirements Engineer | Before incluir dependentes no escopo, aprovar uma tabela de mapeamento de códigos com base em evidências do domínio e dos dados armazenados. |
+| BONUS-Q06 | Deferred | Excluir atributos de dependentes e a inicialização do estado ativo. | Pair 4 / DBA | Before gravar dependentes, identificar os atributos obrigatórios, os valores padrão e o produtor responsável. |
+| BONUS-Q07 | Deferred | Excluir todos os fatores K e o ajuste monetário. | Pair 1 / Product Owner | Before incluir cálculos no escopo, obter a procedência dos fatores e exemplos numéricos aprovados. |
+| BONUS-Q08 | Deferred | Excluir cálculos de idade, data de nascimento e período. | Pair 1 / Requirements Engineer | Before tratar elegibilidade/reprocessamento, aprovar a data de referência e a política de século. |
+| BONUS-Q09 | Deferred | Excluir a validação de calendário da funcionalidade de números de documentos. | Pair 4 / QA Engineer | Before validar datas, aprovar com o responsável pelo domínio casos de ano bissexto e datas futuras. |
+| BONUS-Q10 | Deferred | Não introduzir um desvio para a região 99 na validação de CPF/NIS. | Pair 1 / Product Owner | Before incluir elegibilidade no escopo, exigir autoridade explícita para a exceção e os limites das verificações afetadas. |
+| BONUS-Q11 | Deferred | Excluir renda e limites de elegibilidade. | Pair 1 / Requirements Engineer | Before incluir elegibilidade no escopo, confirmar com exemplos a unidade de renda e o divisor do domicílio. |
+| BONUS-Q12 | Deferred | Validar apenas os dígitos do NIS; excluir a interpretação de códigos de elegibilidade e consultas ao banco de dados. | Pair 1 / Requirements Engineer | Before integrar elegibilidade, aprovar a gramática e obter o comportamento para um contexto de registro válido. |
+| BONUS-Q13 | Deferred | Não incluir cálculo de pagamento, alocação de identificadores nem persistência na primeira funcionalidade. | Pair 3 / Technical Lead | Before projetar pagamentos, definir a responsabilidade pela gravação e testar caminhos de criação duplicada/concorrente. |
+| BONUS-Q14 | Deferred | Não incluir geração de remessa nem reinício de lote na primeira funcionalidade. | Pair 5 / DevOps Engineer | Before implementar o lote, aprovar um procedimento de reinício/conciliação com evidências de injeção de falhas. |
+| BONUS-Q15 | Deferred | Não incluir cálculo por faixa de renda nem inventar um fator alternativo. | Pair 1 / Product Owner | Before incluir cálculos no escopo, aprovar o resultado sem faixa correspondente e exemplos dos limites. |
+| BONUS-Q16 | Deferred | Excluir o cálculo de dezembro/décimo terceiro pagamento. | Pair 1 / Product Owner | Before incluir dezembro no escopo, aprovar a fórmula, a base de proporcionalidade e exemplos numéricos. |
+| BONUS-Q17 | Deferred | Não incluir deduções, isenções judiciais, ordenação de limites nem atualizações do valor líquido. | Pair 1 / Product Owner | Before incluir deduções no escopo, obter aprovação financeira/jurídica e exemplos sensíveis à ordem. |
+| BONUS-Q18 | Deferred | Não traduzir códigos de dedução. | Pair 4 / DBA | Before incluir deduções no escopo, conciliar cada código armazenado com um mapeamento aprovado. |
+| BONUS-Q19 | Deferred | Não incluir tabelas de índices nem correção monetária retroativa. | Pair 1 / Product Owner | Before incluir correção no escopo, identificar a autoridade dos índices, os períodos abrangidos e a regra de acumulação. |
+| BONUS-Q20 | Deferred | Não incluir varreduras de pagamentos nem dependência da ordenação dentro do CPF. | Pair 4 / DBA | Before consultar correções, demonstrar a ordem do descritor e o comportamento do intervalo inclusivo. |
+| BONUS-Q21 | Deferred | Não incluir persistência de correção nem transação de auditoria legada. | Pair 4 / DBA | Before gravar correções, verificar a atomicidade e a durabilidade da auditoria final com casos de falha. |
+| BONUS-Q22 | Deferred | Não incluir atribuição de identidade bancária nem interpretação do retorno bancário. | Pair 5 / DevOps Engineer | Before integrar com o banco, obter o contrato real do banco/layout e o mapeamento de códigos aprovado. |
+| BONUS-Q23 | Deferred | Não incluir mapeamento de status de conciliação nem de retorno do job. | Pair 5 / DevOps Engineer | Before incluir conciliação no escopo, aprovar o tratamento de retornos desconhecidos e o escalonamento operacional. |
+| BONUS-Q24 | Deferred | Não reutilizar nem normalizar as ações CO/CN/DV; não realizar gravações de auditoria legada. | Pair 1 / Requirements Engineer | Before integrar auditoria, aprovar o vocabulário versionado e a política de registro de consultas. |
+| BONUS-Q25 | Deferred | Não incluir consulta ao histórico de beneficiários/pagamentos. | Pair 4 / DBA | Before incluir consultas no escopo, definir a ordem determinística do mais recente para o mais antigo e os critérios de desempate. |
+| BONUS-Q26 | Deferred | Não adotar máscaras de telas/relatórios legados. A primeira funcionalidade não deve registrar CPF/NIS sem mascaramento nem repeti-los em diagnósticos. | Pair 5 / DevOps Engineer | Before alterar a exibição ou o registro de identificadores, obter a política de privacidade e os testes de divulgação. |
+| BONUS-Q27 | Deferred | Não incluir relatório de subtotais por programa. | Pair 4 / QA Engineer | Before incluir relatórios no escopo, verificar o agrupamento completo entre registros não contíguos. |
+| BONUS-Q28 | Deferred | Não incluir relatório de auditoria nem filtro de eventos de exclusão. | Pair 1 / Product Owner | Before incluir relatórios de auditoria no escopo, obter a aprovação do responsável por controle sobre os eventos incluídos. |
+| BONUS-Q29 | Deferred | Não incluir histogramas nem totais de relatórios filtrados. | Pair 4 / QA Engineer | Before incluir relatórios no escopo, aprovar as populações e as expectativas de conciliação. |
+| BONUS-Q30 | Deferred | Não incluir isenções por prefixo de VALDOCS nem limpeza de erros anteriores. Preservar somente o comportamento dos auxiliares selecionados. | Pair 1 / Product Owner | Before oferecer suporte a documentos especiais, exigir uma lista de exceções aprovada e a precedência de erros. |
+| BONUS-Q31 | Deferred | Excluir CTPS, título de eleitor e aprovação armazenada de documentos; dígitos válidos não estabelecem cadastro nem elegibilidade. | Pair 1 / Requirements Engineer | Before incluir aprovação de documentos no escopo, identificar os validadores, o produtor e a responsabilidade pela persistência. |
+| BONUS-Q32 | Deferred | Excluir a validação de nomes pessoais e a política de preenchimento de strings para nomes. | Pair 4 / QA Engineer | Before validar nomes, aprovar exemplos com e sem preenchimento e nomes de uma só palavra. |
+| BONUS-Q33 | Deferred | Usar apenas a lógica selecionada de dígitos verificadores inteiros; não há valores monetários nem arredondamento envolvidos. | Pair 4 / QA Engineer | Before incluir valores monetários no escopo, obter a caracterização numérica em tempo de execução e totais aprovados por finanças. |
+| BONUS-Q34 | Deferred | Não incluir classificação regional, consulta nem tabela de fatores. | Pair 1 / Requirements Engineer | Before incluir regiões no escopo, conciliar códigos de macrorregião/estado e valores ausentes/especiais. |
+| BONUS-Q35 | Deferred | Não traduzir o ciclo de vida nem o tipo de pagamento. | Pair 1 / Requirements Engineer | Before tratar pagamentos, aprovar os significados dos códigos, as transições e os mapeamentos históricos. |
+| BONUS-Q36 | Deferred | Não incluir migração de banco de dados nem escolher entre os extratos DDM e FDT. | Pair 4 / DBA | Before extrair dados, obter as definições físicas oficiais, incluindo JA/JB. |
+| BONUS-Q37 | Deferred | Não realizar novas gravações em campos de controle, biometria, óbito/bloqueio, correlação ou perfil. | Pair 4 / DBA | Before integrar dependências, documentar o produtor e a responsabilidade por cada campo. |
+| BONUS-Q38 | Deferred | Não incluir consulta a partições de auditoria nem alegação de integridade histórica. | Pair 4 / DBA | Before incluir o histórico de auditoria no escopo, inventariar as definições de partições autorizadas e a cobertura de retenção. |
+| BONUS-Q39 | Deferred | Não incluir agendador, parametrização de jobs, alertas nem operações de produção. | Pair 5 / DevOps Engineer | Before implantar o lote, verificar o agendamento ativo, as notificações e o tratamento de RC em um ambiente autorizado. |
+| BONUS-Q40 | Deferred | Não emular fonética/hiperdescritores; os auxiliares selecionados não acessam DDMs. | Pair 4 / DBA | Before realizar pesquisas derivadas, obter a implementação e os dados de teste do hyperexit 03 e das regras fonéticas. |
+| BONUS-Q41 | Deferred | Não traduzir decimais compactados nem bytes físicos. Manter os identificadores de documentos como texto e os cálculos de dígitos verificadores como inteiros limitados. | Pair 4 / DBA | Before migrar dados Adabas/numéricos, validar a precisão, a escala, o layout de bytes e o comportamento de estouro reais. |
 
-## Regras de integridade
+## Regra de liberação de H1
 
-- Registre apenas questões em aberto; não escreva uma resposta no catálogo.
-- Mantenha a evidência no formato `path:line` para preservar a rastreabilidade.
-- Marque toda hipótese explicitamente como **não confirmada**.
-- Só a pessoa responsável pode dar a validação humana e mudar o status.
-- Sem evidência humana, a questão continua em aberto.
+Todas as 41 questões têm uma disposição aceita; nenhuma está marcada como resolvida
+enquanto questão histórica de negócio. Nenhuma delas bloqueia a especificação da
+funcionalidade isolada de CPF/NIS sob o contrato selecionado. Isso não é permissão
+para implementar o comportamento adiado: seu critério de reabertura passa a bloquear
+antes que esse comportamento entre em uma especificação ou implementação. A Dupla 1
+aprova a alteração de escopo, e a Dupla 2 registra o impacto arquitetural antes da
+revisão da disposição.
 
----
+O comportamento selecionado ainda precisa de exemplos e testes vinculados às fontes
+durante a especificação/implementação. Em particular, o comprimento/normalização dos
+documentos, a precedência de erros, zeros à esquerda, dígitos verificadores incorretos,
+dígitos repetidos, chamadas repetidas e a diferença entre entrada inválida e erro de
+execução devem ser explícitos. Nenhuma equivalência em tempo de execução foi
+certificada em H1.
 
-### Continue lendo
+## Requisitos do registro de validação
 
-| Anterior | Próximo |
-|---|---|
-| [Checklist de Questões em Aberto](mysteries-checklist.md)<br/><sub>Verificação de rastreabilidade.</sub> | [Relatório de Descoberta](discovery-report.md)<br/><sub>Consolidação final do estágio.</sub> |
+- [x] Registrar todas as 41 disposições, os papéis responsáveis e os critérios de reabertura.
+- [x] Registrar a data e a procedência da aceitação do usuário solicitante separadamente das observações das fontes.
+- [x] Manter hipóteses sem resposta fora de alegações factuais aprovadas e pressupostos de implementação.
+- [ ] A Dupla 1 concilia os IDs canônicos com o facilitador antes de declarar uma pontuação canônica.
+- [ ] Os ocupantes dos papéis adicionam seus nomes e decisões ao reabrir um item adiado; nenhuma assinatura é inventada aqui.
 
-<sub>[Voltar ao índice do kit](../README.md)</sub>
+Relacionados: [Candidatos a regras](business-rules-catalog.md), [mapa de dados](data-map.md),
+[mapa de dependências](dependency-map.md), [relatório de descoberta](discovery-report.md).

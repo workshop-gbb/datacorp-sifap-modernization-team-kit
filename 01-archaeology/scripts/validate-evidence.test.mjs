@@ -3,6 +3,16 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { controlBlocks, declaredVariables, validateEvidence } from './validate-evidence.mjs';
 
+function replaceTableCell(document, rowPrefix, columnIndex, value) {
+    const lines = document.split('\n');
+    const rowIndex = lines.findIndex(line => line.startsWith(rowPrefix));
+    assert.notEqual(rowIndex, -1, `Missing test row: ${rowPrefix}`);
+    const columns = lines[rowIndex].split('|').slice(1, -1).map(cell => cell.trim());
+    columns[columnIndex] = value;
+    lines[rowIndex] = `| ${columns.join(' | ')} |`;
+    return lines.join('\n');
+}
+
 test('should_pair_nested_guards_and_ignore_commented_code', () => {
     const source = '* IF DISABLED\nIF READY\n  IF NO RECORDS FOUND\n  END-NOREC\nELSE\n  IGNORE\nEND-IF\n* END-IF';
     const result = controlBlocks(source);
@@ -90,14 +100,14 @@ test('should_reject_a_duplicate_h1_disposition', () => {
 
 test('should_reject_an_unassigned_h1_owner', () => {
     const original = readFileSync(new URL('../mysteries-found.md', import.meta.url), 'utf8');
-    const changed = original.replace('| Pair 1 / Requirements Engineer | Before integrating a caller', '| - | Before integrating a caller');
+    const changed = replaceTableCell(original, '| BONUS-Q01 | Scoped decision |', 3, '-');
     assert.notEqual(changed, original);
     assert.throws(() => validateEvidence({ 'mysteries-found.md': changed }), /H1 owner/);
 });
 
 test('should_reject_a_missing_h1_reopening_gate', () => {
     const original = readFileSync(new URL('../mysteries-found.md', import.meta.url), 'utf8');
-    const changed = original.replace(/Before integrating a caller[^|]+/, ' ');
+    const changed = replaceTableCell(original, '| BONUS-Q01 | Scoped decision |', 4, '');
     assert.notEqual(changed, original);
     assert.throws(() => validateEvidence({ 'mysteries-found.md': changed }), /H1 reopening gate/);
 });

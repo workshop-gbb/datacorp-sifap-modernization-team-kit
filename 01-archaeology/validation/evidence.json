@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "validation": "static-documentary-evidence",
-  "generated_at": "2026-09-10T18:47:38.601Z",
-  "source_commit": "5801b1cb712f3c2a909a63060cfa3d55bbea72c3",
+  "generated_at": "2026-09-21T14:22:57.341Z",
+  "source_commit": "9229c4f684d5379ed7392f8c4fb5f81c400c70c8",
   "totals": {
     "IF": 219,
     "DECIDE": 15,
@@ -15,7 +15,7 @@
     "groups": 7,
     "derived": 14,
     "variables": 537,
-    "links": 777,
+    "links": 778,
     "dispositions": 41,
     "scoped_decisions": 1,
     "deferred_questions": 40
@@ -55,16 +55,16 @@
     "inventory.md": "17366e25634abb5cf5624be9600d45d6aabf4e84ef2d2a323749289188e2c5d3",
     "business-rules-catalog.md": "3e8909d62da3ce8821413a4034c357e135794691325746d1f35ad5593ef4ac27",
     "dependency-map.md": "9a6b6749df7c6e7c4f24ea315f48e7855ece28fbbcd7902eff1932cefa8ceff8",
-    "data-map.md": "0e709a4328625bb4ca383187f2ae7e8a98317c9738074b7d2de8f66739068f0e",
+    "data-map.md": "9f93e4227493e12226d644991ae08fd897da4aea1c8c7fcd8c23195cb9fd38fd",
     "program-data-dictionary.md": "bdd064f2bdbd6a41be8523568a858c9712035108601c0d1fb2e6597dd57f9419",
     "reading-coverage.md": "04a40217f44658eeabe05585f8594b6a055ac0b420e5ddbf246ac7bc0e2e0b04",
     "mysteries-found.md": "bf958cb1602becdaa847599c8478847aa87d49f166047ba779a64f8880d391b8",
     "glossary.md": "d04265a86b46caf44eb0bb6d7e20df6b5c3e95c05f30e439411b665a60681882",
     "discovery-report.md": "66e076bba8bbebed83d43bc20d65a6e9aede3c12f21e0b41956eff3267f645c4",
-    "LEGACY-EXPLORATION-CHECKLIST.md": "3fc331e5bb775446a706782f472ca8f25f615c6b0509cabe886e97d9a10e75fd"
+    "LEGACY-EXPLORATION-CHECKLIST.md": "b11f10d3516d7224f203d28406bc2502edb2bc63f72d59c5571989231d64dcdf"
   },
   "validator_sha256": "cb457dc0136cac8c334b5738f07d9c75aca9663057725eeea8419b2dfe072070",
-  "validator_tests_sha256": "4626751d8a70614f6b0d9377f6a5f5a1b369aaafd2574e267c4e9599cb1434e4",
+  "validator_tests_sha256": "a9cd56896408012af6d7bac7594623a72eb512120f8a17a457db901318b14dbe",
   "limitations": [
     "Not a Natural compiler or runtime test",
     "No business-rule or human H1 approval",

@@ -1,158 +1,108 @@
-# Stage 1 - Digital Archaeology (90 min)
+# Stage 1: Digital archaeology (90 min)
 
-> **Path:** [Team Kit](../README.md) > [Stage 1](README.md) > **Guide**
+> **Path:** [Team Kit](../README.md) › [Stage 1](README.md) › **GUIDE**
 
-**Read the assigned sources together, generate evidence-backed documentation, and hand off behavior and data discoveries without supplying or copying answers.**
+**A 90-minute schedule for reading the assigned Natural programs, recording traceable evidence, and defining the prototype scope.**
 
 | Field | Value |
 |---|---|
-| Audience | All five pairs; DBA leads source data, QA reviews evidence |
-| Prerequisites | Local read-only corpus and [source readiness](../00-SETUP.md#source-data-readiness-dba-leads-before-stage-1) |
-| Time | 90 min: 11:00-12:00 and 13:30-14:00 |
-| Outcome | Team-generated discovery artifacts, measured data baseline, and an evidence-backed H1 review |
+| **Target audience** | All five pairs |
+| **Prerequisites** | Read [`README.md`](README.md) and access the `legacy-sifap/` directory |
+| **Estimated time** | 90 min (11:00–12:00 + 13:30–14:00) |
+| **Stage** | Stage 1: Archaeology |
+| **Expected outcome** | Candidate rule catalog, discovery report, and completed H1 handoff |
 
 > [!IMPORTANT]
-> Read the assigned Natural sources before Stage 2. Formal EARS requirements
-> require `source_legacy:` or a justified `[GREENFIELD]`. Templates, generated
-> summaries, and unconfirmed hypotheses do not satisfy the reading gate.
+> **Required gate.** Before writing EARS requirements in Stage 2, each pair must read its assigned Natural programs and have evidence for every selected behavior. Each subsequent formal requirement needs a valid `source_legacy:` or a justified `[GREENFIELD]` marker. The gate is not a quantity target.
+
+---
 
 ## Objective
 
-Discover a thin feature and the source-data evidence required to modernize it.
-The team investigates actual code, DDMs, FDT, and authorized data; the agents
-guide, record, and cross-check rather than reveal a completed SIFAP analysis.
-Do not approve a target schema or resolve mysteries by assumption.
+Read the assigned Natural programs, record traceable evidence, and choose a small scope that can become a feature. The objective is not to explain the entire SIFAP Payment Inspection and Administration System, produce encyclopedic documentation, or solve open questions.
 
-## Schedule and generation flow
+---
 
-| Time | Team activity | Prompt / output |
+## Timed schedule
+
+| Time | Activity | Minimum outcome |
 |---|---|---|
-| 11:00-11:10 | Inventory files, assign readers, confirm source readiness | `/archaeology-kickoff`; DBA uses `/migration phase=readiness` |
-| 11:10-11:40 | Shared source reading: behavior, declarations, data access | `/extract-business-rules`, `/map-source-data`, `/map-dependencies` |
-| 11:40-12:00 | Record evidence, actual coverage, quality gaps and unanswered questions | Update reading ledger; `/catalog-mysteries` with reader-assigned IDs |
-| 13:30-13:45 | Consolidate only the evidence the team established | `/discovery-report`; link source maps and readiness records |
-| 13:45-13:55 | PO selects one thin feature and confirms authorized population; DBA/QA review gaps | Record scope and H1 evidence, without pre-approval |
-| 13:55-14:00 | Five-minute H1 conversation with Architecture and Operations | Receiver acknowledges evidence or records blockers |
+| 11:00–11:10 | Open the three programs assigned to the pair and agree on who reads each one. | Program coverage and the name of each reader. |
+| 11:10–11:40 | Guided reading: inputs, outputs, calls, and domain decisions. | Notes with paths and line ranges. |
+| 11:40–12:00 | Record candidate rules and questions without inferring absent behavior. | Evidence in the catalog and explicit open items. |
+| 13:30–13:45 | Consolidate only the evidence that supports the prototype scope. | Updated catalog and discovery report. |
+| 13:45–13:55 | The PO prioritizes **one thin feature**; the team discards or defers the rest. | Scope decision for Stage 2. |
+| 13:55–14:00 | Hold the H1 handoff with Pair 2. | Sources, scope, and questions transferred live. |
+
+---
 
 ## Who reads what
 
-### Current reading rules take precedence over inherited tutorials
+Each pair reads the three programs below. The reading can focus on domain decisions. Do not try to translate every Natural command at this stage.
 
-The corpus includes historical documents and later learning/reference material.
-Keep those inputs unchanged, but use this guide and the
-[current Natural reading instructions](../.github/instructions/natural-adabas.instructions.md)
-for the exercise method:
-
-- An `IF` search is triage, not complete reading. Review declarations,
-  initial values, `DECIDE`, calls/imports, I/O, transaction/error paths and
-  reporting behavior relevant to the selected slice.
-- Do not follow advice to skip all declarations or I/O. Missing dependencies
-  and unread intervals stay visible; equal file counts do not mean equal effort.
-- Derive member identity and attributed header dates from the actual files.
-  Summary tables and old names in documents are not authoritative metadata.
-- Partial historical calculation documentation exists. Its agreement with
-  code or with Copilot is not human approval of the current interpretation.
-- The three Word/Markdown pairs are not text-identical. Record which version
-  you read; compare exact names and dates before relying on a quotation.
-  Neither inherited contact details nor example commands grant current access.
-- Only one physical FDT is supplied. Other physical definitions, operational
-  fixtures, or a runtime may be unavailable; record those gaps instead of
-  inferring a complete database or operational system.
-
-These rules correct reading method without revealing the participants'
-business findings. A historical inconsistency remains source evidence;
-a misleading tutorial shortcut must not become artificial exercise difficulty.
-
-### Assigned source members
-
-| Pair | Assigned programs |
+| Pair | Programs |
 |---|---|
-| 1 - Vision | `CADBENEF.NSP`, `CADDEPEN.NSP`, `CADPROG.NSP` |
-| 2 - Architecture | `BATCHPGT.NSP`, `BATCHREL.NSP`, `BATCHCON.NSP` |
-| 3 - Implementation | `CALCBENF.NSN`, `CALCCORR.NSP`, `CALCDSCT.NSP` |
-| 4 - Quality | `VALBENEF.NSN`, `VALDOCS.NSP`, `VALELEG.NSN` |
-| 5 - Operations | `CONSBENF.NSP`, `RELPGT.NSP`, `RELAUDIT.NSP` |
+| 1 · Vision | `CADBENEF.NSP`, `CADDEPEN.NSP`, `CADPROG.NSP` |
+| 2 · Architecture | `BATCHPGT.NSP`, `BATCHREL.NSP`, `BATCHCON.NSP` |
+| 3 · Implementation | `CALCBENF.NSN`, `CALCCORR.NSP`, `CALCDSCT.NSP` |
+| 4 · Quality | `VALBENEF.NSN`, `VALDOCS.NSP`, `VALELEG.NSN` |
+| 5 · Operations | `CONSBENF.NSP`, `RELPGT.NSP`, `RELAUDIT.NSP` |
 
-DBA also leads the four-file data inventory and relevant DDM/FDT reading.
-Supporting members are examined when needed to establish the selected behavior
-or a declaration/call contract. Record unread scope explicitly. Inventorying all
-files is not proof of reading all of them.
+Pair 4 also reviews the DDMs required by the selected feature. Mapping every field or proposing the complete schema is not required at this stage.
 
-## Documentation generated during archaeology
+---
 
-Templates stay unfilled under [templates/](templates/). Prompts populate the
-team artifacts outside that folder, preserving any existing findings.
+## What to record
 
-| Generated team artifact | Template / starting record | Owner and prompt |
-|---|---|---|
-| `inventory.md` | [Inventory template](templates/inventory.template.md) | All pairs: `/archaeology-kickoff` |
-| `reading-coverage.md` | [Reading ledger](templates/reading-coverage.md) | Readers + QA; initialized at kickoff, updated after actual reading |
-| `business-rules-catalog.md` | [Rule template](templates/business-rules-catalog.template.md) | RE + readers: `/extract-business-rules` |
-| `dependency-map.md` | [Team dependency record](dependency-map.md) | Architecture + readers: `/map-dependencies` |
-| `data-map.md` | [Source data-map template](templates/data-map.md) | DBA + `@archaeologist`: `/map-source-data` |
-| `program-data-dictionary.md` | [Declaration template](templates/program-data-dictionary.md) | DBA + readers: `/map-source-data` |
-| `glossary.md` | [Team glossary record](glossary.md) | Tech Writer records terms established during reading |
-| `mysteries-found.md` | [Mystery template](templates/mysteries-found.template.md) | Readers: `/catalog-mysteries` |
-| `discovery-report.md` | [Report template](templates/discovery-report.template.md), [H1 review](templates/LEGACY-EXPLORATION-CHECKLIST.md) | Pair 1 consolidates; DBA/QA review data; `/discovery-report` |
+Use the [templates](templates/) for support. For each in-scope candidate rule, record at least:
 
-Generated paths in this table are relative to `01-archaeology/`.
-The DBA separately fills `docs/data-migration/source-readiness.md` from the
-[readiness template](../docs/data-migration/source-readiness.template.md).
-An unfilled shipped record is not a completed deliverable.
+- a short description of the observed behavior;
+- the `.NSN` or `.ddm` path and, when possible, the line range;
+- the question that still prevents a conclusion, without turning it into a requirement;
+- the rule's impact on the prioritized feature.
 
-## Data discovery versus migration design
+The `business-rules-catalog.md` file is the input to the formal specification. Use the [catalog template](templates/business-rules-catalog.template.md) if the file does not exist yet. You can enrich the glossary, dependency map, and open-question register when they help define the scope, but numeric targets do not block the handoff.
 
-- **Stage 1:** record source definitions, keys, actual declarations, relationships, current measured population, and uncertainties.
-- **Stage 2:** DBA and architects decide PostgreSQL mappings, snapshot/extraction, load order, reject handling, recovery, and QA acceptance in the formal plan.
-- **Stage 3:** implement and execute the approved source-to-target load, reconcile it, and expose real queries.
-- **Stage 4:** recheck data and recovery after changes; PO accepts actual results or retains blockers.
+> [!IMPORTANT]
+> **Exception: open questions have a fixed denominator.** SIFAP contains **20 canonical open questions**, **four per pair**. This is the only numeric target in Stage 1 because, without it, each pair reported a different quantity after reading the same material. Find your pair's IDs in [`mysteries-checklist.md`](mysteries-checklist.md) and record them in [`mysteries-found.md`](mysteries-found.md). Findings outside the list are bonuses and do not change the denominator.
 
-Follow the [data lifecycle](../docs/DATA-MIGRATION.md). Source reading can
-continue offline, but an empty/unavailable Adabas source or unverified extraction
-keeps the data-readiness gate blocked. Seed files and archived FDT counts are not
-current database measurements. Keep restricted records outside Git.
-
-## Mysteries: discovery, not answers
-
-Use the [mystery checklist](mysteries-checklist.md) for the 20 canonical IDs,
-four per pair. The checklist gives areas and reusable reading methods, not
-findings. Readers assign IDs; extra discoveries use `BONUS` and do not change
-the denominator. These IDs are investigation slots, not proof that exactly
-20 defects exist. Follow the checklist's source-local, cross-source, and
-end-to-end difficulty ladder, without inventing findings to meet a score.
-
-When a clue is already described in a source note, cite it as supplied evidence;
-do not score it as a difficult unaided discovery. Deeper work must connect
-available evidence and explain its limits, not require hidden documents or an
-unstated runtime answer.
-
-Record the question, evidence from all relevant sources, impact, unconfirmed
-hypothesis, owner, and actual status. `/catalog-mysteries` must not answer,
-silently resolve, or promote the question. Human validation and evidence are
-required before it can support a requirement; scores do not prove H1 readiness.
+---
 
 ## H1 handoff
 
-Pair 1 and the DBA hand Architecture and Operations:
+In five minutes, Pair 1 hands the following to Pair 2:
 
-1. The selected feature and explicit deferrals, without silently reducing the authorized beneficiary population.
-2. Source-backed candidate rules and the actual reading ledger.
-3. Data map, declaration dictionary, source readiness, quality gaps, and extraction evidence.
-4. Open questions with unchanged hypotheses/status, plus the accountable reviewers.
-5. A discovery report with actual acknowledgment or explicit blockers, never copied signatures.
+1. the selected thin feature and what remains out of scope;
+2. the rules that can become requirements, with legacy paths;
+3. the open questions that **cannot** become EARS requirements;
+4. DDM and dependency references only when they affect the feature.
 
-## Completion criteria
+Pair 2 confirms that it received enough evidence to start `specs/<NNN>-<feature>/spec.md`. If it did not, the team reduces the scope instead of inventing a source.
 
-- [ ] Each pair recorded its assigned reading and relevant supporting sources.
-- [ ] Rules, declarations, and data observations cite actual evidence.
-- [ ] Generated records contain the team's findings; templates contain no answers.
-- [ ] Mysteries remain unanswered until evidence-backed human validation.
-- [ ] DBA/QA verified populated-source and extraction readiness; missing evidence remains blocking.
-- [ ] The H1 conversation records scope, receivers, and real review outcomes.
+---
+
+## Definition of Done
+
+- [ ] Each pair has read its three assigned programs.
+- [ ] The selected behavior has evidence in an `.NSN` or `.ddm` file, or is explicitly separated as a greenfield proposal.
+- [ ] The catalog identifies the source of each candidate rule.
+- [ ] The discovery report records the scope and relevant questions.
+- [ ] The H1 handoff took place before 14:00.
+
+---
 
 ## References
 
-- [Exploration checklist](LEGACY-EXPLORATION-CHECKLIST.md)
-- [Source data mapping prompt](../.github/prompts/stage-archaeologist-map-source-data.prompt.md)
-- [Stage 2 guide](../02-modern-spec/GUIDE.md)
-- [How to read Natural](legacy-sifap/HOW-TO-READ-NATURAL.md)
+- [Legacy exploration checklist](LEGACY-EXPLORATION-CHECKLIST.md): gate verification and criteria by pair.
+- [Stage 2 guide](../02-modern-spec/GUIDE.md): the next step after the H1 handoff.
+- [How to read Natural](legacy-sifap/HOW-TO-READ-NATURAL.md): syntax tutorial for non-developers.
+
+---
+
+### Continue reading
+
+| Previous | Next |
+|---|---|
+| [Stage 1 README](README.md)<br/><sub>Stage overview.</sub> | [Legacy exploration checklist](LEGACY-EXPLORATION-CHECKLIST.md)<br/><sub>Required gate before Stage 2.</sub> |
+
+<sub>[Back to the Team Kit index](../README.md)</sub>

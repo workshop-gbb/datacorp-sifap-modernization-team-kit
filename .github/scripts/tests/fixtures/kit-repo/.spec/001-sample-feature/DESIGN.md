@@ -57,6 +57,12 @@ See `contracts/validation.openapi.yaml`.
 
 Inputs are validated before use; no secret is involved.
 
+## Threat Model
+
+| Threat | Mitigation | Residual risk |
+| --- | --- | --- |
+| Oversized input | Reject inputs longer than the document format | Low |
+
 ## Observability Design
 
 Latency is recorded per request for NFR-001.
@@ -77,6 +83,10 @@ Unit tests TST-001 and a load test TST-002, written before implementation.
 | --- | --- | --- | --- | --- |
 | REQ-001 | C-01 | P1.1 | T001, T002 | TST-001 |
 | NFR-001 | C-01 | P1.2 | T003, T004 | TST-002 |
+
+## Risks and Trade-Offs
+
+DR-001 trades reuse for latency; RISK-001 in ANALYSIS.md stays open.
 
 ## Phased Development
 

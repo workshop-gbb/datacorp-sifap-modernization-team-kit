@@ -34,7 +34,7 @@ def _check_sections(root, config, pkg, reporter) -> None:
         path = pkg.path / name
         if not path.is_file():
             continue
-        found = [sdd.normalize_title(t) for _, _, t in sdd.headings(sdd.read(path))]
+        found = [sdd.normalize_title(t) for _, level, t in sdd.headings(sdd.read(path)) if level == 2]
         positions = []
         for section in sections:
             wanted = sdd.normalize_title(section)

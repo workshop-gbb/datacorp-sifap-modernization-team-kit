@@ -19,10 +19,10 @@ This generated review projection preserves canonical source content; it is not a
 | --- | --- |
 | [`ANALYSIS.md`](ANALYSIS.md) | `7e158bbfe39a5911e2b0c71ad428e35ee6befb2722dfa4993ff65f7a5ac02056` |
 | [`DECISIONS.md`](DECISIONS.md) | `b6bfa009f71985e0607f4bfbb000ffbdf3c1c4d4d3700d56d9dbb7f925675e34` |
-| [`DESIGN.md`](DESIGN.md) | `d5a9c43b0113507f7ad1f6fb2a6a75b7959d5b65d5cd2f1335064bf18eca4cfc` |
-| [`SPECIFICATION.md`](SPECIFICATION.md) | `5d633e630cdee75154deff1b8e1807e795650159500efa61e61e52cb566dc59c` |
+| [`DESIGN.md`](DESIGN.md) | `7a96de6d0872481c3edbb639b49d16fd12b55546e9e2375caddcd55649d99178` |
+| [`SPECIFICATION.md`](SPECIFICATION.md) | `8a8d77046aff46f55b7b1bd7cc1c2dee2abdef9058dd73d9918c9278de0d1555` |
 | [`TASKS.md`](TASKS.md) | `0d4b43e8dcdc2d75c1ae7f87ddf74769042664cfadab64370d236eea1b9f435f` |
-| [`TESTING.md`](TESTING.md) | `8501d907c8a544d4903161757a56a1b8f870f7bddc2de0a9c95ea996f90951dc` |
+| [`TESTING.md`](TESTING.md) | `bdb91b44720b85693b295410c354dcc3a19fbcc527542f571e0e22de52ed2bdc` |
 | [`checkpoints/plan-to-tasks.yaml`](checkpoints/plan-to-tasks.yaml) | `9765718153e42762b8e5518d7d45fc0eafd7e16c45e818121c6f47fb3037aad0` |
 | [`checkpoints/spec-to-plan.yaml`](checkpoints/spec-to-plan.yaml) | `984df0ddc9fc8c48c291b46195f4b8fe9be39c1a658e83aea5eacdade41264d8` |
 | [`checkpoints/test-coverage.yaml`](checkpoints/test-coverage.yaml) | `c9e4aacba8dcc8ede7c330ea78066979cec0cb8f5622ba4abfaee80254b784f2` |
@@ -170,6 +170,14 @@ Acceptance remains in the source declarations and mapped assertions above.
 Run `python3 -m pytest tests/test_sample.py`.
 
 ## Source failure, measurement and evidence guidance
+
+### Failure and measurement
+
+TST-001 must fail before T002; TST-002 measures the 95th percentile over 1000 runs.
+
+### Evidence contract
+
+Each run stores command, revision, date, and exit status in `evidence/`.
 
 ### Exit criteria
 

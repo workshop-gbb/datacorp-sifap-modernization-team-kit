@@ -52,6 +52,10 @@ Registrations with invalid document numbers reach downstream systems.
 | --- | --- | --- | --- | --- |
 | Q-001 | question | Which load counts as nominal? | Product owner | NFR-001 measurement |
 
+## Dispositions
+
+NOT APPLICABLE: no requirement has been split, merged, or retired.
+
 ## Review record
 
 NOT APPLICABLE: no review has taken place yet.

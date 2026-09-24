@@ -68,7 +68,31 @@ DEFAULT_CONFIG: dict = {
     "workflows": ["kit", "spec-kit"],
     "ignorePackages": [],
     "generatedAuthor": "Specification team",
-    "requiredSections": {"kit": {}, "spec-kit": {}},
+    # Section order of the architect templates in the sdd-requirements-engineer skill.
+    "requiredSections": {
+        "kit": {
+            "FRD.md": ["Document control", "Problem and outcomes", "Scope", "Actors and permissions",
+                       "Domain model and lifecycle", "Functional requirements", "External interactions",
+                       "Requirement summary", "Delivery increments", "Open questions", "Review record"],
+            "NFRD.md": ["Document control", "Applicability", "Deployment and measurement contexts",
+                        "Quality requirements", "Security and compliance decisions", "Technology constraints",
+                        "Requirement summary", "Blockers and open questions", "Review record"],
+            "SPECIFICATION.md": ["Problem and outcome", "Scope and non-goals", "Actors and dependencies",
+                                 "Source register", "Requirements", "Assumptions, blockers, and open questions",
+                                 "Dispositions", "Review record"],
+            "ANALYSIS.md": ["Evidence inventory", "Gap analysis", "Options and trade-offs", "Risk register"],
+            "DESIGN.md": ["Architecture Overview", "System Context", "Component Map", "Deployment View",
+                          "State Model", "Critical Sequences", "Data Flow and Lifecycle", "Data Model",
+                          "Interfaces and Contracts", "Error Model", "Security Design", "Threat Model",
+                          "Observability Design", "Testing Strategy", "Implementation Surface",
+                          "Delivery and Traceability View", "Risks and Trade-Offs", "Phased Development"],
+            "TASKS.md": ["Pre-Implementation Gate", "Execution Rules", "Dependency Graph", "Completion Gate",
+                         "Execution log"],
+            "TESTING.md": ["Test catalog", "Commands", "Failure and measurement", "Evidence contract",
+                           "Exit criteria"],
+        },
+        "spec-kit": {},
+    },
 }
 
 # Architect (kit) packages: every file and directory below is mandatory.

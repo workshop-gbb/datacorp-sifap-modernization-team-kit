@@ -51,9 +51,9 @@ Use this agent when the specification exists and the team needs to build. `@buil
 
 | Input | Location |
 |---|---|
-| Feature specification | `specs/<NNN>-<feature>/spec.md` |
-| Technical plan | `specs/<NNN>-<feature>/plan.md` |
-| Task list | `specs/<NNN>-<feature>/tasks.md` |
+| Feature specification | `.specs/<NNN>-<feature>/spec.md` |
+| Technical plan | `.specs/<NNN>-<feature>/plan.md` |
+| Task list | `.specs/<NNN>-<feature>/tasks.md` |
 | Architecture ADRs | `02-modern-spec/` or `docs/adr/` |
 | Source data evidence and approved mappings | Team-generated `01-archaeology/data-map.md` and DBA source-to-target record linked from `plan.md` |
 

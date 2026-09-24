@@ -23,13 +23,13 @@ The [kit workflow](../../../09-cheat-sheets/spec-kit-workflow.md) is authoritati
 
 - Stage 1 generates evidence through guided reading; it does not receive prefilled catalogues, mystery solutions, target models, or invented approvals.
 - Read the actual legacy sources before EARS. Keep unresolved mysteries unconfirmed; no requirement is derived from an unanswered question.
-- Official GitHub Spec-Kit uses `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`. Never create `.specs/` or a parallel uppercase document package.
+- Every feature lives in `.specs/<NNN>-<feature>/`, pinned in `.specify/feature.json` so the `/speckit.*` commands resolve it. The upstream `/speckit.specify` script writes to a dot-less root; move its output into `.specs/` and never keep two trees. The [SDD artifacts instruction](../../instructions/sdd-artifacts.instructions.md) owns the layout and file contracts.
 - All new normative requirements use `REQ-NNN` and `source_legacy:` with a real supported source path or `[GREENFIELD]` plus the team's justification. `SRC-###` is supplementary provenance, never a replacement.
-- Emit `source_legacy:` unbulleted within the next 20 lines after each requirement declaration and before the next one; a Markdown list item is not accepted by the current CI parser.
-- Preserve existing requirement and acceptance IDs. New acceptance IDs may use `AC-REQ-NNN-NN`; generic FR/NFR labels describe categories, not a competing identifier scheme.
-- In the bundled references, FRD/NFRD mean sections of `spec.md`; design/analysis belong in `plan.md`; tasks/testing/checks belong in `tasks.md`. Link supporting ADRs or [data records](../../../docs/DATA-MIGRATION.md) only when needed.
-- Apply the smallest scope. No fixed ten-document package, generated sign-off, or mandatory diagram quota.
-- Use only validation tools actually present. This kit has [spec-quality.yml](../../workflows/spec-quality.yml) and [primitive validation](../../scripts/validate-copilot-primitives.py), not the generic `scripts/validate-sdd-*` tools.
+- Emit `source_legacy:` unbulleted within the next 20 lines after each requirement declaration and before the next one; a Markdown list item is not accepted by the current CI parser. Declare requirements only in `spec.md`; elsewhere cite REQ-IDs in table cells or mid-sentence, never at the start of a line.
+- Preserve existing requirement and acceptance IDs. New acceptance IDs use `AC-REQ-NNN-NN`; FR/NFR labels describe a category field, not a competing identifier scheme.
+- The ten logical responsibilities in the bundled references map to lowercase Spec-Kit files, never to uppercase files: specification and source traceability to `spec.md`; analysis and decisions to `research.md`; design to `plan.md`, `data-model.md`, and `contracts/`; testing to `quickstart.md` and the test map in `tasks.md`; tasks, cross-analysis, and verification to `tasks.md`; checklists to `checklists/`. Link ADRs, scope decisions, and [data records](../../../docs/DATA-MIGRATION.md) instead of copying them.
+- A feature is ready for H2 only when its complete artifact set exists, with non-applicable files stating why. Narrower modes update only the files they touch; no generated sign-off or mandatory diagram quota.
+- Use only validation tools actually present. This kit has [spec-quality.yml](../../workflows/spec-quality.yml), `/speckit.analyze`, `/speckit.checklist`, and [primitive validation](../../scripts/validate-copilot-primitives.py), not the generic `scripts/validate-sdd-*` tools.
 
 ### Mode selection
 
@@ -94,15 +94,15 @@ Assign each source a stable `SRC-###` identifier. A derived artifact is not the 
 
 5. Build the SDD artifact chain.
    - Read the [SDD artifact templates](references/spec-templates.md) and [SDD document and Mermaid standard](references/sdd-document-and-mermaid-standard.md).
-   - Reuse the repository-level constitution when one exists. Do not create a conflicting feature-local constitution.
-   - For full SDD, create or update the specification, analysis, design, tasks, checklist, cross-analysis, verification, decisions, and source traceability; add optional plans or manifests only when risk justifies them.
+   - Reuse `.specify/memory/constitution.md`. Do not create a feature-local constitution.
+   - For full SDD, create or update the complete set in `.specs/<NNN>-<feature>/`: `spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, and `checklists/`, stating non-applicability with a reason instead of omitting a file.
    - Use the complete design portfolio, universal light Mermaid theme, canonical graph classes, and a delivery view connecting requirements, components, tasks, dependencies, evidence, and current-versus-target state.
    - Author dependency-ordered task checkboxes with sequence/plan/requirement/change/evidence metadata, a complete DAG, test map, completion gate, and ledger; check only fully evidenced tasks and mark `[P]` only when truly independent.
-   - Use sequential feature folders such as `001-feature-name` only when starting or following that repository convention.
+   - Use the next free zero-padded `.specs/<NNN>-<feature>` number and the matching `spec/<NNN>-<feature>` branch.
 
 6. Enforce end-to-end traceability.
    - Give every active requirement one explicit source-traceability row in `spec.md`.
-   - Map each active requirement to design components in `plan.md` and tasks, acceptance criteria, and planned or executed verification in `tasks.md`.
+   - Map each active requirement to design components in `plan.md`, entities in `data-model.md` when data is involved, tasks and tests in `tasks.md`, and a validation scenario in `quickstart.md`.
    - Reject orphan requirements, orphan design elements, orphan tasks, and tests with no governing requirement.
    - Record transferred, superseded, split, merged, or retired IDs in a disposition table. Never silently renumber stable requirements.
    - Preserve the same normative meaning across FRD/NFRD, specification, design, tasks, and tests. Link by ID instead of copying text that can drift.
@@ -217,4 +217,4 @@ Return exactly this structure:
 - [ ] The response follows `## Output template` exactly.
 - [ ] Every bundled resource referenced by this skill exists.
 - [ ] Existing applicable kit checks ran, or unavailable checks are explicitly reported without a success claim.
-- [ ] `specs/`, `REQ-NNN`, `source_legacy:`, and participant-only scope are preserved; no parallel framework or worked solution is generated.
+- [ ] `.specs/`, the complete lowercase artifact set, `REQ-NNN`, `source_legacy:`, and participant-only scope are preserved; no uppercase package, second tree, or worked solution is generated.

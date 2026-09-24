@@ -19,7 +19,7 @@ In Stage 4, after the Stage 3 increment runs against migrated data and the team 
 
 - The Stage 3 increment builds and its tests pass
 - Migrated data is loaded and reconciled, or its blockers are recorded
-- `specs/<NNN>-<feature>/spec.md` exists and its legacy-backed requirements are already traced
+- `.specs/<NNN>-<feature>/spec.md` exists and its legacy-backed requirements are already traced
 - At least 15 minutes remain in the stage timebox
 
 ## Inputs the Team Must Provide
@@ -47,7 +47,7 @@ In Stage 4, after the Stage 3 increment runs against migrated data and the team 
 
 ## Output Format
 
-An appended requirement in `specs/<NNN>-<feature>/spec.md`:
+An appended requirement in `.specs/<NNN>-<feature>/spec.md`:
 
 ```markdown
 ### REQ-NNN — <capability name>

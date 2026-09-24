@@ -18,7 +18,7 @@ At the beginning of Stage 4, when the team identifies work that can be delegated
 ## Preconditions
 
 - The team has a working Stage 3 prototype
-- `specs/<NNN>-<feature>/spec.md` exists with EARS requirements
+- `.specs/<NNN>-<feature>/spec.md` exists with EARS requirements
 - The team identified a specific piece of work to delegate
 
 ## Inputs the Team Must Provide

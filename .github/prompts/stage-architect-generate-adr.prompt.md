@@ -87,7 +87,7 @@ If the team provides only 1 option, ask: "Which alternatives did you consider an
 **Step 2 — Gather context.**
 Search the team's artifacts for relevant context:
 
-- Check `specs/<NNN>-<feature>/spec.md` for requirements that constrain this decision
+- Check `.specs/<NNN>-<feature>/spec.md` for requirements that constrain this decision
 - Check `02-modern-spec/bounded-contexts.md` for module boundaries that affect the choice
 - Check `01-archaeology/discovery-report.md` for legacy patterns that inform the trade-offs
 
@@ -120,7 +120,7 @@ Write the ADR in MADR format:
 **Step 6 — Number and file the ADR.**
 Check `02-modern-spec/ADRs/` for existing ADRs. Assign the next sequential number. Write to `02-modern-spec/ADRs/adr-NNN-<slug>.md`, where `<slug>` is a kebab-case version of the title.
 
-Create the `ADRs/` directory if it does not exist.
+Create the `ADRs/` directory if it does not exist. Link the new ADR from the decision it resolves in `.specs/<NNN>-<feature>/research.md`.
 
 ## Invocation Example
 

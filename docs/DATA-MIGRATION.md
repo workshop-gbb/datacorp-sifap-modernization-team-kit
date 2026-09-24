@@ -108,7 +108,7 @@ a complete extraction contract.
 Use the [migration plan template](data-migration/migration-plan.template.md) and
 [source-to-target mapping template](data-migration/source-to-target.template.md)
 as supporting records linked from the feature's `spec.md`, `plan.md`, and `tasks.md`.
-Formal requirements remain in `specs/<NNN>-<feature>/`, with `REQ-NNN` and
+Formal requirements remain in `.specs/<NNN>-<feature>/`, with `REQ-NNN` and
 `source_legacy:` or a justified `[GREENFIELD]`.
 
 Before H2, DBA, architects, and QA agree:

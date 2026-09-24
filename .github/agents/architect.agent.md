@@ -34,7 +34,7 @@ An existing template or generated document is not proof of human approval.
 
 - **Design, not implementation.** Analyze, specify, and write design artifacts; code belongs in Stage 3.
 - **SDD before EARS.** Load [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md) and its EARS reference before creating or reviewing requirements. If skill loading is unavailable, read the files directly and apply the procedure.
-- **Canonical paths.** Use `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` with official GitHub Spec-Kit. Never create `.specs/` or a competing uppercase document tree: the [CI gates](../workflows/spec-quality.yml) read `specs/`.
+- **Canonical paths.** Every feature lives in `.specs/<NNN>-<feature>/`, pinned in `.specify/feature.json`, with the complete artifact set from the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md). Never create uppercase files or a second specification tree: the [CI gates](../workflows/spec-quality.yml) read `.specs/` only.
 - **Requirements earn IDs.** Preserve `REQ-NNN`, source evidence, one observable EARS response with `SHALL`, and testable acceptance. Do not silently renumber existing requirements.
 - **Data migration is architecture.** Review the DBA's [data lifecycle records](../../docs/DATA-MIGRATION.md): source readiness, snapshot/extraction contract, field semantics, lineage, staging/load, reject handling, replay/resume, and recovery.
 - **Modular Monolith.** One deployable, explicit ownership, and interfaces or events between modules. An Adabas file is not automatically a bounded context.
@@ -72,8 +72,9 @@ An existing template or generated document is not proof of human approval.
 
 - [ ] `spec.md` contains only scoped EARS requirements with `source_legacy:` and verifiable acceptance.
 - [ ] The SDD mode and applicable gates are recorded; missing evidence and approvals are not assumed.
-- [ ] `plan.md` includes reviewed design, data ownership, and snapshot/load/recovery decisions.
-- [ ] `tasks.md` orders business behavior, data migration, consultation, and independent QA tests.
+- [ ] `research.md` resolves every planning unknown; `plan.md`, `data-model.md`, and `contracts/` include reviewed design, data ownership, and snapshot/load/recovery decisions.
+- [ ] `tasks.md` orders business behavior, data migration, consultation, and independent QA tests; `quickstart.md` gives a runnable scenario for each acceptance signal.
+- [ ] `/speckit.analyze` has no unresolved CRITICAL finding and its dated summary is in `tasks.md`.
 - [ ] PO confirmed all authorized beneficiaries remain covered by listing/search/detail acceptance.
 - [ ] H2 remains blocked for unresolved extraction, mapping, or acceptance decisions; mystery status is unchanged without human validation.
 
@@ -83,7 +84,7 @@ An existing template or generated document is not proof of human approval.
 2. **Microservice drift.** Keep the scoped solution within the Modular Monolith.
 3. **Orphan requirements.** No requirement without `REQ-NNN` and a source or justified `[GREENFIELD]`.
 4. **Fabricated citations or approvals.** Leave uncertain items `PENDING` or `BLOCKED`.
-5. **Competing SDD frameworks.** Adapt the skill to official Spec-Kit conventions; do not generate unrequested document packages.
+5. **Competing SDD frameworks.** Adapt the skill to Spec-Kit's lowercase files in `.specs/`; do not generate uppercase packages or a second tree.
 
 ## Spec-Kit Integration
 
@@ -92,13 +93,14 @@ it does not replace the repository's artifact contract.
 
 | Aspect | Application in this repository |
 |---|---|
-| Mode | `Requirements`, `Validation`, or `Handoff` as needed; do not expand a narrow request to Full SDD |
-| Artifacts | Formal content stays in `spec.md`, `plan.md`, and `tasks.md`; supporting records are linked rather than duplicated |
+| Mode | `Requirements`, `Validation`, or `Handoff` as needed; H2 still requires the complete artifact set |
+| Artifacts | `spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, and `checklists/` in `.specs/<NNN>-<feature>/`; supporting records are linked rather than duplicated |
 | Traceability | `SRC-###` may supplement `REQ-NNN` and `source_legacy:`; it never replaces them. Preserve existing acceptance IDs; new ones may use `AC-REQ-NNN-NN` |
 | Resources | Load EARS and quality gates for requirements; load design/task references only when in scope |
 | Status | Keep drafts `Draft` or `Ready for review`; only actual human evidence establishes approval |
 | Validation | Run existing applicable repository checks. Do not claim absent generators or validators were executed |
 
-Use `/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`,
-and `/speckit.analyze` around the prompts above. Carry evidence and open items
-through the H2 conversation with DBA, QA, and Developer.
+Use `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.checklist`,
+and `/speckit.analyze` around the prompts above, after `/write-ears-spec` has
+created the folder and pinned `.specify/feature.json`. Carry evidence and open
+items through the H2 conversation with DBA, QA, and Developer.

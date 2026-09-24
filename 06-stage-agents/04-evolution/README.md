@@ -52,8 +52,8 @@ Use this agent when the prototype exists and the team needs to turn local work i
 |---|---|
 | Stage 3 backend/frontend | `backend/`, `frontend/` |
 | Known pending work | Stage 3 handoff notes |
-| Feature `spec.md` | `specs/<NNN>-<feature>/spec.md` |
-| Technical plan | `specs/<NNN>-<feature>/plan.md` |
+| Feature `spec.md` | `.specs/<NNN>-<feature>/spec.md` |
+| Technical plan | `.specs/<NNN>-<feature>/plan.md` |
 | Supporting ADRs | Actual records linked from the plan |
 
 ---

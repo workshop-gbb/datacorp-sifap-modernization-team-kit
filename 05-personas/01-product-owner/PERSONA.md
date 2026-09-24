@@ -68,7 +68,7 @@ flowchart LR
 | **Artifact** | Purpose |
 |---|---|
 | `.github/skills/persona-product-owner/SKILL.md` | Role skill that loads automatically for specification, backlog, and acceptance |
-| `/spec` — `persona-product-owner-spec.prompt.md` | Writes a section of `specs/<NNN>-<feature>/spec.md` from user stories in EARS |
+| `/spec` — `persona-product-owner-spec.prompt.md` | Writes a section of `.specs/<NNN>-<feature>/spec.md` from user stories in EARS |
 | `/update-spec` — `persona-product-owner-update-spec.prompt.md` | Updates the specification when a feature changes |
 | `/acceptance-check` — `persona-product-owner-acceptance-check.prompt.md` | Checks whether the code meets the acceptance criteria |
 

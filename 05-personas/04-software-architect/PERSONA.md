@@ -102,7 +102,7 @@ flowchart LR
 ## How to succeed in this role
 
 - The package layout reflects bounded contexts, not technical layers.
-- Your ADRs are short, specific, and cite the corresponding feature in `specs/<NNN>-<feature>/` when relevant.
+- Your ADRs are short, specific, and cite the corresponding feature in `.specs/<NNN>-<feature>/` when relevant.
 - The Modular Monolith remains a monolith in deployment but modular in code.
 - You redraw boundaries when there is evidence, instead of "asking forgiveness later."
 

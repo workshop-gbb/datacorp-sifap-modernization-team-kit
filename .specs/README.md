@@ -1,4 +1,4 @@
-# specs/
+# .specs/
 
 > **Path:** [Team Kit](../README.md) › **Specs**
 
@@ -11,7 +11,7 @@
 | **Target audience** | All pairs; Pair 2 creates the artifacts in Stage 2 |
 | **Prerequisites** | Feature selected in Stage 2; H1 handoff completed |
 | **Stage** | Stage 2 — Specification |
-| **Expected outcome** | An `NNN-short-name` folder with traceable `spec.md`, `plan.md`, and `tasks.md` |
+| **Expected outcome** | An `NNN-short-name` folder with the complete, traceable Spec-Kit artifact set |
 
 ---
 
@@ -30,12 +30,21 @@ Spec-Driven Development (SDD) is the practice of fully specifying a feature, inc
 Each feature has its own folder:
 
 ```text
-specs/
+.specs/
 └── <NNN>-<feature>/
-    ├── spec.md
-    ├── plan.md
-    └── tasks.md
+    ├── spec.md          # EARS requirements and source traceability
+    ├── research.md      # decisions, rationale, alternatives, risks
+    ├── plan.md          # Modular Monolith design and delivery view
+    ├── data-model.md    # source-to-target entities and fields
+    ├── contracts/       # /api/v1 contracts, or a README stating why none
+    ├── quickstart.md    # runnable validation scenarios
+    ├── tasks.md         # ordered tasks, tests, verification ledger
+    └── checklists/      # requirement-quality gates
 ```
+
+`.specify/feature.json` pins the active folder so the `/speckit.*` commands
+resolve `.specs/`. The [SDD artifacts instruction](../.github/instructions/sdd-artifacts.instructions.md)
+defines every file; a file that does not apply states why.
 
 The number (`NNN`) defines creation order. The name (`feature-name`) describes the scope in behavioral terms. Avoid generic names such as `system` or `backend`.
 
@@ -72,7 +81,7 @@ flowchart LR
 ## Step by step
 
 - [ ] **Select a Stage 1 discovery.** The feature must have legacy evidence.
-- [ ] **Create the feature folder.** Use the `NNN-short-name` pattern in `specs/`.
+- [ ] **Create the feature folder.** Use the `NNN-short-name` pattern in `.specs/`.
 - [ ] **Run `/speckit.specify`.** Generate `spec.md` with user stories, EARS requirements, acceptance criteria, and `source_legacy:`.
 - [ ] **Run `/speckit.clarify`.** Resolve questions before planning.
 - [ ] **Run `/speckit.plan`.** Generate the technical plan, risks, data, and contracts in `plan.md`.
@@ -104,7 +113,7 @@ flowchart LR
 
 ## Relationship to `02-modern-spec/`
 
-`02-modern-spec/` does not contain a second specification. Use it to record scope decisions and Stage 2 supporting material. The feature's EARS requirements, technical plan, and tasks belong in `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
+`02-modern-spec/` does not contain a second specification. Use it to record scope decisions and Stage 2 supporting material. The feature's EARS requirements, technical plan, and tasks belong in `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
 
 ---
 

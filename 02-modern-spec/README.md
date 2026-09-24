@@ -15,7 +15,7 @@
 | **Expected outcome** | Traceable `spec.md`, `plan.md`, and `tasks.md`, including DBA-owned data migration and consultation acceptance |
 
 > [!IMPORTANT]
-> Formal requirements, plans, and tasks live in `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
+> Formal requirements, plans, and tasks live in `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
 > This folder contains only Stage 2 supporting material, templates and scope decisions, and does not replace the Spec-Kit artifacts.
 
 ---

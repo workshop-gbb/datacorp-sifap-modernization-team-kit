@@ -51,10 +51,15 @@ flowchart LR
 Formal Spec-Kit artifacts for a feature live in:
 
 ```text
-specs/<NNN>-<feature>/
-├── spec.md
-├── plan.md
-└── tasks.md
+.specs/<NNN>-<feature>/
+├── spec.md          # EARS requirements and source traceability
+├── research.md      # decisions, rationale, alternatives, risks
+├── plan.md          # Modular Monolith design and delivery view
+├── data-model.md    # source-to-target entities and fields
+├── contracts/       # /api/v1 contracts, or a README stating why none
+├── quickstart.md    # runnable validation scenarios
+├── tasks.md         # ordered tasks, tests, verification ledger
+└── checklists/      # requirement-quality gates
 ```
 
 `02-modern-spec/` stores only supporting material and scope decisions. Do not create parallel formal artifacts outside the feature folder.

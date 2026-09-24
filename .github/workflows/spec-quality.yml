@@ -8,7 +8,8 @@ on:
             - ".github/workflows/spec-quality.yml"
             - ".github/scripts/**"
             - "**.md"
-            - "specs/**"
+            - ".specs/**"
+            - ".specify/**"
             - "docs/**"
             - "01-archaeology/**"
 
@@ -86,9 +87,9 @@ jobs:
                           if (match := requirement_declaration_pattern.match(line))
                       }
 
-                  specs_directory = Path("specs")
+                  specs_directory = Path(".specs")
                   if not specs_directory.is_dir():
-                      print("No specs/ directory yet. Skipping test traceability report.")
+                      print("No .specs/ directory yet. Skipping test traceability report.")
                       raise SystemExit
 
                   spec_requirements = {
@@ -132,14 +133,14 @@ jobs:
                   missing = sorted(spec_requirements - test_requirements)
                   if missing:
                       print(
-                          "::warning::REQ-IDs declared in specs/ but not yet referenced "
+                          "::warning::REQ-IDs declared in .specs/ but not yet referenced "
                           "by automated tests:"
                       )
                       print("\n".join(missing))
                   elif spec_requirements:
-                      print("All REQ-IDs declared in specs/ are referenced by automated tests.")
+                      print("All REQ-IDs declared in .specs/ are referenced by automated tests.")
                   else:
-                      print("No REQ-IDs found in specs/ yet.")
+                      print("No REQ-IDs found in .specs/ yet.")
                   PY
 
     legacy-traceability:
@@ -156,9 +157,9 @@ jobs:
                   from pathlib import Path
                   import re
 
-                  requirements_directory = Path("specs")
+                  requirements_directory = Path(".specs")
                   if not requirements_directory.is_dir():
-                      print("No specs/ directory yet. Skipping legacy-traceability gate.")
+                      print("No .specs/ directory yet. Skipping legacy-traceability gate.")
                       raise SystemExit
 
                   requirement_id = r"REQ-(?:\d+|[A-Z]+(?:-[A-Z]+)*-\d+)"
@@ -249,5 +250,5 @@ jobs:
                   if requirements_found:
                       print("All REQ-IDs declare a valid source_legacy. Gate passes.")
                   else:
-                      print("No REQ-IDs found in specs/ yet.")
+                      print("No REQ-IDs found in .specs/ yet.")
                   PY

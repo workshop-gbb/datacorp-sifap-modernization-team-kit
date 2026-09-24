@@ -1,77 +1,70 @@
 ---
-description: "Use when creating or reviewing automated tests, test strategy, specs, coverage gaps, regression tests, and quality gates."
-applyTo: "backend/src/test/**,**/*.test.*,**/*.spec.*,**/tests/**"
+description: "Use ao criar ou revisar testes automatizados, estratégia de testes, lacunas de cobertura, testes de regressão e quality gates em qualquer stack."
+applyTo: "**/*.test.*,**/*.spec.*,**/test_*.py,**/*_test.*,**/*Test.java,**/*Tests.cs,**/tests/**,**/test/**,**/__tests__/**"
 ---
 
-# Testing Conventions — JUnit, Vitest, and Traceability
+# Convenções de testes - estrutura, rastreabilidade e cobertura
 
-This file activates on any test file (`*.test.*`, `*.spec.*`, or anything under a `tests/` path), backend and frontend alike. It teaches test structure, naming, the backend (JUnit 5 + Testcontainers) and frontend (Vitest + Testing Library) tooling, REQ-ID traceability, and coverage targets. Tests are written **during** implementation, never bolted on afterward.
+Este arquivo é ativado para qualquer arquivo de teste, em backend ou frontend. Ele ensina estrutura e nomenclatura de testes, escolha de ferramentas por stack, rastreabilidade por REQ-ID e metas de cobertura. Testes são escritos **durante** a implementação, nunca depois.
 
-## Test Pyramid
+A stack de testes efetiva (framework, comandos e limites de cobertura) é a declarada em [copilot-instructions.md](../copilot-instructions.md) ou na constituição do projeto. As tabelas abaixo são referência quando o projeto ainda não definiu.
 
-| Layer | Tooling | Share |
-|---|---|---|
-| Unit (services, pure logic) | JUnit 5 / Vitest, no I/O | Most tests |
-| Integration (repositories, components) | Testcontainers / Testing Library | Fewer |
-| End-to-end | Only the critical flow | Fewest |
+## Pirâmide de testes
 
-The [`test-strategy`](../skills/test-strategy/SKILL.md) skill owns pyramid shape and coverage-target decisions.
+| Camada | O que prova | Proporção |
+| --- | --- | --- |
+| Unitário (lógica pura, serviços) | Regras de negócio sem I/O | A maioria |
+| Integração (repositórios, APIs, componentes) | Comportamento com dependências reais ou renderização | Menos |
+| Ponta a ponta | Fluxo crítico do usuário | Poucos |
 
-## Structure: Arrange-Act-Assert
+## Ferramentas de referência por stack
 
-Each test has three visible phases and asserts one behavior. Unit tests may
-mock repository interfaces to isolate domain behavior. Repository/integration
-tests use real PostgreSQL through Testcontainers; never mock the class under test.
+| Stack | Unitário | Integração | E2E |
+| --- | --- | --- | --- |
+| JavaScript/TypeScript (Node) | `node:test`, Vitest ou Jest | Supertest, Testcontainers | Playwright |
+| Frontend (React/Vue) | Vitest + Testing Library | Testing Library + MSW | Playwright |
+| Java | JUnit 5 + AssertJ | Testcontainers | Playwright |
+| Python | pytest | pytest + Testcontainers | Playwright |
+| .NET | xUnit ou NUnit | Testcontainers | Playwright |
 
-```java
-@Test
-void should_reject_duplicate_label() { // REQ-021
-    resourceRepository.save(Resource.of("alpha", new BigDecimal("10.00"))); // Arrange
-    var request = new CreateResourceRequest("alpha", new BigDecimal("5.00"));
-    assertThatThrownBy(() -> resourceService.create(request))            // Act
-        .isInstanceOf(ResourceConflictException.class);                  // Assert
-}
+Adote apenas as ferramentas que o projeto já usa ou que foram aprovadas em ADR.
+
+## Estrutura: Arrange-Act-Assert
+
+Cada teste tem três fases visíveis e verifica um comportamento. Faça mock apenas de fronteiras externas (rede, relógio, serviços de terceiros), nunca da classe ou função sob teste.
+
+```ts
+import { describe, it, expect } from 'vitest';
+import { calculateTotal } from './cart';
+
+describe('calculateTotal', () => {
+  it('should_apply_discount_when_coupon_is_valid', () => { // REQ-002
+    const items = [{ price: 100 }, { price: 50 }];            // Arrange
+    const total = calculateTotal(items, { coupon: 'OFF10' }); // Act
+    expect(total).toBe(135);                                  // Assert
+  });
+});
 ```
 
-## Naming
+## Nomenclatura
 
-Name tests `should_<expected behavior>_when_<condition>` (backend) or the same intent in a Testing Library `it(...)` (frontend).
+Nomeie testes como `should_<comportamento esperado>_when_<condição>` ou use a mesma intenção em linguagem natural no `it(...)`/`@DisplayName`. Mantenha o idioma consistente dentro do projeto.
 
 ```text
 should_return_409_when_identifier_already_exists
-should_render_empty_state_when_no_resources
+should_render_empty_state_when_no_items
+deve_rejeitar_sequencia_quando_tem_menos_de_tres_numeros
 ```
 
-## Backend: JUnit 5 + Testcontainers
+## Dependências reais versus dublês
 
-Repository and integration tests run against a real PostgreSQL 16 in a container — never H2 — so behavior matches production. Bind the container with `@ServiceConnection`.
+- Quando o comportamento de dados importa (consultas, transações, restrições), use a dependência real em contêiner (Testcontainers ou equivalente) em vez de um substituto em memória com semântica diferente.
+- Use dublês apenas para colaboradores lentos, não determinísticos ou inexistentes.
+- Não faça mock de tipos que você não controla; envolva-os em uma abstração fina primeiro.
 
-```java
-@Testcontainers
-@DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-class ResourceRepositoryTest {
+## Frontend
 
-    @Container
-    @ServiceConnection
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
-
-    @Autowired
-    ResourceRepository resourceRepository;
-
-    @Test
-    void should_find_resource_by_label_when_it_exists() { // REQ-021
-        resourceRepository.save(Resource.of("alpha", new BigDecimal("10.00")));
-        assertThat(resourceRepository.findByLabel("alpha")).isPresent();
-    }
-}
-```
-
-Backend business logic must include a happy path, a validation failure, and an auth failure.
-
-## Frontend: Vitest + Testing Library
-
-Query by accessible role or label — never by test-id when a role exists — and drive interaction with `user-event`. Avoid snapshot-only tests.
+Consulte elementos por papel acessível ou rótulo, nunca por `data-testid` quando existir um papel. Dirija a interação com `user-event`. Evite testes apenas de snapshot.
 
 ```tsx
 import { render, screen } from '@testing-library/react';
@@ -83,54 +76,48 @@ describe('ArchiveButton', () => {
   it('should call onArchive when clicked', async () => { // REQ-032
     const onArchive = vi.fn().mockResolvedValue(undefined);
     render(<ArchiveButton id="1" onArchive={onArchive} />);
-    await userEvent.click(screen.getByRole('button', { name: /archive/i }));
+    await userEvent.click(screen.getByRole('button', { name: /arquivar/i }));
     expect(onArchive).toHaveBeenCalledWith('1');
   });
 });
 ```
 
-## REQ-ID Traceability
+## Rastreabilidade por REQ-ID
 
-Every test that verifies a requirement names its REQ-ID in an inline comment. This feeds the non-blocking `spec-traceability` report in [`spec-quality.yml`](../workflows/spec-quality.yml), which lists REQ-IDs that no test references yet. Requirement authoring follows the [EARS validation skill](../skills/ears-validate/SKILL.md).
+Todo teste que verifica um requisito cita o ID em comentário na mesma linha ou logo acima (`// REQ-NNN`, `# REQ-NNN`). Isso alimenta a verificação de rastreabilidade descrita em [sdd-artifacts.instructions.md](sdd-artifacts.instructions.md), que lista requisitos ainda não referenciados por testes.
 
-## Coverage Targets
+## Metas de cobertura
 
-The workshop H3 targets are **at least 70% backend line coverage** and
-**60% frontend line coverage**, as defined in the
-[handoff contract](../../00-TEAM-FLOW.md#7-definition-of-done-by-handoff).
-These are exercise thresholds, not evidence that business behavior is correct.
-The team configures enforcement in its actual build/test setup; the shipped
-workflow alone does not create JaCoCo instrumentation or those thresholds.
-Cover critical branches and REQ-ID acceptance explicitly. A stricter target
-requires a recorded team decision, not a conflicting default from another prompt.
+Use os limites definidos pelo projeto. Se não houver, proponha limites e registre-os como decisão do time (ponto de partida comum: 80% de linhas e 70% de branches, com meta maior para regras de negócio). Configure os limites na ferramenta de cobertura para que o comando de teste falhe abaixo do mínimo.
 
 > [!NOTE]
-> Coverage is a floor, not a goal. A branch with no assertion is untested even when the line is "covered" — assert the behavior, not just the call.
+> Cobertura é piso, não objetivo. Um branch sem asserção não foi testado, mesmo que a linha conste como "coberta". Verifique comportamento, não apenas a chamada.
 
-## Conventions
+## Convenções
 
-| Rule | Rationale |
-|---|---|
-| Arrange-Act-Assert, one behavior per test | Readable, isolate the failure |
-| Mock external boundaries only | Real DB via Testcontainers catches real bugs |
-| `should_<behavior>_when_<condition>` naming | Intent is obvious from the report |
-| Inline `// REQ-NNN` on requirement tests | Keeps spec ↔ test traceability alive |
-| Written during implementation | No untested code merges |
+| Regra | Motivo |
+| --- | --- |
+| Arrange-Act-Assert, um comportamento por teste | Legível e isola a falha |
+| Mock apenas de fronteiras externas | Dependências reais capturam bugs reais |
+| Nomes `should_<comportamento>_when_<condição>` | Intenção clara no relatório |
+| Comentário `REQ-NNN` em testes de requisito | Mantém a rastreabilidade spec-teste ativa |
+| Escritos durante a implementação | Código sem teste não é integrado |
 
-## Do / Do Not
+## Faça / Não faça
 
-| Do | Do not |
-|---|---|
-| Use Testcontainers PostgreSQL 16 | Substitute H2 for integration tests |
-| Query by role/label | Query by `data-testid` when a role exists |
-| Assert behavior and edge branches | Rely on snapshot-only or line-only coverage |
-| Write the test with the code | Add tests after the feature is "done" |
+| Faça | Não faça |
+| --- | --- |
+| Usar a dependência real em contêiner quando dados importam | Substituir o banco por um equivalente em memória com semântica diferente |
+| Consultar por papel/rótulo | Consultar por `data-testid` quando existe um papel |
+| Verificar comportamento e branches de borda | Depender apenas de snapshots ou cobertura de linhas |
+| Escrever o teste junto com o código | Adicionar testes depois que a funcionalidade está "pronta" |
+| Pular ou enfraquecer teste somente com issue e justificativa | Pular testes para forçar pipeline verde |
 
-## Checklist Before Opening a PR
+## Checklist de PR
 
-- [ ] New behavior has unit tests; persistence has a Testcontainers integration test
-- [ ] Tests follow Arrange-Act-Assert and the `should_..._when_...` naming
-- [ ] Requirement-driven tests carry an inline `// REQ-NNN` comment
-- [ ] Business logic covers happy path, validation failure, and auth failure
-- [ ] Coverage meets the H3 backend/frontend targets and critical behavior has meaningful assertions
-- [ ] Domain unit tests isolate dependencies; persistence and data reconciliation are independently checked against real PostgreSQL
+- [ ] Comportamento novo tem testes unitários; persistência tem teste de integração com dependência real quando aplicável
+- [ ] Testes seguem Arrange-Act-Assert e a convenção de nomes do projeto
+- [ ] Testes orientados a requisito têm comentário `REQ-NNN`
+- [ ] Regras de negócio cobrem caminho feliz, falha de validação e, quando houver, falha de autorização
+- [ ] Cobertura atende ao mínimo definido pelo projeto
+- [ ] Nenhuma fronteira externa ficou sem mock e nenhuma dependência real necessária foi substituída por mock

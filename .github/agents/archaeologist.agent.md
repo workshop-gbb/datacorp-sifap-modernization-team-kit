@@ -101,4 +101,4 @@ as the authoritative gate, not arbitrary catalogue-size targets.
 Stage 1 precedes formal Spec-Kit authoring. Generate evidence in the
 [stage artifacts](../../01-archaeology/README.md); do not create requirements
 or approve target models yet. H1 transfers the discovery report, data evidence,
-and blockers into the official `specs/<NNN>-<feature>/` workflow.
+and blockers into the official `.specs/<NNN>-<feature>/` workflow.

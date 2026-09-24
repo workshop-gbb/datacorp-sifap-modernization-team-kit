@@ -37,7 +37,7 @@ Use this skill to guide behavior-preserving modernization of legacy systems. The
 ## Folder contract
 
 - `01-archaeology/legacy-sifap/**`: legacy source evidence and behavior. Read-only.
-- `01-archaeology/**` and `specs/<NNN>-<feature>/`: briefs, assessments, maps, rule catalogs, EARS specs, and reports.
+- `01-archaeology/**` and `.specs/<NNN>-<feature>/`: briefs, assessments, maps, rule catalogs, EARS specs, and reports.
 - `backend/**` and `frontend/**`: transformed or replacement implementation and tests.
 
 ## Rules

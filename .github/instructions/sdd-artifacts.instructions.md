@@ -1,113 +1,117 @@
 ---
-applyTo: ".specs/**/*.md,.specs/**/*.yaml,.specs/**/*.json"
-description: "Use when editing tracked SDD artifacts that require naming, EARS, traceability, evidence, or status conventions."
+description: "Use ao criar ou editar artefatos SDD (CONSTITUTION.md, frd.md, nfrd.md, spec.md, plan.md, tasks.md, CODEMAP.md, ADRs, decisões de escopo) que exigem pacote completo, convenções de nomenclatura, EARS, rastreabilidade, evidências ou status."
+applyTo: ".spec/**/*.md,.spec/**/*.yaml,.spec/**/*.json,docs/adr/**/*.md,docs/decisions/**/*.md,CONSTITUTION.md,CODEMAP.md"
 ---
 
-# Specification-Driven Development Artifacts
+# Artefatos de Spec-Driven Development (SDD)
 
-The `sdd-requirements-engineer` skill owns lifecycle and generation procedures. These instructions own only the durable shape of files under `.specs/`.
+A skill [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md) é dona dos procedimentos e dos modelos. Estas instruções são donas do layout, dos nomes de arquivo, da completude e das decisões de apoio. Toda especificação fica sempre dentro da pasta `.spec/` na raiz do repositório. Não crie árvores paralelas (por exemplo, `specs/` ou `.specs/`).
 
-## Artifact Contracts
+## Pacote de artefatos
 
-Every canonical feature package contains the same ten feature artifacts:
+Todo artefato abaixo é obrigatório na etapa que o produz e segue o modelo completo da skill. Os modelos estão em [spec-templates.md](../skills/sdd-requirements-engineer/references/spec-templates.md), [frd-template.md](../skills/sdd-requirements-engineer/references/frd-template.md) e [nfrd-template.md](../skills/sdd-requirements-engineer/references/nfrd-template.md).
 
-- `SPECIFICATION.md`
-- `ANALYSIS.md`
-- `DESIGN.md`
-- `TASKS.md`
-- `TESTING.md`
-- `DECISIONS.md`
-- `CHECKLIST.md`
-- `CROSS_ANALYSIS.md`
-- `VERIFICATION.md`
-- `SOURCE_TRACEABILITY.md`
+### Nível do repositório
 
-Every package also carries two subdirectories, both required by
-`scripts/validate-specs.py`:
+| Artefato | Modelo | Etapa que cria ou atualiza | Responsabilidade |
+| --- | --- | --- | --- |
+| `CONSTITUTION.md` (ou a constituição existente) | `CONSTITUTION` | `/write-ears-spec`, quando ainda não existir | Princípios `CON-NNN`, governança e regras de emenda |
+| `CODEMAP.md` | Contrato de `/plan-architecture` | `/plan-architecture` | Módulos, fluxo de dados, integrações e cobertura de REQ-IDs |
+| `docs/adr/NNNN-<slug>.md` | `DECISIONS` | `/plan-architecture` | Decisão estrutural ou nova dependência que exige aprovação humana |
 
-- `checkpoints/` holding `spec-to-plan.yaml`, `plan-to-tasks.yaml` and
-  `test-coverage.yaml`.
-- `contracts/` holding `manifest.yaml`, which declares which canonical
-  contracts the package provides, alongside the contract files themselves.
+### Por funcionalidade (`.spec/<NNN>-<funcionalidade>/`)
 
-Four of the ten markdown artifacts -- `CHECKLIST.md`, `CROSS_ANALYSIS.md`,
-`VERIFICATION.md` and `SOURCE_TRACEABILITY.md` -- are generated from the other
-six by `scripts/generate-sdd-support-artifacts.py`. Author the six and run the
-generator; hand-authoring the four invites the two sides to disagree.
+| Arquivo | Modelo | Etapa que cria ou atualiza | Responsabilidade |
+| --- | --- | --- | --- |
+| `frd.md` | FRD | `/write-ears-spec`, `/validate-spec` | Problema, resultados, sinais de sucesso, escopo, atores e permissões, domínio e ciclo de vida, requisitos por domínio, interações externas, resumo, disposições, incrementos, perguntas e revisão |
+| `nfrd.md` | NFRD | `/write-ears-spec`, `/validate-spec` | Aplicabilidade de todas as categorias de qualidade, contextos de medição, envelope de medição por NFR, segurança e conformidade, restrições tecnológicas, resumo, bloqueios e revisão |
+| `spec.md` | `SPECIFICATION` e `SOURCE_TRACEABILITY` | `/write-ears-spec`, `/validate-spec` | Declaração EARS canônica, `origem:`, aceite, verificação planejada, registro de fontes, matriz de rastreabilidade, premissas, bloqueios, perguntas, disposições, validação e aprovação |
+| `plan.md` | `ANALYSIS`, `DESIGN` e `DECISIONS` | `/plan-architecture` | Análise (evidências, lacunas, opções, riscos), portfólio de design completo, decisões, estratégia de testes, visão de entrega e fases |
+| `tasks.md` | `TASKS`, `TESTING`, `CHECKLIST`, `CROSS_ANALYSIS` e `VERIFICATION` | `/break-down-tasks`; evidências por `/implement-task` e `/verify-quality` | Gate pré-implementação, tarefas RED/GREEN, grafo, mapa de testes, checklist, análise cruzada, verificação, desvios, gate de conclusão e registro de execução |
 
-Reuse the repository-level `.specs/CONSTITUTION.md`. Do not create a
-feature-local constitution as a substitute for missing feature artifacts.
-Optional `IMPLEMENTATION_PLAN.md`, `TEST_PLAN.md`, or machine-readable test
-manifests may supplement the portfolio but never replace an artifact above.
-Historical packages follow the same content-quality and traceability standard;
-their status may be historical or superseded, but their artifacts must remain
-substantive and internally consistent.
+A pesquisa de UX (`docs/ux/<funcionalidade>-pesquisa.md`, de `/research-ux`) é insumo do pacote quando houver interface. Plano de implementação separado, plano de testes separado e manifesto de testes legível por máquina são os únicos artefatos adicionais; crie-os apenas quando rollout, migração, ambientes de teste ou automação existente exigirem, e vincule-os a partir do artefato dono.
 
-- `SPECIFICATION.md` owns canonical REQ/NFR statements, acceptance scenarios,
-  assumptions, dependencies, open decisions, and `implementation_status`.
-- `ANALYSIS.md` owns the gate summary, cross-artifact traceability, dated
-  validation evidence, current findings, approval conditions, and sign-off.
-- `DESIGN.md` owns architecture, system context, components, deployment, state,
-  critical sequences, data flow and lifecycle, interfaces, errors, security,
-  observability, implementation surface, phased development, and the delivery
-  trace from requirements through evidence.
-- `TASKS.md` owns the dependency DAG, test mapping, phased checklist, completion
-  gate, and dated execution ledger. A checked task must appear in the
-  verification-sweep ledger; code presence without complete acceptance evidence
-  stays unchecked and is reported as partial.
-- `TESTING.md` owns the named test catalog, deterministic commands, evidence
-  contract, exit criteria, and dated verification status.
-- `DECISIONS.md` owns stable decision IDs, alternatives, consequences,
-  evidence, requirement traces, and revisit triggers.
+Preserve especificações existentes e seus IDs; não as renomeie como parte de uma nova funcionalidade. Quando um pacote existente não tiver algum dos arquivos acima, crie o arquivo ausente na próxima execução da etapa dona sem reescrever o que já existe.
 
-## Diagram and Task Presentation
+## Completude
 
-- Use the same light neutral Mermaid palette in every graph-like SDD diagram:
-  white feature-owned nodes, light-gray zones/groupings, and darker-gray
-  external systems or neighboring specifications.
-- Begin every Mermaid block, including sequence, ER, class, state, and gantt,
-  with the canonical `theme: base` directive defining white background and
-  primary nodes, dark-gray text and lines, light-gray secondary surfaces, and
-  darker-gray tertiary surfaces.
-- Give every `flowchart`, `graph`, and `classDiagram` the canonical `default`,
-  `zone`, and `external` class definitions. Do not put `classDef` in
-  `stateDiagram`, `sequenceDiagram`, `erDiagram`, or `gantt`; those types
-  inherit the same colors from the universal theme directive. In particular,
-  `stateDiagram-v2` treats `default` as a reserved token in current renderers.
-- Make architecture, component, deployment, state, sequence, and data-flow or
-  lifecycle views reviewable. Keep labels concise and move detail to tables.
-- In `DESIGN.md`, map REQ/NFR IDs to design components, tasks or plan items,
-  dependencies, tests/evidence, and current-versus-target state.
-- In `TASKS.md`, use `- [ ]` or `- [x]` task entries with stable task ID, `[S]`
-  or `[P]`, `[Plan:...]`, requirement trace, change surface, and acceptance
-  evidence. The Mermaid dependency graph and execution ledger must cover the
-  same task IDs.
+- Cada arquivo contém todas as seções do seu modelo, na ordem do modelo. Não omita seções.
+- Seção sem conteúdo aplicável permanece com `NÃO APLICÁVEL: <motivo>`. Valor desconhecido fica `PENDENTE` ou `BLOQUEADO`, com responsável e impacto.
+- Completude não autoriza invenção: nenhuma meta, ator, regra, decisão, diagrama de comportamento inexistente ou aprovação é criado para preencher uma seção.
+- `plan.md` tem todas as seções dos modelos `ANALYSIS` e `DESIGN`, cobrindo as 14 visões do portfólio de design. Contexto do sistema, implantação, modelo de estados, sequências críticas e fluxo de dados levam diagrama Mermaid quando aplicáveis; caso contrário, `NÃO APLICÁVEL` com motivo.
+- O modo `Requisitos` produz `frd.md`, `nfrd.md` e `spec.md` completos (e `CONSTITUTION.md`, se ausente) e não cria `plan.md` nem `tasks.md`. O modo `SDD completo` produz o pacote inteiro, respeitando a ordem das etapas e os status.
 
-## Conventions
+## Declaração canônica e referências
 
-- Name feature directories with a zero-padded numeric prefix and kebab-case slug, matching the `feature_id` in artifact frontmatter.
-- Use the established uppercase artifact names such as `SPECIFICATION.md`, `DESIGN.md`, `TASKS.md`, `SOURCE_TRACEABILITY.md`, `VERIFICATION.md`, and `DECISIONS.md`.
-- Give every normative requirement a unique stable ID and one observable EARS response using `SHALL`; do not reuse retired IDs for different behavior.
-- Give acceptance criteria stable IDs tied to their parent requirement.
-- Preserve bidirectional traceability from source and decision through requirement, design, task, test, verification, and evidence.
-- Distinguish requested, brownfield, official, repository-constraint, and greenfield claims; greenfield behavior requires an explicit decision.
-- Treat live-state claims as dated evidence with source, scope, result, and freshness limits. Plans and expected output are not proof of execution.
-- Keep status, implementation state, blockers, and verification results truthful; use `PENDING` or `BLOCKED` when evidence is absent.
-- Redact credentials, personal data, private tenant details, and sensitive command output from evidence.
+- A declaração EARS, os critérios `AC-<ID>-NN` e a verificação de cada requisito vivem somente em `spec.md`.
+- `frd.md` e `nfrd.md` referenciam requisitos por ID e acrescentam apenas o que é deles: domínio, atores, justificativa, dependências, falha e recuperação, aplicabilidade e envelope de medição. Não copiam nem redefinem a declaração normativa.
+- O envelope de medição de cada NFR vive em `nfrd.md`; o NFR correspondente em `spec.md` aponta para ele.
+- `plan.md` e `tasks.md` referenciam IDs; resumos não redefinem significado.
+- IDs, contagens e status concordam entre `frd.md`, `nfrd.md`, `spec.md`, `plan.md` e `tasks.md`.
 
-## Do / Don't
+## Constituição
 
-| Do | Don't |
-|---|---|
-| Preserve the canonical artifact names, IDs and traceability defined above | Substitute optional plans for required artifacts |
-| Retain dated execution evidence or an explicit blocker | Present artifact validation as implementation success |
-| Reuse the repository constitution and the owning skill's workflow | Invent a parallel lifecycle in these file-shape instructions |
+Reutilize `CONSTITUTION.md` quando existir. Se não existir, crie `CONSTITUTION.md` na raiz com o modelo `CONSTITUTION`, status `Rascunho`, derivando cada princípio `CON-NNN` de uma fonte verificável, como [copilot-instructions.md](../copilot-instructions.md) e as instruções em `.github/instructions/`. Não crie princípios sem fonte nem declare aprovação. `spec.md` registra o caminho da constituição.
 
-## PR Checklist
+## Requisitos e evidências
 
-- [ ] Required artifacts, metadata, IDs, and cross-references are internally consistent.
-- [ ] Every active requirement maps to acceptance, implementation, and verification evidence or an explicit blocker.
-- [ ] Artifact-only validation is not reported as implementation success.
-- [ ] `python3 scripts/validate-sdd-documents.py` passes for the canonical package.
-- [ ] `python3 scripts/validate-design-diagrams.py` reports every SDD Mermaid block
+- Use `REQ-NNN` para requisitos funcionais e `NFR-NNN` para não funcionais, salvo se o repositório já tiver outro esquema (por exemplo, `RF-01`/`RNF-01`). Preserve IDs existentes.
+- Classifique o padrão EARS e escreva uma única resposta observável usando `deve` (ou `shall` em projetos em inglês).
+- Coloque uma linha `origem:` até 20 linhas após a declaração de cada requisito e antes do próximo. Ela deve citar ao menos uma fonte verificável: `SRC-###` do registro de fontes, caminho de arquivo existente (documento de requisitos, código legado, ata, issue) ou `[GREENFIELD]` com justificativa explícita.
+- Dê aos novos critérios de aceite IDs estáveis `AC-<ID>-NN` (por exemplo, `AC-REQ-001-01`) em formato Dado/Quando/Então. Preserve IDs de aceite existentes.
+- Mantenha separados os estados de rascunho, aprovação, implementação e verificação. Registre `PENDENTE`, `BLOQUEADO` ou `NÃO APLICÁVEL` com motivo em vez de inventar execução ou aceite.
+
+## Apresentação de diagramas e tarefas
+
+- Aplique o [padrão de documentos SDD e Mermaid](../skills/sdd-requirements-engineer/references/sdd-document-and-mermaid-standard.md) a todo diagrama: tema claro universal e classes canônicas. Todo diagrama representa comportamento ou estrutura com fonte; seções sem esse conteúdo ficam `NÃO APLICÁVEL`.
+- Em `frd.md`, adicione diagrama de estados quando uma entidade tiver ciclo de vida.
+- Em `plan.md`, mapeie requisitos para componentes de design, tarefas, dependências, testes/evidências e estado atual versus alvo.
+- Em `tasks.md`, use checkboxes com ID estável de tarefa, metadados de dependência/paralelismo, rastreio de requisito e aceite, superfície de mudança e evidência planejada ou executada. Uma tarefa marcada exige evidência real de aceite no registro de execução datado.
+- Mantenha o grafo de tarefas consistente com a lista. Um ciclo red-green-refactor planejado não prova que os testes rodaram.
+
+## Verificações executáveis
+
+Se o repositório tiver um validador de rastreabilidade (script ou job de CI), execute-o a partir da raiz e anexe o resultado. Se não houver, faça a verificação manual abaixo e reporte o validador como `NÃO EXECUTADO (inexistente)`:
+
+- Todo arquivo do pacote da etapa existe e tem todas as seções do modelo, com `NÃO APLICÁVEL`, `PENDENTE` ou `BLOQUEADO` justificados.
+- Todo `REQ-NNN`/`NFR-NNN` ativo tem linha `origem:` válida em `spec.md`.
+- Todo `REQ-NNN` ativo aparece no resumo de `frd.md` e todo `NFR-NNN` ativo aparece no resumo de `nfrd.md`, sem declaração EARS copiada.
+- Todo requisito ativo aparece em `plan.md` e em pelo menos uma tarefa de `tasks.md`.
+- Todo teste que verifica um requisito referencia o ID em comentário (ver [tests.instructions.md](tests.instructions.md)).
+
+Validação textual não verifica semântica EARS, aprovações humanas, renderização Mermaid, precisão de âncoras de linha ou equivalência comportamental. Revise esses pontos explicitamente e anexe evidência de execução para verificações de runtime aplicáveis.
+
+## Convenções
+
+- Preserve nomes de arquivo em minúsculas e diretórios de funcionalidade com zero à esquerda (`001-`, `002-`).
+- Preserve a rastreabilidade bidirecional: fonte → requisito → design → tarefa → teste → resultado.
+- Trate afirmações sobre estado real como evidência datada, não como plano ou saída esperada.
+- Oculte credenciais, dados pessoais e saídas sensíveis de comandos nas evidências.
+
+## Faça / Não faça
+
+| Faça | Não faça |
+| --- | --- |
+| Mantenha `frd.md`, `nfrd.md`, `spec.md`, `plan.md` e `tasks.md` completos em `.spec/<NNN>-<funcionalidade>/` | Gerar arquivos em maiúsculas por seção (`DESIGN.md`, `TASKS.md`) ou especificações fora de `.spec/` |
+| Declare `NÃO APLICÁVEL` com motivo em seções sem conteúdo | Omitir seções do modelo ou preenchê-las com conteúdo inventado |
+| Mantenha a declaração EARS só em `spec.md` e referencie por ID | Copiar ou reescrever declarações normativas em `frd.md`, `nfrd.md`, `plan.md` ou `tasks.md` |
+| Use os validadores existentes e declare seus limites | Exigir scripts inexistentes ou declarar validação semântica a partir de busca textual |
+| Registre decisões humanas, evidências datadas ou bloqueios explícitos | Marcar trabalho planejado como concluído ou simular aprovação |
+
+## Verification
+
+- Required artifacts, metadata, IDs, and cross-references are internally consistent.
+- Every active requirement maps to acceptance, implementation, and verification evidence or an explicit blocker.
+- Artifact-only validation is not reported as implementation success.
+- `python3 scripts/validate-sdd-documents.py` passes for the canonical package.
+- `python3 scripts/validate-design-diagrams.py` reports every SDD Mermaid block
   themed and free of chromatic colors.
+
+## Checklist de PR
+
+- [ ] O pacote da etapa está completo: todo arquivo existe e toda seção do modelo está presente ou justificada como `NÃO APLICÁVEL`.
+- [ ] Os artefatos usam caminhos canônicos e IDs, fontes e critérios de aceite consistentes; `frd.md` e `nfrd.md` não redefinem declarações de `spec.md`.
+- [ ] Todo requisito ativo mapeia para verificações planejadas ou executadas, com lacunas explícitas.
+- [ ] Toda declaração `origem:` é válida e o relatório de referências em testes foi revisado.
+- [ ] Significado EARS, aprovação de escopo, renderização de diagramas e evidências de runtime foram revisados separadamente quando aplicável.
+- [ ] Validação de artefatos não é reportada como sucesso de implementação.

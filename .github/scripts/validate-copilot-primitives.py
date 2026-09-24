@@ -66,7 +66,8 @@ AGENT_RETIRED_KEYS = {
     "infer": "retired frontmatter key 'infer' (removed from the agent schema)",
 }
 
-PROMPT_ALLOWED_KEYS = {"name", "description", "agent", "model", "tools", "argument-hint"}
+PROMPT_ALLOWED_KEYS = {"name", "description",
+                       "agent", "model", "tools", "argument-hint"}
 PROMPT_REQUIRED_KEYS: set[str] = set()
 PROMPT_RETIRED_KEYS = {
     "mode": "stale key 'mode' (chat-mode syntax superseded by 'agent')",
@@ -77,7 +78,8 @@ INSTRUCTION_ALLOWED_KEYS = {"applyTo", "name", "description", "excludeAgent"}
 INSTRUCTION_REQUIRED_KEYS: set[str] = set()
 INSTRUCTION_RETIRED_KEYS: dict[str, str] = {}
 
-SKILL_NONSTANDARD_KEYS = {"license", "allowed-tools", "compatibility", "metadata"}
+SKILL_NONSTANDARD_KEYS = {"license",
+                          "allowed-tools", "compatibility", "metadata"}
 
 # --- Hook schema ------------------------------------------------------------
 
@@ -91,7 +93,11 @@ HOOK_TYPES = {"command", "http", "prompt"}
 
 # --- Repository policy ------------------------------------------------------
 
-STALE_PATHS = ["01-arqueologia", "02-spec-moderna", "06-agentes-de-estagio", "legado-sifap"]
+STALE_PATHS = ["01-arqueologia", "02-spec-moderna",
+               "06-agentes-de-estagio", "legado-sifap"]
+# Feature specifications live in `.specs/`; a bare root without the dot is retired.
+RETIRED_SPEC_ROOT_RE = re.compile(r"(?<![A-Za-z0-9_.\-])specs(?=/)")
+URL_TOKEN_RE = re.compile(r"\S*://\S*")
 
 # Files that may legitimately keep an inline markdownlint pragma. The root
 # .markdownlint-cli2.jsonc is otherwise the single source of truth.
@@ -103,7 +109,8 @@ COMPETING_TOOLS = [
     "Cursor", "Windsurf", "Codex", "Cline", "Continue", "Aider", "Codeium",
     "Tabnine", "IntelliJ", "Eclipse", "Neovim",
 ]
-TOOL_RE = re.compile(r"(?<![A-Za-z0-9])(" + "|".join(COMPETING_TOOLS) + r")(?![A-Za-z0-9])")
+TOOL_RE = re.compile(
+    r"(?<![A-Za-z0-9])(" + "|".join(COMPETING_TOOLS) + r")(?![A-Za-z0-9])")
 RECOMMEND_VERB_RE = re.compile(
     r"\b(use|uses|using|used|try|tries|trying|install|installs|installing|"
     r"adopt|adopts|adopting|switch|switching|migrate|migrating|recommend|"
@@ -133,7 +140,8 @@ class Reporter:
 
     def _add(self, level: str, check: str, file: str, line: int | None, message: str) -> None:
         self.findings.append(
-            {"level": level, "check": check, "file": file, "line": line, "message": message}
+            {"level": level, "check": check, "file": file,
+                "line": line, "message": message}
         )
         location = file if file else "repository"
         annotation = f"::{level} file={file}" if file else f"::{level} "
@@ -168,7 +176,8 @@ class Reporter:
             return
         by_check: dict[str, dict[str, int]] = {}
         for finding in self.findings:
-            bucket = by_check.setdefault(finding["check"], {"error": 0, "warning": 0})
+            bucket = by_check.setdefault(
+                finding["check"], {"error": 0, "warning": 0})
             bucket[finding["level"]] += 1
         for check in sorted(by_check):
             counts = by_check[check]
@@ -177,7 +186,8 @@ class Reporter:
                 f"  {counts['warning']:>3} warning(s)"
             )
         print("-" * 72)
-        print(f"  {'TOTAL':<24} {self.error_count:>3} error(s)  {self.warning_count:>3} warning(s)")
+        print(
+            f"  {'TOTAL':<24} {self.error_count:>3} error(s)  {self.warning_count:>3} warning(s)")
         print("=" * 72)
 
 
@@ -202,7 +212,8 @@ def tracked_files() -> list[str]:
         for root, dirs, files in os.walk(REPO_ROOT):
             dirs[:] = [d for d in dirs if d not in skip_dirs]
             for name in files:
-                rel = os.path.relpath(os.path.join(root, name), REPO_ROOT).replace(os.sep, "/")
+                rel = os.path.relpath(os.path.join(
+                    root, name), REPO_ROOT).replace(os.sep, "/")
                 if not rel.startswith(skip_prefixes):
                     paths.append(rel)
         return paths
@@ -324,7 +335,8 @@ def check_closed_schema(
             )
     for key in sorted(required):
         if key not in seen:
-            reporter.error(check, rel, 1, f"missing required frontmatter key '{key}'")
+            reporter.error(
+                check, rel, 1, f"missing required frontmatter key '{key}'")
 
 
 def check_agents(agent_files: list[str], reporter: Reporter) -> None:
@@ -332,7 +344,8 @@ def check_agents(agent_files: list[str], reporter: Reporter) -> None:
         check_agent_structure(rel, reporter)
         fm_lines = split_frontmatter(read_text(rel))
         if fm_lines is None:
-            reporter.error("agents", rel, 1, "missing or unterminated YAML frontmatter")
+            reporter.error("agents", rel, 1,
+                           "missing or unterminated YAML frontmatter")
             continue
         check_closed_schema(
             rel, fm_lines, AGENT_ALLOWED_KEYS, AGENT_REQUIRED_KEYS,
@@ -345,7 +358,8 @@ def check_prompts(prompt_files: list[str], valid_agent_ids: set[str], reporter: 
         check_prompt_structure(rel, reporter)
         fm_lines = split_frontmatter(read_text(rel))
         if fm_lines is None:
-            reporter.error("prompts", rel, 1, "missing or unterminated YAML frontmatter")
+            reporter.error("prompts", rel, 1,
+                           "missing or unterminated YAML frontmatter")
             continue
         check_closed_schema(
             rel, fm_lines, PROMPT_ALLOWED_KEYS, PROMPT_REQUIRED_KEYS,
@@ -364,7 +378,8 @@ def check_instructions(instruction_files: list[str], reporter: Reporter) -> None
         check_instruction_structure(rel, reporter)
         fm_lines = split_frontmatter(read_text(rel))
         if fm_lines is None:
-            reporter.error("instructions", rel, 1, "missing or unterminated YAML frontmatter")
+            reporter.error("instructions", rel, 1,
+                           "missing or unterminated YAML frontmatter")
             continue
         check_closed_schema(
             rel, fm_lines, INSTRUCTION_ALLOWED_KEYS, INSTRUCTION_REQUIRED_KEYS,
@@ -385,12 +400,14 @@ def check_skills(skill_files: list[str], reporter: Reporter) -> None:
         dirname = rel.split("/")[-2]
         fm_lines = split_frontmatter(read_text(rel))
         if fm_lines is None:
-            reporter.error("skills", rel, 1, "missing or unterminated YAML frontmatter")
+            reporter.error("skills", rel, 1,
+                           "missing or unterminated YAML frontmatter")
             continue
         seen = {key: idx for key, _inline, idx in top_level_entries(fm_lines)}
         for key in ("name", "description"):
             if key not in seen:
-                reporter.error("skills", rel, 1, f"missing required frontmatter key '{key}'")
+                reporter.error("skills", rel, 1,
+                               f"missing required frontmatter key '{key}'")
         for key in sorted(SKILL_NONSTANDARD_KEYS):
             if key in seen:
                 reporter.error(
@@ -475,23 +492,29 @@ def check_hooks(hook_files: list[str], subdir_hook_files: list[str], reporter: R
         try:
             data = json.loads(read_text(rel))
         except json.JSONDecodeError as exc:
-            reporter.error("hooks", rel, exc.lineno, f"invalid JSON: {exc.msg}")
+            reporter.error("hooks", rel, exc.lineno,
+                           f"invalid JSON: {exc.msg}")
             continue
         if data.get("version") != 1:
-            reporter.error("hooks", rel, 1, f"hook 'version' must be 1 (found {data.get('version')!r})")
+            reporter.error(
+                "hooks", rel, 1, f"hook 'version' must be 1 (found {data.get('version')!r})")
         hooks = data.get("hooks")
         if not isinstance(hooks, dict):
-            reporter.error("hooks", rel, 1, "hook file must contain a 'hooks' object")
+            reporter.error("hooks", rel, 1,
+                           "hook file must contain a 'hooks' object")
             continue
         for event, handlers in hooks.items():
             if event not in HOOK_EVENTS:
-                reporter.error("hooks", rel, 1, f"unknown hook event '{event}'")
+                reporter.error("hooks", rel, 1,
+                               f"unknown hook event '{event}'")
             if not isinstance(handlers, list):
-                reporter.error("hooks", rel, 1, f"event '{event}' must map to a list of handlers")
+                reporter.error(
+                    "hooks", rel, 1, f"event '{event}' must map to a list of handlers")
                 continue
             for handler in handlers:
                 if not isinstance(handler, dict):
-                    reporter.error("hooks", rel, 1, f"event '{event}' has a non-object handler")
+                    reporter.error("hooks", rel, 1,
+                                   f"event '{event}' has a non-object handler")
                     continue
                 handler_type = handler.get("type")
                 if handler_type not in HOOK_TYPES:
@@ -589,9 +612,11 @@ def iter_prose(rel: str):
 def check_markdown_structure(rel: str, reporter: Reporter) -> None:
     data = read_bytes(rel)
     if not data.endswith(b"\n"):
-        reporter.error("markdown-structure", rel, None, "file must end with exactly one trailing newline")
+        reporter.error("markdown-structure", rel, None,
+                       "file must end with exactly one trailing newline")
     elif data.endswith(b"\n\n"):
-        reporter.error("markdown-structure", rel, None, "file has more than one trailing newline")
+        reporter.error("markdown-structure", rel, None,
+                       "file has more than one trailing newline")
 
     lines = data.decode("utf-8", "replace").split("\n")
     mask = fence_mask(lines)
@@ -602,7 +627,8 @@ def check_markdown_structure(rel: str, reporter: Reporter) -> None:
         if not mask[offset] and H1_RE.match(lines[offset])
     ]
     if len(h1_lines) == 0:
-        reporter.error("markdown-structure", rel, None, "file has no H1 heading (expected exactly one)")
+        reporter.error("markdown-structure", rel, None,
+                       "file has no H1 heading (expected exactly one)")
     elif len(h1_lines) > 1:
         reporter.error(
             "markdown-structure", rel, h1_lines[1],
@@ -744,7 +770,8 @@ def canonical_section_title(title: str) -> str:
     language_file = REPO_ROOT / ".github/language.json"
     if not language_file.is_file():
         return title
-    language = json.loads(language_file.read_text(encoding="utf-8"))["language"]
+    language = json.loads(language_file.read_text(
+        encoding="utf-8"))["language"]
     if language not in {"en", "es", "pt-br"}:
         raise ValueError(f"Unsupported repository language: {language}")
     if language != "es":
@@ -771,7 +798,8 @@ def h2_sections(rel: str) -> list[tuple[str, int]]:
             continue
         heading = H2_RE.match(lines[i])
         if heading:
-            title = canonical_section_title(ATX_CLOSING_RE.sub("", heading.group(1)).strip())
+            title = canonical_section_title(
+                ATX_CLOSING_RE.sub("", heading.group(1)).strip())
             sections.append((title, i + 1))
     return sections
 
@@ -816,7 +844,8 @@ def check_prompt_structure(rel: str, reporter: Reporter) -> None:
     # document's headings and track the highest-ranked required section seen so
     # far; a required section whose rank is lower than that maximum appears too
     # late and is reported against the section it should have preceded.
-    canonical = {name: index for index, name in enumerate(PROMPT_REQUIRED_SECTIONS)}
+    canonical = {name: index for index,
+                 name in enumerate(PROMPT_REQUIRED_SECTIONS)}
     highest_rank = -1
     highest_title: str | None = None
     seen: set[str] = set()
@@ -860,7 +889,8 @@ def check_skill_structure(rel: str, reporter: Reporter) -> None:
 
 def check_instruction_structure(rel: str, reporter: Reporter) -> None:
     present = {title for title, _ in h2_sections(rel)}
-    _report_missing_sections(rel, present, INSTRUCTION_REQUIRED_SECTIONS, reporter)
+    _report_missing_sections(
+        rel, present, INSTRUCTION_REQUIRED_SECTIONS, reporter)
 
 
 # --- Repository policy checks ----------------------------------------------
@@ -905,7 +935,8 @@ def check_hackathon(text_files: list[str], reporter: Reporter) -> None:
     for rel in text_files:
         if rel in HACKATHON_EXEMPT_FILES:
             continue
-        source = iter_prose(rel) if rel.lower().endswith(".md") else _iter_all_lines(rel)
+        source = iter_prose(rel) if rel.lower().endswith(
+            ".md") else _iter_all_lines(rel)
         for lineno, line in source:
             if HACKATHON_RE.search(line):
                 reporter.error(
@@ -918,7 +949,8 @@ def check_stale_paths(text_files: list[str], reporter: Reporter) -> None:
     for rel in text_files:
         if rel in POLICY_EXEMPT_FILES:
             continue
-        source = iter_prose(rel) if rel.lower().endswith(".md") else _iter_all_lines(rel)
+        source = iter_prose(rel) if rel.lower().endswith(
+            ".md") else _iter_all_lines(rel)
         for lineno, line in source:
             match = STALE_RE.search(line)
             if match:
@@ -926,6 +958,14 @@ def check_stale_paths(text_files: list[str], reporter: Reporter) -> None:
                     "policy-stale-path", rel, lineno,
                     f"stale directory name '{match.group(0)}' (the repo was renamed; "
                     "update to the current English path)",
+                )
+            if not rel.startswith("01-archaeology/legacy-sifap/") and RETIRED_SPEC_ROOT_RE.search(
+                URL_TOKEN_RE.sub("", line)
+            ):
+                reporter.error(
+                    "policy-stale-path", rel, lineno,
+                    "feature specifications live in '.specs/<NNN>-<feature>/'; "
+                    "the dot-less root is retired",
                 )
 
 
@@ -974,13 +1014,19 @@ def main() -> int:
     # Restrict to files that actually exist so the gate never crashes on them.
     files = [f for f in tracked_files() if (REPO_ROOT / f).is_file()]
 
-    agent_files = [f for f in files if match(f, r"\.github/agents/[^/]+\.agent\.md$")]
-    prompt_files = [f for f in files if match(f, r"\.github/prompts/[^/]+\.prompt\.md$")]
-    instruction_files = [f for f in files if match(f, r"\.github/instructions/[^/]+\.instructions\.md$")]
-    skill_files = [f for f in files if match(f, r"\.github/skills/[^/]+/SKILL\.md$")]
+    agent_files = [f for f in files if match(
+        f, r"\.github/agents/[^/]+\.agent\.md$")]
+    prompt_files = [f for f in files if match(
+        f, r"\.github/prompts/[^/]+\.prompt\.md$")]
+    instruction_files = [f for f in files if match(
+        f, r"\.github/instructions/[^/]+\.instructions\.md$")]
+    skill_files = [f for f in files if match(
+        f, r"\.github/skills/[^/]+/SKILL\.md$")]
     hook_files = [f for f in files if match(f, r"\.github/hooks/[^/]+\.json$")]
-    subdir_hook_files = [f for f in files if match(f, r"\.github/hooks/[^/]+/.+/?hooks\.json$")]
-    github_markdown = [f for f in files if f.startswith(".github/") and f.lower().endswith(".md")]
+    subdir_hook_files = [f for f in files if match(
+        f, r"\.github/hooks/[^/]+/.+/?hooks\.json$")]
+    github_markdown = [f for f in files if f.startswith(
+        ".github/") and f.lower().endswith(".md")]
     all_markdown = [f for f in files if f.lower().endswith(".md")]
     text_files = [
         f for f in files

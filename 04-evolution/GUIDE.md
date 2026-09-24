@@ -149,7 +149,7 @@ Use [`../.github/prompts/stage-evolution-write-github-issue.prompt.md`](../.gith
 > [!IMPORTANT]
 > These limits ensure that the workshop ends with real evidence, not promises.
 
-- The Issue references `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` when the pending item comes from a specified feature.
+- The Issue references `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` when the pending item comes from a specified feature.
 - **At most one** greenfield capability, deliberately small, with a citable legacy constraint and a justified `[GREENFIELD]` requirement. A second one is a backlog issue.
 - A greenfield item never displaces data acceptance, and never weakens a legacy-backed requirement to fit the clock.
 - Every `impl/<NNN>-<feature>` branch starts from `develop` and opens a PR into `develop`; there is no `stage` branch.

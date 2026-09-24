@@ -19,7 +19,7 @@ At the beginning of Stage 3, when the team is setting up the data layer for a bo
 
 ## Preconditions
 
-- The feature's `specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` contain the approved data ownership, mappings, and requirements
+- The feature's `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` contain the approved data ownership, mappings, and requirements
 - The DDM file is accessible in `01-archaeology/legacy-sifap/adabas-ddms/`
 - The team selected the target package based on the modular monolith design
 - DBA and architects reviewed source-key lineage, precision, null/date semantics, and MU/PE treatment; unresolved mappings remain blockers

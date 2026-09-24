@@ -17,8 +17,8 @@ At the beginning of Stage 3, when the team starts implementing bounded contexts 
 
 ## Preconditions
 
-- `specs/<NNN>-<feature>/plan.md` exists with the required package structure
-- `specs/<NNN>-<feature>/spec.md` exists with EARS requirements
+- `.specs/<NNN>-<feature>/plan.md` exists with the required package structure
+- `.specs/<NNN>-<feature>/spec.md` exists with EARS requirements
 - The bounded context and target package are known
 - The Natural source file is accessible in `01-archaeology/legacy-sifap/`
 
@@ -63,7 +63,7 @@ tests under `backend/src/test/java/`, with source and REQ-ID traceability.
 You are the `@builder`. The team selected a Natural program to translate into Java.
 
 **Step 1 — Read the EARS requirements first.**
-Before touching the Natural file, read `specs/<NNN>-<feature>/spec.md` and
+Before touching the Natural file, read `.specs/<NNN>-<feature>/spec.md` and
 identify all requirements relevant to this program. List them. These
 requirements define what the Java code *must* do.
 

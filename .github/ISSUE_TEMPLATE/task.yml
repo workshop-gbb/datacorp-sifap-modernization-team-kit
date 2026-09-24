@@ -9,7 +9,7 @@ body:
     attributes:
       value: |
         > Use this template for one implementation task at a time.
-        > Tasks come from `specs/<NNN>-<feature>/tasks.md`.
+        > Tasks come from `.specs/<NNN>-<feature>/tasks.md`.
 
   - type: input
     id: task-id
@@ -23,7 +23,7 @@ body:
     id: feature-folder
     attributes:
       label: Feature folder
-      placeholder: "specs/<NNN>-<feature>/"
+      placeholder: ".specs/<NNN>-<feature>/"
     validations:
       required: true
 

@@ -89,7 +89,7 @@ extraction endpoint, source count, approval, or successful run.
 ## Spec-Kit Integration
 
 Stage 1 data evidence feeds H1 without defining a target schema.
-In Stage 2, co-author the data design in `specs/<NNN>-<feature>/plan.md`
+In Stage 2, co-author the data design in `.specs/<NNN>-<feature>/plan.md`
 and order pipeline, query, and QA work in `tasks.md`. Requirements keep
 `REQ-NNN` and `source_legacy:`. In Stages 3-4, record execution evidence
 and compare it against the approved plan using `/speckit.analyze`.

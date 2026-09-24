@@ -8,14 +8,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        > Use this template when you are starting a new spec in `specs/<NNN>-<feature>/`.
+        > Use this template when you are starting a new spec in `.specs/<NNN>-<feature>/`.
         > The Requirements Engineer or Product Owner typically opens this issue.
 
   - type: input
     id: feature-id
     attributes:
       label: Feature ID
-      description: Three-digit number — must match the folder name in `specs/`
+      description: Three-digit number — must match the folder name in `.specs/`
       placeholder: "003"
     validations:
       required: true

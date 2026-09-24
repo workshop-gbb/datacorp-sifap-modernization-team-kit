@@ -1,22 +1,23 @@
 # SDD document and Mermaid standard
 
-Use this as a content reference for official Spec-Kit artifacts under `specs/`.
-The [kit binding](../SKILL.md#binding-to-this-participant-kit) is authoritative:
-uppercase names below describe responsibilities within `spec.md`, `plan.md`,
-and `tasks.md`, not required additional files or a parallel `.specs/` tree.
+Use this as a content reference for Spec-Kit artifacts under
+`.specs/<NNN>-<feature>/`. The
+[SDD artifacts instruction](../../../instructions/sdd-artifacts.instructions.md)
+owns the layout; the [kit binding](../SKILL.md#binding-to-this-participant-kit)
+explains how each mode uses it. No uppercase file or second tree exists.
 
 ## Artifact responsibilities
 
-| Artifact | Required responsibility |
+| File | Required responsibility |
 | --- | --- |
-| `SPECIFICATION.md` | Canonical REQ/NFR statements, acceptance, assumptions, dependencies, open decisions, and evidence-based implementation status |
-| `ANALYSIS.md` | Gate summary, bidirectional traceability, dated evidence, findings, approval conditions, and sign-off |
-| `DESIGN.md` | Architecture, context, components, deployment, state, sequences, data, interfaces, failures, security, observability, implementation surface, delivery traceability, and phased state |
-| `TASKS.md` | Pre-gate, execution rules, dependency DAG, test mapping, phased checkboxes, completion gate, and execution ledger |
-| `TESTING.md` | Named tests, deterministic commands, failure injection, evidence contract, exit criteria, and dated verification state |
-| `DECISIONS.md` | Stable decisions, status, context, alternatives, consequences, traces, evidence, and revisit triggers |
-| `checkpoints/` | Machine-readable requirement-to-plan-to-task-to-test closure |
-| `contracts/` | Versioned API/state contracts or a reviewed non-applicability manifest |
+| `spec.md` | Canonical REQ statements, FR/NFR category, acceptance, assumptions, dependencies, open questions, source traceability, and evidence-based status |
+| `research.md` | Evidence, gaps, decisions with rationale and alternatives, risks, and approval conditions |
+| `plan.md` | Architecture, context, components, deployment, state, sequences, interfaces, failures, security, observability, implementation surface, delivery traceability, and phased state |
+| `data-model.md` | Entities, source-to-target field mapping, validation, and state transitions |
+| `contracts/` | Versioned API or event contracts, or a `README.md` stating non-applicability |
+| `quickstart.md` | Runnable validation scenarios, deterministic commands, and expected results |
+| `tasks.md` | Pre-gate, execution rules, dependency DAG, test mapping, phased checkboxes, cross-artifact analysis, completion gate, and verification ledger |
+| `checklists/` | Reviewer-owned requirement-quality items |
 
 ## Universal Mermaid theme
 
@@ -53,7 +54,7 @@ Keep diagrams reviewable:
 
 ## Required design portfolio
 
-When material to the feature, `DESIGN.md` includes:
+When material to the feature, `plan.md` includes:
 
 1. Architecture Overview
 2. System Context

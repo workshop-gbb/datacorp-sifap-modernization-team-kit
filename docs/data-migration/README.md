@@ -18,7 +18,7 @@ existing team evidence or mark a template complete merely because it exists.
 Stage 1 source maps, declaration dictionaries, reading coverage, and open
 questions use the [archaeology templates](../../01-archaeology/templates/).
 Formal requirements, architecture plans, and tasks remain in the existing
-`specs/<NNN>-<feature>/` tree; these records do not replace Spec-Kit artifacts.
+`.specs/<NNN>-<feature>/` tree; these records do not replace Spec-Kit artifacts.
 
 All execution results and approvals are unfilled. Keep sensitive extracts and
 record-level evidence outside the repository.

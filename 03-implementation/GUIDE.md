@@ -56,8 +56,8 @@ until the specified logic exists; this guide supplies no completed requirement.
 
 - [ ] The PO accepted the H2 handoff.
 - [ ] The `@builder` persona is selected in Copilot Chat.
-- [ ] `specs/<NNN>-<feature>/spec.md` has REQ-IDs with valid `source_legacy:` entries.
-- [ ] `specs/<NNN>-<feature>/plan.md` contains the decisions needed for the first task.
+- [ ] `.specs/<NNN>-<feature>/spec.md` has REQ-IDs with valid `source_legacy:` entries.
+- [ ] `.specs/<NNN>-<feature>/plan.md` contains the decisions needed for the first task.
 - [ ] The team defined the prototype's initial paths (`backend/`, `frontend/`, and, if needed, `infra/`).
 - [ ] DBA and architects approved source readiness, snapshot/extraction, mappings, load order, rerun/resume, and target recovery; QA defined independent reconciliation.
 - [ ] PO confirmed full authorized beneficiary coverage and the listing/search/detail acceptance criteria.

@@ -29,7 +29,7 @@ The Product Owner is responsible for translating business needs into executable 
 |---|---|---|
 | `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
 | `.github/skills/persona-product-owner/SKILL.md` | Skill | Product Owner role guidance for specification, backlog, and acceptance |
-| `.github/prompts/persona-product-owner-spec.prompt.md` | Prompt | `/spec` — writes a section of `specs/<NNN>-<feature>/spec.md` from user stories in EARS |
+| `.github/prompts/persona-product-owner-spec.prompt.md` | Prompt | `/spec` — writes a section of `.specs/<NNN>-<feature>/spec.md` from user stories in EARS |
 | `.github/prompts/persona-product-owner-update-spec.prompt.md` | Prompt | `/update-spec` — updates the specification when a feature changes |
 | `.github/prompts/persona-product-owner-acceptance-check.prompt.md` | Prompt | `/acceptance-check` — checks whether the code meets the acceptance criteria |
 | [Optional integration guidance](../README.md#how-to-activate-your-persona) | Reference | Verify real configured tools; no persona manifest is installed |

@@ -206,9 +206,9 @@ an accountable review before writing a requirement."
 
 | Artifact | Path | Done means |
 |---|---|---|
-| Formal specification | `specs/<NNN>-<feature>/spec.md` | Thin feature with REQ-IDs, EARS, and `source_legacy:` in every requirement |
-| Formal plan | `specs/<NNN>-<feature>/plan.md` | Decisions, risks, and approach are sufficient to start implementation |
-| Formal tasks | `specs/<NNN>-<feature>/tasks.md` | Implementation and test order are defined for the feature |
+| Formal specification | `.specs/<NNN>-<feature>/spec.md` | Thin feature with REQ-IDs, EARS, and `source_legacy:` in every requirement |
+| Formal plan | `.specs/<NNN>-<feature>/plan.md` | Decisions, risks, and approach are sufficient to start implementation |
+| Formal tasks | `.specs/<NNN>-<feature>/tasks.md` | Implementation and test order are defined for the feature |
 | Scope decision | `02-modern-spec/scope-decisions.md` | The PO confirmed what is in scope and what stays deferred |
 | Migration design | Feature `plan.md`, `tasks.md`, and [data migration records](docs/data-migration/) | DBA and architects approve mappings, snapshot consistency, load order, reject handling, rerun/recovery, and QA reconciliation; consultation covers all authorized beneficiaries |
 

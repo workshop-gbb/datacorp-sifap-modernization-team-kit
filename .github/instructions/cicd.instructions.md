@@ -17,8 +17,8 @@ This file activates when you edit workflows under `.github/workflows/`, composit
 | `ci.yml` · `frontend` | pnpm 9 + Node 20; `pnpm lint`, `pnpm typecheck`, `pnpm test --run --coverage` | Yes |
 | `ci.yml` · `infra` | `terraform fmt -check -recursive`, then `init -backend=false` + `validate` per module | Yes |
 | `spec-quality.yml` · `markdown-lint` | `markdownlint-cli2` over `**/*.md` | Yes |
-| `spec-quality.yml` · `spec-traceability` | Reports REQ-IDs in `specs/` not yet referenced by a test (emits `::warning::`) | No |
-| `spec-quality.yml` · `legacy-traceability` | Every REQ-ID in `specs/` must carry a valid `source_legacy:` line | Yes |
+| `spec-quality.yml` · `spec-traceability` | Reports REQ-IDs in `.specs/` not yet referenced by a test (emits `::warning::`) | No |
+| `spec-quality.yml` · `legacy-traceability` | Every REQ-ID in `.specs/` must carry a valid `source_legacy:` line | Yes |
 
 > [!IMPORTANT]
 > `legacy-traceability` fails the build; `spec-traceability` only warns. See [`spec-quality.yml`](../workflows/spec-quality.yml) for the exact `source_legacy:` format the gate accepts and the [EARS validation skill](../skills/ears-validate/SKILL.md) for requirement authoring.

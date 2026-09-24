@@ -7,7 +7,7 @@
 | Field | Value |
 |---|---|
 | Audience | DBA, with QA, architects, PO/RE, Developer, and DevOps |
-| Stage | Preparation and Stages 1-4 |
+| Stage | Preparation and Stages 1-3 |
 | Expected outcome | Source-derived records, independent reconciliation, complete query coverage, and tested recovery |
 
 ## Role
@@ -34,12 +34,12 @@ migration. Start with the [persona profile](PERSONA.md) and
 - [ ] During archaeology, use `/map-source-data` with the readers; do not copy a completed mapping or answer mysteries.
 - [ ] In Stage 2, co-design the migration with architects and have QA define independent validation.
 - [ ] In Stage 3, load the approved snapshot and expose the resulting records through the real application.
-- [ ] In Stage 4, verify reconciliation, replay/resume, recovery, and all-beneficiary query coverage.
+- [ ] In final validation, verify reconciliation, replay/resume, recovery, and all-beneficiary query coverage.
 
 ## Completion criteria
 
 - [ ] The source population and snapshot are evidenced.
-- [ ] The team produced its own source map and reviewed target decisions.
+- [ ] The participant produced its own source map and reviewed target decisions.
 - [ ] No unresolved rejects or unexplained differences remain.
 - [ ] All authorized beneficiaries are queryable through approved application flows.
 - [ ] QA independently verifies evidence and PO records actual acceptance.

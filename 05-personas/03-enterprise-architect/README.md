@@ -7,13 +7,13 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Person acting as Enterprise Architect in the workshop |
-| **Pair** | 2 · Architecture (with the Software Architect) |
-| **SDLC phase** | Architecture → Design → Security |
+| **Role scope** | Enterprise architecture responsibility (covered by the participant) |
+| **SDLC phase** | Stages 1-3: context, integration constraints, and scope decisions |
 | **Prerequisites** | [PERSONA.md](PERSONA.md) read |
 | **Expected outcome** | Kit validated, prompts accessible in Copilot Chat |
 
 > [!IMPORTANT]
-> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, handoff, and evaluation rubrics.
+> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, self-check, and evaluation rubrics.
 
 ---
 
@@ -27,7 +27,7 @@ The Enterprise Architect views the system within its ecosystem. In SIFAP (Paymen
 
 | **Artifact** | Type | Purpose |
 |---|---|---|
-| `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
+| `PERSONA.md` | Profile | Responsibilities, self-check, prompts, and rubric |
 | `.github/skills/persona-enterprise-architect/SKILL.md` | Skill | Architecture and security |
 | `.github/prompts/persona-enterprise-architect-create-constitution.prompt.md` | Prompt | `/create-constitution` |
 | `.github/prompts/persona-enterprise-architect-create-adr.prompt.md` | Prompt | `/create-adr` |

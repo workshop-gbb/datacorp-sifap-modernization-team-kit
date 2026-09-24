@@ -7,13 +7,13 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Person acting as Software Architect in the workshop |
-| **Pair** | 2 · Architecture (with the Enterprise Architect) |
-| **SDLC phase** | Design → Implementation Oversight |
+| **Role scope** | Software architecture responsibility (covered by the participant) |
+| **SDLC phase** | Stages 2-3: module boundaries, ADRs, and implementation design review |
 | **Prerequisites** | [PERSONA.md](PERSONA.md) read |
 | **Expected outcome** | Kit validated, prompts accessible in Copilot Chat |
 
 > [!IMPORTANT]
-> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, handoff, and evaluation rubrics.
+> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, self-check, and evaluation rubrics.
 
 ---
 
@@ -27,7 +27,7 @@ The Software Architect owns the system's internal structure. This role defines h
 
 | **Artifact** | Type | Purpose |
 |---|---|---|
-| `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
+| `PERSONA.md` | Profile | Responsibilities, self-check, prompts, and rubric |
 | `.github/skills/persona-software-architect/SKILL.md` | Skill | Software architecture |
 | `.github/prompts/persona-software-architect-codemap.prompt.md` | Prompt | `/codemap` |
 | `.github/prompts/persona-software-architect-impl-plan.prompt.md` | Prompt | `/impl-plan` |

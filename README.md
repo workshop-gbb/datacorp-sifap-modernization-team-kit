@@ -1,6 +1,4 @@
-# Team kit: SIFAP 2.0 workshop
-
-> **Track:** **Team kit** (you are here)
+# SIFAP 2.0 individual challenge kit
 
 Start at [`00-START-HERE.md`](00-START-HERE.md).
 
@@ -14,379 +12,155 @@ Start at [`00-START-HERE.md`](00-START-HERE.md).
 | **Português (BR)** | [`portugues-br`](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/tree/portugues-br) | [Start here (pt-BR)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/portugues-br/00-START-HERE.md) · [Documentation index (pt-BR)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/portugues-br/docs/README.md) · [Copilot instructions (pt-BR)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/portugues-br/.github/copilot-instructions.md) | `git clone --branch portugues-br https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit.git` |
 | **Español** | [`espanol`](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/tree/espanol) | [Start here (ES)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/espanol/00-START-HERE.md) · [Documentation index (ES)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/espanol/docs/README.md) · [Copilot instructions (ES)](https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit/blob/espanol/.github/copilot-instructions.md) | `git clone --branch espanol https://github.com/workshop-gbb/datacorp-sifap-modernization-team-kit.git` |
 
-Read the complete participant kit directly in this repository, on GitHub or in VS Code. Use the branches above to choose the documentation language.
-
-- Keep documentation and all Copilot primitive prose on `main` and `develop` in English, regardless of the conversation language.
-- Make and validate kit changes on `develop` first. Promote the reviewed English changes to `main`, then apply their equivalents in Brazilian Portuguese on `portugues-br` and Spanish on `espanol`; verify links and participant-only scope in each edition.
-- Keep Brazilian Portuguese documentation and Copilot primitive prose on `portugues-br`; do not merge the translated documentation tree into `main`.
-- Keep Spanish documentation and Copilot primitive prose on `espanol`; translations never replace English on `main` or `develop`.
-- Preserve file names, paths, technical identifiers, and original Natural/Adabas sources when translating.
-- Add other languages to this table only after their branches exist. Native language names are allowed in the English language selector.
-
-Relative links keep you on the selected branch. Use the table above to change the documentation language.
+Keep documentation and Copilot primitive prose on `main` and `develop` in English. Preserve file names, paths, technical identifiers, and original Natural/Adabas sources when translating.
 
 ---
 
 ![SIFAP modernization journey: from Natural and Adabas to Java 21 and Next.js 15](assets/hero-sifap-journey.svg)
 
-**The mission in one sentence:** you and four teammates use one workshop day to modernize a bounded slice of **SIFAP (Payment Inspection and Administration System)**, a Natural/Adabas system with approximately **30 years of history**, into Java 21 + Next.js 15 with evidence-backed behavior and data migration.
+**Mission:** one participant modernizes a bounded SIFAP capability — beneficiary listing, search, and detail — from Natural/Adabas evidence to Java 21 + Next.js 15 with reconciled PostgreSQL data.
 
-![Stage: overview](https://img.shields.io/badge/Stage-Overview-171717?style=flat-square) ![Duration: 8 hours](https://img.shields.io/badge/Duration-8%20hours-737373?style=flat-square) ![Audience: whole team](https://img.shields.io/badge/Audience-Whole%20team-A3A3A3?style=flat-square)
+![Stage: overview](https://img.shields.io/badge/Stage-Overview-171717?style=flat-square) ![Duration: 220 min](https://img.shields.io/badge/Duration-220%20min-737373?style=flat-square) ![Audience: individual](https://img.shields.io/badge/Audience-Individual-A3A3A3?style=flat-square)
 
 ---
 
 ## Scenario, chronology, and evidence
 
-The exercise models a long-lived payment system, not a complete production
-migration in eight hours. Its supplied architecture and source history begin
-in **1997**. At the **2026** workshop reference year, that spans 29 calendar
-years, or approximately three decades. "30-year-old" is rounded scenario
-language, not a reason to change source dates to 1996 or move the event to 2027.
+The exercise models a long-lived payment system, not a complete production migration in one afternoon. Its supplied architecture and source history begin in **1997**. At the **2026** workshop reference year, that spans approximately three decades. "30-year-old" is rounded scenario language, not a reason to change source dates.
 
-| Date or period | What it identifies | What it does not establish |
-|---|---|---|
-| 1997 | The original architecture and early source history in the [legacy documents](01-archaeology/legacy-sifap/legacy-docs/) | That every supplied member is the original 1997 version |
-| 1998 | Production launch as stated by the historical overview | Independently verified deployment evidence or 30 completed years in production |
-| 2008 / 2012 | Dated manual and business-rule snapshots in the same corpus | Current rules or proof that later code still agrees |
-| Later source/FDT timestamps | The version or historical observation stated by each artifact | A measurement of today's database or approval of a target model |
-| 2026 | This workshop edition and its modern tooling | A historical date to insert into archived documents |
-| Current execution time | A team's measured source snapshot, test run, or review | A result that can be copied from a template |
-
-Keep the legacy inputs unchanged. Compare the meaning, date, and scope of each
-source; record discrepancies as questions rather than silently reconciling them.
-Modern learning guides and tooling notes are not historical source evidence.
-Use only authorized synthetic records, never assumed production data.
-
-The dates, authors, and name index this kit stands behind are transcribed from
-the source headers in [`01-archaeology/legacy-sifap/CHRONOLOGY.md`](01-archaeology/legacy-sifap/CHRONOLOGY.md),
-and the divergences that period documents carry on purpose are registered in
-[declared drift](01-archaeology/legacy-sifap/DECLARED-DRIFT.md). A kit guide that
-contradicts a source header is a defect and fails the `chronology` CI job; a
-period document that contradicts one is the exercise.
-
-The collection includes later annotations, illustrative input periods and
-document exports. A batch period is not an execution timestamp; a document
-revision is not necessarily a system release. Word package metadata is from
-2026, and matching Word/Markdown basenames do not prove identical content.
-Cite the representation actually read and do not count two exports as
-independent corroboration.
-
-The day includes breaks and handoffs. Stage timeboxes are planning budgets,
-not a promise of a production-ready system. A team may finish with a verified
-increment and explicit blockers; it must not label an incomplete migration
-accepted to fit the clock.
+The dates, authors, and name index this kit stands behind are transcribed from [`01-archaeology/legacy-sifap/CHRONOLOGY.md`](01-archaeology/legacy-sifap/CHRONOLOGY.md), with deliberate divergences registered in [declared drift](01-archaeology/legacy-sifap/DECLARED-DRIFT.md). Cite the legacy representation actually read. Do not copy sensitive production data into Git, issues, logs, or screenshots.
 
 ---
 
-## Where to start (choose your profile)
+## Where to start
 
-| I am... | Start here |
+| I need... | Start here |
 |---|---|
-| **First time here or non-technical profile** | [`00-START-HERE.md`](00-START-HERE.md) - 15 guided minutes |
-| **Developer, I want the schedule** | [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) - 10 minutes |
-| **I want to understand the concepts first** | [`07-concepts/`](07-concepts/) - core concepts |
-| **I want to set up my environment** | [`00-SETUP.md`](00-SETUP.md) - laptop + Copilot |
-| **How does Git work in this workshop?** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) - one branch per persona |
-| **Something went wrong** | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
-| **I am the team lead** | [`docs/CHECKLIST-LIDER.md`](docs/CHECKLIST-LIDER.md) - hour by hour |
-| **I want to avoid common mistakes** | [`docs/lessons-learned.md`](docs/lessons-learned.md) |
-| **I will migrate and validate the data** | [`docs/DATA-MIGRATION.md`](docs/DATA-MIGRATION.md) - DBA-led lifecycle |
-| **I want to see the day's progress** | [`docs/STATUS.md`](docs/STATUS.md) |
+| **The pre-work and 14:00 action** | [`00-START-HERE.md`](00-START-HERE.md) |
+| **The challenge schedule** | [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) |
+| **Laptop setup** | [`00-SETUP.md`](00-SETUP.md) |
+| **Git and PR rules** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) |
+| **A visual map** | [`00-SITEMAP.md`](00-SITEMAP.md) |
+| **Concepts and glossary** | [`07-concepts/`](07-concepts/) |
+| **Cross-cutting docs** | [`docs/README.md`](docs/README.md) |
+| **Progress template** | [`docs/STATUS.md`](docs/STATUS.md) |
 
 ---
 
 ## Participant kit scope
 
-This repository contains only the materials teams need to complete the exercises.
+This repository contains participant exercise materials only.
 
 | Included | Purpose |
 |---|---|
-| Stage guides and persona kits | Guide each participant's work |
-| Local Natural sources, DDMs, FDT and historical documents | Supply evidence for discovery and exercise traceability |
-| Specification, decision, progress and data-validation templates | Capture the team's own findings and deliverables |
-| Copilot primitives and CI checks | Support implementation and validation by participants |
+| Stage guides and role kits | Guide the responsibilities one participant covers alone |
+| Local Natural sources, DDMs, FDT, and historical documents | Supply evidence for discovery and traceability |
+| Specification, decision, progress, and data-validation templates | Capture your findings and deliverables |
+| Copilot primitives and CI checks | Support implementation and validation |
 
 > [!IMPORTANT]
-> The website and its Pages publication belong to the instructor repository, not this kit.
-> Instructor demos, answer keys, running legacy or modern reference solutions, and environment access or administration instructions are not participant deliverables.
-> The local legacy corpus is reading material; each team builds its own solution.
+> The website, Pages publication, instructor demos, answer keys, running reference solutions, and judge scripts belong to the private instructor repository. The local legacy corpus is reading material; you build your own solution.
 
-**Data is part of the delivery.** The DBA leads readiness checks on an authorized,
-populated Adabas source, data discovery, migration planning with the architects,
-extraction and loading into PostgreSQL, and reconciliation with QA. The modern
-application must support authorized listing, search, and consultation of all
-beneficiaries in the agreed source population. A schema or a new PostgreSQL seed
-alone is not a migration. Follow the [data migration guide](docs/DATA-MIGRATION.md);
-source administration and credentials remain outside this kit.
+Data is part of the delivery. You must establish authorized source readiness, plan extraction and loading, migrate to PostgreSQL, reconcile records with QA-style evidence, and prove listing, search, and detail for the complete migrated beneficiary population. Follow [the data migration guide](docs/DATA-MIGRATION.md); source administration and credentials remain outside this kit.
 
 ---
 
-## How the workshop is organized
+## How the challenge is organized
 
-The workshop has **four sequential stages** and **five persona pairs** that work in parallel inside each stage. The final goal is a working SIFAP 2.0 slice with migrated, reconciled data and verified participant acceptance.
+The individual challenge has three build stages followed by judge validation. Stage 4 materials remain in the repository for post-challenge learning, but they are not used in the timed challenge. See [ADR-0003](docs/adr/0003-individual-challenge-format.md).
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
 flowchart LR
     classDef step fill:#F5F5F5,stroke:#171717,color:#171717
-    classDef handoff fill:#FFFFFF,stroke:#525252,color:#171717
+    classDef check fill:#FFFFFF,stroke:#525252,color:#171717
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
 
     E1["Stage 1<br/>Archaeology<br/>@archaeologist"]:::step
-    H1["Handoff H1<br/>5 min sync"]:::handoff
+    C1["C1<br/>self-check"]:::check
     E2["Stage 2<br/>Specification<br/>@architect"]:::step
-    H2["Handoff H2<br/>5 min sync"]:::handoff
-    E3["Stage 3<br/>Implementation<br/>@builder"]:::step
-    H3["Handoff H3<br/>5 min sync"]:::handoff
-    E4["Stage 4<br/>Evolution<br/>@evolution"]:::step
-    R["SIFAP 2.0<br/>running"]:::result
+    C2["C2<br/>self-check"]:::check
+    E3["Stage 3<br/>Implementation + migration<br/>@builder"]:::step
+    C3["C3<br/>submission PR"]:::check
+    J["Judge validation"]:::result
 
-    E1 --> H1 --> E2 --> H2 --> E3 --> H3 --> E4 --> R
+    E1 --> C1 --> E2 --> C2 --> E3 --> C3 --> J
 ```
 
-- **Five people** = five persona pairs, each pair co-owns two SDLC roles
-- **Four stages** = each stage has a dedicated Copilot agent
-- **Handoffs (H1, H2, H3)** = a five-minute sync between the pair leaving the stage and the pair entering it
-- **CI green** = a passing integration pipeline validates every Pull Request
-- **Final goal** = SIFAP 2.0 querying migrated PostgreSQL data, with source-to-target reconciliation
+| Time | Step | Agent |
+|---|---|---|
+| 14:00-14:50 | Stage 1 — Archaeology | `@archaeologist` + `@dba` as needed |
+| 14:50-15:30 | Stage 2 — Specification | `@architect` + `@dba` as needed |
+| 15:30-17:10 | Stage 3 — Implementation and data migration | `@builder` + `@dba` |
+| 17:10-17:40 | Final judge validation | Judge |
+
+The first two participants whose submission PRs pass judge validation win.
 
 ---
 
-## The narrative arc
-
-The four stages are one continuous argument, not four disconnected exercises.
-Each stage answers a question the previous stage made unavoidable, and each one
-is where a different Copilot mode earns its cost.
-
-| Act | Stage | The question | Copilot mode that carries it | Evidence it leaves |
-|---|---|---|---|---|
-| I — The system nobody understands | 1 | What does it actually do? | **Ask** — read, explain, interrogate | Rules cited as `file#Lstart-Lend` |
-| II — Deciding what to preserve | 2 | What is a business rule, and what is a 1997 accident? | **Ask + Plan** | EARS requirements with `source_legacy:`, ADRs |
-| III — Proving equivalence | 3 | Does the new system behave like the old one? | **Plan + local Agent** | Equivalence tests, reconciled data |
-| IV — Delegating the repeatable | 4 | What can be handed off safely? | **Coding agent** — issue to PR | A reviewed PR, or a recorded blocker |
-| V — The return on the migration | 4 | What is now possible that was not possible before? | **Agent + human review** | One `[GREENFIELD]` capability, justified |
-
-Act V is what makes Acts I to IV worth doing. A migration that only reproduces
-1997 behavior has spent a day arriving where the organization already was. The
-rule that keeps it honest: a capability counts as new only when the team can
-point at the legacy constraint that prevented it. See
-[Stage 4](04-evolution/GUIDE.md#concept-closing-the-arc-with-something-the-legacy-could-not-do).
-
-> [!NOTE]
-> The method is the transferable part. SIFAP is Natural/Adabas because that is
-> the corpus this kit ships, but the same five acts apply to COBOL/CICS, Delphi,
-> VB6, PL/SQL, and an undocumented Java or .NET monolith. The mapping is in
-> [the method beyond mainframe](07-concepts/07-method-beyond-mainframe.md).
-
----
-
-## Kit structure (recommended reading order)
+## Kit structure
 
 ```text
 workspace/
-├── README.md                            <- you are here
-├── 00-START-HERE.md                     <- 15 min for anyone
-├── 00-SETUP.md                          <- set up laptop + Copilot
-├── 00-TEAM-FLOW.md                      <- canonical schedule for the day
-├── 00-SITEMAP.md                        <- visual map of the kit
-├── 00-GIT-WORKFLOW.md                   <- branches, PRs, merges
-│
-├── 01-archaeology/                      STAGE 1 - read legacy SIFAP
-│   ├── GUIDE.md                         (stage walkthrough)
-│   ├── LEGACY-EXPLORATION-CHECKLIST.md  (required gate before Stage 2)
-│   └── legacy-sifap/                    (24 Natural members + 4 DDMs + 1 FDT)
-├── 02-modern-spec/                      STAGE 2 - write EARS, ADRs, C4
-├── 03-implementation/                   STAGE 3 - Java + Next.js + tests
-├── 04-evolution/                        STAGE 4 - Agent mode + Terraform
-│
-├── 05-personas/                         10 personas (pick 2 = your pair)
-├── 06-stage-agents/                     4 Copilot agents (1 per stage)
-├── 07-concepts/                         core concepts (EARS, ADR, SDD, agents)
-├── 09-cheat-sheets/                     3 quick reference cards
-│
-├── docs/                                FAQ, troubleshooting, team runbook, ADRs
-├── assets/                              SVGs and diagrams
-└── .spec/                               Spec-Kit artifacts created by the team
+├── README.md
+├── 00-START-HERE.md
+├── 00-SETUP.md
+├── 00-TEAM-FLOW.md
+├── 00-SITEMAP.md
+├── 00-GIT-WORKFLOW.md
+├── 01-archaeology/          Stage 1 - read legacy SIFAP
+├── 02-modern-spec/          Stage 2 - write EARS, ADRs, design
+├── 03-implementation/       Stage 3 - Java + Next.js + tests + migration
+├── 04-evolution/            Post-challenge reference only
+├── 05-personas/             10 role responsibilities you cover yourself
+├── 06-stage-agents/         Stage agents plus cross-stage @dba
+├── 07-concepts/             Core concepts
+├── 09-cheat-sheets/         Quick reference cards
+├── docs/                    Cross-cutting docs, ADRs, STATUS
+└── .spec/                   Spec-Kit artifacts
 ```
 
 ---
 
-## The five pairs (choose yours)
-
-Each person takes **one pair** (two personas) and keeps it all day.
-
-| Pair | Personas | SDLC phase |
-|---|---|---|
-| **1 - Vision** | Product Owner + Requirements Engineer | Discovery + Specification |
-| **2 - Architecture** | Enterprise Architect + Software Architect | Specification + Design |
-| **3 - Implementation** | Technical Lead + Developer | Implementation + Evolution |
-| **4 - Quality** | DBA + QA Engineer | Data lifecycle from preparation through migration and acceptance |
-| **5 - Operations** | DevOps Engineer + Tech Writer | Cross-cutting + Evolution |
-
-Details for each role: [`05-personas/OVERVIEW.md`](05-personas/OVERVIEW.md)
-
----
-
-## Approved tools: use only these
-
-> [!IMPORTANT]
-> The workshop runs on a fixed stack. Mixing alternative tools fragments the team and breaks traceability from spec to code to tests.
-
-| Use | Do not use |
-|---|---|
-| **VS Code** (or Insiders) | Cursor, Windsurf, IntelliJ, Eclipse |
-| **GitHub Copilot** (Ask + Plan + Agent) | Cline, Continue, Aider, Codeium, Tabnine |
-| **GitHub Copilot CLI** (optional) | Web chat UIs for code generation |
-| **Official Spec-Kit** (`Specify CLI`) | Kiro, alternative SDD frameworks |
-| **GitHub** (Issues, PRs, Actions) | - |
-| **Docker / Docker Compose** | Legacy containerization from another repository |
-| **Terraform** (Azure provider, optional planning) | `terraform apply` during the workshop; provisioning is outside this exercise |
-
-The full rationale and the CI checks: [`.github/copilot-instructions.md`](.github/copilot-instructions.md)
-
----
-
-## Two layers: stage agents and role skills
-
-The kit separates **when** you are working from **which role** you cover. Both are
-always active, and they compose instead of competing for one selector.
+## Stage agents and role skills
 
 | Layer | Primitive | How it loads | What it answers |
 |---|---|---|---|
-| [`06-stage-agents/`](06-stage-agents/) | **Agent** — `@archaeologist` to `@evolution` | You select it once per stage in Copilot Chat | "Which phase is the whole team in right now?" |
-| [`05-personas/`](05-personas/) | **Skill** — one per role, in `.github/skills/` | Loads automatically from its description | "Which responsibility do I personally carry?" |
+| [`06-stage-agents/`](06-stage-agents/) | **Agent** — `@archaeologist`, `@architect`, `@builder` | You select it once per stage | Which phase am I in now? |
+| [`05-personas/`](05-personas/) | **Skill** — one per role in `.github/skills/` | Loads automatically from its description | Which responsibility applies to this task? |
 
-Keep the stage agent selected all day and let your role skill compose into it.
-Asking `@builder` for coverage gaps loads the QA role on its own; you never
-re-select anything.
-
-There are **five agents**: the four stage agents plus `@dba`, because the data
-lifecycle spans all four stages and cannot sit inside one. Every other team role
-is a skill. The reasoning is in
-[ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
-
-Full explanation: [`07-concepts/02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md)
+`@dba` is cross-stage because data discovery, migration, and reconciliation span the whole challenge. Every other role is a skill. The reasoning is in [ADR-0002](docs/adr/0002-team-roles-as-skills-not-agents.md).
 
 ---
 
-## Git: each persona on its own branch
+## Git branch rules
 
-Use a branch per work item and stage, not a separate branch for every persona.
-Open a PR to `develop` and obtain review from another person before merging.
-The lead proposes `develop -> main` only when the increment passes its gates;
-the end of the day does not authorize merging incomplete work.
+Use one repository per participant.
 
 ```text
-spec/<NNN>-<feature>  <- Stage 2 (RE + SA)
-impl/<NNN>-<feature>  <- Stage 3 (Dev + DBA + QA, created from develop)
-infra/<componente>    <- Stage 4 (DevOps)
-docs/<topico>         <- Cross-cutting (TW)
-agent/<issue-NN>      <- Stage 4 (Copilot Agent)
+spec/<NNN>-<feature>  <- Stage 2, from develop
+impl/<NNN>-<feature>  <- Stage 3 and submission, from develop
 ```
 
-Details and emergency commands: [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md)
+The judged submission PR is `impl/<NNN>-<feature>` -> `develop`. Details: [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md).
 
 ---
 
-## How to use this kit (3 steps)
+## Finish line
 
-### 1. Initial setup (one time, ~45 min)
+A submission is accepted only if all pass:
 
-- [ ] **Set up your environment.** Follow [`00-SETUP.md`](00-SETUP.md).
-
-```bash
-# Clone and open in VS Code
-cd ~/Code
-git clone --branch main <YOUR-TEAM-REPOSITORY-URL> workshop-team-XX
-cd workshop-team-XX
-git checkout develop
-code .
-```
-
-> [!NOTE]
-> The kit does not include a ready-made prototype, bootstrap scripts, or inherited containerization. Each team creates `backend/`, `frontend/`, and the required container/infra files during Stage 3.
-
-### 2. Warm-up (~30 min, each person)
-
-- [ ] **Read the day's schedule.**
-
-```bash
-cat 00-TEAM-FLOW.md
-```
-
-- [ ] **Read the core concepts** (non-developers: start here).
-
-```bash
-cat 07-concepts/00-README.md
-```
-
-- [ ] **Read your two personas.**
-
-```bash
-cat 05-personas/XX-persona-A/PERSONA.md
-cat 05-personas/YY-persona-B/PERSONA.md
-```
-
-- [ ] **Validate that the Copilot kits are consolidated.**
-
-```bash
-ls .github/agents .github/prompts .github/skills
-```
-
-### 3. Workshop day: follow the four stages
-
-- [ ] `01-archaeology/GUIDE.md` - read the legacy code, extract rules
-- [ ] `02-modern-spec/GUIDE.md` - EARS, ADRs, C4
-- [ ] `03-implementation/GUIDE.md` - Java + Next.js + tests
-- [ ] `04-evolution/GUIDE.md` - Agent mode + Terraform
+1. CI green, including `legacy-traceability` and test jobs.
+2. Every requirement has REQ-ID, EARS, and `source_legacy:`.
+3. Tests pass: backend `mvn verify`; frontend tests if a frontend was built.
+4. Data reconciled: source count = loaded + explained rejects; source keys and agreed aggregates reconciled; no unexplained losses; rerun without duplicates.
+5. Listing, search, and detail cover the complete migrated beneficiary population.
 
 ---
 
-## Why this matters
+## Approved tools
 
-A modernization can implement the **wrong behavior** even when the Java code
-compiles. Reading only the brief risks losing business rules accumulated over
-approximately three decades. The team must investigate evidence before deciding
-what to preserve or deliberately change.
-
-![Four pain points in legacy SIFAP](assets/sifap-pain-points.svg)
-
-This kit exists to prevent that:
-
-- The legacy code ships with the workshop (in [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/))
-- Traceability (`source_legacy:`) is required by CI
-- H1, H2, and H3 handoffs are scheduled in the timeline
-- Roles are explicit (10 `PERSONA.md` files)
-- You do not need to **invent** the process, you need to **run** it
-
----
-
-## Teaching principles behind this kit
-
-Every document here follows five principles:
-
-1. **Context first** - where the concept fits in the SDLC and why it matters
-2. **Executable step by step** - commands, checklist, or a clear sequence
-3. **Concrete investigation** - source-reading tasks and clearly marked generic syntax, never completed SIFAP exercise answers
-4. **Definition of done** - how to know the step is complete
-5. **Troubleshooting** - where there is operational risk, there is a troubleshooting section
-
----
-
-## Quick glossary
-
-| Term | Objective definition |
-|---|---|
-| **EARS** | Standard notation for writing unambiguous requirements; each requirement follows a fixed template with condition, subject, action, and expected result |
-| **ADR** | Architecture Decision Record - a formal record of an architecture decision, including context, alternatives considered, and consequences |
-| **Spec-Kit** | Official GitHub toolkit for specification-driven development; it creates `spec.md`, `plan.md`, and `tasks.md` for each feature |
-| **Persona-kit** | A role's Copilot artifacts: its `PERSONA.md`, its role skill in `.github/skills/`, and its slash-command prompts |
-| **Agent-kit** | Copilot agent for the current stage; each stage has a dedicated agent (`@archaeologist`, `@architect`, `@builder`, `@evolution`), plus the cross-stage `@dba` |
-| **source_legacy** | Required field in each EARS requirement that points to the source `.NSP`/`.NSN` or `.ddm` file; CI checks it |
-| **Bounded context** | Domain boundary that groups concepts with a coherent meaning (for example: Payment, Benefit, Inspection in SIFAP) |
-| **CI green** | State in which the continuous integration pipeline passes all checks; required before merging a Pull Request |
-
-Full glossary with 30+ terms: [`07-concepts/03-visual-glossary.md`](07-concepts/03-visual-glossary.md)
+Use the fixed workshop stack: VS Code, GitHub Copilot (Ask + Plan + Agent), GitHub Copilot CLI if instructed, official Spec-Kit, GitHub, Docker / Docker Compose, and Terraform for optional planning. Do not mix in other AI assistants, IDEs, SDD frameworks, or inherited containerization.
 
 ---
 
@@ -394,6 +168,6 @@ Full glossary with 30+ terms: [`07-concepts/03-visual-glossary.md`](07-concepts/
 
 | Previous | Next |
 |---|---|
-| - | [00 - Start here](00-START-HERE.md)<br/><sub>15-minute walkthrough for anyone.</sub> |
+| - | [00 - Start here](00-START-HERE.md)<br/><sub>Pre-work, 14:00 launch, finish line, submission.</sub> |
 
 <sub>[Back to the kit index](README.md)</sub>

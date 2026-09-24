@@ -27,7 +27,7 @@ role. The reasoning is in [ADR-0002](../../docs/adr/0002-team-roles-as-skills-no
 
 | Skill | Description |
 | --- | --- |
-| [`sdd-requirements-engineer`](sdd-requirements-engineer/) | Use for evidence-backed EARS authoring, validation, and handoff with official Spec-Kit, `REQ-NNN`, `source_legacy:`, and data migration acceptance. Does not create a parallel SDD tree or prefilled exercise solutions. |
+| [`sdd-requirements-engineer`](sdd-requirements-engineer/) | Use for evidence-backed EARS authoring, validation, and checkpoint preparation with official Spec-Kit, `REQ-NNN`, `source_legacy:`, and data migration acceptance. Does not create a parallel SDD tree or prefilled exercise solutions. |
 | [`user-story-refine`](user-story-refine/) | Use when refining backlog items, splitting epics, or validating INVEST criteria. Triggers include "refine story", "split epic", "acceptance criteria", "user story", and "INVEST". |
 | [`code-modernization`](code-modernization/) | Use when modernizing a legacy system with a disciplined, behavior-preserving workflow. Triggers include "modernize", "legacy code", "COBOL", "business-rule extraction", and "behavior-preserving rewrite". |
 

@@ -7,13 +7,13 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Person acting as Product Owner in the workshop |
-| **Pair** | 1 · Vision (with the Requirements Engineer) |
-| **SDLC phase** | Discovery → Specification → Acceptance |
+| **Role scope** | Vision responsibility (covered by the participant) |
+| **SDLC phase** | Stages 1-3 plus final judge validation: scope, acceptance criteria, and migrated-data acceptance |
 | **Prerequisites** | [PERSONA.md](PERSONA.md) read |
 | **Expected outcome** | Kit validated, prompts accessible in Copilot Chat |
 
 > [!IMPORTANT]
-> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, handoff, and evaluation rubrics.
+> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, self-check, and evaluation rubrics.
 
 ---
 
@@ -27,7 +27,7 @@ The Product Owner is responsible for translating business needs into executable 
 
 | **Artifact** | Type | Purpose |
 |---|---|---|
-| `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
+| `PERSONA.md` | Profile | Responsibilities, self-check, prompts, and rubric |
 | `.github/skills/persona-product-owner/SKILL.md` | Skill | Product Owner role guidance for specification, backlog, and acceptance |
 | `.github/prompts/persona-product-owner-spec.prompt.md` | Prompt | `/spec` — writes a section of `.spec/<NNN>-<feature>/spec.md` from user stories in EARS |
 | `.github/prompts/persona-product-owner-update-spec.prompt.md` | Prompt | `/update-spec` — updates the specification when a feature changes |

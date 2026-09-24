@@ -9,7 +9,7 @@ body:
     attributes:
       value: |
         > Use this template for one implementation task at a time.
-        > Tasks come from `.spec/<NNN>-<feature>/tasks.md`.
+        > Tasks come from `.spec/<NNN>-<feature>/tasks.md` and are executed by the individual participant during Stage 3.
 
   - type: input
     id: task-id
@@ -40,8 +40,7 @@ body:
     id: acceptance-criteria
     attributes:
       label: Acceptance criteria (from the spec)
-      description: Copy from `spec.md` so the implementer doesn't need to
-        switch files.
+      description: Copy from `spec.md` so the implementer does not need to switch files.
       placeholder: |
         - When <event>, the system shall <verifiable behavior>.
         - If <condition>, the system shall NOT <prohibited behavior>.
@@ -62,9 +61,9 @@ body:
       required: true
 
   - type: dropdown
-    id: lead-persona
+    id: lead-responsibility
     attributes:
-      label: Lead persona
+      label: Lead responsibility
       options:
         - Developer
         - DBA
@@ -89,8 +88,9 @@ body:
         - [ ] At least one test per acceptance criterion (red → green → refactor)
         - [ ] All public methods that satisfy a `REQ-ID` have `@implements REQ-NNN` Javadoc
         - [ ] CI is green (build, lint, type-check, tests, coverage)
-        - [ ] The corresponding box in `tasks.md` is checked
+        - [ ] Data migration or reconciliation impact is recorded, if applicable
+        - [ ] The corresponding box in `tasks.md` is checked only with evidence
         - [ ] PR title uses Conventional Commits and links this issue
-        - [ ] At least one persona-pair review on the PR
+        - [ ] The submission PR checklist is updated before judge notification
     validations:
       required: true

@@ -94,7 +94,7 @@ are mandatory, and which are multiple-value fields (MU)?"
 ### Plan — implement a requirement with review
 
 ```text
-"Plan the implementation of the team's selected REQ-NNN.
+"Plan the implementation of the selected REQ-NNN.
 List the files to create or modify, the order of changes,
 and the required integration tests.
 DO NOT implement yet—I am completing the C2 self-check."

@@ -4,32 +4,31 @@
 
 **Reference profile for the DevOps Engineer persona in the SIFAP modernization workshop.**
 
-![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-171717?style=flat-square) ![Leads Stage 4](https://img.shields.io/badge/Leads-Stage%204-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Scope-Cross--cutting-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Role** | DevOps Engineer |
-| **Pair** | Pair 5 — Operations (with Tech Writer) |
-| **Active stages** | Stage 1 (tool validation), Stage 2 (deployment ADR), Stage 3 (pipeline and Terraform), Stage 4 (leads) |
-| **Artifacts produced** | GitHub Actions workflow (`ci.yml`), Dockerfile, Terraform modules, deployment strategy ADR, documented local execution |
+| **Role scope** | Submission CI responsibility (covered by the participant) |
+| **Active stages** | Stages 1-3: local readiness, required CI checks, and submission evidence |
+| **Artifacts produced** | Required CI workflow updates, local execution notes, CI evidence for the PR |
 | **Artifacts consumed** | Stable build (Technical Lead / Developer), infrastructure topology (Enterprise Architect / Software Architect), stable schema (DBA) |
-| **Handoff to** | Integrated acceptance—working local execution and DBA/QA evidence; infrastructure review—valid `terraform plan` |
+| **Self-check focus** | C3 required CI and local execution evidence |
 
 ---
 
 ## What this persona is
 
 The DevOps Engineer owns reproducible execution and relevant CI checks for the
-team-created increment. Verify actual commands and timings; do not promise
+participant-created increment. Verify actual commands and timings; do not promise
 sub-minute startup, an image registry, or deployed Azure resources.
 
-Why it matters: a fragile pipeline or ambiguous local environment creates friction for every pair. The Developer loses time to environment errors, the QA Engineer lacks a stable test foundation, and integrated acceptance risks operational rather than functional failure.
+Why it matters: a fragile pipeline or ambiguous local environment creates friction for every responsibility you must complete. The Developer loses time to environment errors, the QA Engineer lacks a stable test foundation, and integrated acceptance risks operational rather than functional failure.
 
 Support the DBA's [source readiness and migration](../../docs/DATA-MIGRATION.md)
 before Stage 1. Confirm authorized availability with the source owner without
 publishing access details, provisioning instructions, or credentials in this kit.
 
-Within the Agentic Legacy Modernization framework, the DevOps Engineer works with the Deployment Agent in Stage 4 and the Security Agent in Stage 3, configuring infrastructure for continuous deployment and coexistence between legacy and modern systems.
+Within Copilotic Legacy Modernization framework, the DevOps Engineer works with the Deployment Agent in final validation and the Security Agent in Stage 3, configuring infrastructure for continuous deployment and coexistence between legacy and modern systems.
 
 ## Where you work in the SDLC
 
@@ -41,7 +40,7 @@ flowchart LR
     classDef muted fill:#FAFAFA,stroke:#A3A3A3,color:#404040
     S1["Stage 1<br/>Archaeology"]:::step --> S2["Stage 2<br/>Specification"]:::step
     S2 --> S3["Stage 3<br/>Implementation"]:::step
-    S3 --> S4["Stage 4<br/>Evolution"]:::active
+    S3 --> S4["Judge<br/>validation"]:::active
 ```
 
 | Stage | Responsibility | Deliverable |
@@ -49,7 +48,7 @@ flowchart LR
 | **1 — Archaeology** | Validate local tools and plan what the prototype needs for local execution | Validated work environment |
 | **2 — Specification** | Review actual execution constraints; record an ADR only when an unresolved decision needs one | Reviewed plan and optional supporting decision, not a preassigned ADR |
 | **3 — Implementation** | Maintain scoped build/test checks and local execution; container/IaC work only if required | Actual run evidence and relevant CI results |
-| **4 — Evolution** | Validate Copilot Agent PRs that change the pipeline or infrastructure | Pipeline remains green after the Agent |
+| **Final judge validation** | Validate judge feedback or CI fixes that change the pipeline or infrastructure | Pipeline remains green after Copilot |
 
 ## Core responsibility
 
@@ -83,13 +82,13 @@ is supplied by the kit.
 |---|---|
 | **Copilot Ask** | Generate GitHub Actions workflows and understand CI errors |
 | **Copilot Plan** | Create Terraform modules in batches and plan multi-file infrastructure changes |
-| **Copilot Agent** | Stage 4—long, multi-step CI chains |
+| **Copilot** | final validation—long, multi-step CI chains |
 | **Azure / Terraform MCP** (if enabled) | Inspect Azure resources and Terraform state |
 | **Spec-Kit** (`/speckit.taskstoissues`) | Create operational Issues from tasks |
 
 ## Recommended cheat sheets
 
-- [`09-cheat-sheets/spec-kit-workflow.md`](../../09-cheat-sheets/spec-kit-workflow.md) — `/speckit.taskstoissues`, `/speckit.analyze`, and release handoff
+- [`09-cheat-sheets/spec-kit-workflow.md`](../../09-cheat-sheets/spec-kit-workflow.md) — `/speckit.taskstoissues`, `/speckit.analyze`, and release self-check
 - [`09-cheat-sheets/copilot-3-modes.md`](../../09-cheat-sheets/copilot-3-modes.md) — use Agent for pipelines with many sequential steps
 
 ## How to perform well
@@ -97,7 +96,7 @@ is supplied by the kit.
 - [ ] **Verify documented local startup**, recording actual duration and blockers after the prototype exists.
 - [ ] **Require applicable build/test checks through `develop` and reviewed promotion to `main`**; image publishing is not mandatory.
 - [ ] **Validate scoped Terraform only when relevant**, without provisioning.
-- [ ] **Add structured logs and health checks in Stage 3.** Do not leave them for Stage 4.
+- [ ] **Add structured logs and health checks in Stage 3.** Do not leave them for final validation.
 
 ## Common mistakes and how to avoid them
 
@@ -113,13 +112,13 @@ is supplied by the kit.
 | Combination | Note |
 |---|---|
 | **DevOps + DBA** | Manage PostgreSQL and the Terraform module that provisions it |
-| **DevOps + Tech Writer** | In Stage 4, monitor the Agent while the Tech Writer documents the runbook |
+| **DevOps + Tech Writer** | In final validation, monitor Copilot while the Tech Writer documents the runbook |
 
 ## Ready-to-use prompts
 
 1. **(Ask)** _"Create a `.github/workflows/ci.yml` GitHub Actions workflow that runs on push, configures Java 21 with Maven caching, runs tests, and builds a Docker image."_
 2. **(Plan)** _"Plan the backend Dockerfile: Maven dependency caching, a smaller final image, and a health check."_
-3. **(Ask)** _"The local environment takes 3 minutes to start. Analyze the files created by the team and propose 3 optimizations."_
+3. **(Ask)** _"The local environment takes 3 minutes to start. Analyze the files created by the participant and propose 3 optimizations."_
 
 ## Emergency defaults
 
@@ -152,6 +151,6 @@ is supplied by the kit.
 
 | Previous | Next |
 |---|---|
-| [QA Engineer — PERSONA](../08-qa-engineer/PERSONA.md)<br/><sub>Pair 4 — Quality — equivalence tests and coverage.</sub> | [Tech Writer — PERSONA](../10-tech-writer/PERSONA.md)<br/><sub>Pair 5 — Operations — living documentation and Agent report.</sub> |
+| [QA Engineer — PERSONA](../08-qa-engineer/PERSONA.md)<br/><sub>Quality responsibility — Quality — equivalence tests and coverage.</sub> | [Tech Writer — PERSONA](../10-tech-writer/PERSONA.md)<br/><sub>Submission support responsibility — Operations — living documentation and submission evidence notes.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

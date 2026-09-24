@@ -4,13 +4,13 @@
 
 **Reference kit for the Developer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-Developer-171717?style=flat-square) ![Pair 3](https://img.shields.io/badge/Pair-3%20Implementation-404040?style=flat-square) ![Stage 3](https://img.shields.io/badge/Stage-3%20Implementation-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-Developer-171717?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Target audience** | Person taking the Developer persona in the workshop |
 | **Focus** | Java 21 + Next.js 15 implementation, TDD, bug fixing |
-| **SDLC phase** | Stage 3 — Implementation; Stage 4 — Evolution |
+| **SDLC phase** | Stage 3: Java/TypeScript implementation, tests, and integration |
 | **Expected outcome** | Backend + frontend for the prioritized slice with passing tests |
 
 Read first: [PERSONA.md](PERSONA.md).
@@ -55,7 +55,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 
 ## Apply the workflow to SIFAP
 
-Select a task from the team's approved `tasks.md`, reread its actual
+Select a task from the participant's approved `tasks.md`, reread its actual
 `source_legacy:`, and write the governing acceptance tests before implementation.
 Work with DBA and QA on the [data lifecycle](../../docs/DATA-MIGRATION.md):
 the real API/UI must query migrated PostgreSQL records, including all authorized
@@ -75,6 +75,6 @@ provided by this kit.
 
 | Previous | Next |
 |---|---|
-| [Persona overview](../OVERVIEW.md)<br/><sub>Table of the 10 personas and their pairs.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete Developer persona profile.</sub> |
+| [Persona overview](../OVERVIEW.md)<br/><sub>Role-by-stage checklist for the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete Developer persona profile.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

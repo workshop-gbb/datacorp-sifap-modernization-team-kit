@@ -2,16 +2,16 @@
 
 > **Trail:** [Team Kit](../../README.md) › [Personas](../OVERVIEW.md) › [Product Owner](README.md) › **PERSONA**
 
-**Complete profile for the Product Owner persona.** Defines the mission, responsibilities by stage, tools, handoff, and evaluation rubrics.
+**Complete profile for the Product Owner persona.** Defines the mission, responsibilities by stage, tools, self-check, and evaluation rubrics.
 
 | Field | Value |
 |---|---|
 | **Role** | Product Owner |
-| **Pair** | 1 · Vision (with the Requirements Engineer) |
-| **Active stages** | Leads 1 (prioritization) and 2 (scope sign-off); supports 3; accepts migrated data in 4 |
-| **Artifacts produced** | Glossary, prioritized list, Scope/Out of Scope section, agreed beneficiary population, issues for the Agent, data acceptance or blockers |
+| **Role scope** | Vision responsibility (covered by the participant) |
+| **Active stages** | Stages 1-3 plus final judge validation: scope, acceptance criteria, and migrated-data acceptance |
+| **Artifacts produced** | Glossary contributions, prioritized scope, Scope/Out of Scope section, agreed beneficiary population, data acceptance or blockers |
 | **Artifacts consumed** | Rule catalog (Archaeology), integration map (EA), DBA/QA readiness and reconciliation evidence |
-| **Handoff to** | Pair 2 (Architecture) in Stage 1; Pair 3 (Implementation) through scope approval |
+| **Self-check focus** | C1/C2/C3 scope and acceptance evidence |
 
 ![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
 
@@ -44,11 +44,11 @@ flowchart LR
 
     E1["Stage 1<br/>Archaeology"]:::active --> E2["Stage 2<br/>Specification"]:::active
     E2 --> E3["Stage 3<br/>Implementation"]:::support
-    E3 --> E4["Stage 4<br/>Evolution"]:::support
+    E3 --> E4["Judge<br/>validation"]:::support
 ```
 
 - **Receives from:** no one — you open the cycle
-- **Hands off to:** Pair 2 (Architecture) in Stage 1; Pair 3 (Implementation) through scope approval
+- **Hands off to:** Architecture responsibility (Architecture) in Stage 1; Implementation responsibility (Implementation) through scope approval
 
 ---
 
@@ -59,7 +59,7 @@ flowchart LR
 | **1 · Archaeology** | Lead glossary development and capture the "whys" behind the rules. Maintain a list of open business questions. With the DBA, agree the complete authorized beneficiary population and the related legacy data the feature must carry. | Glossary + prioritized list of points to clarify + agreed beneficiary population |
 | **2 · Specification** | Decide what is included in v1 and what becomes backlog. Cast the final vote on scope. Approve consultation coverage: authorized listing, search, and detail for every beneficiary in the agreed population. | "Scope and Out of Scope" section of the specification, with consultation acceptance criteria |
 | **3 · Implementation** | Validate that user stories still reflect the business as the code emerges. Unblock functional questions. Check real migrated-data flows, not mocks or seeds. | Functional acceptance criteria by feature |
-| **4 · Evolution** | Review one bounded issue or draft and any available coding-agent PR. At the integrated validation, accept the reconciled data and consultation evidence or record explicit blockers. | A GitHub Issue/draft with traceable acceptance (templates are not issue output files); data acceptance record or blockers |
+| **Final judge validation** | Review one bounded issue or draft and any available coding-agent PR. At the integrated validation, accept the reconciled data and consultation evidence or record explicit blockers. | A GitHub Issue/draft with traceable acceptance (templates are not issue output files); data acceptance record or blockers |
 
 ---
 
@@ -72,7 +72,7 @@ The modernized SIFAP must hold and show the legacy data, not only reproduce its 
 - the legacy information the scope requires, such as identification, program, benefit status and values, dependents, and payments, matches the source record by record, not only in totals;
 - authorized listing, search, and detail reach every beneficiary in the agreed population, including records beyond the first page.
 
-Record acceptance or explicit blockers; never shrink the population to fit the clock. See the [data acceptance gates](../../docs/DATA-MIGRATION.md#handoff-and-acceptance-gates).
+Record acceptance or explicit blockers; never shrink the population to fit the clock. See the [data acceptance gates](../../docs/DATA-MIGRATION.md#self-check-and-acceptance-gates).
 
 ---
 
@@ -102,10 +102,10 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 
 ## Onboarding checklist
 
-- [ ] **Read this profile.** Mission, responsibilities, and handoff.
+- [ ] **Read this profile.** Mission, responsibilities, and self-check.
 - [ ] **Open the kit `README.md`.** Confirm that agents and prompts appear in Copilot Chat.
-- [ ] **Identify your pair.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
-- [ ] **Note the handoff.** Who you receive from and who you deliver to at the end of each stage.
+- [ ] **Identify your current role focus.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
+- [ ] **Note the self-check.** Who you receive from and who you deliver to at the end of each stage.
 - [ ] **Have an example of a well-written issue.** See the template in [`../../04-evolution/GUIDE.md`](../../04-evolution/GUIDE.md).
 - [ ] **Read the data acceptance gates.** See [`../../docs/DATA-MIGRATION.md`](../../docs/DATA-MIGRATION.md); you sign the population and the final data acceptance.
 
@@ -115,8 +115,8 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 
 - Say "that stays out of v1" three times a day without hesitation.
 - Connect every ADR to a concrete impact on the user or operation.
-- Protect the team's focus when someone suggests refactoring something that already works.
-- Write the two Stage 4 issues with enough context for the Agent to work without questions.
+- Protect the participant's focus when someone suggests refactoring something that already works.
+- Write the two final validation issues with enough context for Copilot to work without questions.
 - Accept migrated data only from evidence: a working screen does not prove that every beneficiary migrated.
 
 ---
@@ -126,7 +126,7 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 | **Symptom** | Cause | Correction |
 |---|---|---|
 | Team implementing low-value features | Scope was not explicitly cut | List out-of-scope items as clearly as in-scope items |
-| Stage 4 Agent produces a generic result | Issues were written without business context | Include concrete acceptance criteria and a reference to the REQ-ID |
+| final validation Agent produces a generic result | Issues were written without business context | Include concrete acceptance criteria and a reference to the REQ-ID |
 | Stage 3 ends incomplete | No thin feature was prioritized | Choose one complete end-to-end feature, not half of three |
 | Technical discussions consume the PO's time | PO gets into implementation details | Redirect to the SA or TL and record the decision as an assumption |
 | Demo accepted because the screens show data | A seed, a sample, or the first page was checked instead of the migrated population | Ask for the reconciliation record and check beneficiaries beyond the first page |
@@ -135,9 +135,9 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 
 ## 3 prompt examples
 
-1. **(Chat)** "Analyze the programs assigned to our pair and list the confirmed rules. For each one, propose a scope decision with justification."
-2. **(Chat)** "Review these 3 user stories and rewrite them as GitHub issues in the format consumed by the Copilot Agent. Include context, functional requirements as a checklist, and acceptance criteria."
-3. **(Chat)** "The team wants to implement more features than time allows. Help me prioritize using impact, risk, and available evidence."
+1. **(Chat)** "Analyze the programs I read and list the confirmed rules. For each one, propose a scope decision with justification."
+2. **(Chat)** "Review these 3 user stories and rewrite them as implementation tasks with context, functional requirements as a checklist, and acceptance criteria."
+3. **(Chat)** "The participant wants to implement more features than time allows. Help me prioritize using impact, risk, and available evidence."
 
 ---
 
@@ -146,7 +146,7 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 | **Situation** | What to do |
 |---|---|
 | Stuck on prioritization | Compare impact, risk, dependencies, and available time; record the decision |
-| Do not know how to write an issue | Copy the template from [`../../04-evolution/GUIDE.md`](../../04-evolution/GUIDE.md) and adapt it |
+| Do not know how to write a task | Use the Spec-Kit task format from the current feature plan and adapt it |
 | Team wants everything in scope | Say: "We have 70 minutes for implementation; choose one thin feature" |
 | Business question has no answer | Preserve an unconfirmed question, evidence and owner; block affected scope and continue only unrelated supported work |
 
@@ -158,7 +158,7 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 |---|---|---|
 | Requirements Engineer | Depends on you | Prioritization of rules to become EARS |
 | Technical Lead | Depends on you | Defined scope to calibrate Stage 3 |
-| Developer | Depends on you (Stage 4) | Well-written issues for the Agent |
+| Developer | Depends on you | Clear scope and acceptance criteria |
 | Enterprise Architect | You depend on them | Integration map for scope decisions |
 | DBA | Depends on you | Authorized beneficiary population and consultation coverage |
 | DBA + QA Engineer | You depend on them | Source readiness, reconciliation, and consultation evidence for data acceptance |
@@ -168,8 +168,7 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 ## How you are evaluated
 
 - **Rubric A2 (Specification Coherence):** clear scope, documented out-of-scope items.
-- **Rubric A7 (Agent Experience):** issues with enough context for the Agent to produce a useful PR.
-- **Rubric A6 (Collaboration):** PO who protects the team's focus.
+- **Rubric A6 (Collaboration):** PO who protects the participant's focus.
 
 ---
 
@@ -177,6 +176,6 @@ Record acceptance or explicit blockers; never shrink the population to fit the c
 
 | Previous | Next |
 |---|---|
-| [OVERVIEW of the 10 personas](../OVERVIEW.md)<br/><sub>Comparison table: pair, stage leader, emergency defaults.</sub> | [Requirements Engineer](../02-requirements-engineer/PERSONA.md)<br/><sub>Pair 1 · Vision · writes EARS with source_legacy.</sub> |
+| [OVERVIEW of the 10 personas](../OVERVIEW.md)<br/><sub>Comparison table: role focus, stage use, emergency defaults.</sub> | [Requirements Engineer](../02-requirements-engineer/PERSONA.md)<br/><sub>Vision responsibility · writes EARS with source_legacy.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

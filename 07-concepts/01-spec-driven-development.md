@@ -73,7 +73,7 @@ flowchart TD
 
 ---
 
-## Apply the workflow to team evidence
+## Apply the workflow to your evidence
 
 Select a behavior the participants actually reviewed in Stage 1. Read the
 constitution and discovery artifacts first. Then use these commands in

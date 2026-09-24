@@ -4,7 +4,7 @@ description: "Create a feature branch with sequential or timestamp numbering"
 
 # Create Feature Branch
 
-Create and switch to a new git feature branch for the given specification. This command handles **branch creation only** — the spec directory and files are created by the core `__SPECKIT_COMMAND_SPECIFY__` workflow.
+Create and switch to a new Git branch for the given specification. In the individual challenge, Stage 2 branches use `spec/<NNN>-<feature>` and Stage 3 submission branches use `impl/<NNN>-<feature>`. This command handles **branch creation only** — the spec directory and files are created by the core `__SPECKIT_COMMAND_SPECIFY__` workflow.
 
 ## User Input
 
@@ -36,10 +36,11 @@ Determine the branch numbering strategy by checking configuration in this order:
 
 ## Execution
 
-Generate a concise short name (2-4 words) for the branch:
+Generate a concise short name (2-4 words) for the branch. Unless `GIT_BRANCH_NAME` is explicitly provided, create a Stage 2 specification branch using the `spec/` prefix:
 - Analyze the feature description and extract the most meaningful keywords
-- Use action-noun format when possible (e.g., "add-user-auth", "fix-payment-bug")
+- Use action-noun format when possible (e.g., "beneficiary-consultation", "add-user-auth")
 - Preserve technical terms and acronyms (OAuth2, API, JWT, etc.)
+- Prefix the generated branch with `spec/` for Stage 2. Create `impl/<NNN>-<feature>` manually from updated `develop` for Stage 3.
 
 Run the appropriate script based on your platform:
 
@@ -63,5 +64,5 @@ If Git is not installed or the current directory is not a Git repository:
 ## Output
 
 The script outputs JSON with:
-- `BRANCH_NAME`: The branch name (e.g., `003-user-auth` or `20260319-143022-user-auth`)
+- `BRANCH_NAME`: The branch name (e.g., `spec/003-user-auth` or `spec/20260319-143022-user-auth`)
 - `FEATURE_NUM`: The numeric or timestamp prefix used

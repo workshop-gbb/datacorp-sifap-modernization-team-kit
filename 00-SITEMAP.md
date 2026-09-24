@@ -1,33 +1,34 @@
-# Sitemap: visual map of the kit
+# Sitemap: visual map of the individual challenge kit
 
-> **Track:** [Team kit](README.md) › **Sitemap**
+> **Track:** [Individual challenge kit](README.md) › **Sitemap**
 
-**Complete navigation map for the kit:** where each file lives, how artifacts flow between stages, and which path each persona should follow in the Payment Inspection and Administration System (SIFAP) workshop.
+Use this map to find stage guides, role responsibilities, artifacts, and submission references.
 
 ![Sitemap](https://img.shields.io/badge/Navigation-Sitemap-171717?style=flat-square) ![Use: quick reference](https://img.shields.io/badge/Use-Quick%20reference-737373?style=flat-square)
 
 ---
 
-## Overview: flow of the four stages
+## Challenge flow
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
 flowchart LR
     classDef step fill:#F5F5F5,stroke:#171717,color:#171717
-    classDef handoff fill:#FFFFFF,stroke:#525252,color:#171717
+    classDef check fill:#FFFFFF,stroke:#525252,color:#171717
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
 
     E1["Stage 1<br/>Archaeology<br/>@archaeologist"]:::step
-    H1["Handoff H1<br/>5 min"]:::handoff
+    C1["C1 self-check"]:::check
     E2["Stage 2<br/>Specification<br/>@architect"]:::step
-    H2["Handoff H2<br/>5 min"]:::handoff
-    E3["Stage 3<br/>Implementation<br/>@builder"]:::step
-    H3["Handoff H3<br/>5 min"]:::handoff
-    E4["Stage 4<br/>Evolution<br/>@evolution"]:::step
-    R["SIFAP 2.0<br/>running"]:::result
+    C2["C2 self-check"]:::check
+    E3["Stage 3<br/>Implementation + migration<br/>@builder"]:::step
+    C3["C3 submission PR"]:::check
+    J["Judge validation"]:::result
 
-    E1 --> H1 --> E2 --> H2 --> E3 --> H3 --> E4 --> R
+    E1 --> C1 --> E2 --> C2 --> E3 --> C3 --> J
 ```
+
+Stage 4 remains in the repository as post-challenge reference material and is not part of the 14:00-17:40 challenge. See [ADR-0003](docs/adr/0003-individual-challenge-format.md).
 
 ---
 
@@ -35,56 +36,26 @@ flowchart LR
 
 | Prefix | Folder / file | When to read it |
 |---|---|---|
-| **00** | [`README.md`](README.md) | First arrival - workshop overview |
-| **00** | [`00-START-HERE.md`](00-START-HERE.md) | 15-minute walkthrough for anyone |
-| **00** | [`00-SETUP.md`](00-SETUP.md) | Set up laptop and Copilot |
-| **00** | [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) | Canonical schedule for the day |
+| **00** | [`README.md`](README.md) | First arrival - challenge overview |
+| **00** | [`00-START-HERE.md`](00-START-HERE.md) | Pre-work and 14:00 launch |
+| **00** | [`00-SETUP.md`](00-SETUP.md) | Set up laptop, repository, Copilot, Spec-Kit, and data readiness |
+| **00** | [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) | Canonical 14:00-17:40 schedule |
 | **00** | [`00-SITEMAP.md`](00-SITEMAP.md) | This file |
-| **00** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) | Branches, PRs, merges |
+| **00** | [`00-GIT-WORKFLOW.md`](00-GIT-WORKFLOW.md) | Branches, PRs, and judge submission |
 | **01** | [`01-archaeology/`](01-archaeology/) | Stage 1 - read legacy SIFAP |
-| **01** | [`01-archaeology/legacy-sifap/`](01-archaeology/legacy-sifap/) | 24 Natural/JCL members + four DDMs + one FDT listing + historical docs |
-| **02** | [`02-modern-spec/`](02-modern-spec/) | Stage 2 - EARS, ADRs, C4 |
-| **03** | [`03-implementation/`](03-implementation/) | Stage 3 - Java + Next.js + tests |
-| **04** | [`04-evolution/`](04-evolution/) | Stage 4 - Agent mode + Terraform |
-| **05** | [`05-personas/`](05-personas/) | 10 personas (pick two - your pair) |
-| **06** | [`06-stage-agents/`](06-stage-agents/) | Four Copilot agents (one per stage) |
+| **02** | [`02-modern-spec/`](02-modern-spec/) | Stage 2 - EARS, ADRs, design |
+| **03** | [`03-implementation/`](03-implementation/) | Stage 3 - Java + Next.js + tests + migration |
+| **04** | [`04-evolution/`](04-evolution/) | Not used in the individual challenge; post-challenge reference only |
+| **05** | [`05-personas/`](05-personas/) | 10 role responsibilities you cover yourself |
+| **06** | [`06-stage-agents/`](06-stage-agents/) | Stage agents and cross-stage `@dba` |
 | **07** | [`07-concepts/`](07-concepts/) | Core concepts: EARS, ADR, SDD, agents |
-| **09** | [`09-cheat-sheets/`](09-cheat-sheets/) | Quick reference cards (one page each) |
-| `docs/` | [`docs/`](docs/) | FAQ, troubleshooting, runbook, STATUS |
-| `assets/` | [`assets/`](assets/) | SVGs and diagrams |
-| `.spec/` | [`.spec/`](.spec/) | Spec-Kit artifacts created by the team during the workshop |
+| **09** | [`09-cheat-sheets/`](09-cheat-sheets/) | Quick reference cards |
+| `docs/` | [`docs/`](docs/) | FAQ, troubleshooting, data migration, STATUS, ADRs |
+| `.spec/` | [`.spec/`](.spec/) | Spec-Kit artifacts created in Stage 2 |
 
 ---
 
-## Copilot primitives in `.github/`
-
-The kit ships four kinds of Copilot primitive. Each has a human-readable index; Copilot itself loads the underlying files automatically.
-
-| Primitive | Index | What it holds |
-|---|---|---|
-| Instructions | [`.github/instructions/README.md`](.github/instructions/README.md) | Path-scoped `*.instructions.md` rules applied by `applyTo` glob |
-| Prompts | [`.github/prompts/README.md`](.github/prompts/README.md) | Slash-command `*.prompt.md` tasks for the stage and persona agents |
-| Skills | [`.github/skills/README.md`](.github/skills/README.md) | 43 auto-loaded `SKILL.md` capabilities matched by `description` |
-| Agents | [`.github/agents/README.md`](.github/agents/README.md) | 17 `@`-invocable agents in two layers (stage + persona) |
-
----
-
-## Contents of `07-concepts/`
-
-| File | Contents |
-|---|---|
-| [`00-README.md`](07-concepts/00-README.md) | Index and overview of the folder |
-| [`01-spec-driven-development.md`](07-concepts/01-spec-driven-development.md) | What Spec-Driven Development is and why the workshop uses it |
-| [`02-agents-and-personas.md`](07-concepts/02-agents-and-personas.md) | Stage agents you select and role skills that load themselves |
-| [`03-visual-glossary.md`](07-concepts/03-visual-glossary.md) | Glossary with 30+ domain terms |
-| [`04-3-copilot-modes.md`](07-concepts/04-3-copilot-modes.md) | Ask, Plan, and Agent - when to use each mode |
-| [`05-ears-notation.md`](07-concepts/05-ears-notation.md) | EARS notation for unambiguous requirements |
-| [`06-architecture-decision-records.md`](07-concepts/06-architecture-decision-records.md) | ADRs - what they are, how to write them, template |
-| [`07-method-beyond-mainframe.md`](07-concepts/07-method-beyond-mainframe.md) | The same four stages applied to COBOL, Delphi, VB6, PL/SQL, and undocumented monoliths |
-
----
-
-## Artifact flow between stages
+## Artifact flow
 
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
@@ -93,71 +64,28 @@ flowchart LR
     classDef artifact fill:#FAFAFA,stroke:#A3A3A3,color:#404040
     classDef result fill:#FFFFFF,stroke:#171717,color:#171717,stroke-width:2px
 
-    subgraph E1["Stage 1: archaeology"]
-        LEGACY["legacy-sifap/<br/>15 .NSN + 4 DDMs"]:::artifact
-        GLOSS["glossary.md"]:::artifact
-        BR["business-rules-catalog.md"]:::artifact
-        DEPS["dependency-map.md"]:::artifact
-        REPORT["discovery-report.md"]:::artifact
-    end
+    LEGACY["legacy sources<br/>DDMs/FDT"]:::artifact
+    DISC["Stage 1 evidence<br/>rules + data questions"]:::artifact
+    SPEC["Stage 2 spec<br/>REQ + source_legacy"]:::artifact
+    PLAN["plan + tasks<br/>migration design"]:::artifact
+    CODE["Stage 3 code<br/>tests + migration"]:::artifact
+    DATA["reconciliation<br/>complete population"]:::artifact
+    PR["submission PR<br/>impl -> develop"]:::result
 
-    subgraph E2["Stage 2: specification"]
-        SPEC["spec.md<br/>(EARS + source_legacy)"]:::artifact
-        PLAN["plan.md"]:::artifact
-        TASKS["tasks.md"]:::artifact
-    end
-
-    subgraph E3["Stage 3: implementation"]
-        CODE["Java + Next.js"]:::artifact
-        MIGS["Flyway migrations"]:::artifact
-        TESTS["JUnit / Vitest tests"]:::artifact
-    end
-
-    subgraph E4["Stage 4: evolution"]
-        ISSUES["GitHub Issues<br/>(for Agent mode)"]:::artifact
-        TF["Terraform"]:::artifact
-        CI["GitHub Actions"]:::artifact
-    end
-
-    LEGACY --> GLOSS & BR & DEPS
-    GLOSS & BR & DEPS --> REPORT
-    REPORT --> SPEC
-    SPEC --> PLAN --> TASKS
-    SPEC --> CODE
-    CODE --> TESTS & MIGS
-    SPEC --> ISSUES
-    CODE --> TF
-    TESTS --> CI
+    LEGACY --> DISC --> SPEC --> PLAN --> CODE --> DATA --> PR
 ```
 
-> How to read it: arrow = dependency. The destination artifact depends on the source artifact to be created with quality.
-
 ---
 
-## Recommended path by persona
+## Recommended path
 
-| You are... | Start with... | Then... | Then... |
+| Need | Start with | Then | Then |
 |---|---|---|---|
-| **Anyone, first time here** | [00-START-HERE.md](00-START-HERE.md) | [00-TEAM-FLOW.md](00-TEAM-FLOW.md) | your `PERSONA.md` |
-| **Team lead** | [00-SETUP.md](00-SETUP.md) | [00-TEAM-FLOW.md](00-TEAM-FLOW.md) | [docs/CHECKLIST-LIDER.md](docs/CHECKLIST-LIDER.md) |
-| **PO or RE (Pair 1)** | [05-personas/01-product-owner/PERSONA.md](05-personas/01-product-owner/PERSONA.md) | [01-archaeology/GUIDE.md](01-archaeology/GUIDE.md) | [02-modern-spec/GUIDE.md](02-modern-spec/GUIDE.md) |
-| **EA or SA (Pair 2)** | [05-personas/03-enterprise-architect/PERSONA.md](05-personas/03-enterprise-architect/PERSONA.md) | [02-modern-spec/ADR-TEMPLATE.md](02-modern-spec/ADR-TEMPLATE.md) | [02-modern-spec/GUIDE.md](02-modern-spec/GUIDE.md) |
-| **TL or Dev (Pair 3)** | [05-personas/06-developer/PERSONA.md](05-personas/06-developer/PERSONA.md) | [03-implementation/GUIDE.md](03-implementation/GUIDE.md) | - |
-| **DBA or QA (Pair 4)** | [05-personas/07-dba/PERSONA.md](05-personas/07-dba/PERSONA.md) | [03-implementation/GUIDE.md](03-implementation/GUIDE.md) | - |
-| **DevOps or TW (Pair 5)** | [05-personas/09-devops-engineer/PERSONA.md](05-personas/09-devops-engineer/PERSONA.md) | [04-evolution/GUIDE.md](04-evolution/GUIDE.md) | - |
-| **You do not read Natural** | [01-archaeology/legacy-sifap/HOW-TO-READ-NATURAL.md](01-archaeology/legacy-sifap/HOW-TO-READ-NATURAL.md) | [01-archaeology/GUIDE.md](01-archaeology/GUIDE.md) | (your persona) |
-| **You found a strange term** | [07-concepts/03-visual-glossary.md](07-concepts/03-visual-glossary.md) | (go back to where you came from) | - |
-
----
-
-## If you got lost
-
-1. **Do you not know which stage you are in?** Check [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md) - the schedule section.
-2. **Do you not know what your persona does?** Open the persona overview: [`05-personas/OVERVIEW.md`](05-personas/OVERVIEW.md).
-3. **Do you not know what to deliver?** Open the current stage `GUIDE.md` and find the "How to know you are done (DoD)" section.
-4. **Did you find a strange term?** Check [`07-concepts/03-visual-glossary.md`](07-concepts/03-visual-glossary.md).
-5. **Did something go wrong technically?** Check [`docs/troubleshooting.md`](docs/troubleshooting.md).
-6. **Blocked for more than 20 minutes?** Signal the facilitator. The rule is described in [`00-TEAM-FLOW.md`](00-TEAM-FLOW.md).
+| First time here | [00-START-HERE.md](00-START-HERE.md) | [00-TEAM-FLOW.md](00-TEAM-FLOW.md) | [00-SETUP.md](00-SETUP.md) |
+| Stage 1 | [01-archaeology/GUIDE.md](01-archaeology/GUIDE.md) | [legacy checklist](01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md) | [data migration guide](docs/DATA-MIGRATION.md) |
+| Stage 2 | [02-modern-spec/GUIDE.md](02-modern-spec/GUIDE.md) | [.spec README](.spec/README.md) | [ADR index](docs/adr/README.md) |
+| Stage 3 | [03-implementation/GUIDE.md](03-implementation/GUIDE.md) | [Git workflow](00-GIT-WORKFLOW.md) | [PR template](.github/PULL_REQUEST_TEMPLATE.md) |
+| Role responsibility | [05-personas/](05-personas/) | [agents and personas](07-concepts/02-agents-and-personas.md) | [Copilot modes](09-cheat-sheets/copilot-3-modes.md) |
 
 ---
 
@@ -165,6 +93,6 @@ flowchart LR
 
 | Previous | Next |
 |---|---|
-| [Team kit](README.md)<br/><sub>Workshop overview and main entry point.</sub> | [00 - Start here](00-START-HERE.md)<br/><sub>15-minute opening walkthrough for anyone.</sub> |
+| [Start here](00-START-HERE.md)<br/><sub>Pre-work and 14:00 launch.</sub> | [Git workflow](00-GIT-WORKFLOW.md)<br/><sub>Branch and submission rules.</sub> |
 
 <sub>[Back to the kit index](README.md)</sub>

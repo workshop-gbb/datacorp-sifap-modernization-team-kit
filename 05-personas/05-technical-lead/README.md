@@ -7,19 +7,19 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Person acting as Technical Lead in the workshop |
-| **Pair** | 3 · Implementation (with the Developer) |
-| **SDLC phase** | All phases (technical coordination) |
+| **Role scope** | Technical leadership responsibility (covered by the participant) |
+| **SDLC phase** | Stages 2-3: sequencing, standards, self-review, and submission readiness |
 | **Prerequisites** | [PERSONA.md](PERSONA.md) read |
 | **Expected outcome** | Kit validated, prompts accessible in Copilot Chat |
 
 > [!IMPORTANT]
-> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, handoff, and evaluation rubrics.
+> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, self-check, and evaluation rubrics.
 
 ---
 
 ## Concept
 
-The Technical Lead connects architecture to everyday code. This role defines implementation standards, unblocks the team when someone gets stuck on a technical detail, and ensures that the application created by the team actually runs end to end by the end of Stage 3. In SIFAP (Payment Inspection and Administration System), the TL maintains execution speed without compromising quality by choosing which technical battles are worth fighting.
+The Technical Lead connects architecture to everyday code. This role defines implementation standards, unblocks the participant when someone gets stuck on a technical detail, and ensures that the application created by the participant actually runs end to end by the end of Stage 3. In SIFAP (Payment Inspection and Administration System), the TL maintains execution speed without compromising quality by choosing which technical battles are worth fighting.
 
 ---
 
@@ -27,7 +27,7 @@ The Technical Lead connects architecture to everyday code. This role defines imp
 
 | **Artifact** | Type | Purpose |
 |---|---|---|
-| `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
+| `PERSONA.md` | Profile | Responsibilities, self-check, prompts, and rubric |
 | `.github/skills/persona-technical-lead/SKILL.md` | Skill | Technical governance |
 | `.github/prompts/persona-technical-lead-setup-project.prompt.md` | Prompt | `/setup-project` |
 | `.github/prompts/persona-technical-lead-routing-table.prompt.md` | Prompt | `/routing-table` |
@@ -56,7 +56,7 @@ Optional integrations follow the [persona setup guidance](../README.md#how-to-ac
 ## Best practices
 
 - Block bad changes, not people; review the PR and protect reviewers' time.
-- `CODEMAP.md` is the team's working memory; if it is outdated, the team works without visibility.
+- `CODEMAP.md` is the participant's working memory; if it is outdated, the participant works without visibility.
 - Model routing matters: Opus for discovery, Sonnet for implementation, Haiku for mechanical transformations.
 - Cost per feature is an engineering metric; track it alongside coverage.
 

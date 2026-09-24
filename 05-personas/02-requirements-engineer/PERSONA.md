@@ -2,16 +2,16 @@
 
 > **Trail:** [Team Kit](../../README.md) › [Personas](../OVERVIEW.md) › [Requirements Engineer](README.md) › **PERSONA**
 
-**Complete profile for the Requirements Engineer persona.** Defines the mission, responsibilities by stage, tools, handoff, and evaluation rubrics.
+**Complete profile for the Requirements Engineer persona.** Defines the mission, responsibilities by stage, tools, self-check, and evaluation rubrics.
 
 | Field | Value |
 |---|---|
 | **Role** | Requirements Engineer |
-| **Pair** | 1 · Vision (with the Product Owner) |
-| **Active stages** | Leads 2 (EARS); supports 1 and 3 |
-| **Artifacts produced** | Rule catalog, "Functional Requirements" section in EARS, data coverage and consultation requirements, living specification |
+| **Role scope** | Requirements responsibility (covered by the participant) |
+| **Active stages** | Stages 1-3: evidence capture, EARS requirements, and traceability checks |
+| **Artifacts produced** | Rule catalog entries, EARS requirements, acceptance criteria, traceability checks |
 | **Artifacts consumed** | PO prioritization and agreed beneficiary population, Stage 1 `.NSN` programs, DBA data map and readiness evidence |
-| **Handoff to** | Pair 2 (Architecture) in Stage 2 |
+| **Self-check focus** | C1/C2/C3 traceability evidence |
 
 ![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
 
@@ -43,11 +43,11 @@ flowchart LR
 
     E1["Stage 1<br/>Archaeology"]:::support --> E2["Stage 2<br/>Specification"]:::active
     E2 --> E3["Stage 3<br/>Implementation"]:::support
-    E3 --> E4["Stage 4<br/>Evolution"]:::inactive
+    E3 --> E4["Judge<br/>validation"]:::inactive
 ```
 
 - **Receives from:** PO (prioritization) and Stage 1 (rule catalog)
-- **Hands off to:** Pair 2 (Architecture) in Stage 2
+- **Hands off to:** Architecture responsibility (Architecture) in Stage 2
 
 ---
 
@@ -58,7 +58,7 @@ flowchart LR
 | **1 · Archaeology** | Extract candidate rules from Natural programs. Classify them as business rule, validation, calculation, or integration. Note which legacy records and fields the prioritized feature must preserve, with DDM or program evidence. | Rule catalog (table) |
 | **2 · Specification** | Convert the catalog into EARS requirements. Maintain legacy → requirement traceability. Structure the specification with the PO. Cover the migrated data too: complete population coverage, authorized listing/search/detail, and exact legacy values, each with `source_legacy:`. | "Functional Requirements" section in EARS notation, including data acceptance criteria |
 | **3 · Implementation** | Answer requirement questions during coding. Adjust wording when real ambiguity emerges. Route data-mapping ambiguities to the DBA and architects instead of rewording them away. | Living, not frozen, specification |
-| **4 · Evolution** | Review whether the two issues cover a new requirement or adjust an existing one. Confirm that changes keep the data acceptance requirements intact. | Coherence between issues and specification |
+| **Final judge validation** | Review whether the two issues cover a new requirement or adjust an existing one. Confirm that changes keep the data acceptance requirements intact. | Coherence between issues and specification |
 
 ---
 
@@ -90,11 +90,11 @@ flowchart LR
 
 ## Onboarding checklist
 
-- [ ] **Read this profile.** Mission, responsibilities, and handoff.
+- [ ] **Read this profile.** Mission, responsibilities, and self-check.
 - [ ] **Open the kit `README.md`.** Confirm that agents and prompts appear in Copilot Chat.
 - [ ] **Review the 6 EARS patterns.** Open the "EARS Notation" section in [`../../02-modern-spec/GUIDE.md`](../../02-modern-spec/GUIDE.md).
-- [ ] **Identify your pair.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
-- [ ] **Note the handoff.** Who you receive from and who you deliver to at the end of each stage.
+- [ ] **Identify your current role focus.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
+- [ ] **Note the self-check.** Who you receive from and who you deliver to at the end of each stage.
 
 ---
 
@@ -133,7 +133,7 @@ flowchart LR
 |---|---|
 | Unfamiliar with EARS | Open the "EARS Notation" section in [`../../02-modern-spec/GUIDE.md`](../../02-modern-spec/GUIDE.md) — 6 patterns with examples |
 | Ambiguous requirement | Write two interpretations and ask the PO which is correct |
-| Many rules, little time | Prioritize rules by the risk and impact recorded by the team |
+| Many rules, little time | Prioritize rules by the risk and impact recorded by the participant |
 | Spec-Kit does not work | Restore the tool before creating formal artifacts; they belong in `.spec/<NNN>-<feature>/spec.md` |
 
 ---
@@ -162,6 +162,6 @@ flowchart LR
 
 | Previous | Next |
 |---|---|
-| [Product Owner](../01-product-owner/PERSONA.md)<br/><sub>Pair 1 · Vision · validates scope and priorities.</sub> | [Enterprise Architect](../03-enterprise-architect/PERSONA.md)<br/><sub>Pair 2 · Architecture · C4 + structural ADRs.</sub> |
+| [Product Owner](../01-product-owner/PERSONA.md)<br/><sub>Vision responsibility · validates scope and priorities.</sub> | [Enterprise Architect](../03-enterprise-architect/PERSONA.md)<br/><sub>Architecture responsibility · C4 + structural ADRs.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

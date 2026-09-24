@@ -6,11 +6,11 @@
 
 | Field | Value |
 |---|---|
-| Pair | Pair 4 - Quality, with QA Engineer |
+| Role scope | Data lifecycle responsibility (covered by the participant with `@dba`) |
 | Active stages | Preparation and every stage |
 | Inputs | Actual source definitions/records, team reading evidence, reviewed requirements and architecture |
 | Outputs | Source readiness/map/dictionary, mapping and load plan, schema and record pipeline, reconciliation and recovery evidence |
-| Handoffs | H1 data evidence to Architecture; H2 design with architects/QA; H3 populated target and verified queries to Operations |
+| Self-checks | C1 data evidence to Architecture; C2 design with architects/QA; C3 populated target and verified queries to Operations |
 
 ## Where you work
 
@@ -20,7 +20,7 @@
 | 1 - Archaeology | Read DDM/FDT and program declarations, profile data, record uncertainty and actual coverage | Readers, RE, QA |
 | 2 - Specification | Design source-to-target mapping, snapshot/extraction, staging/load, rejects, replay/resume, and recovery | Architects, PO/RE, QA |
 | 3 - Implementation | Create the schema and execute the approved source-derived load with tests and lineage | Developer, QA |
-| 4 - Evolution | Recheck reconciliation, real queries, recovery, and acceptance after changes | QA, PO, DevOps, Tech Writer |
+| 4 - final validation | Recheck reconciliation, real queries, recovery, and acceptance after changes | QA, PO, DevOps, Tech Writer |
 
 Follow the [data migration guide](../../docs/DATA-MIGRATION.md). All discovery
 documentation is generated during archaeology from actual reading; the kit
@@ -52,7 +52,7 @@ The [active kit index](README.md) links each prompt and the database instruction
 Use Ask for understanding, Plan for decisions, and authorized execution only for
 reviewed work. Never assume an environment or database tool is available.
 
-## Evidence and handoff
+## Evidence and self-check
 
 | Reviewer | What they need from you |
 |---|---|
@@ -60,7 +60,7 @@ reviewed work. Never assume an environment or database tool is available.
 | Architects | Source definitions, observed relationships, quality gaps, and migration constraints |
 | Developer | Reviewed target mappings and pipeline/query contracts, not guessed tables |
 | QA | Source snapshot identity, independent expected results, load accounting, and recovery procedure |
-| DevOps / Tech Writer | Sanitized commands and evidence for the team's solution, without source administration details or secrets |
+| DevOps / Tech Writer | Sanitized commands and evidence for the participant's solution, without source administration details or secrets |
 
 ## When blocked
 

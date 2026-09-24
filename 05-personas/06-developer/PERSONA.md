@@ -4,16 +4,15 @@
 
 **Reference profile for the Developer persona in the SIFAP modernization workshop.**
 
-![Pair 3](https://img.shields.io/badge/Pair-3%20Implementation-171717?style=flat-square) ![Leads Stage 3](https://img.shields.io/badge/Leads-Stage%203-404040?style=flat-square) ![Supports Stage 4](https://img.shields.io/badge/Supports-Stage%204-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Role** | Developer |
-| **Pair** | Pair 3 — Implementation (with Technical Lead) |
-| **Active stages** | Stage 3 — Implementation (leads); Stage 4 — Evolution (supports) |
-| **Artifacts produced** | Backend (Java 21 + Spring Boot 3.3), frontend (Next.js 15), tests (JUnit 5 + Testcontainers + Vitest), reviewable PRs |
+| **Role scope** | Development responsibility (covered by the participant) |
+| **Active stages** | Stage 3: Java/TypeScript implementation, tests, and integration |
+| **Artifacts produced** | Backend/frontend code, tests, integration evidence, submission PR changes |
 | **Artifacts consumed** | EARS requirements (Requirements Engineer), package structure and bounded contexts (Software Architect), Flyway migrations (DBA) |
-| **Handoff to** | QA Engineer — testable code; DevOps Engineer — stable build |
+| **Self-check focus** | C3 tested implementation and PR readiness |
 
 ---
 
@@ -21,7 +20,7 @@
 
 The Developer writes the code. In the SIFAP (Payment Inspection and Administration System) modernization, this persona translates Natural programs and DDM/Adabas structures into Java 21 with Spring Boot 3.3, implements the frontend in Next.js 15 with strict TypeScript, and ensures that every EARS requirement becomes a functional endpoint with passing tests.
 
-Within the Agentic Legacy Modernization framework, the Developer works in the translation layer (Translation Agent — Stage 3) and follows the Review Agent in Stage 4, intervening when the Copilot Agent deviates from the architecture standards defined by the team.
+Within Copilotic Legacy Modernization framework, the Developer works in the translation layer (Translation Agent — Stage 3) and follows the Review Agent in final validation, intervening when the Copilot deviates from the architecture standards defined by the participant.
 
 ## Where you work in the SDLC
 
@@ -34,19 +33,19 @@ flowchart LR
 
     S1["Stage 1<br/>Archaeology"]:::muted --> S2["Stage 2<br/>Specification"]:::muted
     S2 --> S3["Stage 3<br/>Implementation"]:::active
-    S3 --> S4["Stage 4<br/>Evolution"]:::step
+    S3 --> S4["Judge<br/>validation"]:::step
 ```
 
 | Stage | Responsibility | Deliverable |
 |---|---|---|
 | **1 — Archaeology** | Read Natural programs with Copilot Chat and produce a team-readable summary | Narrative program summaries |
-| **2 — Specification** | Pair with the Requirements Engineer to anticipate implementation problems | Preventive notes in the spec |
-| **3 — Implementation** | Implement, test, open a PR, review the pair's PR, iterate | Backend + frontend for the prioritized slice |
-| **4 — Evolution** | Follow the Copilot Agent, intervene when needed, finish what the Agent did not complete | Agent PR in a mergeable state |
+| **2 — Specification** | Apply the Developer responsibility to anticipate implementation problems | Preventive notes in the spec |
+| **3 — Implementation** | Implement, test, open the submission PR, self-review, iterate | Backend + frontend for the prioritized slice |
+| **Final judge validation** | Fix judge-reported defects if rejected and keep the PR mergeable | Submission PR in a mergeable state |
 
 ## Core responsibility
 
-Transform the spec into executable code using Copilot deliberately—Ask mode to understand, Plan mode to plan multi-file changes, and Agent mode to delegate well-defined tasks. Commit every day.
+Transform the spec into executable code using Copilot deliberately—Ask mode to understand, Plan mode to plan multi-file changes, and Agent mode only for well-defined local implementation tasks. Keep changes reviewable.
 
 ## Key skills
 
@@ -72,7 +71,7 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 |---|---|
 | **Copilot Ask** | Understand Natural legacy code and discuss design before implementation |
 | **Copilot Plan** | Primary mode in Stage 3—plan changes affecting multiple files |
-| **Copilot Agent** | Stage 4—delegate well-defined tasks from Issues |
+| **Copilot Agent mode** | Stage 3—execute well-defined implementation tasks from the spec |
 | **Spec-Kit** (`/speckit.tasks`, `/speckit.implement`) | Consume Software Architect and Requirements Engineer artifacts |
 | **GitHub MCP** | Work with Issues and PRs without leaving VS Code |
 
@@ -94,7 +93,7 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 | Symptom | Cause | Correction |
 |---|---|---|
 | Huge branch accumulating for hours | Unfocused PR | Open one PR per feature or layer |
-| Copilot Agent used for a simple task | Wrong mode selected | Reserve Agent for tasks with clear scope and complete input artifacts |
+| Copilot used for a simple task | Wrong mode selected | Reserve Agent for tasks with clear scope and complete input artifacts |
 | Untested code discovered at 4 p.m. | TDD postponed | Write the test before moving to the next behavior |
 | Long wait for Opus 4.6 | Oversized model | Use Sonnet 4.6 by default; Opus only for design decisions |
 
@@ -102,9 +101,9 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 
 | Combination | Note |
 |---|---|
-| **Developer + Technical Lead** | Two roles held by one participant in this workshop; another person reviews the implementation |
-| **Developer working with QA** | Cross-pair collaboration on tests and independent checks, not another simultaneous persona assignment |
-| **Developer working with DevOps** | Cross-pair collaboration on actual build/run needs |
+| **Developer + Technical Lead** | Two responsibilities held by one participant; use self-review before judge validation |
+| **Developer + QA** | Write implementation and independent checks without treating them as the same evidence |
+| **Developer + DevOps** | Keep implementation aligned with actual build/run needs |
 
 ## Ready-to-use prompts
 
@@ -117,7 +116,7 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 | Situation | What to do |
 |---|---|
 | Code does not compile | Run `mvn test-compile` to see the exact error—it is usually a missing import |
-| Package structure is unknown | Consult the structure defined by the team: `domain/` → `application/` → `infrastructure/` |
+| Package structure is unknown | Consult the structure defined by the participant: `domain/` → `application/` → `infrastructure/` |
 | Copilot generates unsuitable code | Switch from Ask to Plan—select the relevant files and describe the change |
 | Test fails for no obvious reason | Read the error: an NPE usually means a missing mock; a wrong assertion means an incorrect expected value |
 
@@ -143,6 +142,6 @@ Transform the spec into executable code using Copilot deliberately—Ask mode to
 
 | Previous | Next |
 |---|---|
-| [Technical Lead — PERSONA](../05-technical-lead/PERSONA.md)<br/><sub>Pair 3 — Implementation — standards and code review.</sub> | [DBA — PERSONA](../07-dba/PERSONA.md)<br/><sub>Pair 4 — Quality — Flyway migrations and query optimization.</sub> |
+| [Technical Lead — PERSONA](../05-technical-lead/PERSONA.md)<br/><sub>Implementation responsibility — Implementation — standards and code review.</sub> | [DBA — PERSONA](../07-dba/PERSONA.md)<br/><sub>Quality responsibility — Quality — Flyway migrations and query optimization.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

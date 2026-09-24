@@ -116,7 +116,7 @@ specify version
 |---|---|
 | **Symptom** | CI blocks the pull request with a traceability error |
 | **Likely cause** | One or more EARS requirements do not include a `source_legacy:` line |
-| **Fix** | Add an unbulleted `source_legacy:` line within 20 lines after the requirement, with an actual supported source path and optional `#L<start>-L<end>`, or `[GREENFIELD] <team-approved justification>` |
+| **Fix** | Add an unbulleted `source_legacy:` line within 20 lines after the requirement, with an actual supported source path and optional `#L<start>-L<end>`, or `[GREENFIELD] <justification>` |
 | **How to confirm** | CI passes on the next run |
 
 See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for the correct format.
@@ -302,7 +302,7 @@ If Copilot Chat stops responding for more than 5 minutes:
 - [ ] **Work manually** — if it remains offline, return to the templates and artifacts you have already produced.
 - [ ] **Structure the next artifact** — use the available evidence without inventing data.
 - [ ] **Document it in the PR** — write: _"Completed manually in X min (Copilot offline)"_ — this supports judge validation and blocker review.
-- [ ] **Coordinate with the receiving partner** — agree that the artifact may be less refined than usual.
+- [ ] **Record the limitation** — state that the artifact may be less refined than usual because Copilot was offline.
 
 CI continues to validate changes even while Copilot is offline. Work does not stop.
 

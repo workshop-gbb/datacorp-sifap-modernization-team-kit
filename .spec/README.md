@@ -1,33 +1,31 @@
 # .spec/
 
-> **Path:** [Team Kit](../README.md) › **Specs**
+> **Path:** [Individual challenge kit](../README.md) › **Specs**
 
-**This folder stores GitHub Spec-Kit artifacts. For each feature, the team records what it wants to build (`spec.md`), how to build it (`plan.md`), and in which order (`tasks.md`) before writing any code.**
+This folder stores GitHub Spec-Kit artifacts. For each feature, you record what to build (`spec.md`), how to build it (`plan.md`), and in which order (`tasks.md`) before writing implementation code.
 
 ![Specs folder](https://img.shields.io/badge/Folder-specs-171717?style=flat-square) ![Engine Spec-Kit](https://img.shields.io/badge/Engine-Spec--Kit-737373?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20%C2%B7%20Specification-A3A3A3?style=flat-square)
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs; Pair 2 creates the artifacts in Stage 2 |
-| **Prerequisites** | Feature selected in Stage 2; H1 handoff completed |
+| **Target audience** | Individual participant acting as requirements engineer, architect, DBA, and technical lead |
+| **Prerequisites** | Stage 1 evidence and C1 self-check completed |
 | **Stage** | Stage 2 — Specification |
-| **Expected outcome** | An `NNN-short-name` folder with the complete, traceable Spec-Kit artifact set |
+| **Expected outcome** | An `NNN-short-name` folder with complete, traceable Spec-Kit artifacts |
 
 ---
 
 ## Concept: Spec-Driven Development
 
-Spec-Driven Development (SDD) is the practice of fully specifying a feature, including requirements, a technical plan, and tasks, before implementation. GitHub Spec-Kit automates this flow with slash commands in Copilot Chat.
+Spec-Driven Development (SDD) fully specifies a feature before implementation. GitHub Spec-Kit automates this flow with slash commands in Copilot Chat.
 
-**Why it matters:** without an upfront specification, code grows without traceable direction. Workshop CI verifies that every REQ-ID has `source_legacy:` pointing to the actual legacy system. This ensures that SIFAP 2.0 implements the rules of the original SIFAP (Payment Inspection and Administration System).
+Workshop CI verifies that every REQ-ID has `source_legacy:` pointing to the actual legacy system. This ensures SIFAP 2.0 preserves rules discovered from the original Natural/Adabas sources.
 
-**Use case:** in Stage 1, the team identifies that `CALCCORR.NSP` contains annual adjustment calculation logic. In Stage 2, that logic becomes `REQ-015` in `spec.md` with `source_legacy: 01-archaeology/legacy-sifap/natural-programs/CALCCORR.NSP`. In Stage 3, the test either passes or fails, completing the traceability chain.
+The fixed challenge capability is beneficiary consultation: list, search, and detail for **all** beneficiaries migrated from Adabas to PostgreSQL, applying the validation rules you discover.
 
 ---
 
 ## Folder structure
-
-Each feature has its own folder:
 
 ```text
 .spec/
@@ -42,11 +40,7 @@ Each feature has its own folder:
     └── checklists/      # requirement-quality gates
 ```
 
-`.specify/feature.json` pins the active folder so the `/speckit.*` commands
-resolve `.spec/`. The [SDD artifacts instruction](../.github/instructions/sdd-artifacts.instructions.md)
-defines every file; a file that does not apply states why.
-
-The number (`NNN`) defines creation order. The name (`feature-name`) describes the scope in behavioral terms. Avoid generic names such as `system` or `backend`.
+`.specify/feature.json` pins the active folder so the `/speckit.*` commands resolve `.spec/`. The [SDD artifacts instruction](../.github/instructions/sdd-artifacts.instructions.md) defines every file; a file that does not apply states why.
 
 ---
 
@@ -62,8 +56,7 @@ flowchart LR
     B --> C["/speckit.plan"]:::step
     C --> D["/speckit.tasks"]:::step
     D --> E["/speckit.analyze"]:::step
-    E --> F["/speckit.implement"]:::step
-    F --> G["Code traced<br/>to REQ-IDs"]:::result
+    E --> F["Stage 3 implementation"]:::result
 ```
 
 | Command | Generated artifact | What to verify |
@@ -71,49 +64,43 @@ flowchart LR
 | `/speckit.constitution` | `.specify/memory/constitution.md` | Non-negotiable project rules |
 | `/speckit.specify` | `spec.md` | REQ-IDs, EARS patterns, acceptance criteria, and `source_legacy:` |
 | `/speckit.clarify` | Questions resolved in the specification | Ambiguities closed |
-| `/speckit.plan` | `plan.md` | Architecture, data, risks, and contracts |
-| `/speckit.tasks` | `tasks.md` | Execution order, tests, and dependencies |
-| `/speckit.analyze` | Gap report | Inconsistencies resolved |
-| `/speckit.implement` | Code in `backend/` and `frontend/` | Implementation follows the specification |
+| `/speckit.plan` | `plan.md` plus supporting artifacts | Architecture, data, risks, and contracts |
+| `/speckit.tasks` | `tasks.md` | Execution order, tests, dependencies, evidence expectations |
+| `/speckit.analyze` | Gap report | Inconsistencies resolved before Stage 3 |
 
 ---
 
 ## Step by step
 
-- [ ] **Select a Stage 1 discovery.** The feature must have legacy evidence.
-- [ ] **Create the feature folder.** Use the `NNN-short-name` pattern in `.spec/`.
-- [ ] **Run `/speckit.specify`.** Generate `spec.md` with user stories, EARS requirements, acceptance criteria, and `source_legacy:`.
-- [ ] **Run `/speckit.clarify`.** Resolve questions before planning.
-- [ ] **Run `/speckit.plan`.** Generate the technical plan, risks, data, and contracts in `plan.md`.
-- [ ] **Run `/speckit.tasks`.** Break the plan into small, testable, traceable tasks in `tasks.md`.
-- [ ] **Run `/speckit.analyze`.** Fix inconsistencies before implementation.
-- [ ] **Run `/speckit.implement`.** Implement only after the specification, plan, and tasks are consistent.
+- [ ] Select the Stage 1 discovery for beneficiary consultation.
+- [ ] Create `spec/<NNN>-<feature>` from `develop`.
+- [ ] Create the `.spec/<NNN>-<feature>/` folder.
+- [ ] Run `/speckit.specify` and write `spec.md` with EARS requirements and `source_legacy:`.
+- [ ] Run `/speckit.clarify` and resolve questions before planning.
+- [ ] Run `/speckit.plan` and include data migration, reconciliation, and `/api/v1` contract choices.
+- [ ] Run `/speckit.tasks` and place tests before implementation for business rules.
+- [ ] Run `/speckit.analyze` and fix inconsistencies before C2.
 
 ---
 
 ## Branch convention
 
 > [!IMPORTANT]
-> The correct branch flow is `spec/<NNN>-<feature>` → `develop` → `main`. There is no `stage` branch.
+> The correct challenge branch flow is `spec/<NNN>-<feature>` → `develop`, then `impl/<NNN>-<feature>` → `develop`. There is no `stage` branch.
 
 - One branch per specification: `spec/<NNN>-<feature>`, created from `develop`.
-- After merging the specification, create `impl/<NNN>-<feature>` implementation branches from `develop`, never from the specification branch.
+- The implementation branch is `impl/<NNN>-<feature>`, created from updated `develop`, never from `spec/*`.
 - Commits that implement behavior must cite the REQ-ID: `Implements REQ-XXX`.
 
 ---
 
-## Completion criteria
+## Completion criteria for C2
 
 - [ ] Every feature has an `NNN-short-name` folder.
-- [ ] Every legacy requirement has `source_legacy:` pointing to `.NSN` or `.ddm`.
+- [ ] Every legacy requirement has `source_legacy:` pointing to a valid legacy file and lines.
 - [ ] Every greenfield requirement has a `[GREENFIELD]` rationale.
+- [ ] `plan.md` describes migration, reconciliation, rerun, and beneficiary consultation coverage.
 - [ ] `tasks.md` places tests before implementation for business rules.
-
----
-
-## Relationship to `02-modern-spec/`
-
-`02-modern-spec/` does not contain a second specification. Use it to record scope decisions and Stage 2 supporting material. The feature's EARS requirements, technical plan, and tasks belong in `.spec/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
 
 ---
 
@@ -121,10 +108,10 @@ flowchart LR
 
 | Symptom | Cause | Correction |
 |---|---|---|
-| CI rejects the PR because `source_legacy:` is missing | Requirement written without consulting the legacy system | Reread the corresponding `.NSN` and add `source_legacy:` |
-| `spec.md` approved without acceptance criteria | EARS requirement is not verifiable | Choose a basic or complex EARS pattern and evidence-backed acceptance criteria |
+| CI rejects the PR because `source_legacy:` is missing | Requirement written without consulting the legacy system | Reread the corresponding Natural/DDM source and add `source_legacy:` |
+| `spec.md` approved without acceptance criteria | EARS requirement is not verifiable | Choose an EARS pattern and evidence-backed acceptance criteria |
 | `tasks.md` has no tests | Tasks created without considering verification | Add at least one test for each business rule |
-| Folder has a generic name (`backend-features`) | Name does not reflect behavior | Rename it to reflect the actual feature |
+| Feature covers only sample records | Scope reduced below the challenge finish line | Keep the complete migrated beneficiary population in scope |
 
 ---
 
@@ -141,6 +128,6 @@ flowchart LR
 
 | Previous | Next |
 |---|---|
-| [Spec-Kit in 1 page](../09-cheat-sheets/spec-kit-workflow.md)<br/><sub>Sequence: specify → clarify → plan → tasks → analyze.</sub> | [Stage 2 — Specification](../02-modern-spec/GUIDE.md)<br/><sub>Create the specification from the team's discovery.</sub> |
+| [Spec-Kit in 1 page](../09-cheat-sheets/spec-kit-workflow.md)<br/><sub>Sequence: specify → clarify → plan → tasks → analyze.</sub> | [Stage 2 — Specification](../02-modern-spec/GUIDE.md)<br/><sub>Create the specification from discovery.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

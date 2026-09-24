@@ -4,13 +4,13 @@
 
 **Reference kit for the QA Engineer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-QA%20Engineer-171717?style=flat-square) ![Pair 4](https://img.shields.io/badge/Pair-4%20Quality-404040?style=flat-square) ![All stages](https://img.shields.io/badge/Stages-1%20to%204-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-QA%20Engineer-171717?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Target audience** | Person taking the QA Engineer persona in the workshop |
 | **Focus** | Generating tests from EARS specs, covering critical behavior, and keeping the pipeline green |
-| **SDLC phase** | Preparation and Stages 1-4: source evidence, test design, reconciliation, and acceptance |
+| **SDLC phase** | Stages 1-3 plus final judge validation: test design, reconciliation, and evidence checks |
 | **Expected outcome** | Passing test suite, green CI pipeline, and guaranteed spec-to-test traceability |
 
 Read first: [PERSONA.md](PERSONA.md).
@@ -21,7 +21,7 @@ Read first: [PERSONA.md](PERSONA.md).
 
 The QA Engineer transforms EARS requirements into executable tests. In the SIFAP (Payment Inspection and Administration System) modernization, this persona validates functional equivalence between the Natural legacy behavior and the modern Java 21 code, ensuring that every REQ-ID has at least one verifiable test and that the GitHub Actions CI pipeline remains green.
 
-Why it matters: missing or fragile tests leave the team blind to regressions. In legacy modernization, functional equivalence between old and new behavior can only be proven by tests traceable to requirements.
+Why it matters: missing or fragile tests leave the participant blind to regressions. In legacy modernization, functional equivalence between old and new behavior can only be proven by tests traceable to requirements.
 
 ## Persona kit
 
@@ -56,7 +56,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 ## Apply the workflow to SIFAP
 
 During archaeology, independently verify the DBA's source baseline and actual
-reading evidence. In Stage 2, derive tests from the team's reviewed REQ-IDs and
+reading evidence. In Stage 2, derive tests from the participant's reviewed REQ-IDs and
 data mappings. In Stages 3-4, use PostgreSQL integration tests and independent
 reconciliation to verify complete source-key/field/relationship coverage, real
 beneficiary queries, and recovery. A copied expected result or a test seed is
@@ -76,6 +76,6 @@ the kit supplies no completed test outcomes.
 
 | Previous | Next |
 |---|---|
-| [Persona overview](../OVERVIEW.md)<br/><sub>Table of the 10 personas and their pairs.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete QA Engineer persona profile.</sub> |
+| [Persona overview](../OVERVIEW.md)<br/><sub>Role-by-stage checklist for the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete QA Engineer persona profile.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

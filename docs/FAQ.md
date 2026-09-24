@@ -29,14 +29,14 @@ The individual challenge runs 14:00-17:40. The exact schedule is in [`00-TEAM-FL
 </details>
 
 <details>
-<summary><strong>How many people are on each team?</strong></summary>
+<summary><strong>How many people work together?</strong></summary>
 
 One. Each participant works individually and covers all 10 role responsibilities through role skills.
 
 </details>
 
 <details>
-<summary><strong>Can I choose my two personas?</strong></summary>
+<summary><strong>Can I choose only two personas?</strong></summary>
 
 No pair assignment is used in the individual challenge. You cover all 10 role responsibilities yourself; the relevant role skills load as your requests match their descriptions.
 

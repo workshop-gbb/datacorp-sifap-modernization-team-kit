@@ -1,68 +1,68 @@
 # Documentation
 
-> **Path:** [Team Kit](../README.md) › **Docs**
+> **Path:** [Individual challenge kit](../README.md) › **Docs**
 
 **Language:** English (`main`). Use the [language selector](../README.md#repository-languages) for translated documentation and branch-specific Copilot instructions.
 
-**Index of the workshop's cross-cutting documentation** — resources used at any stage of the day.
+Cross-cutting documentation used during the individual challenge.
 
 | Field | Value |
 |---|---|
-| **Target audience** | The entire team, especially the Tech Writer and Technical Lead |
+| **Target audience** | Individual participant |
 | **Prerequisites** | Read [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) |
 | **Estimated time** | 5 min |
-| **Expected outcome** | Know where to find each cross-cutting resource |
+| **Expected outcome** | Know where to find decisions, data migration guidance, status tracking, and troubleshooting |
 
 ---
 
 ## How to use this folder
 
-- [ ] **Before starting the day** — read [sdlc-flow-guide.md](sdlc-flow-guide.md) to understand the complete map.
-- [ ] **When choosing your personas** — read [persona-agent-matrix.md](persona-agent-matrix.md) to learn when you lead, support, or observe.
-- [ ] **During Stage 1** — update the [Stage 1 glossary](../01-archaeology/glossary.md) and record terms with a legacy source.
-- [ ] **For every technical decision** — create an ADR in [adr/](adr/).
-- [ ] **At the end of the day** — review [runbook.md](runbook.md) so another person can run and operate the system.
+- [ ] **Before 14:00** — read [STATUS.md](STATUS.md) and [DATA-MIGRATION.md](DATA-MIGRATION.md).
+- [ ] **During Stage 1** — update the [Stage 1 glossary](../01-archaeology/glossary.md) and record legacy sources.
+- [ ] **During Stage 2** — create ADRs in [adr/](adr/) for non-trivial design decisions.
+- [ ] **During Stage 3** — record migration, reconciliation, and validation evidence without sensitive data.
+- [ ] **Before submission** — complete the PR checklist and STATUS C3 section.
 
 ## Structure
 
 | Path | Purpose |
 |---|---|
-| [`adr/`](adr/) | Architecture decision records (one file per decision) |
-| [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Domain glossary — completed during Stage 1 |
-| [`DATA-MIGRATION.md`](DATA-MIGRATION.md) | DBA-led source readiness, discovery, migration, reconciliation, and beneficiary consultation |
+| [`adr/`](adr/) | Architecture decision records, including challenge-format ADR-0003 |
+| [`../01-archaeology/glossary.md`](../01-archaeology/glossary.md) | Domain glossary completed during Stage 1 |
+| [`DATA-MIGRATION.md`](DATA-MIGRATION.md) | Source readiness, discovery, migration, reconciliation, and beneficiary consultation |
 | [Scenario chronology](../README.md#scenario-chronology-and-evidence) | Approximately 30 years of history, original source dates, and the 2026 workshop reference year |
-| [Canonical chronology](../01-archaeology/legacy-sifap/CHRONOLOGY.md) | The dates, authors, and name index transcribed from the source headers — cite this before stating any SIFAP date |
-| [Declared drift](../01-archaeology/legacy-sifap/DECLARED-DRIFT.md) | Which contradictions between period documents and the code are deliberate |
-| [Mystery evidence and difficulty](../01-archaeology/mysteries-checklist.md) | Investigation levels, 20 IDs, source comparison, escalation and honest unresolved outcomes |
-| [`data-migration/`](data-migration/) | Blank records for the team's own data evidence and decisions |
-| [`4-agents-explained.md`](4-agents-explained.md) | Explanation of the four stage agents and their relationship to persona kits |
-| [`persona-agent-matrix.md`](persona-agent-matrix.md) | Matrix showing who leads, supports, or observes at each stage |
-| [`sdlc-flow-guide.md`](sdlc-flow-guide.md) | Complete flow of the day, handoffs, and deliverables |
-| `api.md` _(created by the team)_ | OpenAPI overview and endpoint summary |
-| [`runbook.md`](runbook.md) | How to run the system locally, in CI, and on Azure |
+| [Canonical chronology](../01-archaeology/legacy-sifap/CHRONOLOGY.md) | Dates, authors, and name index transcribed from source headers |
+| [Declared drift](../01-archaeology/legacy-sifap/DECLARED-DRIFT.md) | Deliberate contradictions between period documents and code |
+| [Mystery evidence and difficulty](../01-archaeology/mysteries-checklist.md) | Investigation levels, source comparison, escalation, and honest unresolved outcomes |
+| [`data-migration/`](data-migration/) | Blank records for your own data evidence and decisions |
+| [`4-agents-explained.md`](4-agents-explained.md) | Explanation of the stage agents and role skills |
+| [`persona-agent-matrix.md`](persona-agent-matrix.md) | Role responsibilities across stages |
+| [`sdlc-flow-guide.md`](sdlc-flow-guide.md) | Extended process reference; [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) remains the challenge schedule source of truth |
+| [`STATUS.md`](STATUS.md) | Individual progress, C1/C2/C3, and judge submission tracker |
+| [`runbook.md`](runbook.md) | How to run the system locally, in CI, and on Azure if built |
 
 ## Conventions
 
-- Use one ADR per decision. Number them sequentially: `0001-title.md`, `0002-title.md`.
-- Keep glossary terms in alphabetical order, with citations to the legacy program where each term originated.
-- Every README in a subfolder follows [`.github/copilot-instructions.md`](../.github/copilot-instructions.md).
+- Use one ADR per durable decision. Number them sequentially: `0001-title.md`, `0002-title.md`.
+- Keep glossary terms alphabetical with citations to the legacy source where each term originated.
 - Every important decision becomes an ADR. A chat conversation is not a sufficient record.
 - Every glossary term originating in the legacy system needs a source (`.NSN`, `.ddm`, or historical document).
+- Never record credentials, CPF, NIS, benefit amounts, or source administration details in Git.
 
 ## Documentation definition of done
 
 - [ ] Glossary includes legacy sources.
 - [ ] ADRs include context, options, decision, and consequences.
-- [ ] Runbook includes commands for execution, validation, and troubleshooting.
-- [ ] DBA/QA data records link to sanitized readiness, load, reconciliation, and consultation evidence; no completed exercise solution is supplied by the kit.
+- [ ] Migration records link to sanitized readiness, load, reconciliation, and consultation evidence.
 - [ ] Internal links point to the correct files.
 - [ ] Documents explain the reason before the procedure.
 
 ## Quick links
 
-- [Team flow](../00-TEAM-FLOW.md)
-- [Consolidated persona kits](../05-personas/) — read `PERSONA.md` inside the kit for your role
-- [Stage guides](../01-archaeology/GUIDE.md)
+- [Challenge flow](../00-TEAM-FLOW.md)
+- [Role responsibilities](../05-personas/)
+- [Stage 1 guide](../01-archaeology/GUIDE.md)
+- [Git workflow](../00-GIT-WORKFLOW.md)
 
 ---
 
@@ -70,6 +70,6 @@
 
 | Previous | Next |
 |---|---|
-| [Reference Cards](../09-cheat-sheets/README.md)<br/><sub>Three one-page cards: Copilot, Spec-Kit, and models.</sub> | [Visual Glossary](../07-concepts/03-visual-glossary.md)<br/><sub>30+ technical terms from the SIFAP domain.</sub> |
+| [Reference Cards](../09-cheat-sheets/README.md)<br/><sub>Quick Copilot, Spec-Kit, and model references.</sub> | [Visual Glossary](../07-concepts/03-visual-glossary.md)<br/><sub>Domain and technical terms from SIFAP.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

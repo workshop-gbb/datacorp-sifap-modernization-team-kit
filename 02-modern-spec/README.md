@@ -2,13 +2,13 @@
 
 > **Path:** [Team Kit](../README.md) › **Stage 2 — Specification**
 
-**In this stage, the participant using `@architect` transforms legacy discoveries into traceable requirements, a technical plan, and implementable tasks using GitHub Spec-Kit.**
+**In this stage, the participant uses `@architect` to transform legacy discoveries into traceable requirements, a technical plan, and implementable tasks using GitHub Spec-Kit.**
 
-![Stage 2](https://img.shields.io/badge/Stage-2%20%C2%B7%20Specification-171717?style=flat-square) ![Led by the participant using `@architect`](https://img.shields.io/badge/Lead-Pair%202%20%28EA%2BSA%29-404040?style=flat-square) ![Deliverable Spec-Kit](https://img.shields.io/badge/Deliverable-Spec--Kit-737373?style=flat-square)
+![Stage 2](https://img.shields.io/badge/Stage-2%20%C2%B7%20Specification-171717?style=flat-square) ![Led by architect](https://img.shields.io/badge/Lead-%40architect-404040?style=flat-square) ![Deliverable Spec-Kit](https://img.shields.io/badge/Deliverable-Spec--Kit-737373?style=flat-square)
 
 | Field | Value |
 |---|---|
-| **Target audience** | the participant using `@architect` (Enterprise Architect + Software Architect) and the entire participant |
+| **Target audience** | Participant using `@architect`, with `@dba` for migration design |
 | **Prerequisites** | Stage 1 completed; C1 checkpoint accepted by the PO |
 | **Estimated time** | 40 min (14:50–15:30) |
 | **Stage** | Stage 2 — Specification |
@@ -22,11 +22,11 @@
 
 ## Where this fits in the day's flow
 
-![Day timeline: pre-event, 4 stages, and integrated validation, with the three C1, C2, and C3 checkpoints](../assets/timeline-stages.svg)
+See the challenge schedule in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md). Stage 2 runs 14:50–15:30 and ends at checkpoint C2.
 
-## Who works here
+## Responsibilities covered here
 
-![Persona distribution by pair: vision, architecture, implementation, quality, and operations](../assets/personas-participant.svg)
+The participant covers architecture, requirements, product, QA, and documentation responsibilities personally; `@dba` supports migration design.
 
 ## Contents of this folder
 
@@ -49,6 +49,6 @@ reconciliation and query checks before implementation. Use the
 
 | Previous | Next |
 |---|---|
-| [Stage 1 — Archaeology](../01-archaeology/README.md)<br/><sub>Archaeology summary and links to the detailed GUIDE.</sub> | [Stage 2 — GUIDE](GUIDE.md)<br/><sub>14:50–15:30 · Create spec.md, plan.md, and tasks.md for a thin feature.</sub> |
+| [Stage 1 — Archaeology](../01-archaeology/README.md)<br/><sub>Archaeology summary and links to the detailed GUIDE.</sub> | [Stage 2 — GUIDE](GUIDE.md)<br/><sub>14:50–15:30 · Create spec.md, plan.md, and tasks.md for the beneficiary consultation slice.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

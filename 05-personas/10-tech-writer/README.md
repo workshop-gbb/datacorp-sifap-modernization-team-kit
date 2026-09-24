@@ -4,14 +4,14 @@
 
 **Reference kit for the Tech Writer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-Tech%20Writer-171717?style=flat-square) ![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-404040?style=flat-square) ![Cross-cutting](https://img.shields.io/badge/Scope-Cross--cutting-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-Tech%20Writer-171717?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Target audience** | Person taking the Tech Writer persona in the workshop |
 | **Focus** | API documentation, evolving README, `CODEMAP.md`, ADRs, changelog, and drift detection |
-| **SDLC phase** | Cross-cutting across all stages; leads Stage 4 — Evolution (Agent report) |
-| **Expected outcome** | Complete README, formalized ADRs, consistent glossary, and honest Stage 4 report |
+| **SDLC phase** | Stages 1-3: glossary, spec/ADR clarity, README, and factual run notes |
+| **Expected outcome** | Glossary, discovery notes, readable spec/ADRs, README/run notes, factual PR text verified for the individual submission |
 
 Read first: [PERSONA.md](PERSONA.md).
 
@@ -36,7 +36,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 | `.github/prompts/persona-tech-writer-doc-drift.prompt.md` | Prompt | `/doc-drift` |
 
 > [!NOTE]
-> Edit and review the team's Markdown directly in the repository. This participant persona does not distribute a Pages deployment server; website publication belongs to the instructor repository.
+> Edit and review the participant's Markdown directly in the repository. This participant persona does not distribute a Pages deployment server; website publication belongs to the instructor repository.
 
 ## Where active artifacts live
 
@@ -58,7 +58,7 @@ During archaeology, organize terms and findings the participants actually
 established, with source links. Keep templates blank and generated team artifacts
 separate. During implementation and evolution, document only real contracts,
 commands, sanitized data evidence, and observed Agent outcomes. Do not supply
-completed findings, invented endpoints, or a pre-approved handoff.
+completed findings, invented endpoints, or a pre-approved self-check.
 
 ## References
 
@@ -73,6 +73,6 @@ completed findings, invented endpoints, or a pre-approved handoff.
 
 | Previous | Next |
 |---|---|
-| [Persona overview](../OVERVIEW.md)<br/><sub>Table of the 10 personas and their pairs.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete Tech Writer persona profile.</sub> |
+| [Persona overview](../OVERVIEW.md)<br/><sub>Role-by-stage checklist for the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete Tech Writer persona profile.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

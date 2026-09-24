@@ -7,13 +7,13 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Person acting as Requirements Engineer in the workshop |
-| **Pair** | 1 · Vision (with the Product Owner) |
-| **SDLC phase** | Requirements → Specification |
+| **Role scope** | Requirements responsibility (covered by the participant) |
+| **SDLC phase** | Stages 1-3: evidence capture, EARS requirements, and traceability checks |
 | **Prerequisites** | [PERSONA.md](PERSONA.md) read |
 | **Expected outcome** | Kit validated, prompts accessible in Copilot Chat |
 
 > [!IMPORTANT]
-> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, handoff, and evaluation rubrics.
+> Read [PERSONA.md](PERSONA.md) before continuing. The profile explains the mission, self-check, and evaluation rubrics.
 
 ---
 
@@ -27,7 +27,7 @@ The Requirements Engineer is responsible for transforming conversations and disc
 
 | **Artifact** | Type | Purpose |
 |---|---|---|
-| `PERSONA.md` | Profile | Responsibilities, handoff, prompts, and rubric |
+| `PERSONA.md` | Profile | Responsibilities, self-check, prompts, and rubric |
 | `.github/skills/persona-requirements-engineer/SKILL.md` | Skill | Requirements analysis |
 | `.github/prompts/persona-requirements-engineer-spec-sync.prompt.md` | Prompt | `/spec-sync` |
 | `.github/prompts/persona-requirements-engineer-contradiction-check.prompt.md` | Prompt | `/contradiction-check` |

@@ -4,13 +4,13 @@
 
 **Reference kit for the DevOps Engineer persona in the SIFAP modernization workshop.**
 
-![Persona](https://img.shields.io/badge/Persona-DevOps%20Engineer-171717?style=flat-square) ![Pair 5](https://img.shields.io/badge/Pair-5%20Operations-404040?style=flat-square) ![Stage 4](https://img.shields.io/badge/Stage-4%20Evolution-737373?style=flat-square)
+![Persona](https://img.shields.io/badge/Persona-DevOps%20Engineer-171717?style=flat-square)
 
 | Field | Value |
 |---|---|
 | **Target audience** | Person taking the DevOps Engineer persona in the workshop |
 | **Focus** | GitHub Actions CI/CD, Terraform infrastructure as code for Azure, observability, and incident response |
-| **SDLC phase** | Cross-cutting—Stages 1 through 4; leads Stage 4 — Evolution |
+| **SDLC phase** | Stages 1-3: local readiness, required CI checks, and submission evidence |
 | **Expected outcome** | Green pipeline, reproducible build, valid `terraform plan`, and documented local execution |
 
 Read first: [PERSONA.md](PERSONA.md).
@@ -56,7 +56,7 @@ All active artifacts live in the repository root `.github/` directory. This fold
 
 ## Apply the workflow to SIFAP
 
-Support DBA source readiness before Stage 1, then inspect the team's actual
+Support DBA source readiness before Stage 1, then inspect the participant's actual
 pipeline and environment needs. Extend only the CI/IaC required by the approved
 slice. Record the commands and results that really occurred; do not assume a
 registry, deployed infrastructure, or a successful plan. Use the
@@ -76,6 +76,6 @@ and keep source administration details outside this kit.
 
 | Previous | Next |
 |---|---|
-| [Persona overview](../OVERVIEW.md)<br/><sub>Table of the 10 personas and their pairs.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete DevOps Engineer persona profile.</sub> |
+| [Persona overview](../OVERVIEW.md)<br/><sub>Role-by-stage checklist for the 10 personas.</sub> | [PERSONA.md](PERSONA.md)<br/><sub>Complete DevOps Engineer persona profile.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

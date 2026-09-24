@@ -2,16 +2,16 @@
 
 > **Trail:** [Team Kit](../../README.md) › [Personas](../OVERVIEW.md) › [Enterprise Architect](README.md) › **PERSONA**
 
-**Complete profile for the Enterprise Architect persona.** Defines the mission, responsibilities by stage, tools, handoff, and evaluation rubrics.
+**Complete profile for the Enterprise Architect persona.** Defines the mission, responsibilities by stage, tools, self-check, and evaluation rubrics.
 
 | Field | Value |
 |---|---|
 | **Role** | Enterprise Architect |
-| **Pair** | 2 · Architecture (with the Software Architect) |
-| **Active stages** | Leads 2 (C4 + structural ADRs); supports 1 and 4 |
-| **Artifacts produced** | External dependency map, topology ADRs, contract validation |
-| **Artifacts consumed** | Rule catalog (Pair 1), integration requirements (RE) |
-| **Handoff to** | Pair 3 (Implementation) and Pair 4 (Quality) in Stage 2; Pair 5 (Operations) for Terraform |
+| **Role scope** | Enterprise architecture responsibility (covered by the participant) |
+| **Active stages** | Stages 1-3: context, integration constraints, and scope decisions |
+| **Artifacts produced** | System context, integration assumptions, structural ADRs when needed |
+| **Artifacts consumed** | Rule catalog (Vision responsibility), integration requirements (RE) |
+| **Self-check focus** | C1/C2 architecture and integration assumptions |
 
 ![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
 
@@ -42,11 +42,11 @@ flowchart LR
 
     E1["Stage 1<br/>Archaeology"]:::support --> E2["Stage 2<br/>Specification"]:::active
     E2 --> E3["Stage 3<br/>Implementation"]:::support
-    E3 --> E4["Stage 4<br/>Evolution"]:::support
+    E3 --> E4["Judge<br/>validation"]:::support
 ```
 
-- **Receives from:** Pair 1 (Vision) in Stage 1 — rule catalog and scope
-- **Hands off to:** Pair 3 (Implementation) and Pair 4 (Quality) in Stage 2; Pair 5 (Operations) for Terraform
+- **Receives from:** Vision responsibility (Vision) in Stage 1 — rule catalog and scope
+- **Hands off to:** Implementation responsibility (Implementation) and Quality responsibility (Quality) in Stage 2; Submission support responsibility (Operations) for Terraform
 
 ---
 
@@ -57,7 +57,7 @@ flowchart LR
 | **1 · Archaeology** | Identify dependencies and external contracts that affect the slice. | Relevant integration evidence |
 | **2 · Specification** | Record only topology decisions that block the plan. | Topology ADR or scope decision when needed |
 | **3 · Implementation** | Validate that the implementation respects the designed contracts. Support DevOps with high-level Terraform. | Validation of the deployed layout |
-| **4 · Evolution** | Assess whether Stage 4 issues have architectural implications that require prior review. | Impact assessment |
+| **Final judge validation** | Assess whether final validation issues have architectural implications that require prior review. | Impact assessment |
 
 ---
 
@@ -90,17 +90,17 @@ flowchart LR
 
 ## Onboarding checklist
 
-- [ ] **Read this profile.** Mission, responsibilities, and handoff.
+- [ ] **Read this profile.** Mission, responsibilities, and self-check.
 - [ ] **Open the kit `README.md`.** Confirm that agents and prompts appear in Copilot Chat.
-- [ ] **Identify your pair.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
+- [ ] **Identify your current role focus.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
 - [ ] **Map external integrations.** List SIAFI, BB, INCRA, and other systems present in the assigned `.NSN` programs.
-- [ ] **Note the handoff.** Know who receives the dependency map and for which artifact.
+- [ ] **Note the self-check.** Know who receives the dependency map and for which artifact.
 
 ---
 
 ## How to succeed in this role
 
-- The C4 level 1 diagram is readable by any nontechnical team member in 30 seconds.
+- The C4 level 1 diagram is readable by any nontechnical participant in 30 seconds.
 - Your ADRs name the "path not taken" and explain why.
 - You anchor the Strangler Fig strategy — coexistence of legacy SIFAP with SIFAP 2.0 — in technical reasoning, not fashion.
 - You align with the Software Architect on where your scope ends and theirs begins.
@@ -120,9 +120,9 @@ flowchart LR
 
 ## 3 prompt examples
 
-1. **(Chat)** "Create a C4 Level 1 diagram with the actors and external systems confirmed by the team."
+1. **(Chat)** "Create a C4 Level 1 diagram with the actors and external systems confirmed by the participant."
 2. **(Chat)** "For this external dependency, which availability risks must we assess? Propose alternatives and their trade-offs."
-3. **(Chat)** "Compare the integration options raised by the team and structure an ADR without anticipating the decision."
+3. **(Chat)** "Compare the integration options raised by the participant and structure an ADR without anticipating the decision."
 
 ---
 
@@ -133,7 +133,7 @@ flowchart LR
 | Unfamiliar with C4 | Use a simple Mermaid flowchart: boxes = systems, arrows = integrations. Label the arrows |
 | Spent too much time on C4 Level 3 | Stop. Level 1 + Level 2 are sufficient for this workshop |
 | Unfamiliar with Mermaid | Ask Copilot: "Create a C4 level 1 diagram in Mermaid from these confirmed actors and integrations" |
-| Disagreement with the Software Architect | Write an ADR with both options and ask the team to vote |
+| Disagreement with the Software Architect | Write an ADR with both options and ask the participant to vote |
 
 ---
 
@@ -160,6 +160,6 @@ flowchart LR
 
 | Previous | Next |
 |---|---|
-| [Requirements Engineer](../02-requirements-engineer/PERSONA.md)<br/><sub>Pair 1 · Vision · writes EARS with source_legacy.</sub> | [Software Architect](../04-software-architect/PERSONA.md)<br/><sub>Pair 2 · Architecture · bounded contexts and modules.</sub> |
+| [Requirements Engineer](../02-requirements-engineer/PERSONA.md)<br/><sub>Vision responsibility · writes EARS with source_legacy.</sub> | [Software Architect](../04-software-architect/PERSONA.md)<br/><sub>Architecture responsibility · bounded contexts and modules.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

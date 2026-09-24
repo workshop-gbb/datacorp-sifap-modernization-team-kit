@@ -2,26 +2,26 @@
 
 > **Trail:** [Team Kit](../../README.md) › [Personas](../OVERVIEW.md) › [Technical Lead](README.md) › **PERSONA**
 
-**Complete profile for the Technical Lead persona.** Defines the mission, responsibilities by stage, tools, handoff, and evaluation rubrics.
+**Complete profile for the Technical Lead persona.** Defines the mission, responsibilities by stage, tools, self-check, and evaluation rubrics.
 
 | Field | Value |
 |---|---|
 | **Role** | Technical Lead |
-| **Pair** | 3 · Implementation (with the Developer) |
-| **Active stages** | Leads 3 (standards, review) and co-leads 4; supports 2 |
-| **Artifacts produced** | Implementation standards, PR reviews, application running end to end |
-| **Artifacts consumed** | REQ-IDs, ADRs, C4 (Pair 2) |
-| **Handoff to** | Pair 5 (Operations) in Stage 3 — running code |
+| **Role scope** | Technical leadership responsibility (covered by the participant) |
+| **Active stages** | Stages 2-3: sequencing, standards, self-review, and submission readiness |
+| **Artifacts produced** | Task sequencing, standards review notes, C3 submission readiness checks |
+| **Artifacts consumed** | REQ-IDs, ADRs, C4 (Architecture responsibility) |
+| **Self-check focus** | C2 task readiness and C3 submission gate |
 
-![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Stage-3%20Implementation-404040?style=flat-square) ![Stage 4](https://img.shields.io/badge/Stage-4%20Evolution-737373?style=flat-square)
+![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Stage-3%20Implementation-404040?style=flat-square)
 
 ---
 
 ## Concept
 
-The Technical Lead connects the architecture defined on paper to the code written every day. In the industry, this role defines implementation standards (coding conventions, test style, module structure), unblocks the team when someone gets stuck on a technical detail, and is accountable for the technical quality of deliveries.
+The Technical Lead connects the architecture defined on paper to the code written every day. In the industry, this role defines implementation standards (coding conventions, test style, module structure), unblocks the participant when someone gets stuck on a technical detail, and is accountable for the technical quality of deliveries.
 
-In SIFAP (Payment Inspection and Administration System), the TL ensures that the application created by the team actually runs end to end by the end of Stage 3 — not merely compiles. This includes decisions such as which layer receives the `@Transactional` annotation, how errors are handled, and how integration tests are structured.
+In SIFAP (Payment Inspection and Administration System), the TL ensures that the application created by the participant actually runs end to end by the end of Stage 3 — not merely compiles. This includes decisions such as which layer receives the `@Transactional` annotation, how errors are handled, and how integration tests are structured.
 
 **Concrete SIFAP example:** when the Developer implements the benefit lookup endpoint, the TL reviews the PR to verify that business logic is in the correct layer, the test covers success and error paths, and no import crosses a bounded-context boundary.
 
@@ -38,11 +38,11 @@ flowchart LR
 
     E1["Stage 1<br/>Archaeology"]:::inactive --> E2["Stage 2<br/>Specification"]:::support
     E2 --> E3["Stage 3<br/>Implementation"]:::active
-    E3 --> E4["Stage 4<br/>Evolution"]:::active
+    E3 --> E4["final validation<br/>final validation"]:::active
 ```
 
-- **Receives from:** Pair 2 (Architecture) in Stage 2 — REQ-IDs + ADRs + C4
-- **Hands off to:** Pair 5 (Operations) in Stage 3 — running code
+- **Receives from:** Architecture responsibility (Architecture) in Stage 2 — REQ-IDs + ADRs + C4
+- **Hands off to:** Submission support responsibility (Operations) in Stage 3 — running code
 
 ---
 
@@ -53,7 +53,7 @@ flowchart LR
 | **1 · Archaeology** | Participate in the analysis by prioritizing critical programs. Estimate complexity. | Effort-based prioritization |
 | **2 · Specification** | Validate that the specification fits within Stage 3's 70 minutes. Flag "this does not fit." | Scope calibration |
 | **3 · Implementation** | Unblock. Decide standards (test style, transactions, error handling). Review every PR. | Application running end to end |
-| **4 · Evolution** | Review the Agent's PR line by line before merging. | Production-quality PR |
+| **Final judge validation** | Review Copilot's PR line by line before merging. | Production-quality PR |
 
 ---
 
@@ -71,8 +71,8 @@ flowchart LR
 ## Tools and primitives
 
 - **Copilot Plan** for batch refactoring with a clear sequence.
-- **Copilot Chat** as a pair for local design decisions.
-- **GitHub Spec-Kit** — support in `/speckit.tasks`, `/speckit.analyze`, and the handoff to `/speckit.implement`.
+- **Copilot Chat** for local design decisions and self-review.
+- **GitHub Spec-Kit** — support in `/speckit.tasks`, `/speckit.analyze`, and the self-check to `/speckit.implement`.
 - **Git MCP** for PR review.
 
 **Relevant cheat sheets:**
@@ -85,11 +85,11 @@ flowchart LR
 
 ## Onboarding checklist
 
-- [ ] **Read this profile.** Mission, responsibilities, and handoff.
+- [ ] **Read this profile.** Mission, responsibilities, and self-check.
 - [ ] **Open the kit `README.md`.** Confirm that agents and prompts appear in Copilot Chat.
-- [ ] **Identify your pair.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
+- [ ] **Identify your current role focus.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
 - [ ] **Define 2 key standards.** Before Stage 3 begins, choose transaction and testing conventions.
-- [ ] **Note the handoff.** Know what DevOps must receive at the end of Stage 3.
+- [ ] **Note the self-check.** Know what DevOps must receive at the end of Stage 3.
 
 ---
 
@@ -127,7 +127,7 @@ flowchart LR
 |---|---|
 | Local environment does not start | Check: is port 5432 occupied? Are the Java/Node versions correct? Are old containers interfering? Which error appears in backend logs? |
 | Work does not fit the timebox | Review scope and dependencies across the five actual participants. DBA and Developer own their tasks; another participant reviews evidence. Do not invent extra developers or promise a timed merge |
-| PR has conflicts | `git pull --rebase` and resolve them. Do not let the branch diverge without aligning with your pair |
+| PR has conflicts | `git pull --rebase` and resolve them. Do not let the branch diverge without aligning with your current role focus |
 | Unsure how to choose a standard | Use the specification, ADRs, and kit instructions as sources; document the decision in the PR |
 
 ---
@@ -146,7 +146,7 @@ flowchart LR
 
 ## How you are evaluated
 
-- **Rubric A3 (Technical Integrity):** the application created by the team runs locally and in CI.
+- **Rubric A3 (Technical Integrity):** the application created by the participant runs locally and in CI.
 - **Rubric A6 (Collaboration):** no one is blocked for more than 20 minutes.
 - Criterion: "`main` green at all times, PRs reviewed in less than 15 minutes."
 
@@ -156,6 +156,6 @@ flowchart LR
 
 | Previous | Next |
 |---|---|
-| [Software Architect](../04-software-architect/PERSONA.md)<br/><sub>Pair 2 · Architecture · bounded contexts and modules.</sub> | [Developer](../06-developer/PERSONA.md)<br/><sub>Pair 3 · Implementation · Java + Next.js + tests.</sub> |
+| [Software Architect](../04-software-architect/PERSONA.md)<br/><sub>Architecture responsibility · bounded contexts and modules.</sub> | [Developer](../06-developer/PERSONA.md)<br/><sub>Implementation responsibility · Java + Next.js + tests.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

@@ -2,16 +2,16 @@
 
 > **Trail:** [Team Kit](../../README.md) › [Personas](../OVERVIEW.md) › [Software Architect](README.md) › **PERSONA**
 
-**Complete profile for the Software Architect persona.** Defines the mission, responsibilities by stage, tools, handoff, and evaluation rubrics.
+**Complete profile for the Software Architect persona.** Defines the mission, responsibilities by stage, tools, self-check, and evaluation rubrics.
 
 | Field | Value |
 |---|---|
 | **Role** | Software Architect |
-| **Pair** | 2 · Architecture (with the Enterprise Architect) |
-| **Active stages** | Leads 2 (bounded contexts, modules) and 3 (structural review) |
-| **Artifacts produced** | `plan.md`, `CODEMAP.md`, Spring package structure, internal design ADRs |
+| **Role scope** | Software architecture responsibility (covered by the participant) |
+| **Active stages** | Stages 2-3: module boundaries, ADRs, and implementation design review |
+| **Artifacts produced** | Module design, ADRs when needed, implementation plan, architecture review notes |
 | **Artifacts consumed** | Dependency evidence (EA), REQ-IDs (RE) |
-| **Handoff to** | Pair 3 (Implementation) in Stage 2 — clear `plan.md` and first task |
+| **Self-check focus** | C2 design and C3 implementation consistency |
 
 ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-171717?style=flat-square) ![Stage 3](https://img.shields.io/badge/Stage-3%20Implementation-404040?style=flat-square)
 
@@ -26,7 +26,7 @@ In the industry, this role is responsible for keeping the system truly modular �
 The SA and DBA determine the smallest necessary module boundaries from reviewed
 behavior, vocabulary, ownership and data access. This decision guides Stage 3.
 
-**Team exercise:** compare the team's boundary hypotheses with actual source
+**Team exercise:** compare the participant's boundary hypotheses with actual source
 dependencies and data ownership. Record the accepted alternative and its
 trade-offs in `plan.md`; the kit supplies no predetermined SIFAP context map.
 
@@ -43,11 +43,11 @@ flowchart LR
 
     E1["Stage 1<br/>Archaeology"]:::support --> E2["Stage 2<br/>Specification"]:::active
     E2 --> E3["Stage 3<br/>Implementation"]:::active
-    E3 --> E4["Stage 4<br/>Evolution"]:::inactive
+    E3 --> E4["Judge<br/>validation"]:::inactive
 ```
 
 - **Receives from:** Enterprise Architect (dependency evidence) and Requirements Engineer (REQ-IDs)
-- **Hands off to:** Pair 3 (Implementation) in Stage 2 — clear `plan.md` and first task
+- **Hands off to:** Implementation responsibility (Implementation) in Stage 2 — clear `plan.md` and first task
 
 ---
 
@@ -58,7 +58,7 @@ flowchart LR
 | **1 · Archaeology** | Identify recurring concepts and dependencies relevant to the slice. | Evidence for discussing context boundaries |
 | **2 · Specification** | Write the feature's technical plan and record a decision only when it blocks the task. | `plan.md` and supporting ADR, if needed |
 | **3 · Implementation** | Establish the initial Spring project structure (packages, layers). Review PRs that cross context boundaries. | `pom.xml` + module layout + review of structural PRs |
-| **4 · Evolution** | Validate that the Agent's PR respects the boundaries. Reject merges that break modularity. | Preserved modularity |
+| **Final judge validation** | Validate that Copilot's PR respects the boundaries. Reject merges that break modularity. | Preserved modularity |
 
 ---
 
@@ -91,11 +91,11 @@ flowchart LR
 
 ## Onboarding checklist
 
-- [ ] **Read this profile.** Mission, responsibilities, and handoff.
+- [ ] **Read this profile.** Mission, responsibilities, and self-check.
 - [ ] **Open the kit `README.md`.** Confirm that agents and prompts appear in Copilot Chat.
-- [ ] **Identify your pair.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
+- [ ] **Identify your current role focus.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
 - [ ] **Align with the EA.** Define where each person's scope begins and ends.
-- [ ] **Note the handoff.** Know who receives `plan.md` and what it must contain.
+- [ ] **Note the self-check.** Know who receives `plan.md` and what it must contain.
 
 ---
 
@@ -161,6 +161,6 @@ flowchart LR
 
 | Previous | Next |
 |---|---|
-| [Enterprise Architect](../03-enterprise-architect/PERSONA.md)<br/><sub>Pair 2 · Architecture · C4 + structural ADRs.</sub> | [Technical Lead](../05-technical-lead/PERSONA.md)<br/><sub>Pair 3 · Implementation · standards and review.</sub> |
+| [Enterprise Architect](../03-enterprise-architect/PERSONA.md)<br/><sub>Architecture responsibility · C4 + structural ADRs.</sub> | [Technical Lead](../05-technical-lead/PERSONA.md)<br/><sub>Implementation responsibility · standards and review.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

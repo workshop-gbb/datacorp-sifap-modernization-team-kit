@@ -163,7 +163,7 @@ The Java standard for mapping classes to database tables. A class annotated with
 A token format used in some authentication designs. JWTs are commonly signed,
 not encrypted; a readable payload must not be treated as confidential. Validate
 signature, issuer, audience and expiry at the approved boundary. Do not assume
-the team has already implemented an issuer or authentication flow.
+the project has already implemented an issuer or authentication flow.
 
 ### Repository (Spring Data)
 
@@ -179,7 +179,7 @@ A Java class that contains business logic. It sits between the Controller (which
 
 ### Swagger UI
 
-A web interface that can document and exercise the team's APIs when SpringDoc
+A web interface that can document and exercise the APIs when SpringDoc
 is configured. Verify its actual path, port and access policy after the backend
 exists; the kit does not include a running Swagger endpoint.
 

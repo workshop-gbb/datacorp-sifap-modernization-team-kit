@@ -104,7 +104,7 @@ Active artifacts are consolidated in the root `.github/` directory:
 - [ ] **Open the kit's `README.md`.** Inventory of prompts, skills, and instructions.
 - [ ] **Review the available prompts.** They are shortcuts for recurring tasks, not substitutes for judgment.
 - [ ] **Check skills and instructions.** Skills contain workflows; instructions apply rules by file type.
-- [ ] **Note the self-check outputs.** C1, C2, and C3 replace team handoff conversations in the individual challenge.
+- [ ] **Note the self-check outputs.** C1, C2, and C3 replace the former team gates in the individual challenge.
 
 ---
 

@@ -22,7 +22,7 @@ when evidence is incomplete; it must not be labeled accepted.
 
 - Inspect the [Stage 1 guide](../../01-archaeology/GUIDE.md) and [exploration gate](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 - Read existing team artifacts and preserve prior evidence.
-- Use the [report template](../../01-archaeology/templates/discovery-report.template.md) and [H1 review template](../../01-archaeology/templates/LEGACY-EXPLORATION-CHECKLIST.md), not worked examples.
+- Use the [report template](../../01-archaeology/templates/discovery-report.template.md) and [C1 review template](../../01-archaeology/templates/LEGACY-EXPLORATION-CHECKLIST.md), not worked examples.
 
 ## Inputs the Team Must Provide
 

@@ -41,9 +41,9 @@ the `chronology` CI job fails a kit document that contradicts a source header.
 | World 1 / 1-1 / Overworld | Stage 1 — Archaeology |
 | World 2 / 2-1 / Underground | Stage 2 — Specification |
 | World 3 / 3-1 / Athletic | Stage 3 — Implementation |
-| Castle / 4-Castle / Bowser | Stage 4 — Evolution |
+| Castle / 4-Castle / Bowser | Final judge validation or post-challenge Stage 4, depending on context |
 | Princess / rescue the princess | Final objective: SIFAP 2.0 with verified migrated data |
-| Green pipe | Handoff between stages |
+| Green pipe | Self-checkpoint between stages |
 | Star / invincibility star | Approved CI pipeline (green CI) |
 | Power-up / inventory / backpack | Persona kit (prompts, skills, instructions) |
 | Playable character (Mario, Peach…) | The persona itself (Product Owner, Developer…) |
@@ -99,7 +99,7 @@ Executable checklist.
 
 ## Apply the method to SIFAP
 
-Questions and blank structures the team fills from evidence, never ready-made answers.
+Questions and blank structures the participant fills from evidence, never ready-made answers.
 
 ## Use cases
 

@@ -42,7 +42,7 @@ flowchart TD
     C["04 — Copilot's 3 Modes<br/><sub>Ask · Plan · Agent and selection criteria</sub>"]:::step
     D["03 — Visual Glossary<br/><sub>Reference for 30+ terms—consult as needed</sub>"]:::tool
     E["05 — EARS Notation<br/><sub>How to write unambiguous requirements</sub>"]:::step
-    F["06 — Architecture Decision Records<br/><sub>How to record decisions for the future team</sub>"]:::step
+    F["06 — Architecture Decision Records<br/><sub>How to record decisions for future maintainers</sub>"]:::step
     G["Stage 1 — Archaeology"]:::result
 
     A --> B --> C --> E --> F --> G

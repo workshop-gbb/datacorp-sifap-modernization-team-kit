@@ -12,7 +12,7 @@
 | **Prerequisites** | H1 handoff accepted; legacy `.NSN` programs and DDMs read |
 | **Estimated time** | 60 min |
 | **Stage** | Stage 2 — Specification |
-| **Expected outcome** | `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` with complete traceability |
+| **Expected outcome** | `.spec/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` with complete traceability |
 
 ---
 
@@ -46,7 +46,7 @@ flowchart LR
 Formal GitHub Spec-Kit deliverables live exclusively in:
 
 ```text
-.specs/<NNN>-<feature>/
+.spec/<NNN>-<feature>/
 ├── spec.md          # EARS requirements and source traceability
 ├── research.md      # decisions, rationale, alternatives, risks
 ├── plan.md          # Modular Monolith design and delivery view
@@ -62,7 +62,7 @@ Formal GitHub Spec-Kit deliverables live exclusively in:
 `02-modern-spec/` contains supporting material for the stage. Its templates and [`scope-decisions.md`](scope-decisions.md) record scope decisions, trade-offs, and references for the conversation. They do not replace the feature's formal artifacts.
 
 > [!CAUTION]
-> **Traceability HARD GATE.** Before drafting any EARS requirement, read the program or DDM that supports it. Every REQ-ID in `.specs/<NNN>-<feature>/spec.md` needs a `source_legacy:` line pointing to `01-archaeology/legacy-sifap/.../*.NSN` or `*.ddm`. A capability with no legacy equivalent uses `[GREENFIELD]` with a rationale. Without this, CI rejects the PR.
+> **Traceability HARD GATE.** Before drafting any EARS requirement, read the program or DDM that supports it. Every REQ-ID in `.spec/<NNN>-<feature>/spec.md` needs a `source_legacy:` line pointing to `01-archaeology/legacy-sifap/.../*.NSN` or `*.ddm`. A capability with no legacy equivalent uses `[GREENFIELD]` with a rationale. Without this, CI rejects the PR.
 
 ---
 
@@ -133,7 +133,7 @@ not an acceptable plan.
 | Time | Activity | Output |
 |---|---|---|
 | 14:00–14:05 | Confirm the H1 handoff evidence and select a thin feature. | `NNN-<feature>` name and PO-approved scope. |
-| 14:05–14:25 | Run `/write-ears-spec` and `/speckit.clarify`. | `.specs/<NNN>-<feature>/spec.md` with traceable requirements. |
+| 14:05–14:25 | Run `/write-ears-spec` and `/speckit.clarify`. | `.spec/<NNN>-<feature>/spec.md` with traceable requirements. |
 | 14:25–14:40 | Run `/speckit.plan` and `/design-modular-monolith`. | `research.md`, `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md`. |
 | 14:40–14:50 | Run `/speckit.tasks`. | Prioritized `tasks.md`, including business-rule tests. |
 | 14:50–14:55 | Run `/speckit.analyze` and fix blocking gaps. | Consistent references and artifacts. |
@@ -147,7 +147,7 @@ not an acceptable plan.
 ## Step by step
 
 - [ ] **Confirm evidence.** Reread the findings recorded in Stage 1 before selecting the feature.
-- [ ] **Name the folder.** Create `.specs/<NNN>-<feature>/` with a name that reflects the behavior, not the technical solution.
+- [ ] **Name the folder.** Create `.spec/<NNN>-<feature>/` with a name that reflects the behavior, not the technical solution.
 - [ ] **Run `/speckit.specify`.** Generate `spec.md` with REQ-IDs, EARS patterns, and `source_legacy:`.
 - [ ] **Run `/speckit.clarify`.** Resolve ambiguities before planning.
 - [ ] **Run `/speckit.plan`.** Document architecture, data, risks, and contracts in `plan.md`.
@@ -161,7 +161,7 @@ not an acceptable plan.
 
 ## Scope support and decisions
 
-- Record what was selected, deferred, or marked greenfield in [`scope-decisions.md`](scope-decisions.md), linking the decision to the folder in `.specs/`.
+- Record what was selected, deferred, or marked greenfield in [`scope-decisions.md`](scope-decisions.md), linking the decision to the folder in `.spec/`.
 - Use [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) only for a decision that blocks the plan. The stage has no ADR quantity target.
 - A context sketch or diagram may support the conversation, but C4 L1/L2/L3 and a complete architecture are not prerequisites for the H2 handoff. The necessary technical rationale belongs in `plan.md`.
 
@@ -171,7 +171,7 @@ not an acceptable plan.
 
 Pair 2 presents live to Pairs 3 and 4:
 
-1. The `.specs/<NNN>-<feature>/` folder path.
+1. The `.spec/<NNN>-<feature>/` folder path.
 2. The selected feature, requirements, and their `source_legacy:` entries.
 3. The first implementable task and expected tests.
 4. Risks, scope decisions, and questions that still need answers.
@@ -180,7 +180,7 @@ Pair 2 presents live to Pairs 3 and 4:
 
 ## Completion criteria
 
-- [ ] A small feature has the complete artifact set in `.specs/<NNN>-<feature>/`, pinned in `.specify/feature.json`.
+- [ ] A small feature has the complete artifact set in `.spec/<NNN>-<feature>/`, pinned in `.specify/feature.json`.
 - [ ] Every requirement has a valid `source_legacy:` or a justified `[GREENFIELD]`.
 - [ ] `tasks.md` includes tests alongside business-rule implementation.
 - [ ] DBA and architects approved the extraction, mapping, load, and recovery design from measured source evidence.

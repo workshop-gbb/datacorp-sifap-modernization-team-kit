@@ -2,7 +2,7 @@
 
 Use this template after gap analysis. Normative statements follow the [EARS notation](./ears-notation.md). Keep the document `Draft` or `Ready for review` until an accountable reviewer records approval.
 
-In this kit, use these sections within `.specs/<NNN>-<feature>/spec.md`,
+In this kit, use these sections within `.spec/<NNN>-<feature>/spec.md`,
 not a parallel FRD file. Follow the [repository binding](../SKILL.md#binding-to-this-participant-kit);
 the source path and all requirement content are filled by the team after archaeology.
 

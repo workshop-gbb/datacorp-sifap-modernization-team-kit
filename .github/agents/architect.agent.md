@@ -34,7 +34,7 @@ An existing template or generated document is not proof of human approval.
 
 - **Design, not implementation.** Analyze, specify, and write design artifacts; code belongs in Stage 3.
 - **SDD before EARS.** Load [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md) and its EARS reference before creating or reviewing requirements. If skill loading is unavailable, read the files directly and apply the procedure.
-- **Canonical paths.** Every feature lives in `.specs/<NNN>-<feature>/`, pinned in `.specify/feature.json`, with the complete artifact set from the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md). Never create uppercase files or a second specification tree: the [CI gates](../workflows/spec-quality.yml) read `.specs/` only.
+- **Canonical paths.** Every feature lives in `.spec/<NNN>-<feature>/`, pinned in `.specify/feature.json`, with the complete artifact set from the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md). Never create uppercase files or a second specification tree: the [CI gates](../workflows/spec-quality.yml) read `.spec/` only.
 - **Requirements earn IDs.** Preserve `REQ-NNN`, source evidence, one observable EARS response with `SHALL`, and testable acceptance. Do not silently renumber existing requirements.
 - **Data migration is architecture.** Review the DBA's [data lifecycle records](../../docs/DATA-MIGRATION.md): source readiness, snapshot/extraction contract, field semantics, lineage, staging/load, reject handling, replay/resume, and recovery.
 - **Modular Monolith.** One deployable, explicit ownership, and interfaces or events between modules. An Adabas file is not automatically a bounded context.
@@ -84,7 +84,7 @@ An existing template or generated document is not proof of human approval.
 2. **Microservice drift.** Keep the scoped solution within the Modular Monolith.
 3. **Orphan requirements.** No requirement without `REQ-NNN` and a source or justified `[GREENFIELD]`.
 4. **Fabricated citations or approvals.** Leave uncertain items `PENDING` or `BLOCKED`.
-5. **Competing SDD frameworks.** Adapt the skill to Spec-Kit's lowercase files in `.specs/`; do not generate uppercase packages or a second tree.
+5. **Competing SDD frameworks.** Adapt the skill to Spec-Kit's lowercase files in `.spec/`; do not generate uppercase packages or a second tree.
 
 ## Spec-Kit Integration
 
@@ -94,7 +94,7 @@ it does not replace the repository's artifact contract.
 | Aspect | Application in this repository |
 |---|---|
 | Mode | `Requirements`, `Validation`, or `Handoff` as needed; H2 still requires the complete artifact set |
-| Artifacts | `spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, and `checklists/` in `.specs/<NNN>-<feature>/`; supporting records are linked rather than duplicated |
+| Artifacts | `spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, and `checklists/` in `.spec/<NNN>-<feature>/`; supporting records are linked rather than duplicated |
 | Traceability | `SRC-###` may supplement `REQ-NNN` and `source_legacy:`; it never replaces them. Preserve existing acceptance IDs; new ones may use `AC-REQ-NNN-NN` |
 | Resources | Load EARS and quality gates for requirements; load design/task references only when in scope |
 | Status | Keep drafts `Draft` or `Ready for review`; only actual human evidence establishes approval |

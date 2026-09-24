@@ -1,7 +1,7 @@
 # SDD document and Mermaid standard
 
 Use this as a content reference for Spec-Kit artifacts under
-`.specs/<NNN>-<feature>/`. The
+`.spec/<NNN>-<feature>/`. The
 [SDD artifacts instruction](../../../instructions/sdd-artifacts.instructions.md)
 owns the layout; the [kit binding](../SKILL.md#binding-to-this-participant-kit)
 explains how each mode uses it. No uppercase file or second tree exists.

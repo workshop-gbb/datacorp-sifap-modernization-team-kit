@@ -206,7 +206,7 @@ workspace/
 │
 ├── docs/                                FAQ, troubleshooting, team runbook, ADRs
 ├── assets/                              SVGs and diagrams
-└── .specs/                               Spec-Kit artifacts created by the team
+└── .spec/                               Spec-Kit artifacts created by the team
 ```
 
 ---

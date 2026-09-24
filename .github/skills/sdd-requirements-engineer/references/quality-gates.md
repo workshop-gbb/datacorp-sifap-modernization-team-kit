@@ -4,7 +4,7 @@ Apply every relevant check. Mark a check `PASS`, `FAIL`, `BLOCKED`, or `NOT APPL
 
 Apply the [kit binding](../SKILL.md#binding-to-this-participant-kit).
 FRD/NFRD are sections of `spec.md`; every file named below lives in
-`.specs/<NNN>-<feature>/` as defined by the SDD artifacts instruction. Use only the
+`.spec/<NNN>-<feature>/` as defined by the SDD artifacts instruction. Use only the
 diagrams and checks relevant to the selected scope.
 
 ## G1. Scope and evidence
@@ -66,7 +66,7 @@ diagrams and checks relevant to the selected scope.
 ## G5. SDD artifact integrity
 
 - [ ] G5.01 `.specify/memory/constitution.md` is reused; no feature-local constitution exists.
-- [ ] G5.02 The feature folder is `.specs/<NNN>-<feature>/`, is pinned in `.specify/feature.json`, and `spec.md` alone declares the canonical active requirements.
+- [ ] G5.02 The feature folder is `.spec/<NNN>-<feature>/`, is pinned in `.specify/feature.json`, and `spec.md` alone declares the canonical active requirements.
 - [ ] G5.03 `research.md` records evidence, gaps, risks, and alternatives as decision, rationale, and alternatives considered.
 - [ ] G5.04 `plan.md`, `data-model.md`, and `contracts/` cover architecture, data, interfaces, security, failures, and trade-offs required by scope.
 - [ ] G5.05 Mermaid diagrams are present and valid when architecture, context, deployment, state, sequence, data flow, or lifecycle is material.

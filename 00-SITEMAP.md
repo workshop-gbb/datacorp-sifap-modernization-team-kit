@@ -52,7 +52,7 @@ flowchart LR
 | **09** | [`09-cheat-sheets/`](09-cheat-sheets/) | Quick reference cards (one page each) |
 | `docs/` | [`docs/`](docs/) | FAQ, troubleshooting, runbook, STATUS |
 | `assets/` | [`assets/`](assets/) | SVGs and diagrams |
-| `.specs/` | [`.specs/`](.specs/) | Spec-Kit artifacts created by the team during the workshop |
+| `.spec/` | [`.spec/`](.spec/) | Spec-Kit artifacts created by the team during the workshop |
 
 ---
 

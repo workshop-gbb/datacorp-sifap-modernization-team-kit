@@ -13,7 +13,7 @@ Exit codes:
 
 WHY THIS EXISTS
 -------------------------------------------------------------------------------
-`.specs/*/TESTING.md` is where a specification names the tests that verify its
+`.spec/*/TESTING.md` is where a specification names the tests that verify its
 requirements. It is the evidence half of the specification: a requirement whose
 TESTING.md names `tests/test_x.py` is claiming that file proves it.
 
@@ -52,7 +52,7 @@ import re
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASELINE = REPO_ROOT / ".specs" / "testing-evidence-baseline.json"
+BASELINE = REPO_ROOT / ".spec" / "testing-evidence-baseline.json"
 
 #: A path that looks like a test file under one of the trees this repository
 #: actually holds code in. Deliberately anchored to those roots: TESTING.md
@@ -147,7 +147,7 @@ def load_baseline() -> dict[str, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--spec-root", default=".specs", type=pathlib.Path)
+    parser.add_argument("--spec-root", default=".spec", type=pathlib.Path)
     parser.add_argument("--report", action="store_true", help="list every missing file")
     parser.add_argument(
         "--write-baseline",
@@ -178,7 +178,7 @@ def main() -> int:
             json.dumps(
                 {
                     "_comment": (
-                        "Test files named in .specs/*/TESTING.md that do not exist. "
+                        "Test files named in .spec/*/TESTING.md that do not exist. "
                         "This is a record of debt, not permission: the numbers may "
                         "only go down. scripts/validate-testing-evidence.py enforces "
                         "it. Regenerate with --write-baseline only after writing "

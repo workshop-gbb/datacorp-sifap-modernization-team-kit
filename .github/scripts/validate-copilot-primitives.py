@@ -95,9 +95,21 @@ HOOK_TYPES = {"command", "http", "prompt"}
 
 STALE_PATHS = ["01-arqueologia", "02-spec-moderna",
                "06-agentes-de-estagio", "legado-sifap"]
-# Feature specifications live in `.specs/`; a bare root without the dot is retired.
-RETIRED_SPEC_ROOT_RE = re.compile(r"(?<![A-Za-z0-9_.\-])specs(?=/)")
+# Feature specifications live in `.spec/`; `specs/` and `.specs/` are retired.
+RETIRED_SPEC_ROOT_RE = re.compile(r"(?<![A-Za-z0-9_.\-])\.?specs/(?=<|\d|\*)")
 URL_TOKEN_RE = re.compile(r"\S*://\S*")
+# Spec-Kit installs its own primitives and templates; validate their wiring, not house style.
+SPEC_KIT_RE = re.compile(
+    r"^(?:\.specify/|\.github/agents/speckit\.[^/]+\.agent\.md$"
+    r"|\.github/prompts/speckit\.[^/]+\.prompt\.md$|\.github/skills/speckit-[^/]+/)"
+)
+
+
+def is_spec_kit(rel: str) -> bool:
+    return SPEC_KIT_RE.match(rel) is not None
+
+
+BUILTIN_AGENT_IDS = {"ask", "agent", "plan", "edit"}
 
 # Files that may legitimately keep an inline markdownlint pragma. The root
 # .markdownlint-cli2.jsonc is otherwise the single source of truth.
@@ -964,8 +976,8 @@ def check_stale_paths(text_files: list[str], reporter: Reporter) -> None:
             ):
                 reporter.error(
                     "policy-stale-path", rel, lineno,
-                    "feature specifications live in '.specs/<NNN>-<feature>/'; "
-                    "the dot-less root is retired",
+                    "feature specifications live in '.spec/<NNN>-<feature>/'; "
+                    "'specs/' and '.specs/' roots are retired",
                 )
 
 
@@ -1007,12 +1019,47 @@ def match(rel: str, pattern: str) -> bool:
     return re.match(pattern, rel) is not None
 
 
+def check_spec_kit_primitives(files: list[str], reporter: Reporter) -> set[str]:
+    """Check only what breaks loading: frontmatter, skill names, agent bindings."""
+    agent_ids: set[str] = set()
+    for rel in files:
+        if match(rel, r"\.github/agents/"):
+            agent_ids.add(rel.rsplit("/", 1)[-1][: -len(".agent.md")])
+    for rel in files:
+        if not rel.endswith(".md") or rel.startswith(".specify/"):
+            continue
+        fm_lines = split_frontmatter(read_text(rel))
+        if fm_lines is None:
+            if not match(rel, r"\.github/skills/speckit-[^/]+/(?!SKILL\.md$)"):
+                reporter.error("spec-kit", rel, 1,
+                               "missing or unterminated YAML frontmatter")
+            continue
+        if rel.endswith("/SKILL.md"):
+            name = get_top_value(fm_lines, "name")
+            dirname = rel.split("/")[-2]
+            if name != dirname:
+                reporter.error(
+                    "spec-kit", rel, 1,
+                    f"skill name '{name}' must equal its directory name '{dirname}'",
+                )
+        if rel.endswith(".prompt.md"):
+            agent_value = get_top_value(fm_lines, "agent")
+            if agent_value and agent_value not in agent_ids | BUILTIN_AGENT_IDS:
+                reporter.error(
+                    "spec-kit", rel, 1,
+                    f'agent: "{agent_value}" does not match an installed Spec-Kit agent',
+                )
+    return agent_ids
+
+
 def main() -> int:
     reporter = Reporter()
     # A fresh CI checkout materializes every tracked file, but a local tree may
     # list files that a concurrent rename left in the index yet not on disk.
     # Restrict to files that actually exist so the gate never crashes on them.
     files = [f for f in tracked_files() if (REPO_ROOT / f).is_file()]
+    spec_kit_files = [f for f in files if is_spec_kit(f)]
+    files = [f for f in files if not is_spec_kit(f)]
 
     agent_files = [f for f in files if match(
         f, r"\.github/agents/[^/]+\.agent\.md$")]
@@ -1034,6 +1081,8 @@ def main() -> int:
     ]
 
     valid_agent_ids = build_agent_registry(agent_files, reporter)
+    valid_agent_ids |= check_spec_kit_primitives(spec_kit_files, reporter)
+    valid_agent_ids |= BUILTIN_AGENT_IDS
 
     check_agents(agent_files, reporter)
     check_prompts(prompt_files, valid_agent_ids, reporter)
@@ -1062,7 +1111,8 @@ def main() -> int:
     counts = (
         f"agents={len(agent_files)} prompts={len(prompt_files)} "
         f"instructions={len(instruction_files)} skills={len(skill_files)} "
-        f"hooks={len(hook_files)} github-markdown={len(github_markdown)}"
+        f"hooks={len(hook_files)} github-markdown={len(github_markdown)} "
+        f"spec-kit={len(spec_kit_files)}"
     )
     print(f"Scanned: {counts}")
     return 1 if reporter.error_count else 0

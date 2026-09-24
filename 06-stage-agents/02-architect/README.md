@@ -10,7 +10,7 @@
 | **Prerequisites** | Stage 1 handoff with a rule catalog and available `source_legacy:` entries |
 | **Estimated time** | 14:00–15:00 |
 | **Stage** | Stage 2 — Specification |
-| **Expected outcome** | `spec.md`, `plan.md`, and `tasks.md` in `.specs/<NNN>-<feature>/`, approved by the Product Owner |
+| **Expected outcome** | `spec.md`, `plan.md`, and `tasks.md` in `.spec/<NNN>-<feature>/`, approved by the Product Owner |
 
 ![Stage 2](https://img.shields.io/badge/Stage-2%20%C2%B7%20Specification-171717?style=flat-square)
 ![Analytical approach](https://img.shields.io/badge/Approach-Analytical-404040?style=flat-square)
@@ -64,9 +64,9 @@ Use this agent after the team has legacy discoveries and needs to transform them
 
 | Artifact | Location |
 |---|---|
-| Feature specification | `.specs/<NNN>-<feature>/spec.md` |
-| Technical plan | `.specs/<NNN>-<feature>/plan.md` |
-| Implementable task list | `.specs/<NNN>-<feature>/tasks.md` |
+| Feature specification | `.spec/<NNN>-<feature>/spec.md` |
+| Technical plan | `.spec/<NNN>-<feature>/plan.md` |
+| Implementable task list | `.spec/<NNN>-<feature>/tasks.md` |
 | Supporting scope decisions | `02-modern-spec/` (support only, not a second specification location) |
 
 ---
@@ -102,7 +102,7 @@ without a source, and record open questions separately.
 
 ## Definition of Done
 
-- [ ] The complete artifact set (`spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) exists in `.specs/<NNN>-<feature>/`, and `.specify/feature.json` points at it; a file that does not apply states why.
+- [ ] The complete artifact set (`spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) exists in `.spec/<NNN>-<feature>/`, and `.specify/feature.json` points at it; a file that does not apply states why.
 - [ ] Every requirement has an unbulleted `source_legacy:` with an actual supported Natural/JCL/DDM/FDT path or justified `[GREENFIELD]`, following the [exploration gate](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 - [ ] Supporting scope decisions are in `02-modern-spec/`.
 - [ ] The Product Owner reviewed and approved the scope during the 15:00 handoff.

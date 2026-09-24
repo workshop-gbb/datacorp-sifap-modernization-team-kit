@@ -22,7 +22,7 @@
 
 ## 1. The traceability rule
 
-Every `REQ-ID` in `.specs/<NNN>-<feature>/spec.md` needs a `source_legacy:` line that points to one of these options:
+Every `REQ-ID` in `.spec/<NNN>-<feature>/spec.md` needs a `source_legacy:` line that points to one of these options:
 
 - a Natural member, such as an `.NSP` or `.NSN` file, in `01-archaeology/legacy-sifap/natural-programs/` (preferably with a line range);
 - a specific `.ddm` file in `01-archaeology/legacy-sifap/adabas-ddms/`;
@@ -113,7 +113,7 @@ At approximately 13:50, a facilitator checks the pair's work against this matrix
 
 ## 6. Required Stage 2 format
 
-Write EARS requirements only in `.specs/<NNN>-<feature>/spec.md`, using Spec-Kit. Every `REQ-ID` needs an EARS pattern, Given/When/Then criteria, and `source_legacy:`. Do not finalize a requirement until the team confirms the source or greenfield justification.
+Write EARS requirements only in `.spec/<NNN>-<feature>/spec.md`, using Spec-Kit. Every `REQ-ID` needs an EARS pattern, Given/When/Then criteria, and `source_legacy:`. Do not finalize a requirement until the team confirms the source or greenfield justification.
 
 ---
 

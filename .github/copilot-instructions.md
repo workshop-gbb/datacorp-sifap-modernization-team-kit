@@ -89,3 +89,8 @@ Detailed Java, TypeScript, database, security, infrastructure, and test rules li
 - Stage agents: [`06-stage-agents/`](../06-stage-agents/)
 - SIFAP legacy system: [`01-archaeology/legacy-sifap/`](../01-archaeology/legacy-sifap/)
 - Spec-Kit SDD: <https://github.com/github/spec-kit>
+
+<!-- SPECKIT START -->
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan
+<!-- SPECKIT END -->

@@ -51,7 +51,7 @@ General implementation patterns for Natural/Adabas-to-Java modernization:
 
 - Which specific entities, services, or controllers the team's system needs
 - What the team's EARS requirements say (the team must provide
-  `.specs/<NNN>-<feature>/spec.md`)
+  `.spec/<NNN>-<feature>/spec.md`)
 - What the legacy code does in detail (the team must provide context from Stages 1–2)
 - Which test cases are appropriate for the team's specific business rules
 

@@ -9,25 +9,25 @@ tools: ["read", "search", "edit"]
 
 ## Objective
 
-Record in `.specs/<NNN>-<feature>/` the design decisions that unblock the first implementation: unknowns resolved in `research.md`, the design in `plan.md`, entities in `data-model.md`, interfaces in `contracts/`, and validation scenarios in `quickstart.md`, following the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md). The prompt does not create a generic architecture, endpoints, contracts, or diagrams without evidence from the feature; a file that does not apply states why.
+Record in `.spec/<NNN>-<feature>/` the design decisions that unblock the first implementation: unknowns resolved in `research.md`, the design in `plan.md`, entities in `data-model.md`, interfaces in `contracts/`, and validation scenarios in `quickstart.md`, following the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md). The prompt does not create a generic architecture, endpoints, contracts, or diagrams without evidence from the feature; a file that does not apply states why.
 
 ## When to Invoke
 
-After `/write-ears-spec` has produced `.specs/<NNN>-<feature>/spec.md` with every REQ-ID carrying `source_legacy:`, and the team has stated one concrete design question that blocks the first task — still on the `spec/<NNN>-<feature>` branch.
+After `/write-ears-spec` has produced `.spec/<NNN>-<feature>/spec.md` with every REQ-ID carrying `source_legacy:`, and the team has stated one concrete design question that blocks the first task — still on the `spec/<NNN>-<feature>` branch.
 
 > [!NOTE]
 > Do not invoke it to design the whole system, to add modules no requirement needs, or before the spec exists. It plans the smallest structure the first task requires.
 
 ## Preconditions
 
-- `.specs/<NNN>-<feature>/spec.md` exists and every REQ-ID has `source_legacy:`
+- `.spec/<NNN>-<feature>/spec.md` exists and every REQ-ID has `source_legacy:`
 - The team confirmed the feature scope in Stage 2
 - The design question to resolve has been stated
 - DBA source map, declaration dictionary, readiness, and data constraints are available or explicitly blocked
 
 ## Inputs the Team Must Provide
 
-- `feature=<NNN>-<feature-name>` — the folder under `.specs/`, pinned in `.specify/feature.json`, that already holds `spec.md`
+- `feature=<NNN>-<feature-name>` — the folder under `.spec/`, pinned in `.specify/feature.json`, that already holds `spec.md`
 - The concrete design question blocking the first task (for example, which module owns a DDM's data)
 - Any team constraint that narrows the design (owned data, integration point, contract)
 
@@ -55,7 +55,7 @@ After `/write-ears-spec` has produced `.specs/<NNN>-<feature>/spec.md` with ever
 
 ## Output Format
 
-Write the design to `.specs/<NNN>-<feature>/plan.md` with this skeleton (values are illustrative):
+Write the design to `.spec/<NNN>-<feature>/plan.md` with this skeleton (values are illustrative):
 
 ```markdown
 # Implementation Plan — <NNN>-<feature>
@@ -112,7 +112,7 @@ Record each module in a table:
 You are the `@architect`. The team has an evidence-backed `spec.md` and one design question blocking the first implementation task. You plan the smallest structure that unblocks it — nothing more.
 
 **Step 1 — Read the current state.**
-Open `.specs/<NNN>-<feature>/spec.md`, any existing design files, `.specify/memory/constitution.md`, and `02-modern-spec/scope-decisions.md`. Confirm every REQ-ID you will touch carries `source_legacy:`. If one does not, stop and return it to the team; do not design around an unsourced requirement.
+Open `.spec/<NNN>-<feature>/spec.md`, any existing design files, `.specify/memory/constitution.md`, and `02-modern-spec/scope-decisions.md`. Confirm every REQ-ID you will touch carries `source_legacy:`. If one does not, stop and return it to the team; do not design around an unsourced requirement.
 
 **Step 2 — State the design question.**
 Write the concrete question the first task needs answered (for example, "which module owns PAYMENT data, and how does the benefit module read it?"). If the feature evidence does not describe a boundary, integration, or contract the question depends on, record it as an open design question rather than inventing an answer. Resolve answerable unknowns in `research.md` as decision, rationale, and alternatives considered.
@@ -135,7 +135,7 @@ a thin feature must not silently become a sample-only migration.
 With the DBA, record entities and source-to-target field mappings in `data-model.md`. Add a versioned `/api/v1/{resource}` contract in `contracts/` only for an interface the feature exposes; otherwise write `contracts/README.md` stating why. Write a runnable scenario for each acceptance signal in `quickstart.md`. Create a Mermaid `flowchart` only when it resolves a concrete implementation question. Do not draw a full-system diagram or define endpoints no requirement needs.
 
 **Step 5 — Link and write.**
-Link each decision to its REQ-IDs and supporting decisions, citing REQ-IDs in table cells or mid-sentence, never at the start of a line. Keep every feature artifact in `.specs/<NNN>-<feature>/`, never in `02-modern-spec/`. The target is a Modular Monolith, never microservices. If Stage 2 is short on time, reduce scope instead of adding speculative structure. Then run `/speckit.tasks` and `/speckit.analyze`.
+Link each decision to its REQ-IDs and supporting decisions, citing REQ-IDs in table cells or mid-sentence, never at the start of a line. Keep every feature artifact in `.spec/<NNN>-<feature>/`, never in `02-modern-spec/`. The target is a Modular Monolith, never microservices. If Stage 2 is short on time, reduce scope instead of adding speculative structure. Then run `/speckit.tasks` and `/speckit.analyze`.
 
 ## Invocation Example
 
@@ -143,4 +143,4 @@ Link each decision to its REQ-IDs and supporting decisions, citing REQ-IDs in ta
 /design-modular-monolith feature=001-benefit-calculation
 ```
 
-Expect `.specs/001-benefit-calculation/plan.md` describing only the modules, owned data, and in-process interfaces the first task needs, each linked to a REQ-ID, with `research.md`, `data-model.md`, `contracts/`, and `quickstart.md` beside it and unresolved items listed as open design questions.
+Expect `.spec/001-benefit-calculation/plan.md` describing only the modules, owned data, and in-process interfaces the first task needs, each linked to a REQ-ID, with `research.md`, `data-model.md`, `contracts/`, and `quickstart.md` beside it and unresolved items listed as open design questions.

@@ -37,7 +37,7 @@ PALETTE = frozenset(
     }
 )
 DEFAULT_ROOTS = (
-    ROOT / ".specs",
+    ROOT / ".spec",
     GITHUB_ROOT / "skills",
     GITHUB_ROOT / "agents",
     GITHUB_ROOT / "prompts",
@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
         type=pathlib.Path,
         default=None,
         help=(
-            "format only this root; by default formats .specs and canonical "
+            "format only this root; by default formats .spec and canonical "
             ".github skills, agents, prompts, and instructions"
         ),
     )

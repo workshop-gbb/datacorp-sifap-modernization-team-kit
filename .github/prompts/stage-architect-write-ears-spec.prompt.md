@@ -9,7 +9,7 @@ tools: ["read", "search", "edit"]
 
 ## Objective
 
-Transform only confirmed Stage 1 rules into formal EARS requirements in `.specs/<NNN>-<feature>/spec.md`. Open questions remain questions; the prompt does not fill in requirements, acceptance criteria, or architecture through assumptions.
+Transform only confirmed Stage 1 rules into formal EARS requirements in `.spec/<NNN>-<feature>/spec.md`. Open questions remain questions; the prompt does not fill in requirements, acceptance criteria, or architecture through assumptions.
 
 ## When to Invoke
 
@@ -21,13 +21,13 @@ At the start of Stage 2, once Pair 2 has selected the narrow feature and complet
 ## Preconditions
 
 - `01-archaeology/business-rules-catalog.md` contains the scope evidence
-- The team agreed the `<NNN>-<feature>` name; `NNN` is the next free zero-padded number in `.specs/`
+- The team agreed the `<NNN>-<feature>` name; `NNN` is the next free zero-padded number in `.spec/`
 - The team read each legacy source before drafting
 - The [SDD skill](../skills/sdd-requirements-engineer/SKILL.md) and its [EARS reference](../skills/sdd-requirements-engineer/references/ears-notation.md) were loaded and applied using this kit's canonical paths and IDs
 
 ## Inputs the Team Must Provide
 
-- `feature=<NNN>-<feature-name>` — the folder under `.specs/` that receives `spec.md` (for example, `feature=001-benefit-calculation`)
+- `feature=<NNN>-<feature-name>` — the folder under `.spec/` that receives `spec.md` (for example, `feature=001-benefit-calculation`)
 - `rules=01-archaeology/business-rules-catalog.md` — the catalog whose **Confirmed** rows are the only promotion candidates
 - The subset of confirmed rules the team agrees belong to this narrow feature
 - For any capability with no legacy equivalent, the `[GREENFIELD]` justification the team stands behind
@@ -35,7 +35,7 @@ At the start of Stage 2, once Pair 2 has selected the narrow feature and complet
 
 ## What I Will Do
 
-- Create `.specs/<NNN>-<feature>/` with `spec.md` and `checklists/requirements.md`, and pin `.specify/feature.json` to `{"feature_directory": ".specs/<NNN>-<feature>"}` so the `/speckit.*` commands resolve it
+- Create `.spec/<NNN>-<feature>/` with `spec.md` and `checklists/requirements.md`, and pin `.specify/feature.json` to `{"feature_directory": ".spec/<NNN>-<feature>"}` so the `/speckit.*` commands resolve it
 - Confirm with the team which catalog rules belong to the narrow feature; record deferrals in `02-modern-spec/scope-decisions.md`
 - Validate the `.NSP`, `.NSN`, `.NSC`, `.NSA`, `.NSL`, `.jcl`, or `.ddm` source of each confirmed rule before proposing a testable EARS requirement
 - Assign a unique REQ-ID and attach `source_legacy:` with the path and, when available, the line range; use `[GREENFIELD]` plus the team's justification when no legacy equivalent exists
@@ -48,12 +48,12 @@ At the start of Stage 2, once Pair 2 has selected the narrow feature and complet
 - Create a requirement without `source_legacy:` or a justified `[GREENFIELD]`
 - Promote a hypothesis or open question into a requirement, answer it, or change its status
 - Require a fixed number of requirements, C4 diagrams, ADRs, or endpoints — reduce scope if Stage 2 runs short on time
-- Write formal artifacts in `02-modern-spec/` — Spec-Kit artifacts live in `.specs/<NNN>-<feature>/`
+- Write formal artifacts in `02-modern-spec/` — Spec-Kit artifacts live in `.spec/<NNN>-<feature>/`
 - Invent SIFAP business facts — I record only what the reviewed legacy source shows
 
 ## Output Format
 
-Append each requirement to `.specs/<NNN>-<feature>/spec.md` in this shape, defined by the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md) (values are illustrative — use the team's confirmed evidence):
+Append each requirement to `.spec/<NNN>-<feature>/spec.md` in this shape, defined by the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md) (values are illustrative — use the team's confirmed evidence):
 
 ```markdown
 ### REQ-NNN - <short title from reviewed evidence>
@@ -80,7 +80,7 @@ Keep a traceability matrix in the same `spec.md`:
 
 ## Definition of Done
 
-- [ ] `.specs/<NNN>-<feature>/spec.md` contains only the feature requirements, and `.specify/feature.json` points at the folder
+- [ ] `.spec/<NNN>-<feature>/spec.md` contains only the feature requirements, and `.specify/feature.json` points at the folder
 - [ ] Every requirement has EARS wording, a verifiable criterion, and a valid `source_legacy:` or justified `[GREENFIELD]`
 - [ ] Open questions remain outside the requirements, unchanged in status
 - [ ] The traceability matrix links each REQ-ID to the reviewed evidence
@@ -92,15 +92,15 @@ Keep a traceability matrix in the same `spec.md`:
 You are the `@architect`. The team is in Stage 2 and needs to promote confirmed Stage 1 rules into formal EARS requirements. You transcribe evidence into requirements; you never invent it.
 
 Load [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md)
-in `Requirements` mode before drafting. Use `.specs/<NNN>-<feature>/spec.md`,
+in `Requirements` mode before drafting. Use `.spec/<NNN>-<feature>/spec.md`,
 `REQ-NNN`, and `source_legacy:`; never an uppercase file, a second
 specification tree, or a separate FR/NFR ID scheme. Preserve existing IDs and approvals.
 
 **Step 0 — Create and pin the feature folder.**
-If `.specs/<NNN>-<feature>/` does not exist, create it with `spec.md` and
+If `.spec/<NNN>-<feature>/` does not exist, create it with `spec.md` and
 `checklists/requirements.md`, then write `.specify/feature.json` as
-`{"feature_directory": ".specs/<NNN>-<feature>"}`. If the team already ran
-`/speckit.specify`, move its dot-less output into `.specs/` with `git mv` and
+`{"feature_directory": ".spec/<NNN>-<feature>"}`. If the team already ran
+`/speckit.specify`, move its dot-less output into `.spec/` with `git mv` and
 re-pin the file. Work on the `spec/<NNN>-<feature>` branch.
 
 **Step 1 — Confirm the feature scope.**
@@ -139,7 +139,7 @@ Open `01-archaeology/mysteries-found.md`. For every item not yet validated, copy
 Maintain a `REQ-ID | EARS Pattern | source_legacy | Source Rule | Source File` table in `spec.md` with one row per requirement.
 
 **Step 7 — Write the output.**
-Write everything to `.specs/<NNN>-<feature>/spec.md`. Do not place `spec.md`, `plan.md`, or `tasks.md` in `02-modern-spec/`. Do not require a fixed count of requirements; if Stage 2 is short on time, reduce scope rather than pad the spec. You record confirmed evidence in EARS form — you never fill gaps with assumptions or fabricate SIFAP business facts.
+Write everything to `.spec/<NNN>-<feature>/spec.md`. Do not place `spec.md`, `plan.md`, or `tasks.md` in `02-modern-spec/`. Do not require a fixed count of requirements; if Stage 2 is short on time, reduce scope rather than pad the spec. You record confirmed evidence in EARS form — you never fill gaps with assumptions or fabricate SIFAP business facts.
 
 ## Invocation Example
 
@@ -147,4 +147,4 @@ Write everything to `.specs/<NNN>-<feature>/spec.md`. Do not place `spec.md`, `p
 /write-ears-spec feature=001-benefit-calculation rules=01-archaeology/business-rules-catalog.md
 ```
 
-Expect a `.specs/001-benefit-calculation/spec.md` containing only evidence-backed EARS requirements, each with `source_legacy:`, plus a traceability matrix; open questions are copied through untouched.
+Expect a `.spec/001-benefit-calculation/spec.md` containing only evidence-backed EARS requirements, each with `source_legacy:`, plus a traceability matrix; open questions are copied through untouched.

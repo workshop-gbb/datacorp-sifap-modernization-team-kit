@@ -23,7 +23,7 @@ Reuse the repository constitution; never create a feature-local one.
 ## Layout
 
 ```text
-.specs/
+.spec/
   001-feature-name/
     spec.md
     research.md

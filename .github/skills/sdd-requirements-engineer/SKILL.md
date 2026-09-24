@@ -23,7 +23,7 @@ The [kit workflow](../../../09-cheat-sheets/spec-kit-workflow.md) is authoritati
 
 - Stage 1 generates evidence through guided reading; it does not receive prefilled catalogues, mystery solutions, target models, or invented approvals.
 - Read the actual legacy sources before EARS. Keep unresolved mysteries unconfirmed; no requirement is derived from an unanswered question.
-- Every feature lives in `.specs/<NNN>-<feature>/`, pinned in `.specify/feature.json` so the `/speckit.*` commands resolve it. The upstream `/speckit.specify` script writes to a dot-less root; move its output into `.specs/` and never keep two trees. The [SDD artifacts instruction](../../instructions/sdd-artifacts.instructions.md) owns the layout and file contracts.
+- Every feature lives in `.spec/<NNN>-<feature>/`, pinned in `.specify/feature.json` so the `/speckit.*` commands resolve it. The upstream `/speckit.specify` script writes to a dot-less root; move its output into `.spec/` and never keep two trees. The [SDD artifacts instruction](../../instructions/sdd-artifacts.instructions.md) owns the layout and file contracts.
 - All new normative requirements use `REQ-NNN` and `source_legacy:` with a real supported source path or `[GREENFIELD]` plus the team's justification. `SRC-###` is supplementary provenance, never a replacement.
 - Emit `source_legacy:` unbulleted within the next 20 lines after each requirement declaration and before the next one; a Markdown list item is not accepted by the current CI parser. Declare requirements only in `spec.md`; elsewhere cite REQ-IDs in table cells or mid-sentence, never at the start of a line.
 - Preserve existing requirement and acceptance IDs. New acceptance IDs use `AC-REQ-NNN-NN`; FR/NFR labels describe a category field, not a competing identifier scheme.
@@ -95,10 +95,10 @@ Assign each source a stable `SRC-###` identifier. A derived artifact is not the 
 5. Build the SDD artifact chain.
    - Read the [SDD artifact templates](references/spec-templates.md) and [SDD document and Mermaid standard](references/sdd-document-and-mermaid-standard.md).
    - Reuse `.specify/memory/constitution.md`. Do not create a feature-local constitution.
-   - For full SDD, create or update the complete set in `.specs/<NNN>-<feature>/`: `spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, and `checklists/`, stating non-applicability with a reason instead of omitting a file.
+   - For full SDD, create or update the complete set in `.spec/<NNN>-<feature>/`: `spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, and `checklists/`, stating non-applicability with a reason instead of omitting a file.
    - Use the complete design portfolio, universal light Mermaid theme, canonical graph classes, and a delivery view connecting requirements, components, tasks, dependencies, evidence, and current-versus-target state.
    - Author dependency-ordered task checkboxes with sequence/plan/requirement/change/evidence metadata, a complete DAG, test map, completion gate, and ledger; check only fully evidenced tasks and mark `[P]` only when truly independent.
-   - Use the next free zero-padded `.specs/<NNN>-<feature>` number and the matching `spec/<NNN>-<feature>` branch.
+   - Use the next free zero-padded `.spec/<NNN>-<feature>` number and the matching `spec/<NNN>-<feature>` branch.
 
 6. Enforce end-to-end traceability.
    - Give every active requirement one explicit source-traceability row in `spec.md`.
@@ -217,4 +217,4 @@ Return exactly this structure:
 - [ ] The response follows `## Output template` exactly.
 - [ ] Every bundled resource referenced by this skill exists.
 - [ ] Existing applicable kit checks ran, or unavailable checks are explicitly reported without a success claim.
-- [ ] `.specs/`, the complete lowercase artifact set, `REQ-NNN`, `source_legacy:`, and participant-only scope are preserved; no uppercase package, second tree, or worked solution is generated.
+- [ ] `.spec/`, the complete lowercase artifact set, `REQ-NNN`, `source_legacy:`, and participant-only scope are preserved; no uppercase package, second tree, or worked solution is generated.

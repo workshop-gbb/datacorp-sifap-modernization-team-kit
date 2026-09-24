@@ -437,7 +437,7 @@ In Copilot Chat:
 Spec-Kit creates a numbered branch and this structure:
 
 ```text
-.specs/<NNN>-<feature>/
+.spec/<NNN>-<feature>/
 └── spec.md
 ```
 
@@ -460,10 +460,10 @@ Every requirement that comes from the legacy system still needs `source_legacy:`
 | Phase | Command | Main output | Owning persona |
 |---|---|---|---|
 | Constitution | `/speckit.constitution` | `.specify/memory/constitution.md` | Technical Lead + Architect |
-| Spec | `/write-ears-spec`, then `/speckit.clarify` | `.specs/<NNN>-<feature>/spec.md`, pinned in `.specify/feature.json` | Requirements Engineer |
+| Spec | `/write-ears-spec`, then `/speckit.clarify` | `.spec/<NNN>-<feature>/spec.md`, pinned in `.specify/feature.json` | Requirements Engineer |
 | Clarification | `/speckit.clarify` | Questions resolved in the spec | Requirements Engineer + Product Owner |
-| Plan | `/speckit.plan` | `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md` in `.specs/<NNN>-<feature>/` | Software Architect + DBA for data migration |
-| Tasks | `/speckit.tasks` | `.specs/<NNN>-<feature>/tasks.md` | Technical Lead |
+| Plan | `/speckit.plan` | `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md` in `.spec/<NNN>-<feature>/` | Software Architect + DBA for data migration |
+| Tasks | `/speckit.tasks` | `.spec/<NNN>-<feature>/tasks.md` | Technical Lead |
 | Analysis | `/speckit.analyze` | Gaps and inconsistencies | QA Engineer + Architect |
 | Implementation | `/speckit.implement` | Code + migrated data + tests guided by the spec | Developer + DBA + QA Engineer |
 
@@ -490,7 +490,7 @@ infra/NNN-azure         <- infrastructure work (Stage 4)
 | Implementation | `impl/<NNN>-<feature>` | `impl/001-calculo-beneficio` |
 | Infrastructure | `infra/<componente>` | `infra/azure-postgres` |
 
-`NNN` is the feature number (it matches the folder in `.specs/<NNN>-<feature>/`).
+`NNN` is the feature number (it matches the folder in `.spec/<NNN>-<feature>/`).
 
 ### Create a feature branch
 

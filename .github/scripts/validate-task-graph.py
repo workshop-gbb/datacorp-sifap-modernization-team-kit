@@ -34,7 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_SPEC = ROOT / ".specs" / "005-aeg-open-horizons-azure-dev-pilot"
+DEFAULT_SPEC = ROOT / ".spec" / "005-aeg-open-horizons-azure-dev-pilot"
 
 # A task heading, optionally carrying the `[P]` parallel-execution marker.
 # Packages use either a bare sequence (`T001`) or a package-scoped one
@@ -263,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.all:
         targets = sorted(
             path.parent
-            for path in (ROOT / ".specs").glob("*/TASKS.md")
+            for path in (ROOT / ".spec").glob("*/TASKS.md")
             if TASK_HEADING_HINT.search(path.read_text(encoding="utf-8"))
         )
         if not targets:

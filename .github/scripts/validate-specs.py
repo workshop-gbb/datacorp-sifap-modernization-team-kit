@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Validate reference specification packages under .specs/.
+"""Validate reference specification packages under .spec/.
 
-Canonical gate for the 27-package reference program (.specs/001-*..specs/027-*).
+Canonical gate for the 27-package reference program (.spec/001-*..spec/027-*).
 Referenced by every package's TESTING.md as:
 
     python3 scripts/validate-specs.py --spec-root <root> --strict
@@ -21,7 +21,7 @@ Checks, per package directory (three-digit prefix + kebab slug):
      run-state.schema.json is an object schema (properties/$defs/oneOf).
   6. Link sanity: Constitution links must resolve to the repository-root
      CONSTITUTION.md (../CONSTITUTION.md from inside a package; the
-     constitution lives at .specs/CONSTITUTION.md since 2026-08-31).
+     constitution lives at .spec/CONSTITUTION.md since 2026-08-31).
 
 Which contracts a package must provide
 --------------------------------------
@@ -338,11 +338,11 @@ def validate_package(pkg_path, errors, warnings):
             sample = sorted(diff)[:10]
             errors.append(f"{name}: {label}: {sample}{' ...' if len(diff) > 10 else ''} ({len(diff)})")
 
-    # 6. Constitution links must escape .specs/ to the repository root.
+    # 6. Constitution links must escape .spec/ to the repository root.
     for artifact in MARKDOWN_ARTIFACTS:
         text = read(os.path.join(pkg_path, artifact))
         if "](../../CONSTITUTION.md)" in text:
-            errors.append(f"{name}/{artifact}: Constitution link '../../CONSTITUTION.md' escapes .specs/; the constitution lives at .specs/CONSTITUTION.md -- use ../CONSTITUTION.md")
+            errors.append(f"{name}/{artifact}: Constitution link '../../CONSTITUTION.md' escapes .spec/; the constitution lives at .spec/CONSTITUTION.md -- use ../CONSTITUTION.md")
 
     # Warning: schema uniformity for the gate block.
     if "gate" not in pt:
@@ -351,7 +351,7 @@ def validate_package(pkg_path, errors, warnings):
 
 def main(argv):
     parser = argparse.ArgumentParser(description="Validate reference spec packages.")
-    parser.add_argument("--spec-root", default=".specs", help="Directory containing NNN-slug packages (default: specs)")
+    parser.add_argument("--spec-root", default=".spec", help="Directory containing NNN-slug packages (default: specs)")
     parser.add_argument("--package", help="Validate only the package whose ID or full name matches")
     parser.add_argument("--strict", action="store_true", help="Treat warnings as errors")
     args = parser.parse_args(argv[1:])

@@ -1,302 +1,131 @@
 #!/usr/bin/env python3
-"""Validate canonical DESIGN.md and TASKS.md document contracts."""
+"""Validate requirement records: EARS wording, sources, acceptance, and trace.
+
+For every package: IDs are unique and declared only in spec.md; each record
+states one EARS response with a recognized pattern; a source line sits within
+the configured window and resolves; acceptance IDs exist; every active
+requirement is referenced by frd.md/nfrd.md (kit), plan.md, and tasks.md when
+those files exist; no document references an undeclared ID.
+"""
 
 from __future__ import annotations
 
-import argparse
-import pathlib
 import re
 import sys
+from pathlib import Path
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-FROZEN = {
-    "005-aeg-open-horizons-azure-dev-pilot",
-    "006-terraform-adoption-live-azure",
-}
-MERMAID = re.compile(r"```mermaid\n(.*?)```", re.DOTALL)
-HEADING = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
-HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
-TASK = re.compile(
-    r"^-\s+\[(?P<mark>[ xX])\]\s+\*\*(?P<id>T\d{3})"
-    r"(?P<meta>.*?)\*\*(?P<body>.*?)(?=^-\s+\[[ xX]\]\s+\*\*T\d{3}|\Z)",
-    re.MULTILINE | re.DOTALL,
-)
-TASK_ID = re.compile(r"\bT\d{3}\b")
-REQ_ID = re.compile(r"\b(?:REQ|NFR)-\d{3}\b")
-COMPLETION_LEDGER = re.compile(
-    r"Marked complete by verification sweep:\s*(?P<ids>[^\n]+)",
-    re.IGNORECASE,
-)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sdd_lib as sdd  # noqa: E402
 
-GRAPHLIKE = ("flowchart", "graph", "classDiagram")
-NON_STYLEABLE = ("sequenceDiagram", "erDiagram", "stateDiagram", "gantt")
-PALETTE = (
-    "classDef default fill:#FFFFFF,stroke:#777777,color:#222222",
-    "classDef zone fill:#F2F2F2,stroke:#999999,color:#222222",
-    "classDef external fill:#E8E8E8,stroke:#555555,color:#222222",
-)
-DESIGN_SECTIONS = (
-    "Table of Contents",
-    "Feature Metadata",
-    "Architecture Overview",
-    "System Context",
-    "Architectural Invariants",
-    "Deployment View",
-    "State Model",
-    "Critical Sequences",
-    "Data Model",
-    "Interfaces and Contracts",
-    "Error Model",
-    "Security Design",
-    "Threat Model",
-    "Observability Design",
-    "Testing Strategy",
-    "Implementation Surface",
-    "Delivery and Traceability View",
-    "Risks and Trade-Offs",
-    "Phased Development",
-    "Change Log",
-    "References",
-)
-TASK_SECTIONS = (
-    "Table of Contents",
-    "Feature Metadata",
-    "Pre-Implementation Gate",
-    "Execution Rules",
-    "Dependency Graph",
-    "Test Case Mapping",
-    "Completion Gate",
-    "Change Log",
-    "References",
-)
-DELIVERY_TERMS = (
-    ("Requirements",),
-    ("Design components",),
-    ("Tasks",),
-    ("Dependencies",),
-    ("Tests or evidence", "Verification evidence"),
-    ("Current versus target", "Current state", "Current / target"),
-)
+CHECK = "ears-traceability"
+PATTERNS = [
+    ("complex", r"^(while|enquanto|mientras)\b.*\b(when|quando|cuando)\b"),
+    ("unwanted", r"^(if|se|si)\b"),
+    ("event-driven", r"^(when|quando|cuando)\b"),
+    ("state-driven", r"^(while|enquanto|mientras|during|durante)\b"),
+    ("optional", r"^(where|onde|donde|caso)\b"),
+    ("ubiquitous", r"^(the|o|a|os|as|el|la|los|las)\b"),
+]
+VAGUE = r"\b(fast|quick|user[- ]friendly|intuitive|robust|scalable|efficient|easy|appropriate|adequate|r[aá]pid[oa]|intuitiv[oa]|robust[oa]|f[aá]cil|adequad[oa])\b"
 
 
-def is_gray(value: str) -> bool:
-    if len(value) == 3:
-        value = "".join(character * 2 for character in value)
-    red, green, blue = (
-        int(value[index:index + 2], 16) for index in (0, 2, 4)
-    )
-    return red == green == blue
+def ears_statement(req: sdd.Requirement, keywords: list[str]) -> tuple[int, str] | None:
+    kw = "|".join(re.escape(k) for k in keywords)
+    for offset, line in enumerate(req.body[1:], start=1):
+        text = re.sub(r"^\s*(?:>\s*|[-*]\s+)?", "", line).strip()
+        if re.search(rf"\b({kw})\b", text, re.I) and not re.match(r"^\s*(?:\*\*)?[A-Za-z _-]+(?:\*\*)?\s*:", text):
+            return req.line + offset, text
+    return None
 
 
-def packages(spec_root: pathlib.Path, selected: str | None) -> list[pathlib.Path]:
-    found = sorted(
-        path
-        for path in spec_root.glob("[0-9][0-9][0-9]-*")
-        if path.is_dir()
-        and path.name not in FROZEN
-        and (path / "SPECIFICATION.md").is_file()
-    )
-    if selected is None:
-        return found
-    return [
-        path
-        for path in found
-        if path.name == selected or path.name.startswith(f"{selected}-")
-    ]
+def classify(statement: str) -> str | None:
+    lowered = statement.lower()
+    for name, pattern in PATTERNS:
+        if re.match(pattern, lowered):
+            return name
+    return None
 
 
-def section_errors(
-    package: pathlib.Path,
-    artifact: str,
-    text: str,
-    required: tuple[str, ...],
-) -> list[str]:
-    headings = set(HEADING.findall(text))
-    return [
-        f"{package.name}/{artifact}: missing `## {section}`"
-        for section in required
-        if section not in headings
-    ]
+def _check_record(root, config, req, sources, reporter, seen) -> None:
+    where = sdd.rel(root, req.file)
+    if req.id in seen:
+        reporter.error(CHECK, where, req.line, f"{req.id} is declared twice (first at line {seen[req.id]})")
+        return
+    seen[req.id] = req.line
+    if req.status == "retired":
+        return
+    found = ears_statement(req, config["earsKeywords"])
+    if not found:
+        reporter.error(CHECK, where, req.line, f"{req.id} has no EARS statement with {'/'.join(config['earsKeywords'])}")
+    else:
+        line, statement = found
+        count = len(re.findall(rf"\b({'|'.join(config['earsKeywords'])})\b", statement, re.I))
+        if count > 1:
+            reporter.error(CHECK, where, line, f"{req.id} states {count} responses; split it into atomic requirements")
+        pattern = classify(statement)
+        if not pattern:
+            reporter.error(CHECK, where, line, f"{req.id} does not start with an EARS pattern keyword")
+        elif pattern == "unwanted" and not re.search(r"\b(then|então|entonces)\b", statement, re.I):
+            reporter.error(CHECK, where, line, f"{req.id} unwanted-behavior pattern needs 'then'")
+        declared = re.search(r"(?:Pattern|Padr[aã]o|Patr[oó]n)\s*:\s*([A-Za-z -]+)", req.text, re.I)
+        if pattern and declared and pattern.split("-")[0] not in declared.group(1).lower():
+            reporter.warning(CHECK, where, line, f"{req.id} declares '{declared.group(1).strip()}' but reads as {pattern}")
+        if re.search(VAGUE, statement, re.I):
+            reporter.warning(CHECK, where, line, f"{req.id} uses a vague term; state a measurable response")
+    src = sdd.source_lines(req, config)
+    if not src:
+        reporter.error(CHECK, where, req.line,
+                       f"{req.id} has no {'/'.join(config['sourceKeys'][:1])}: line within {config['sourceWindow']} lines")
+    for line, value, bulleted in src:
+        if bulleted and config["sourceLineMustBeUnbulleted"]:
+            reporter.error(CHECK, where, line, f"{req.id} source line must not be a list item")
+        problem = sdd.source_value_problem(value, root, config, sources)
+        if problem:
+            reporter.error(CHECK, where, line, f"{req.id} source: {problem}")
+    if config["requireAcceptanceIds"]:
+        ac = re.compile(config["acceptanceIdPattern"].replace("{id}", re.escape(req.id)))
+        if not ac.search(req.text):
+            reporter.error(CHECK, where, req.line, f"{req.id} has no acceptance ID matching {config['acceptanceIdPattern']}")
 
 
-def diagram_errors(path: pathlib.Path, text: str) -> tuple[list[str], int]:
-    errors: list[str] = []
-    blocks = list(MERMAID.finditer(text))
-    for index, match in enumerate(blocks, 1):
-        body = match.group(1)
-        first = next(
-            (
-                line.strip()
-                for line in body.splitlines()
-                if line.strip() and not line.strip().startswith("%%{")
-            ),
-            "?",
-        )
-        kind = first.split()[0]
-        label = f"{path} diagram {index} ({kind})"
-        chromatic = next(
-            (
-                item.group(1)
-                for item in HEX.finditer(body)
-                if not is_gray(item.group(1))
-            ),
-            None,
-        )
-        if chromatic:
-            errors.append(f"{label}: chromatic color #{chromatic}")
-        if kind.startswith(GRAPHLIKE):
-            for palette_line in PALETTE:
-                count = body.count(palette_line)
-                if count != 1:
-                    errors.append(
-                        f"{label}: expected one `{palette_line}`, found {count}"
-                    )
-        elif kind.startswith(NON_STYLEABLE) and "classDef" in body:
-            errors.append(f"{label}: classDef is invalid for {kind}")
-    return errors, len(blocks)
-
-
-def validate_design(package: pathlib.Path) -> tuple[list[str], int]:
-    path = package / "DESIGN.md"
-    text = path.read_text(encoding="utf-8")
-    errors, count = diagram_errors(path, text)
-    errors.extend(section_errors(package, path.name, text, DESIGN_SECTIONS))
-    headings = set(HEADING.findall(text))
-    if not ({"Component Map", "Service Map"} & headings):
-        errors.append(f"{package.name}/DESIGN.md: missing component or service map")
-    if not any(
-        heading.startswith("Data Flow") or heading.startswith("Data Lifecycle")
-        for heading in headings
-    ):
-        errors.append(f"{package.name}/DESIGN.md: missing data-flow or lifecycle view")
-    if count < 6:
-        errors.append(
-            f"{package.name}/DESIGN.md: {count} diagrams; expected at least six "
-            "covering architecture, components, deployment, state, sequence, and data"
-        )
-    delivery = text.split("## Delivery and Traceability View", 1)
-    if len(delivery) == 2:
-        for alternatives in DELIVERY_TERMS:
-            if not any(term in delivery[1] for term in alternatives):
-                errors.append(
-                    f"{package.name}/DESIGN.md: delivery view misses {alternatives}"
-                )
-    return errors, count
-
-
-def validate_tasks(package: pathlib.Path) -> tuple[list[str], int]:
-    path = package / "TASKS.md"
-    text = path.read_text(encoding="utf-8")
-    errors, count = diagram_errors(path, text)
-    errors.extend(section_errors(package, path.name, text, TASK_SECTIONS))
-    if "## Execution log" not in text:
-        errors.append(f"{package.name}/TASKS.md: missing dated execution log")
-
-    tasks = list(TASK.finditer(text))
-    if not tasks:
-        errors.append(
-            f"{package.name}/TASKS.md: no checkbox tasks; use "
-            "`- [ ] **T001 [S] [Plan:P1.1] ...**`"
-        )
-        return errors, count
-
-    identifiers = [task.group("id") for task in tasks]
-    mapping_section = text.split("## Test Case Mapping", 1)
-    mapping_text = (
-        mapping_section[1].split("\n## ", 1)[0]
-        if len(mapping_section) == 2
-        else ""
-    )
-    for identifier in sorted(set(identifiers)):
-        if identifiers.count(identifier) > 1:
-            errors.append(f"{package.name}/TASKS.md: duplicate {identifier}")
-
-    for task in tasks:
-        identifier = task.group("id")
-        metadata = task.group("meta")
-        body = task.group("body")
-        full = metadata + body
-        if not ({"[S]", "[P]"} & set(metadata.split())):
-            errors.append(f"{package.name}/TASKS.md: {identifier} misses [S] or [P]")
-        if "[Plan:" not in metadata:
-            errors.append(f"{package.name}/TASKS.md: {identifier} misses plan mapping")
-        mapped_rows = "\n".join(
-            line
-            for line in mapping_text.splitlines()
-            if identifier in line
-        )
-        if (
-            not REQ_ID.search(full)
-            and "all requirements" not in full.lower()
-            and not REQ_ID.search(mapped_rows)
-        ):
-            errors.append(f"{package.name}/TASKS.md: {identifier} maps no requirement")
-        if not re.search(r"^\s+-\s+Files?:", body, re.MULTILINE):
-            errors.append(f"{package.name}/TASKS.md: {identifier} has no change surface")
-        if not re.search(r"^\s+-\s+Acceptance:", body, re.MULTILINE):
-            errors.append(f"{package.name}/TASKS.md: {identifier} has no acceptance")
-
-    dependency_section = text.split("## Dependency Graph", 1)
-    graph = MERMAID.search(dependency_section[1]) if len(dependency_section) == 2 else None
-    graph_ids = set(TASK_ID.findall(graph.group(1))) if graph else set()
-    task_ids = set(identifiers)
-    if graph_ids != task_ids:
-        errors.append(
-            f"{package.name}/TASKS.md: DAG mismatch "
-            f"missing={sorted(task_ids - graph_ids)} "
-            f"unknown={sorted(graph_ids - task_ids)}"
-        )
-
-    checked = {
-        task.group("id")
-        for task in tasks
-        if task.group("mark").lower() == "x"
-    }
-    ledger = COMPLETION_LEDGER.search(text)
-    logged = set(TASK_ID.findall(ledger.group("ids"))) if ledger else set()
-    if checked and ledger is None:
-        errors.append(f"{package.name}/TASKS.md: checked tasks lack verification ledger")
-    if checked != logged:
-        errors.append(
-            f"{package.name}/TASKS.md: checkbox/ledger mismatch "
-            f"checked_not_logged={sorted(checked - logged)} "
-            f"logged_not_checked={sorted(logged - checked)}"
-        )
-    return errors, count
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--spec-root",
-        type=pathlib.Path,
-        default=ROOT / ".specs",
-    )
-    parser.add_argument("--package")
-    args = parser.parse_args(argv)
-
-    selected = packages(args.spec_root.resolve(), args.package)
-    if not selected:
-        print("no canonical specification package matched", file=sys.stderr)
-        return 2
-
-    errors: list[str] = []
-    diagram_count = 0
-    for package in selected:
-        design_errors, design_count = validate_design(package)
-        task_errors, task_count = validate_tasks(package)
-        errors.extend(design_errors)
-        errors.extend(task_errors)
-        diagram_count += design_count + task_count
-
-    for error in errors:
-        print(error, file=sys.stderr)
-    print(
-        f"SDD document standard: packages {len(selected)} "
-        f"diagrams {diagram_count} errors {len(errors)}"
-    )
-    return 1 if errors else 0
+def check(root, config, sroot, pkgs, reporter, args=None) -> None:
+    _, reference = sdd.requirement_patterns(config)
+    seen_global: dict[str, str] = {}
+    for pkg in pkgs:
+        spec = pkg.files.get("spec.md")
+        if not spec or not spec.is_file():
+            continue
+        spec_text = sdd.read(spec)
+        sources = sdd.registered_source_ids(spec_text)
+        reqs = sdd.parse_requirements(spec, config)
+        seen: dict[str, int] = {}
+        for req in reqs:
+            if req.id in seen_global and seen_global[req.id] != pkg.name:
+                reporter.error(CHECK, sdd.rel(root, spec), req.line, f"{req.id} is already declared in package {seen_global[req.id]}")
+            seen_global.setdefault(req.id, pkg.name)
+            _check_record(root, config, req, sources, reporter, seen)
+        declared = {r.id for r in reqs}
+        active = {r.id for r in reqs if r.status != "retired"}
+        for path in pkg.markdown_files():
+            if path == spec:
+                continue
+            text = sdd.read(path)
+            for index, rid in sdd.declarations(text, config):
+                reporter.error(CHECK, sdd.rel(root, path), index + 1,
+                               f"{rid} starts a line outside spec.md; cite it mid-sentence or in a table cell")
+            for rid in sorted(set(reference.findall(text)) - declared - set(seen_global)):
+                reporter.error(CHECK, sdd.rel(root, path), None, f"references undeclared {rid}")
+        coverage = {"plan.md": active, "tasks.md": active}
+        if pkg.workflow == "kit":
+            coverage["frd.md"] = {r for r in active if r.startswith("REQ-")}
+            coverage["nfrd.md"] = {r for r in active if r.startswith("NFR-")}
+        for name, ids in coverage.items():
+            path = pkg.files.get(name)
+            if path and path.is_file():
+                missing = sorted(ids - set(reference.findall(sdd.read(path))))
+                if missing:
+                    reporter.error(CHECK, sdd.rel(root, path), None, "does not reference " + ", ".join(missing))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sdd.run_main(check, "EARS requirements and traceability.")

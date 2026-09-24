@@ -24,7 +24,7 @@ tags: ["template", "adr", "architect", "stage-2"]
 |---|---|
 | **Status** | `Proposed` / `Accepted` / `Rejected` / `Superseded` |
 | **Date** | `YYYY-MM-DD` |
-| **Related feature** | `.specs/<NNN>-<feature>/` |
+| **Related feature** | `.spec/<NNN>-<feature>/` |
 
 ---
 

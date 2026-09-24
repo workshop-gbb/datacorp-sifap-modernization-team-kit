@@ -37,7 +37,7 @@ FROZEN = {
     "006-terraform-adoption-live-azure",
 }
 DEFAULT_ROOTS = (
-    ROOT / ".specs",
+    ROOT / ".spec",
     GITHUB_ROOT / "skills",
     GITHUB_ROOT / "agents",
     GITHUB_ROOT / "prompts",
@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
         type=pathlib.Path,
         default=None,
         help=(
-            "scan only this root; by default scans .specs and canonical "
+            "scan only this root; by default scans .spec and canonical "
             ".github skills, agents, prompts, and instructions"
         ),
     )

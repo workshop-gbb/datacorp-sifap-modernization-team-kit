@@ -133,7 +133,7 @@ flowchart LR
 | Unfamiliar with EARS | Open the "EARS Notation" section in [`../../02-modern-spec/GUIDE.md`](../../02-modern-spec/GUIDE.md) — 6 patterns with examples |
 | Ambiguous requirement | Write two interpretations and ask the PO which is correct |
 | Many rules, little time | Prioritize rules by the risk and impact recorded by the team |
-| Spec-Kit does not work | Restore the tool before creating formal artifacts; they belong in `.specs/<NNN>-<feature>/spec.md` |
+| Spec-Kit does not work | Restore the tool before creating formal artifacts; they belong in `.spec/<NNN>-<feature>/spec.md` |
 
 ---
 

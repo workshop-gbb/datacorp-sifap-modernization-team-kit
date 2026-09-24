@@ -5,7 +5,7 @@ applyTo: ".spec/**/*.md,.spec/**/*.yaml,.spec/**/*.json,docs/adr/**/*.md,docs/de
 
 # Artefatos de Spec-Driven Development (SDD)
 
-A skill [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md) é dona dos procedimentos e dos modelos. Estas instruções são donas do layout, dos nomes de arquivo, da completude e das decisões de apoio. Toda especificação fica sempre dentro da pasta `.spec/` na raiz do repositório. Não crie árvores paralelas (por exemplo, `specs/` ou `.specs/`).
+A skill [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md) é dona dos procedimentos e dos modelos. Estas instruções são donas do layout, dos nomes de arquivo, da completude e das decisões de apoio. Toda especificação fica sempre dentro da pasta `.spec/` na raiz do repositório. Não crie árvores paralelas (por exemplo, `specs/` ou `.spec/`).
 
 ## Pacote de artefatos
 

@@ -7,7 +7,7 @@ labels: feature
 
 ## Reference REQ-ID
 
-<!-- Example: REQ-001 from .specs/<NNN>-<feature>/spec.md -->
+<!-- Example: REQ-001 from .spec/<NNN>-<feature>/spec.md -->
 
 ## Legacy Traceability
 

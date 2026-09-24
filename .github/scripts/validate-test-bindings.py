@@ -47,7 +47,7 @@ import re
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
-DEFAULT_SPEC_ROOT = REPO_ROOT / ".specs"
+DEFAULT_SPEC_ROOT = REPO_ROOT / ".spec"
 SKIPPED_DIRECTORIES = {"node_modules", "__pycache__", ".git", ".open-horizons"}
 
 PY_TEST = re.compile(r"^\s*def (test_\w+)", re.MULTILINE)

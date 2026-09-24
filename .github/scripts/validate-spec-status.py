@@ -163,7 +163,7 @@ def checkpoint_task_ids(document: dict | None) -> list[str]:
 def check_specification(directory: pathlib.Path) -> list[Finding]:
     name = directory.name
     # SPECIFICATION.md is the one canonical status document per package
-    # (user decision 2026-08-31: the SDD tree lives in .specs/ and the main
+    # (user decision 2026-08-31: the SDD tree lives in .spec/ and the main
     # document is named SPECIFICATION.md; REQUIREMENTS.md was the interim
     # name and is now the anomaly). The first version of this gate returned
     # [] when the document was absent, so a whole tree passed while NO
@@ -381,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "root",
         nargs="?",
-        default=".specs",
+        default=".spec",
         type=pathlib.Path,
         help="directory holding specification folders",
     )

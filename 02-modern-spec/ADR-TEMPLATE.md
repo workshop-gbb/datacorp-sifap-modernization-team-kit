@@ -13,7 +13,7 @@
 | **Date** | `YYYY-MM-DD` |
 | **Status** | Proposed / Accepted / Rejected / Superseded by ADR-YYY |
 | **Decision-makers** | Names of the team members involved |
-| **Related feature** | `.specs/<NNN>-<feature>/` |
+| **Related feature** | `.spec/<NNN>-<feature>/` |
 
 ---
 

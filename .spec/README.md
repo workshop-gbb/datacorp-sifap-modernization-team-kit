@@ -1,4 +1,4 @@
-# .specs/
+# .spec/
 
 > **Path:** [Team Kit](../README.md) › **Specs**
 
@@ -30,7 +30,7 @@ Spec-Driven Development (SDD) is the practice of fully specifying a feature, inc
 Each feature has its own folder:
 
 ```text
-.specs/
+.spec/
 └── <NNN>-<feature>/
     ├── spec.md          # EARS requirements and source traceability
     ├── research.md      # decisions, rationale, alternatives, risks
@@ -43,7 +43,7 @@ Each feature has its own folder:
 ```
 
 `.specify/feature.json` pins the active folder so the `/speckit.*` commands
-resolve `.specs/`. The [SDD artifacts instruction](../.github/instructions/sdd-artifacts.instructions.md)
+resolve `.spec/`. The [SDD artifacts instruction](../.github/instructions/sdd-artifacts.instructions.md)
 defines every file; a file that does not apply states why.
 
 The number (`NNN`) defines creation order. The name (`feature-name`) describes the scope in behavioral terms. Avoid generic names such as `system` or `backend`.
@@ -81,7 +81,7 @@ flowchart LR
 ## Step by step
 
 - [ ] **Select a Stage 1 discovery.** The feature must have legacy evidence.
-- [ ] **Create the feature folder.** Use the `NNN-short-name` pattern in `.specs/`.
+- [ ] **Create the feature folder.** Use the `NNN-short-name` pattern in `.spec/`.
 - [ ] **Run `/speckit.specify`.** Generate `spec.md` with user stories, EARS requirements, acceptance criteria, and `source_legacy:`.
 - [ ] **Run `/speckit.clarify`.** Resolve questions before planning.
 - [ ] **Run `/speckit.plan`.** Generate the technical plan, risks, data, and contracts in `plan.md`.
@@ -113,7 +113,7 @@ flowchart LR
 
 ## Relationship to `02-modern-spec/`
 
-`02-modern-spec/` does not contain a second specification. Use it to record scope decisions and Stage 2 supporting material. The feature's EARS requirements, technical plan, and tasks belong in `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
+`02-modern-spec/` does not contain a second specification. Use it to record scope decisions and Stage 2 supporting material. The feature's EARS requirements, technical plan, and tasks belong in `.spec/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`.
 
 ---
 

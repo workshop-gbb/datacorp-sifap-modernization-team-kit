@@ -4,7 +4,7 @@
 `validate-docs.sh` owns Markdown link resolution. This companion gate covers
 path-shaped inline-code references in operational documentation, such as
 `.github/mcp.json`, and commands such as
-`python3 scripts/validate-spec-artifacts.py`. The `.specs/` tree is excluded by
+`python3 scripts/validate-spec-artifacts.py`. The `.spec/` tree is excluded by
 default because it declares future implementation surfaces and has dedicated
 SDD gates; pass `--include-specs` for a non-gating audit. Unchecked task blocks
 and references explicitly described as planned, optional, or absent are not
@@ -28,7 +28,7 @@ HEADING_PATTERN = re.compile(r"^\s*#{1,6}\s+")
 ROOT_PATH_PREFIXES = (
     ".claude/",
     ".github/",
-    ".specs/",
+    ".spec/",
     ".vscode/",
     "argocd/",
     "backstage/",
@@ -132,7 +132,7 @@ def is_excluded(path: Path, root: Path, include_specs: bool) -> bool:
     relative = path.relative_to(root)
     if any(part in EXCLUDED_DIRECTORY_NAMES for part in relative.parts):
         return True
-    if not include_specs and relative.is_relative_to(Path(".specs")):
+    if not include_specs and relative.is_relative_to(Path(".spec")):
         return True
     return any(relative.is_relative_to(prefix) for prefix in EXCLUDED_PREFIXES)
 
@@ -224,7 +224,7 @@ def resolve_reference(token: str, source: Path, root: Path) -> tuple[Path, bool]
         root_candidate = (root / token).resolve()
         if root_candidate.exists():
             return root_candidate, requires_executable
-        if re.fullmatch(r"\.specs/\d{3}", token):
+        if re.fullmatch(r"\.spec/\d{3}", token):
             matches = list(root.glob(f"{token}-*"))
             if len(matches) == 1:
                 return matches[0].resolve(), requires_executable
@@ -237,7 +237,7 @@ def resolve_reference(token: str, source: Path, root: Path) -> tuple[Path, bool]
         if local_candidate.exists():
             return local_candidate, requires_executable
         if token == "CONSTITUTION.md":
-            specification_constitution = root / ".specs" / token
+            specification_constitution = root / ".spec" / token
             if specification_constitution.exists():
                 return specification_constitution.resolve(), requires_executable
         root_candidate = (root / token).resolve()
@@ -370,7 +370,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--include-specs",
         action="store_true",
-        help="Include `.specs/` in an advisory audit of future path declarations.",
+        help="Include `.spec/` in an advisory audit of future path declarations.",
     )
     return parser.parse_args()
 

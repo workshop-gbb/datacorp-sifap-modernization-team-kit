@@ -77,7 +77,7 @@ In five minutes, Pair 1 hands the following to Pair 2:
 3. the open questions that **cannot** become EARS requirements;
 4. DDM and dependency references only when they affect the feature.
 
-Pair 2 confirms that it received enough evidence to start `.specs/<NNN>-<feature>/spec.md`. If it did not, the team reduces the scope instead of inventing a source.
+Pair 2 confirms that it received enough evidence to start `.spec/<NNN>-<feature>/spec.md`. If it did not, the team reduces the scope instead of inventing a source.
 
 ---
 

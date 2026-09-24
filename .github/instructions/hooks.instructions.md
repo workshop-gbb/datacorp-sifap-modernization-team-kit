@@ -1,79 +1,87 @@
 ---
-description: "Use ao criar, revisar ou depurar hooks de agente (GitHub Copilot CLI, cloud agent, VS Code Local): descritores em .github/hooks/*.json, scripts de hook, política, eventos, payloads, decisões e segurança."
+description: "Use when creating, reviewing, or debugging agent hooks (GitHub Copilot CLI, cloud agent, VS Code Local): descriptors in .github/hooks/*.json, hook scripts, policy, events, payloads, decisions, and security."
 applyTo: ".github/hooks/**"
 ---
 
-# Hooks de agente - guia de autoria
+# Agent Hooks — Authoring Guide
 
-Este arquivo é ativado ao editar qualquer coisa em `.github/hooks/`. Ele define como criar hooks portáveis, seguros e testáveis. O funcionamento do kit existente está explicado no [guia didático](../hooks/README.md); política, formatos de saída e verificação estão na [referência técnica](../hooks/REFERENCIA.md). Não repita esse conteúdo aqui.
+This file opens when you edit anything under `.github/hooks/`. It defines how to build portable, safe, and testable hooks. The descriptor shape and the flat-file discovery rule are in the [primitive standard](../PRIMITIVE-STANDARD.md#hook-configuration); do not repeat them here.
 
-## Antes de criar um hook
+## Before Creating a Hook
 
-1. Identifique o harness de destino (Session Target): Copilot (CLI, Agent Host, cloud agent) ou Local. Eventos, payloads e decisões diferem.
-2. Confirme que o comportamento precisa ser **determinístico**. Se for orientação ao modelo, use instruções, skills ou agentes em vez de hook.
-3. Decida o papel: observar, injetar contexto, modificar ou bloquear. Só `preToolUse`, `permissionRequest`, `agentStop` e `subagentStop` tomam decisões.
+1. Identify the target harness: Copilot (CLI, Agent Host, cloud agent) or VS Code Local. Events, payloads, and decisions differ.
+2. Confirm the behavior must be **deterministic**. Guidance for the model belongs in instructions, skills, or agents, not in a hook.
+3. Decide the role: observe, inject context, modify, or block. Only `preToolUse`, `permissionRequest`, `agentStop`, and `subagentStop` make decisions.
 
-## Regras de formato
+## Format Rules
 
-| Regra | Motivo |
-| --- | --- |
-| Descritores usam `version: 1`, eventos em camelCase, `bash` + `powershell`, `cwd: "."` e `timeoutSec` | Formato nativo do Copilot, convertido pelo parser Local |
-| Um único script de entrada com subcomando por evento | Normalização e política compartilhadas, sem scripts divergentes |
-| Nenhum `*.json` que não seja descritor na raiz de `.github/hooks/` | Todo JSON ali é carregado como hook; configuração vai para `config/` |
-| Scripts somente com biblioteca padrão da linguagem escolhida | Funciona em qualquer projeto sem instalar dependências |
-| Caminhos relativos à raiz do repositório | O harness executa com `cwd` na raiz |
+| Rule | Rationale |
+|---|---|
+| Descriptors use `version: 1`, camelCase events, `bash` and `powershell`, `cwd: "."`, and `timeoutSec` | Native Copilot format, converted by the Local parser |
+| One entry script with one subcommand per event | Shared normalization and policy, no diverging scripts |
+| No `*.json` other than descriptors at the root of `.github/hooks/` | Every JSON file there loads as a hook; configuration goes in `config/` |
+| Scripts use only the chosen language's standard library | Works in any project without installing dependencies |
+| Paths are relative to the repository root | The harness runs with `cwd` at the root |
 
-## Regras de comportamento
+## Behavior Rules
 
-- **Normalize os dois payloads:** `toolName`/`toolArgs`/`sessionId` (Copilot) e `tool_name`/`tool_input`/`session_id` (Local). `toolArgs` pode chegar como string JSON.
-- **Responda nos dois formatos:** campos de topo (`permissionDecision`, `additionalContext`, `decision`) e `hookSpecificOutput` com `hookEventName`.
-- **Emita um único objeto JSON** no stdout. Dois objetos concatenados viram JSON inválido e são ignorados.
-- **Nunca devolva `allow` automático** em `preToolUse`; sem achado, não emita decisão para manter as confirmações normais.
-- **Bloqueio = JSON de `deny` + mensagem em stderr + código 2.** Isso bloqueia no Copilot e no Local.
-- **`preToolUse` é fail-closed:** JSON inválido ou exceção interna resultam em `deny`. Os demais eventos são fail-open, com mensagem em stderr.
-- **Termine bem antes do `timeoutSec`.** Timeout é fail-open no Copilot; um hook lento não protege nada.
-- **Limite continuações** em `agentStop`/`Stop`: conte bloqueios e libere após um máximo; cada continuação consome créditos.
-- **Execute comandos como lista de argv**, sem shell, e valide entradas antes de usá-las.
-- **Mensagens de bloqueio são acionáveis:** diga qual regra disparou e onde ajustar a política.
+- **Normalize both payloads:** `toolName`/`toolArgs`/`sessionId` (Copilot) and `tool_name`/`tool_input`/`session_id` (Local). `toolArgs` may arrive as a JSON string.
+- **Answer in both formats:** top-level fields (`permissionDecision`, `additionalContext`, `decision`) and `hookSpecificOutput` with `hookEventName`.
+- **Emit exactly one JSON object** on stdout. Two concatenated objects are invalid JSON and are ignored.
+- **Never return an automatic `allow`** from `preToolUse`; with no finding, emit no decision so normal confirmations remain.
+- **Block with a `deny` JSON, a stderr message, and exit code 2.** That blocks in both Copilot and Local.
+- **`preToolUse` fails closed:** invalid JSON or an internal exception results in `deny`. Other events fail open with a stderr message.
+- **Finish well before `timeoutSec`.** A timeout fails open in Copilot; a slow hook protects nothing.
+- **Bound continuations** in `agentStop`/`Stop`: count blocks and release after a maximum; every continuation costs credits.
+- **Run commands as an argv list**, without a shell, and validate inputs before using them.
+- **Make block messages actionable:** name the rule that fired and where to adjust the policy.
 
-## Segurança e privacidade
+## Security and Privacy
 
-- Não registre prompts, respostas, argumentos brutos, conteúdo de arquivos nem segredos. Audite apenas metadados (evento, ferramenta, resultado, regra).
-- Não coloque credenciais em descritores, política, saída ou contexto injetado.
-- Proteja `.github/hooks/**` contra escrita silenciosa pelo agente.
-- Regex de comando é alarme, não fronteira: combine com `tools:` restritos, aprovação de terminal e revisão humana.
-- Não leia o transcript do chat como API estável; o formato muda entre versões e harnesses.
+- Never log prompts, responses, raw arguments, file contents, or secrets. Audit metadata only (event, tool, result, rule).
+- Never place credentials in descriptors, policy, output, or injected context.
+- Protect `.github/hooks/**` against silent writes by the agent.
+- A command regex is an alarm, not a boundary: combine it with restricted `tools:`, terminal approval, and human review.
+- Do not read the chat transcript as a stable API; its format changes across versions and harnesses.
 
-## Testes obrigatórios
+## Required Tests
 
-Toda mudança em script ou política vem com teste em `scripts/test_*.py` que cubra, no mínimo: passagem sem decisão, `deny`, `ask`, os dois formatos de payload, JSON inválido e o caminho de erro. Rode:
+Every script or policy change ships with a test in `.github/hooks/scripts/test_*.py` covering at least: pass-through without a decision, `deny`, `ask`, both payload formats, invalid JSON, and the error path. Run:
 
 ```bash
 python3 -B -m unittest discover -s .github/hooks/scripts -v
 ```
 
-Depois valide em uma sessão real do harness de destino (Chat: Configure Hooks e canal de saída de hooks no VS Code; reinício da CLI no Copilot CLI).
+Then validate in a real session of the target harness (Chat: Configure Hooks and the hooks output channel in VS Code; a CLI restart in Copilot CLI). `python3 .github/scripts/verify-hooks-loaded.py` checks the static preconditions.
 
-## Faça / Não faça
+## Conventions
 
-| Faça | Não faça |
-| --- | --- |
-| Centralizar a política em `config/policy.json` | Espalhar regras em vários scripts |
-| Testar cada regra nova com um caso que falha sem ela | Confiar só na leitura do código |
-| Documentar diferenças entre harnesses no README | Supor que um evento existe em todos os harnesses |
-| Usar hooks por agente (`hooks:` no `.agent.md`) apenas no Local, cientes do Preview | Esperar que hooks por agente funcionem no Copilot CLI |
+| Rule | Rationale |
+|---|---|
+| Centralize policy in `.github/hooks/config/policy.json` | One place to review and change a rule |
+| One entry script per harness-neutral hook family | Normalization is written once |
+| Fail closed only in `preToolUse` | Blocking elsewhere breaks sessions without adding safety |
+| Metadata-only audit logs | Hooks never become a data-exfiltration path |
 
-## Checklist de PR
+## Do / Do Not
 
-- [ ] O evento existe no harness de destino e o schema de entrada/saída foi conferido na referência oficial
-- [ ] O descritor usa o formato padrão e aponta para o script de entrada único
-- [ ] `preToolUse` continua fail-closed e sem `allow` automático
-- [ ] Nenhum dado sensível é registrado ou injetado
-- [ ] O tempo de execução fica bem abaixo de `timeoutSec`
-- [ ] Testes cobrem a mudança e passam; `policy.json` e os padrões do script estão alinhados
-- [ ] O README foi atualizado quando o comportamento visível mudou
+| Do | Do not |
+|---|---|
+| Centralize the policy in `config/policy.json` | Spread rules across several scripts |
+| Test each new rule with a case that fails without it | Rely on reading the code |
+| Document harness differences next to the hook | Assume an event exists in every harness |
+| Use per-agent hooks (`hooks:` in `.agent.md`) only in Local, knowing they are in preview | Expect per-agent hooks to run in Copilot CLI |
 
-## Referências
+## Checklist Before Opening a PR
+
+- [ ] The event exists in the target harness and its input/output schema was checked against the official reference.
+- [ ] The descriptor uses the standard format and points to the single entry script.
+- [ ] `preToolUse` still fails closed and never returns an automatic `allow`.
+- [ ] No sensitive data is logged or injected.
+- [ ] Execution time stays well below `timeoutSec`.
+- [ ] Tests cover the change and pass; `policy.json` and the script defaults agree.
+
+## References
 
 - [Configure agent hooks in VS Code](https://code.visualstudio.com/docs/agent-customization/hooks)
 - [Local hooks reference (VS Code)](https://code.visualstudio.com/docs/agents/reference/hooks-reference)

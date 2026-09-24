@@ -8,10 +8,10 @@
 |---|---|
 | **Target audience** | Pair 2 during Stage 2; Pairs 3 and 4 during the H2 handoff |
 | **Purpose** | Support the stage conversation; does not replace the formal Spec-Kit artifacts |
-| **Related feature** | `.specs/<NNN>-<feature>/` |
+| **Related feature** | `.spec/<NNN>-<feature>/` |
 
 > [!NOTE]
-> Formal deliverables remain in `.specs/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`. Do not record complete EARS requirements here. This file records only scope decisions and open questions.
+> Formal deliverables remain in `.spec/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md`. Do not record complete EARS requirements here. This file records only scope decisions and open questions.
 
 ---
 

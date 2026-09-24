@@ -51,7 +51,7 @@ flowchart LR
 Formal Spec-Kit artifacts for a feature live in:
 
 ```text
-.specs/<NNN>-<feature>/
+.spec/<NNN>-<feature>/
 ├── spec.md          # EARS requirements and source traceability
 ├── research.md      # decisions, rationale, alternatives, risks
 ├── plan.md          # Modular Monolith design and delivery view

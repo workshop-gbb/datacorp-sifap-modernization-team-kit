@@ -57,7 +57,7 @@ FILE_NAME = re.compile(
 )
 SCOPED_PATH = re.compile(
     r"(?<![\w./-])(?:\.\./)*(?:tests|scripts|backstage|harness|terraform|"
-    r"\.github|\.specs)/[^\s`'\"()|,;:]+"
+    r"\.github|\.spec)/[^\s`'\"()|,;:]+"
 )
 PROTOCOL_METHODS = frozenset({
     "tools/list", "tools/call", "resources/list", "resources/read",
@@ -770,7 +770,7 @@ def packages(spec_root: pathlib.Path, selected: Iterable[str]) -> list[pathlib.P
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--spec-root", type=pathlib.Path, default=ROOT / ".specs")
+    parser.add_argument("--spec-root", type=pathlib.Path, default=ROOT / ".spec")
     parser.add_argument("--package", action="append", default=[])
     parser.add_argument(
         "--online", action="store_true",

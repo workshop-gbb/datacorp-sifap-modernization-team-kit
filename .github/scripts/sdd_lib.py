@@ -56,8 +56,10 @@ DEFAULT_CONFIG: dict = {
 }
 
 KIT_FILES = ["frd.md", "nfrd.md", "spec.md", "plan.md", "tasks.md"]
-SPEC_KIT_FILES = ["spec.md", "plan.md", "tasks.md", "research.md", "data-model.md", "quickstart.md"]
-SPEC_KIT_MARKERS = {"research.md", "data-model.md", "quickstart.md", "contracts", "checklists"}
+SPEC_KIT_FILES = ["spec.md", "plan.md", "tasks.md",
+                  "research.md", "data-model.md", "quickstart.md"]
+SPEC_KIT_MARKERS = {"research.md", "data-model.md",
+                    "quickstart.md", "contracts", "checklists"}
 PACKAGE_NAME_RE = re.compile(r"^\d{3,}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 UPPERCASE_ARTIFACT_RE = re.compile(r"^[A-Z][A-Z_]+\.md$")
 
@@ -72,7 +74,8 @@ STATUS_ALIASES = {
     "planned": "draft", "planejado": "draft", "planificado": "draft",
     "blocked": "blocked", "bloqueado": "blocked",
 }
-STATUS_RANK = {"draft": 0, "blocked": 0, "ready": 1, "approved": 2, "implemented": 3, "verified": 4, "retired": -1}
+STATUS_RANK = {"draft": 0, "blocked": 0, "ready": 1,
+               "approved": 2, "implemented": 3, "verified": 4, "retired": -1}
 
 
 class Reporter:
@@ -100,13 +103,15 @@ class Reporter:
 
     def emit(self, fmt: str = "text", title: str = "SDD validation") -> int:
         if fmt == "json":
-            print(json.dumps({"errors": self.errors, "findings": self.findings}, indent=2, ensure_ascii=False))
+            print(json.dumps(
+                {"errors": self.errors, "findings": self.findings}, indent=2, ensure_ascii=False))
         else:
             for f in self.findings:
                 location = f["file"] or "."
                 if f["line"]:
                     location += f",line={f['line']}"
-                print(f"::{f['level']} file={location}::[{f['check']}] {f['message']}")
+                print(
+                    f"::{f['level']} file={location}::[{f['check']}] {f['message']}")
             warnings = len(self.findings) - self.errors
             print(f"{title}: {self.errors} error(s), {warnings} warning(s)")
         return 1 if self.errors else 0
@@ -124,7 +129,8 @@ def repo_root(start: Path | None = None) -> Path:
 
 def load_config(root: Path, override: str | None = None) -> dict:
     config = json.loads(json.dumps(DEFAULT_CONFIG))
-    candidates = [Path(override)] if override else [root / ".github/sdd.json", root / ".sdd.json"]
+    candidates = [Path(override)] if override else [
+        root / ".github/sdd.json", root / ".sdd.json"]
     for candidate in candidates:
         path = candidate if candidate.is_absolute() else root / candidate
         if path.is_file():
@@ -306,7 +312,8 @@ def parse_requirements(path: Path, config: dict) -> list[Requirement]:
     decls = declarations(text, config)
     result = []
     for position, (index, rid) in enumerate(decls):
-        end = decls[position + 1][0] if position + 1 < len(decls) else len(lines)
+        end = decls[position + 1][0] if position + \
+            1 < len(decls) else len(lines)
         body = lines[index:end]
         # A later heading of the same or higher level closes the record.
         level = len(re.match(r"^\s*(#*)", lines[index]).group(1)) or 7
@@ -317,7 +324,8 @@ def parse_requirements(path: Path, config: dict) -> list[Requirement]:
                 break
         status = None
         for line in body:
-            m = re.match(r"^\s*[-*]?\s*(?:\*\*)?(?:Status|Estado)(?:\*\*)?\s*:\s*(.+?)\s*$", line, re.I)
+            m = re.match(
+                r"^\s*[-*]?\s*(?:\*\*)?(?:Status|Estado)(?:\*\*)?\s*:\s*(.+?)\s*$", line, re.I)
             if m:
                 status = normalize_status(m.group(1))
                 break
@@ -346,9 +354,11 @@ def document_status(text: str) -> tuple[str | None, int | None]:
     return None, None
 
 
-TASK_RE = re.compile(r"^\s*[-*]\s+\[(?P<mark>[ xX])\]\s+(?:\*\*)?(?P<id>T\d{3,})\b(?P<rest>.*)$")
+TASK_RE = re.compile(
+    r"^\s*[-*]\s+\[(?P<mark>[ xX])\]\s+(?:\*\*)?(?P<id>T\d{3,})\b(?P<rest>.*)$")
 PHASE_RE = re.compile(r"\b(RED|GREEN|REFACTOR)\b")
-DEPENDS_RE = re.compile(r"\b(?:depends(?: on)?|depende(?: de)?|deps?)\s*:?\s*((?:T\d{3,}(?:\s*(?:,|;|&|and|e|y)\s*)?)+)", re.I)
+DEPENDS_RE = re.compile(
+    r"\b(?:depends(?: on)?|depende(?: de)?|deps?)\s*:?\s*((?:T\d{3,}(?:\s*(?:,|;|&|and|e|y)\s*)?)+)", re.I)
 EDGE_RE = re.compile(r"\b(T\d{3,})\b[^\n]*?-->(?:\|[^|]*\|)?\s*(T\d{3,})\b")
 LEDGER_RE = re.compile(
     r"(?:Marked complete by verification sweep|Marcadas? como conclu[ií]das? pela varredura de verifica[cç][aã]o|"
@@ -406,7 +416,8 @@ def parse_tasks(text: str, config: dict) -> tuple[list[Task], set[str], list[tup
 def source_lines(req: Requirement, config: dict) -> list[tuple[int, str, bool]]:
     """(line, value, bulleted) for every source key within the configured window."""
     keys = "|".join(re.escape(k) for k in config["sourceKeys"])
-    pattern = re.compile(rf"^(\s*[-*]\s+)?\s*(?:\*\*)?(?:{keys})(?:\*\*)?\s*:\s*(.+?)\s*$", re.I)
+    pattern = re.compile(
+        rf"^(\s*[-*]\s+)?\s*(?:\*\*)?(?:{keys})(?:\*\*)?\s*:\s*(.+?)\s*$", re.I)
     found = []
     for offset, line in enumerate(req.body[1:config["sourceWindow"] + 1], start=1):
         m = pattern.match(line)
@@ -418,7 +429,7 @@ def source_lines(req: Requirement, config: dict) -> list[tuple[int, str, bool]]:
 def source_value_problem(value: str, root: Path, config: dict, registered_sources: set[str]) -> str | None:
     """None when the source value is acceptable, otherwise the reason."""
     value = value.strip()
-    if value[:1] in "\"'" :
+    if value[:1] in "\"'":
         if len(value) < 2 or value[-1] != value[0]:
             return "unbalanced quotes"
         value = value[1:-1].strip()
@@ -439,12 +450,14 @@ def source_value_problem(value: str, root: Path, config: dict, registered_source
         target = part.split("#", 1)[0]
         if not (root / target).exists():
             return f"'{target}' does not exist in the repository"
-        anchor = re.fullmatch(r"L(\d+)(?:-L(\d+))?", part.split("#", 1)[1]) if "#" in part else None
+        anchor = re.fullmatch(r"L(\d+)(?:-L(\d+))?",
+                              part.split("#", 1)[1]) if "#" in part else None
         if "#" in part and not anchor:
             return f"'{part}' uses an invalid line anchor; use #L<start>-L<end>"
         if anchor and (root / target).is_file():
             length = len(read(root / target).splitlines())
-            start, end = int(anchor.group(1)), int(anchor.group(2) or anchor.group(1))
+            start, end = int(anchor.group(1)), int(
+                anchor.group(2) or anchor.group(1))
             if start > end or end > length:
                 return f"'{part}' points beyond the {length} lines of {target}"
     return None
@@ -485,10 +498,14 @@ def all_requirements(pkgs: list[Package], config: dict) -> dict[str, Requirement
 
 
 def common_arguments(parser) -> None:
-    parser.add_argument("--spec-root", help="specification root (default: config or auto-detected)")
-    parser.add_argument("--package", help="validate one package by NNN or NNN-slug")
-    parser.add_argument("--config", help="path to an SDD config file (default: .github/sdd.json)")
-    parser.add_argument("--strict", action="store_true", help="treat warnings as errors")
+    parser.add_argument(
+        "--spec-root", help="specification root (default: config or auto-detected)")
+    parser.add_argument(
+        "--package", help="validate one package by NNN or NNN-slug")
+    parser.add_argument(
+        "--config", help="path to an SDD config file (default: .github/sdd.json)")
+    parser.add_argument("--strict", action="store_true",
+                        help="treat warnings as errors")
     parser.add_argument("--format", choices=["text", "json"], default="text")
 
 
@@ -509,7 +526,8 @@ def run_main(check, description: str) -> None:
     root, config, sroot, pkgs = context(args)
     reporter = Reporter(strict=args.strict)
     if not pkgs:
-        print(f"No SDD packages under {rel(root, sroot)}/ yet; nothing to validate.")
+        print(
+            f"No SDD packages under {rel(root, sroot)}/ yet; nothing to validate.")
         sys.exit(0)
     check(root, config, sroot, pkgs, reporter, args)
     sys.exit(reporter.emit(args.format, description.split(".")[0]))

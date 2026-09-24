@@ -91,6 +91,7 @@ def _check_record(root, config, req, sources, reporter, seen) -> None:
 def check(root, config, sroot, pkgs, reporter, args=None) -> None:
     _, reference = sdd.requirement_patterns(config)
     seen_global: dict[str, str] = {}
+    all_ids = set(sdd.all_requirements(pkgs, config))
     for pkg in pkgs:
         spec = pkg.files.get("spec.md")
         if not spec or not spec.is_file():
@@ -113,7 +114,7 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
             for index, rid in sdd.declarations(text, config):
                 reporter.error(CHECK, sdd.rel(root, path), index + 1,
                                f"{rid} starts a line outside spec.md; cite it mid-sentence or in a table cell")
-            for rid in sorted(set(reference.findall(text)) - declared - set(seen_global)):
+            for rid in sorted(set(reference.findall(text)) - declared - all_ids):
                 reporter.error(CHECK, sdd.rel(root, path), None, f"references undeclared {rid}")
         coverage = {"plan.md": active, "tasks.md": active}
         if pkg.workflow == "kit":

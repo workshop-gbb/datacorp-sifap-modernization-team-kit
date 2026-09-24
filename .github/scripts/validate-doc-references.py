@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Validate repository paths and commands named in Markdown inline code.
 
-`validate-docs.sh` owns Markdown link resolution. This companion gate covers
+Markdown link resolution belongs to the primitive and link gates. This gate covers
 path-shaped inline-code references in operational documentation, such as
 `.github/mcp.json`, and commands such as
-`python3 scripts/validate-spec-artifacts.py`. The `.spec/` tree is excluded by
+`python3 .github/scripts/validate-spec-artifacts.py`. The `.spec/` tree is excluded by
 default because it declares future implementation surfaces and has dedicated
 SDD gates; pass `--include-specs` for a non-gating audit. Unchecked task blocks
 and references explicitly described as planned, optional, or absent are not
@@ -25,26 +25,14 @@ TASK_PATTERN = re.compile(r"^\s*-\s+\[(?P<state>[ xX])\]\s+")
 FENCE_PATTERN = re.compile(r"^\s*(```|~~~)")
 HEADING_PATTERN = re.compile(r"^\s*#{1,6}\s+")
 
-ROOT_PATH_PREFIXES = (
-    ".claude/",
-    ".github/",
-    ".spec/",
-    ".vscode/",
-    "argocd/",
-    "backstage/",
-    "deploy/",
-    "docker/",
-    "docs/",
-    "grafana/",
-    "mcp-servers/",
-    "policies/",
-    "prometheus/",
-    "registry/",
-    "scripts/",
-    "stack-profiles/",
-    "terraform/",
-    "tests/",
-)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sdd_lib as sdd  # noqa: E402
+
+_CONFIG = sdd.load_config(sdd.repo_root())
+# Path-shaped references start with a top-level directory this repository tracks.
+ROOT_PATH_PREFIXES = tuple(sorted({
+    name.split("/", 1)[0] + "/" for name in sdd.tracked_files(sdd.repo_root()) if "/" in name
+} | set(_CONFIG.get("docReferencePrefixes", []))))
 
 BARE_REFERENCE_FILES = {
     "AGENTS.md",
@@ -96,18 +84,9 @@ EXCLUDED_DIRECTORY_NAMES = {
     "venv",
 }
 
-EXCLUDED_PREFIXES = (
-    Path(".claude"),
-    Path(".github/agents"),
-    Path(".github/instructions"),
-    Path(".github/prompts"),
-    Path(".github/skills"),
-    Path(".open-horizons/catalog"),
-    Path("docs/aeg-feature-scaffold"),
-    Path("docs/foundry-templates-references"),
-    Path("docs/md"),
-    Path("docs/microsoft-agent-framwork-example"),
-)
+EXCLUDED_PREFIXES = tuple(Path(p) for p in _CONFIG.get("docReferenceExclude", [
+    ".github/agents", ".github/instructions", ".github/prompts", ".github/skills", ".specify",
+]))
 
 TRAILING_PUNCTUATION = ".,;:)]}"
 LEADING_PUNCTUATION = "([{"
@@ -364,7 +343,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--root",
         type=Path,
-        default=Path(__file__).resolve().parents[1],
+        default=sdd.repo_root(),
         help="Repository root used to resolve root-relative references.",
     )
     parser.add_argument(

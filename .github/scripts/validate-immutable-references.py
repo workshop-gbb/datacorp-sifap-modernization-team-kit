@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
 """Enforce immutable cross-repository references.
 
-Specification 013 `FR-TOPO-003` requires that a reference from one repository
-into another resolve to an immutable tag or commit. A reference to a mutable
-branch such as `main` makes template execution non-reproducible: an unrelated
-merge in the referenced repository silently changes what this repository
-resolves, and a rollback here cannot restore the previous behaviour.
-
-The gate inspects Backstage catalog locations and Terraform module sources. A
-reference that stays inside this repository is exempt, because it is versioned
-by the same commit that declares it; a reference that crosses a repository
-boundary is not.
+A reference into another repository must resolve to an immutable tag or commit;
+a mutable branch such as `main` changes what this repository resolves without a
+recorded upgrade. The gate inspects GitHub blob/tree/raw URLs, Terraform Git
+module sources, and GitHub Actions `uses:` steps, which must pin a full commit
+SHA. References into this repository (detected from `origin`) are exempt.
 
 Usage:
-    validate-immutable-references.py [PATH ...]
+    validate-immutable-references.py [PATH ...]   (default: .github, infra, terraform)
 
 Exit code 0 means every cross-repository reference is immutable.
 """
@@ -26,8 +21,27 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SELF_REPOSITORY = "Ohorizons/ohorizons-demo"
+import subprocess  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sdd_lib as sdd  # noqa: E402
+
+ROOT = sdd.repo_root()
+
+
+def _self_repository() -> str:
+    try:
+        url = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    match = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?$", url)
+    return match.group(1) if match else ""
+
+
+SELF_REPOSITORY = _self_repository()
+ACTION_USES = re.compile(r"^\s*-?\s*uses:\s*['\"]?(?P<repo>[\w.-]+/[\w.-]+)(?:/[^@\s]*)?@(?P<ref>[^\s'\"#]+)")
+FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 
 EXCLUDED_PARTS = {
     ".git",
@@ -99,9 +113,13 @@ def scan_line(path: Path, number: int, line: str) -> list[Finding]:
         if not is_immutable(ref):
             findings.append(Finding(path, number, repository, ref))
 
+    action = ACTION_USES.match(line)
+    if action and action.group("repo") != SELF_REPOSITORY and not FULL_SHA.fullmatch(action.group("ref")):
+        findings.append(Finding(path, number, action.group("repo"), action.group("ref") + " (pin a full commit SHA)"))
+
     for match in TERRAFORM_GIT_SOURCE.finditer(line):
         url = match.group("url")
-        if SELF_REPOSITORY in url:
+        if SELF_REPOSITORY and SELF_REPOSITORY in url:
             continue
         if "?ref=" not in url:
             findings.append(Finding(path, number, url, "<unpinned>"))
@@ -135,12 +153,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("paths", nargs="*", type=Path)
     args = parser.parse_args(argv)
 
-    targets = args.paths or [ROOT / "backstage", ROOT / "terraform"]
+    targets = args.paths or [ROOT / ".github", ROOT / "infra", ROOT / "terraform"]
     resolved = [p if p.is_absolute() else ROOT / p for p in targets]
     existing = [p for p in resolved if p.exists()]
     if not existing:
-        print("No inspectable path was provided", file=sys.stderr)
-        return 1
+        print("No inspectable path exists; nothing to check.")
+        return 0
 
     findings = scan(existing)
     for finding in findings:

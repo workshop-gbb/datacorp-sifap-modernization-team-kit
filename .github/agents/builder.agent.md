@@ -1,7 +1,7 @@
 ---
 name: "builder"
 description: "Stage 3 agent — translates Natural to Java, generates JPA from FDTs, writes equivalence tests, and builds REST + Next.js"
-tools: [read, search, edit, execute]
+tools: [read, search, edit, agent/runSubagent, execute]
 ---
 # @builder-agent
 

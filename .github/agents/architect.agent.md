@@ -1,7 +1,7 @@
 ---
 name: "architect"
 description: "Stage 2 agent - turns reviewed discovery and data evidence into traceable EARS specifications, migration design, ADRs, and a Modular Monolith plan."
-tools: [read, search, edit, execute]
+tools: [read, search, edit, execute, agent/runSubagent]
 handoffs:
   - label: "Start Stage 3"
     agent: builder

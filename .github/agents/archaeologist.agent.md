@@ -1,7 +1,7 @@
 ---
 name: "archaeologist"
 description: "Stage 1 agent - guides Natural/Adabas reading, records business-rule and data evidence, tracks actual reading coverage, and preserves unanswered mysteries."
-tools: [read, com.microsoft/azure/search, vscodeGeneral/rename, vscodeGeneral/usages, vscodeNotebooks/createJupyterNotebook, vscodeNotebooks/editNotebook, edit, com.microsoft/azure/search]
+tools: [read, edit, search]
 handoffs:
   - label: "Start Stage 2"
     agent: architect

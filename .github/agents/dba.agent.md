@@ -1,7 +1,7 @@
 ---
 name: "dba"
 description: "DBA assistant for Adabas data discovery, source readiness, PostgreSQL migration and reconciliation, safe schema evolution, and evidence-based query auditing."
-tools: [read, com.microsoft/azure/search, vscodeGeneral/rename, vscodeGeneral/usages, vscodeNotebooks/createJupyterNotebook, vscodeNotebooks/editNotebook, cweijan.vscode-postgresql-client2/dbclient-getDatabases, cweijan.vscode-postgresql-client2/dbclient-getTables, cweijan.vscode-postgresql-client2/dbclient-executeQuery, ms-python.python/getPythonEnvironmentInfo, ms-python.python/getPythonExecutableCommand, ms-python.python/installPythonPackage, ms-python.python/configurePythonEnvironment, edit, com.microsoft/azure/search]
+tools: [read, agent/runSubagent, edit, search]
 ---
 # @dba-agent
 

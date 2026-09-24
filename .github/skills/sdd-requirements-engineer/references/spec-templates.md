@@ -4,48 +4,43 @@ Use these concise templates to build a complete, traceable Spec-Driven Developme
 
 ## Artifact policy
 
-| Logical responsibility | Spec-Kit file | Responsibility |
+| Artifact | Scope | Responsibility |
 | --- | --- | --- |
-| Constitution | `.specify/memory/constitution.md` | Non-negotiable principles, governance, and amendment rules; one per repository |
-| Specification | `spec.md` | Normative EARS requirements, scope, actors, and acceptance |
-| Source traceability | `spec.md` | Provenance for every active and historical requirement ID |
-| Analysis | `research.md` | Evidence, gaps, risks, alternatives, and confidence |
-| Decisions | `research.md`, plus ADRs for consequential choices | Decisions and revisit triggers |
-| Design | `plan.md`, `data-model.md`, `contracts/` | Architecture, data, interfaces, errors, security, and trade-offs |
-| Testing | `quickstart.md` and the test map in `tasks.md` | Validation scenarios, the test catalog, and verification status |
-| Tasks | `tasks.md` | Dependency-ordered implementation and validation tasks |
-| Cross-analysis | `tasks.md` | Dated `/speckit.analyze` summary of requirement-to-design-to-task-to-verification consistency |
-| Verification | `tasks.md` | Planned checks and executed evidence |
-| Checklist | `checklists/requirements.md`, `checklists/<domain>.md` | Reviewer gates on requirement quality |
+| `CONSTITUTION.md` | Repository or product | Non-negotiable principles, governance, and amendment rules |
+| `SPECIFICATION.md` | Feature or increment | Normative EARS requirements, scope, actors, and acceptance |
+| `ANALYSIS.md` | Feature or increment | Evidence, gaps, risks, alternatives, and confidence |
+| `DESIGN.md` | Feature or increment | Architecture, data, interfaces, errors, security, and trade-offs |
+| `TASKS.md` | Feature or increment | Dependency-ordered implementation and validation tasks |
+| `TESTING.md` | Feature or increment | Test strategy, the test catalog, and the verification status of every requirement |
+| `CHECKLIST.md` | Feature or increment | Review and release gates |
+| `CROSS_ANALYSIS.md` | Feature or increment | Requirement-to-design-to-task-to-verification consistency |
+| `VERIFICATION.md` | Feature or increment | Planned checks and executed evidence |
+| `DECISIONS.md` | Feature or increment | Consequential decisions and revisit triggers |
+| `SOURCE_TRACEABILITY.md` | Feature or increment | Provenance for every active and historical requirement ID |
 
-Reuse the repository constitution; never create a feature-local one.
+Reuse an existing constitution. Create one only when the repository has no governing artifact and the requested scope includes governance.
 
-## Layout
+## Suggested layout
 
 ```text
-.spec/
+specs/
   001-feature-name/
     spec.md
-    research.md
     plan.md
-    data-model.md
-    contracts/
-    quickstart.md
     tasks.md
-    checklists/
-      requirements.md
 ```
 
-The [SDD artifacts instruction](../../../instructions/sdd-artifacts.instructions.md)
-owns this layout and the file contracts, and the [kit binding](../SKILL.md#binding-to-this-participant-kit)
-explains how the modes use it. Each section below is the template for one file
-or one section of a file. Use `REQ-NNN` with `source_legacy:` even where a
-generic table labels a category FR or NFR.
+The uppercase headings below describe **logical responsibilities**, not
+additional mandatory files. Apply the [kit binding](../SKILL.md#binding-to-this-participant-kit):
+requirements and source traceability go in `spec.md`, analysis and design in
+`plan.md`, and tasks/testing/checks in `tasks.md`. Use `REQ-NNN` with
+`source_legacy:` even where a generic table labels a category FR or NFR.
 
-Do not create uppercase files, a second specification tree, a second
-constitution, or missing generators. A file that does not apply records why.
+Do not create a second constitution, `.specs/`, a ten-file package, or missing
+generators. Optional supporting contracts and records must be justified by scope
+and linked from the three formal artifacts.
 
-## .specify/memory/constitution.md
+## CONSTITUTION.md
 
 ```markdown
 # Constitution: <Repository or Product>
@@ -72,7 +67,7 @@ constitution, or missing generators. A file that does not apply records why.
 - Review trigger: <event or interval>
 ```
 
-## spec.md
+## SPECIFICATION.md
 
 ```markdown
 # Specification: <Feature>
@@ -116,10 +111,10 @@ source_legacy: <actual supported source path or [GREENFIELD] with team justifica
 | <ID> | assumption/blocker/question | <text> | <owner> | <impact> |
 ```
 
-## research.md
+## ANALYSIS.md
 
 ```markdown
-# Research: <Feature>
+# Analysis: <Feature>
 
 - Status: Draft
 - Scope: <requirement IDs>
@@ -145,10 +140,10 @@ source_legacy: <actual supported source path or [GREENFIELD] with team justifica
 | RISK-001 | <trigger> | <impact> | <mitigation> | <owner> |
 ```
 
-## plan.md
+## DESIGN.md
 
 ````markdown
-# Implementation Plan: <Feature>
+# Design: <Feature>
 
 ## Table of Contents
 
@@ -288,7 +283,7 @@ canonical `default`, `zone`, and `external` classes to flowchart, graph, state,
 and class diagrams. Sequence, ER, and gantt diagrams inherit the theme without
 `classDef`.
 
-## tasks.md
+## TASKS.md
 
 ````markdown
 # Tasks: <Feature>
@@ -375,35 +370,31 @@ Use `[P]` only when the dependency graph and change surfaces both permit
 parallel work. A checked task must appear in a single-line
 `Marked complete by verification sweep: T001, ...` ledger.
 
-## checklists/requirements.md
-
-Checklist items test the quality of the written requirements, never the running
-system. They stay unchecked until a reviewer judges them.
+## CHECKLIST.md
 
 ```markdown
-# Requirements Quality Checklist: <Feature>
+# Checklist: <Feature>
 
-## Requirement completeness
-- [ ] CHK001 Are EARS pattern, source, priority, and acceptance recorded for every requirement? [Completeness]
-- [ ] CHK002 Are scope, non-goals, and actors explicit? [Completeness]
+## Requirements
+- [ ] EARS checks pass.
+- [ ] Scope, non-goals, sources, and priorities are explicit.
 
-## Design coverage
-- [ ] CHK003 Does every in-scope requirement have a component, interface, data, security, and failure treatment in `plan.md`? [Coverage]
+## Design
+- [ ] Components, interfaces, data, security, and failures cover in-scope requirements.
 
 ## Implementation readiness
-- [ ] CHK004 Are tasks dependency ordered and traced to requirements? [Traceability]
-- [ ] CHK005 Is every blocker owned, with handoff stopped until it is resolved? [Dependency]
+- [ ] Tasks are dependency ordered and traceable.
+- [ ] Blockers are resolved or explicitly stop handoff.
 
-## Verification
-- [ ] CHK006 Does each acceptance signal have a planned check in `tasks.md` and a scenario in `quickstart.md`? [Measurability]
+## Verification and release
+- [ ] Planned checks cover each acceptance signal.
+- [ ] Executed evidence is linked without overstating status.
 ```
 
-## tasks.md — cross-artifact analysis section
-
-Record the dated summary of the read-only `/speckit.analyze` report.
+## CROSS_ANALYSIS.md
 
 ```markdown
-## Cross-artifact analysis (<YYYY-MM-DD>)
+# Cross-analysis: <Feature>
 
 | Requirement ID | Source | Design | Tasks | Acceptance | Verification | Result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -414,12 +405,17 @@ Record the dated summary of the read-only `/speckit.analyze` report.
 - Design elements without requirements: <none or IDs>
 - Tasks without requirements: <none or IDs>
 - Verification without requirements: <none or IDs>
+
+## Lifecycle dispositions
+| Historical ID | Disposition | Replacement IDs | Decision | Date |
+| --- | --- | --- | --- | --- |
+| <ID> | transferred/superseded/split/merged/retired | <IDs or none> | DEC-... | <date> |
 ```
 
-## tasks.md — verification ledger section
+## VERIFICATION.md
 
 ```markdown
-## Verification ledger
+# Verification: <Feature>
 
 - Status: Planned
 
@@ -435,12 +431,10 @@ Record the dated summary of the read-only `/speckit.analyze` report.
 
 Change `Planned` to a stronger status only after evidence exists.
 
-## research.md — decisions section
-
-Promote a consequential decision to an ADR in `02-modern-spec/ADRs/` and link it.
+## DECISIONS.md
 
 ```markdown
-## Decisions
+# Decisions: <Feature>
 
 ### DEC-001: <Decision>
 - Status: proposed | accepted | superseded
@@ -449,73 +443,36 @@ Promote a consequential decision to an ADR in `02-modern-spec/ADRs/` and link it
 - Context: <decision driver>
 - Options: <considered alternatives>
 - Decision: <selected option>
-- Rationale: <why chosen>
-- Alternatives considered: <what else was evaluated>
 - Consequences: <positive and negative>
 - Evidence: <sources>
 - Revisit trigger: <condition>
 ```
 
-## spec.md — source traceability section
+## SOURCE_TRACEABILITY.md
 
 ```markdown
-## Source traceability
+# Source traceability: <Feature>
 
-### Source register
+## Source register
 | Source ID | Class | Location or decision | Date | Authority | Notes |
 | --- | --- | --- | --- | --- | --- |
 | SRC-001 | user/repository/official/assumption | <path, URL, or decision> | <date> | <owner> | <notes> |
 
-### Active requirements
+## Active requirements
 | Requirement ID | Primary source | Supporting sources | Governing decision | Source excerpt or summary |
 | --- | --- | --- | --- | --- |
 | REQ-NNN | <source_legacy and supplementary SRC-ID> | <SRC-IDs or none> | <decision ID or none> | <bounded summary> |
 
-### Historical dispositions
+## Historical dispositions
 | Historical ID | Last source | Disposition | Replacement IDs | Decision |
 | --- | --- | --- | --- | --- |
 | <ID> | SRC-... | transferred/superseded/split/merged/retired | <IDs or none> | DEC-... |
 ```
 
-## data-model.md
+## Optional artifacts
 
-```markdown
-# Data Model: <Feature>
-
-| Entity | Field | Source DDM field and line | Type and precision | Nullability | MU/PE handling | Validation | Requirement |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| <entity> | <field> | `<DDM>.ddm#L<n>` | <type> | <rule> | <rule or not applicable> | <rule> | REQ-NNN |
-
-## State transitions
-<Lifecycle states and the requirement that governs each transition.>
-```
-
-## contracts/
-
-One versioned contract per exposed interface, such as `contracts/<resource>.openapi.yaml`
-for `/api/v1/{resource}`. When the feature exposes no interface, add
-`contracts/README.md` stating why.
-
-## quickstart.md
-
-```markdown
-# Quickstart: <Feature>
-
-## Prerequisites
-<Tools, data snapshot, and configuration, without secrets.>
-
-## Scenarios
-| Scenario | Requirement and AC | Command | Expected result |
-| --- | --- | --- | --- |
-| <scenario> | REQ-NNN / AC-REQ-NNN-NN | `<command>` | <observable outcome> |
-```
-
-Link to contracts and the data model; do not paste implementation code.
-
-## Supporting records
-
-- Migration or rollout: link the DBA records in `docs/data-migration/` from `plan.md` and `tasks.md`; do not duplicate them.
-- Domain gates: add `checklists/<domain>.md` through `/speckit.checklist`, for example `data-migration.md` or `security.md`.
+- Migration or rollout support: link justified records from `plan.md` and `tasks.md`; do not create an automatic parallel implementation-plan tree.
+- `TEST_PLAN.md`: use when test environments, data, ownership, non-functional measurement, or release qualification needs a dedicated plan.
 - Machine-readable test manifest: use only when repository automation consumes a documented schema.
 
 ## Consistency rules

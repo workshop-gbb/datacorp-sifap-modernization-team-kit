@@ -47,21 +47,55 @@ DEFAULT_CONFIG: dict = {
         "**/__tests__/**",
     ],
     "ignoreGlobs": ["**/node_modules/**", "**/.git/**", "**/target/**", "**/.venv/**", "**/dist/**"],
-    "constitutionPaths": ["CONSTITUTION.md", ".specify/memory/constitution.md"],
+    "constitutionPaths": [".spec/CONSTITUTION.md", ".specify/memory/constitution.md"],
+    "stage": "complete",
     "mermaidTheme": "neutral",
     "mermaidRequiredClasses": [],
     "mermaidNeutralOnly": True,
     "notApplicableMarkers": ["NOT APPLICABLE:", "NÃO APLICÁVEL:", "NO APLICA:"],
+    "workflows": ["kit", "spec-kit"],
     "requiredSections": {"kit": {}, "spec-kit": {}},
 }
 
-KIT_FILES = ["frd.md", "nfrd.md", "spec.md", "plan.md", "tasks.md"]
-SPEC_KIT_FILES = ["spec.md", "plan.md", "tasks.md",
-                  "research.md", "data-model.md", "quickstart.md"]
-SPEC_KIT_MARKERS = {"research.md", "data-model.md",
-                    "quickstart.md", "contracts", "checklists"}
+# Architect (kit) packages: every file and directory below is mandatory.
+KIT_STAGES = {
+    "requirements": ["FRD.md", "NFRD.md", "SPECIFICATION.md", "SOURCE_TRACEABILITY.md"],
+    "design": ["ANALYSIS.md", "DESIGN.md", "DECISIONS.md", "contracts/manifest.yaml",
+               "checkpoints/spec-to-plan.yaml"],
+    "complete": ["TASKS.md", "TDD.md", "TESTING.md", "CHECKLIST.md", "CROSS_ANALYSIS.md",
+                 "VERIFICATION.md", "checkpoints/plan-to-tasks.yaml",
+                 "checkpoints/test-coverage.yaml", "evidence/"],
+}
+KIT_DERIVED = ["SOURCE_TRACEABILITY.md", "CROSS_ANALYSIS.md", "VERIFICATION.md", "CHECKLIST.md"]
+SPEC_KIT_STAGES = {
+    "requirements": ["spec.md"],
+    "design": ["plan.md", "research.md", "quickstart.md"],
+    "complete": ["tasks.md"],
+}
+STAGE_ORDER = ["requirements", "design", "complete"]
+ROLES = {
+    "kit": {"requirements": "SPECIFICATION.md", "plan": "DESIGN.md", "tasks": "TASKS.md",
+            "testing": "TESTING.md", "frd": "FRD.md", "nfrd": "NFRD.md"},
+    "spec-kit": {"requirements": "spec.md", "plan": "plan.md", "tasks": "tasks.md",
+                 "testing": "quickstart.md"},
+}
+# Every active requirement must be cited by these files, per workflow.
+COVERAGE = {
+    "kit": ["DESIGN.md", "TASKS.md", "TDD.md", "TESTING.md", "SOURCE_TRACEABILITY.md",
+            "CROSS_ANALYSIS.md", "VERIFICATION.md"],
+    "spec-kit": ["plan.md", "tasks.md"],
+}
 PACKAGE_NAME_RE = re.compile(r"^\d{3,}-[a-z0-9]+(?:-[a-z0-9]+)*$")
-UPPERCASE_ARTIFACT_RE = re.compile(r"^[A-Z][A-Z_]+\.md$")
+TEST_ROW_RE = re.compile(r"^\|\s*(TST-[A-Z]*\d{3,})\s*\|(.*)$")
+
+
+def stage_files(workflow: str, stage: str = "complete") -> list[str]:
+    stages = KIT_STAGES if workflow == "kit" else SPEC_KIT_STAGES
+    files: list[str] = []
+    for name in STAGE_ORDER[: STAGE_ORDER.index(stage) + 1]:
+        files += stages[name]
+    return files
+
 
 STATUS_ALIASES = {
     "draft": "draft", "rascunho": "draft", "borrador": "draft",
@@ -252,8 +286,13 @@ class Package:
         return self.path.name
 
     def text(self, name: str) -> str:
-        path = self.files.get(name)
-        return read(path) if path and path.is_file() else ""
+        path = self.path / name
+        return read(path) if path.is_file() else ""
+
+    def role(self, role: str) -> Path | None:
+        name = ROLES.get(self.workflow, ROLES["spec-kit"]).get(role)
+        path = self.path / name if name else None
+        return path if path and path.is_file() else None
 
     def markdown_files(self) -> list[Path]:
         return sorted(p for p in self.path.rglob("*.md") if p.is_file())
@@ -261,9 +300,9 @@ class Package:
 
 def detect_workflow(path: Path) -> str:
     names = {p.name for p in path.iterdir()}
-    if names & {"frd.md", "nfrd.md"}:
+    if names & {"SPECIFICATION.md", "FRD.md", "NFRD.md", "DESIGN.md", "TASKS.md"}:
         return "kit"
-    if names & SPEC_KIT_MARKERS:
+    if names & {"spec.md", "plan.md", "tasks.md"}:
         return "spec-kit"
     return "undetermined"
 
@@ -490,11 +529,40 @@ def test_files(root: Path, config: dict) -> list[str]:
 def all_requirements(pkgs: list[Package], config: dict) -> dict[str, Requirement]:
     reqs: dict[str, Requirement] = {}
     for pkg in pkgs:
-        spec = pkg.files.get("spec.md")
-        if spec and spec.is_file():
+        spec = pkg.role("requirements")
+        if spec:
             for req in parse_requirements(spec, config):
                 reqs.setdefault(req.id, req)
     return reqs
+
+
+def parse_tests(text: str, config: dict) -> list[dict]:
+    """Rows of a test catalog table whose first cell is a TST-### ID."""
+    _, reference = requirement_patterns(config)
+    rows = []
+    for number, line in enumerate(text.splitlines(), start=1):
+        m = TEST_ROW_RE.match(line)
+        if m:
+            cells = [c.strip() for c in m.group(2).strip().strip("|").split("|")]
+            code = re.findall(r"`([^`]+)`", m.group(2))
+            rows.append({"id": m.group(1), "line": number, "cells": cells,
+                         "requirements": set(reference.findall(m.group(2))),
+                         "paths": [c for c in code if "/" in c and " " not in c],
+                         "status": normalize_status(cells[-1]) if cells else None})
+    return rows
+
+
+def load_yaml(path: Path, reporter: "Reporter", check: str, where: str):
+    try:
+        import yaml  # PyYAML is the only third-party dependency, needed for checkpoints.
+    except ImportError:
+        reporter.error(check, where, None, "PyYAML is required to read checkpoints (pip install pyyaml)")
+        return None
+    try:
+        return yaml.safe_load(read(path)) or {}
+    except yaml.YAMLError as exc:
+        reporter.error(check, where, None, f"invalid YAML: {exc}")
+        return None
 
 
 def common_arguments(parser) -> None:
@@ -507,6 +575,8 @@ def common_arguments(parser) -> None:
     parser.add_argument("--strict", action="store_true",
                         help="treat warnings as errors")
     parser.add_argument("--format", choices=["text", "json"], default="text")
+    parser.add_argument("--stage", choices=STAGE_ORDER, default=None,
+                        help="package stage to require (default: complete, or config 'stage')")
 
 
 def context(args) -> tuple[Path, dict, Path, list[Package]]:

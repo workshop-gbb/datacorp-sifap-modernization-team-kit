@@ -3,8 +3,8 @@
 Apply every relevant check. Mark a check `PASS`, `FAIL`, `BLOCKED`, or `NOT APPLICABLE` and cite the artifact, requirement ID, source ID, or evidence used. A package passes only when no applicable check fails or remains blocked.
 
 Apply the [kit binding](../SKILL.md#binding-to-this-participant-kit).
-FRD/NFRD are sections of `spec.md`; every file named below lives in
-`.spec/<NNN>-<feature>/` as defined by the SDD artifacts instruction. Use only the
+FRD/NFRD and uppercase artifact names below are logical sections in `spec.md`,
+`plan.md`, and `tasks.md`, not a required parallel package. Use only the
 diagrams and checks relevant to the selected scope.
 
 ## G1. Scope and evidence
@@ -65,18 +65,18 @@ diagrams and checks relevant to the selected scope.
 
 ## G5. SDD artifact integrity
 
-- [ ] G5.01 `.specify/memory/constitution.md` is reused; no feature-local constitution exists.
-- [ ] G5.02 The feature folder is `.spec/<NNN>-<feature>/`, is pinned in `.specify/feature.json`, and `spec.md` alone declares the canonical active requirements.
-- [ ] G5.03 `research.md` records evidence, gaps, risks, and alternatives as decision, rationale, and alternatives considered.
-- [ ] G5.04 `plan.md`, `data-model.md`, and `contracts/` cover architecture, data, interfaces, security, failures, and trade-offs required by scope.
+- [ ] G5.01 The existing repository constitution is reused or a justified governing artifact exists.
+- [ ] G5.02 `SPECIFICATION.md` contains the canonical active requirements.
+- [ ] G5.03 `ANALYSIS.md` records evidence, gaps, risks, and alternatives.
+- [ ] G5.04 `DESIGN.md` covers architecture, data, interfaces, security, failures, and trade-offs required by scope.
 - [ ] G5.05 Mermaid diagrams are present and valid when architecture, context, deployment, state, sequence, data flow, or lifecycle is material.
-- [ ] G5.06 `tasks.md` is dependency ordered and every task has an expected evidence result; `quickstart.md` holds a runnable scenario for each acceptance signal.
+- [ ] G5.06 `TASKS.md` is dependency ordered and every task has an expected evidence result.
 - [ ] G5.07 Every `[P]` task is independent in both dependencies and change surface.
-- [ ] G5.08 `checklists/requirements.md` and any `checklists/<domain>.md` test requirement quality, and no item is checked without reviewer judgement.
-- [ ] G5.09 `research.md` decisions and linked ADRs record consequential choices, alternatives, consequences, evidence, and revisit triggers.
-- [ ] G5.10 Every file in the complete artifact set exists or states its non-applicability with a reason; no uppercase file or second specification tree exists.
+- [ ] G5.08 `CHECKLIST.md` contains review, implementation, verification, and release gates applicable to scope.
+- [ ] G5.09 `DECISIONS.md` records consequential choices, alternatives, consequences, evidence, and revisit triggers.
+- [ ] G5.10 Optional artifacts exist only when repository conventions or risk justify them.
 - [ ] G5.11 Every Mermaid type uses the universal light theme; graph-like diagrams carry the canonical default/zone/external classes and non-styleable types contain no `classDef`.
-- [ ] G5.12 `plan.md` includes a delivery view mapping requirements through components, tasks/plan, dependencies, tests/evidence, and current-versus-target state.
+- [ ] G5.12 `DESIGN.md` includes a delivery view mapping requirements through components, tasks/plan, dependencies, tests/evidence, and current-versus-target state.
 - [ ] G5.13 Every task has a checkbox, sequence marker, plan mapping, requirement trace, and change surface; the task DAG covers every task and checked tasks match the verification-sweep ledger.
 
 ## G6. Traceability and lifecycle

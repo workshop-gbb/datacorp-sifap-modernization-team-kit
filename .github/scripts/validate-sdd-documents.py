@@ -31,7 +31,8 @@ VAGUE = r"\b(fast|quick|user[- ]friendly|intuitive|robust|scalable|efficient|eas
 
 def ears_statement(req: sdd.Requirement, keywords: list[str]) -> tuple[int, str] | None:
     kw = "|".join(re.escape(k) for k in keywords)
-    for offset, line in enumerate(req.body[1:], start=1):
+    first = re.sub(rf"^.*?{re.escape(req.id)}(?:\*\*)?\s*:?(?:\*\*)?\s*", "", req.body[0]).strip()
+    for offset, line in enumerate([first] + req.body[1:]):
         text = re.sub(r"^\s*(?:>\s*|[-*]\s+)?", "", line).strip()
         if re.search(rf"\b({kw})\b", text, re.I) and not re.match(r"^\s*(?:\*\*)?[A-Za-z _-]+(?:\*\*)?\s*:", text):
             return req.line + offset, text
@@ -93,7 +94,7 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
     seen_global: dict[str, str] = {}
     all_ids = set(sdd.all_requirements(pkgs, config))
     for pkg in pkgs:
-        spec = pkg.files.get("spec.md")
+        spec = pkg.role("requirements")
         if not spec or not spec.is_file():
             continue
         spec_text = sdd.read(spec)
@@ -113,15 +114,15 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
             text = sdd.read(path)
             for index, rid in sdd.declarations(text, config):
                 reporter.error(CHECK, sdd.rel(root, path), index + 1,
-                               f"{rid} starts a line outside spec.md; cite it mid-sentence or in a table cell")
+                               f"{rid} starts a line outside {spec.name}; cite it mid-sentence or in a table cell")
             for rid in sorted(set(reference.findall(text)) - declared - all_ids):
                 reporter.error(CHECK, sdd.rel(root, path), None, f"references undeclared {rid}")
-        coverage = {"plan.md": active, "tasks.md": active}
+        coverage = {name: active for name in sdd.COVERAGE.get(pkg.workflow, sdd.COVERAGE["spec-kit"])}
         if pkg.workflow == "kit":
-            coverage["frd.md"] = {r for r in active if r.startswith("REQ-")}
-            coverage["nfrd.md"] = {r for r in active if r.startswith("NFR-")}
+            coverage["FRD.md"] = {r for r in active if r.startswith("REQ-")}
+            coverage["NFRD.md"] = {r for r in active if r.startswith("NFR-")}
         for name, ids in coverage.items():
-            path = pkg.files.get(name)
+            path = pkg.path / name
             if path and path.is_file():
                 missing = sorted(ids - set(reference.findall(sdd.read(path))))
                 if missing:

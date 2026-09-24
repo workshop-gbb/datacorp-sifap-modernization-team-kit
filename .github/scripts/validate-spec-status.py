@@ -20,7 +20,7 @@ CHECK = "spec-status"
 
 
 def _evidence(pkg, config) -> tuple[bool, str]:
-    path = pkg.files.get("tasks.md")
+    path = pkg.role("tasks")
     if not path or not path.is_file():
         return False, "tasks.md does not exist"
     tasks, ledger, _ = sdd.parse_tasks(sdd.read(path), config)
@@ -39,7 +39,7 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
     for name in tests:
         bound |= set(reference.findall(sdd.read(root / name)))
     for pkg in pkgs:
-        spec = pkg.files.get("spec.md")
+        spec = pkg.role("requirements")
         if not spec or not spec.is_file():
             continue
         where = sdd.rel(root, spec)

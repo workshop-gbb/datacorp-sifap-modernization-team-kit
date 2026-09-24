@@ -36,11 +36,11 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
             for name in sorted(files):
                 reporter.error(CHECK, name, None, f"cites {rid}, which no package declares")
     for pkg in pkgs:
-        tasks_path = pkg.files.get("tasks.md")
+        tasks_path = pkg.role("tasks")
         started = False
         if tasks_path and tasks_path.is_file():
             started = any(t.checked for t in sdd.parse_tasks(sdd.read(tasks_path), config)[0])
-        spec = pkg.files.get("spec.md")
+        spec = pkg.role("requirements")
         if not spec or not spec.is_file():
             continue
         for req in sdd.parse_requirements(spec, config):

@@ -8,9 +8,12 @@ repository; the configuration only narrows them.
 
 Two package workflows are recognized:
 
-* kit: frd.md, nfrd.md, spec.md, plan.md, tasks.md (skill and prompt driven);
-* spec-kit: spec.md, plan.md, tasks.md, research.md, data-model.md,
-  contracts/, quickstart.md, checklists/ (GitHub Spec-Kit driven).
+* kit (architect prompts and skill): FRD.md, NFRD.md, SPECIFICATION.md,
+  SOURCE_TRACEABILITY.md, ANALYSIS.md, DESIGN.md, DECISIONS.md, TASKS.md,
+  TDD.md, TESTING.md, CHECKLIST.md, CROSS_ANALYSIS.md, VERIFICATION.md,
+  checkpoints/, contracts/, evidence/;
+* spec-kit (GitHub Spec-Kit commands): spec.md, plan.md, tasks.md,
+  research.md, data-model.md, contracts/, quickstart.md, checklists/.
 """
 
 from __future__ import annotations
@@ -49,11 +52,22 @@ DEFAULT_CONFIG: dict = {
     "ignoreGlobs": ["**/node_modules/**", "**/.git/**", "**/target/**", "**/.venv/**", "**/dist/**"],
     "constitutionPaths": [".spec/CONSTITUTION.md", ".specify/memory/constitution.md"],
     "stage": "complete",
-    "mermaidTheme": "neutral",
-    "mermaidRequiredClasses": [],
+    "mermaidDirective": (
+        "%%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif',"
+        "'primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717',"
+        "'lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%"
+    ),
+    "mermaidClasses": [
+        "classDef default fill:#F5F5F5,stroke:#171717,color:#171717",
+        "classDef zone fill:#FFFFFF,stroke:#525252,color:#171717",
+        "classDef external fill:#FAFAFA,stroke:#A3A3A3,color:#404040",
+    ],
+    "mermaidClassFiles": ["DESIGN.md", "TASKS.md", "TDD.md", "plan.md", "tasks.md"],
     "mermaidNeutralOnly": True,
     "notApplicableMarkers": ["NOT APPLICABLE:", "NÃO APLICÁVEL:", "NO APLICA:"],
     "workflows": ["kit", "spec-kit"],
+    "ignorePackages": [],
+    "generatedAuthor": "Specification team",
     "requiredSections": {"kit": {}, "spec-kit": {}},
 }
 
@@ -85,6 +99,7 @@ COVERAGE = {
             "CROSS_ANALYSIS.md", "VERIFICATION.md"],
     "spec-kit": ["plan.md", "tasks.md"],
 }
+UPPERCASE_ARTIFACT_RE = re.compile(r"^[A-Z][A-Z_]+\.md$")
 PACKAGE_NAME_RE = re.compile(r"^\d{3,}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 TEST_ROW_RE = re.compile(r"^\|\s*(TST-[A-Z]*\d{3,})\s*\|(.*)$")
 
@@ -152,6 +167,8 @@ class Reporter:
 
 
 def repo_root(start: Path | None = None) -> Path:
+    if os.environ.get("SDD_REPO_ROOT"):
+        return Path(os.environ["SDD_REPO_ROOT"]).resolve()
     start = start or Path.cwd()
     try:
         out = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=start,
@@ -373,7 +390,7 @@ def parse_requirements(path: Path, config: dict) -> list[Requirement]:
 
 
 def normalize_status(value: str) -> str | None:
-    cleaned = re.sub(r"[`*_]", "", value).strip().lower()
+    cleaned = re.sub(r"[`*_\"']", "", value).strip().lower()
     cleaned = re.split(r"\s+[—–-]\s+|\s*\(|,|;", cleaned)[0].strip()
     for alias in sorted(STATUS_ALIASES, key=len, reverse=True):
         if cleaned.startswith(alias):

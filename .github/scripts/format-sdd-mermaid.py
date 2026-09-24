@@ -1,135 +1,59 @@
 #!/usr/bin/env python3
-"""Apply the canonical light theme to SDD and primitive Mermaid blocks."""
+"""Apply the configured Mermaid theme to SDD package diagrams.
+
+Replaces or inserts the `mermaidDirective` as the first line of every Mermaid
+block, removes other `%%{init}` lines, and adds missing `mermaidClasses` to
+graph-like diagrams in `mermaidClassFiles`. With --check, only reports which
+files would change.
+"""
 
 from __future__ import annotations
 
 import argparse
-import pathlib
 import re
+import sys
+from pathlib import Path
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-GITHUB_ROOT = ROOT / ".github"
-BLOCK_PATTERNS = (
-    re.compile(
-        r"(?P<opening>```mermaid\n)(?P<body>.*?)(?P<closing>```)",
-        re.DOTALL,
-    ),
-    re.compile(
-        r"(?P<opening>~~~mermaid\n)(?P<body>.*?)(?P<closing>~~~)",
-        re.DOTALL,
-    ),
-)
-THEME_DIRECTIVE = (
-    '%%{init: {"theme":"base","themeVariables":{'
-    '"background":"#FFFFFF",'
-    '"primaryColor":"#FFFFFF",'
-    '"primaryTextColor":"#222222",'
-    '"primaryBorderColor":"#777777",'
-    '"lineColor":"#555555",'
-    '"secondaryColor":"#F2F2F2",'
-    '"tertiaryColor":"#E8E8E8"}}}%%'
-)
-PALETTE = frozenset(
-    {
-        "classDef default fill:#FFFFFF,stroke:#777777,color:#222222",
-        "classDef zone fill:#F2F2F2,stroke:#999999,color:#222222",
-        "classDef external fill:#E8E8E8,stroke:#555555,color:#222222",
-    }
-)
-DEFAULT_ROOTS = (
-    ROOT / ".spec",
-    GITHUB_ROOT / "skills",
-    GITHUB_ROOT / "agents",
-    GITHUB_ROOT / "prompts",
-    GITHUB_ROOT / "instructions",
-)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sdd_lib as sdd  # noqa: E402
+
+BLOCK = re.compile(r"(?P<open>^(?P<fence>`{3,}|~{3,})mermaid[^\n]*\n)(?P<body>.*?)(?P<close>^(?P=fence)\s*$)",
+                   re.M | re.S)
+GRAPHLIKE = ("flowchart", "graph", "classDiagram")
 
 
-def diagram_kind(body: str) -> str:
-    for line in body.splitlines():
-        stripped = line.strip()
-        if stripped and not stripped.startswith("%%{"):
-            return stripped.split()[0]
-    return "?"
+def format_body(body: str, config: dict, needs_classes: bool) -> str:
+    lines = [line for line in body.splitlines() if not line.strip().startswith("%%{")]
+    kind_index = next((i for i, line in enumerate(lines) if line.strip()), None)
+    result = [config["mermaidDirective"]] + lines
+    if needs_classes and kind_index is not None and lines[kind_index].strip().startswith(GRAPHLIKE):
+        existing = {line.strip() for line in lines}
+        missing = ["  " + c for c in config["mermaidClasses"] if c not in existing]
+        result = [config["mermaidDirective"], lines[kind_index]] + missing + lines[kind_index + 1:]
+    return "\n".join(result) + "\n"
 
 
-def format_block(match: re.Match[str]) -> tuple[str, bool]:
-    body = match.group("body")
-    if not body.startswith(f"{THEME_DIRECTIVE}\n"):
-        body = f"{THEME_DIRECTIVE}\n{body}"
-    if diagram_kind(body).startswith("stateDiagram"):
-        body = "\n".join(
-            line
-            for line in body.splitlines()
-            if line.strip() not in PALETTE
-        )
-        if match.group("body").endswith("\n"):
-            body += "\n"
-    formatted = (
-        f"{match.group('opening')}{body}{match.group('closing')}"
-    )
-    return formatted, formatted != match.group(0)
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--spec-root",
-        type=pathlib.Path,
-        default=None,
-        help=(
-            "format only this root; by default formats .spec and canonical "
-            ".github skills, agents, prompts, and instructions"
-        ),
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="report files that need formatting without changing them",
-    )
-    args = parser.parse_args(argv)
-
-    changed: list[pathlib.Path] = []
-    diagram_count = 0
-    roots = list(
-        [args.spec_root.resolve()]
-        if args.spec_root is not None
-        else DEFAULT_ROOTS
-    )
-    markdown_files = sorted(
-        {
-            path
-            for root in roots
-            if root.is_dir()
-            for path in root.rglob("*.md")
-        }
-    )
-    for path in markdown_files:
-        text = path.read_text(encoding="utf-8")
-        formatted = text
-        count = 0
-        for pattern in BLOCK_PATTERNS:
-            def replace(match: re.Match[str]) -> str:
-                nonlocal count
-                block, changed = format_block(match)
-                count += int(changed)
-                return block
-
-            formatted = pattern.sub(replace, formatted)
-        if not count:
-            continue
-        changed.append(path)
-        diagram_count += count
-        if not args.check:
-            path.write_text(formatted, encoding="utf-8")
-
-    mode = "need formatting" if args.check else "formatted"
-    print(
-        f"Mermaid theme formatter: files {len(changed)} "
-        f"diagrams {diagram_count} {mode}"
-    )
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Mermaid theme formatter.")
+    sdd.common_arguments(parser)
+    parser.add_argument("--check", action="store_true", help="report files that would change")
+    args = parser.parse_args()
+    root, config, sroot, pkgs = sdd.context(args)
+    changed = []
+    for pkg in pkgs:
+        for path in pkg.markdown_files():
+            text = sdd.read(path)
+            needs = path.name in config["mermaidClassFiles"]
+            new = BLOCK.sub(lambda m: m["open"] + format_body(m["body"], config, needs) + m["close"], text)
+            if new != text:
+                changed.append(sdd.rel(root, path))
+                if not args.check:
+                    path.write_text(new, encoding="utf-8")
+    for name in changed:
+        print(("would format " if args.check else "formatted ") + name)
+    print(f"Mermaid theme formatter: {len(changed)} file(s) {'need formatting' if args.check else 'formatted'}")
     return 1 if args.check and changed else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

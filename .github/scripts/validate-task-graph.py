@@ -64,7 +64,7 @@ def tdd_applies(config: dict, tasks: list) -> bool:
 
 def check(root, config, sroot, pkgs, reporter, args=None) -> None:
     for pkg in pkgs:
-        path = pkg.files.get("tasks.md")
+        path = pkg.role("tasks")
         if not path or not path.is_file():
             continue
         where = sdd.rel(root, path)

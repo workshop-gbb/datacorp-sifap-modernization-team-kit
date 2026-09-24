@@ -28,7 +28,7 @@ def _is_test(path: str, config) -> bool:
 def check(root, config, sroot, pkgs, reporter, args=None) -> None:
     report = getattr(args, "report", False)
     for pkg in pkgs:
-        tasks_path = pkg.files.get("tasks.md")
+        tasks_path = pkg.role("tasks")
         if tasks_path and tasks_path.is_file():
             tasks, _, _ = sdd.parse_tasks(sdd.read(tasks_path), config)
             for task in tasks:
@@ -41,7 +41,7 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
                                        f"{task.id} is checked but cites missing test file {cited}")
                     elif report:
                         print(f"{pkg.name} {task.id} {cited}: {'present' if exists else 'planned'}")
-        quick = pkg.files.get("quickstart.md")
+        quick = pkg.role("testing")
         if quick and quick.is_file():
             for number, line in enumerate(sdd.read(quick).splitlines(), start=1):
                 for cited in CODE_RE.findall(line):

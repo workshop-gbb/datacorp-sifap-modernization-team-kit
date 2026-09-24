@@ -6,15 +6,15 @@
   <!-- Timeline rail -->
   <line x1="92" y1="115" x2="1108" y2="115" stroke="#D9D9D4" stroke-width="2"/>
 
-  <!-- 6 stops: PRE, S1, S2, S3, S4, VALIDATION -->
+  <!-- 6 stops: PRE-WORK, S1, S2, S3, SUBMISSION DEADLINE, JUDGE VALIDATION -->
   <!-- positions evenly distributed: x = 100, 300, 500, 700, 900, 1100 -->
 
-  <!-- PRE -->
+  <!-- PRE-WORK -->
   <g transform="translate(100, 115)">
     <circle cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#737373" stroke-width="2"/>
-    <text x="0" y="-26" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">PREP</text>
-    <text x="0" y="38" fill="#737373" font-size="11" text-anchor="middle">10:00 – 11:00</text>
-    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">tools + source readiness</text>
+    <text x="0" y="-26" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">PRE-WORK</text>
+    <text x="0" y="38" fill="#737373" font-size="11" text-anchor="middle">before 14:00</text>
+    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">tools + source ready</text>
   </g>
 
   <!-- S1 -->
@@ -23,8 +23,8 @@
     <text x="0" y="4" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">01</text>
     <text x="0" y="-30" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">STAGE 01</text>
     <text x="0" y="40" fill="#1A1A1A" font-size="13" font-weight="500" text-anchor="middle">Archaeology</text>
-    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">11:00 – 12:00</text>
-    <text x="0" y="74" fill="#737373" font-size="11" text-anchor="middle">13:30 – 14:00</text>
+    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">14:00 – 14:50</text>
+    <text x="0" y="74" fill="#737373" font-size="11" text-anchor="middle">@archaeologist</text>
   </g>
 
   <!-- S2 -->
@@ -33,7 +33,8 @@
     <text x="0" y="4" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">02</text>
     <text x="0" y="-30" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">STAGE 02</text>
     <text x="0" y="40" fill="#1A1A1A" font-size="13" font-weight="500" text-anchor="middle">Modern Spec</text>
-    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">14:00 – 15:00</text>
+    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">14:50 – 15:30</text>
+    <text x="0" y="74" fill="#737373" font-size="11" text-anchor="middle">@architect</text>
   </g>
 
   <!-- S3 -->
@@ -42,30 +43,31 @@
     <text x="0" y="4" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">03</text>
     <text x="0" y="-30" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">STAGE 03</text>
     <text x="0" y="40" fill="#1A1A1A" font-size="13" font-weight="500" text-anchor="middle">Build</text>
-    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">15:00 – 16:10</text>
+    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">15:30 – 17:10</text>
+    <text x="0" y="74" fill="#737373" font-size="11" text-anchor="middle">@builder + @dba</text>
   </g>
 
-  <!-- S4 -->
+  <!-- SUBMISSION DEADLINE -->
   <g transform="translate(900, 115)">
     <circle cx="0" cy="0" r="14" fill="#FFB900" stroke="#B88500" stroke-width="2"/>
-    <text x="0" y="4" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">04</text>
-    <text x="0" y="-30" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">STAGE 04</text>
-    <text x="0" y="40" fill="#1A1A1A" font-size="13" font-weight="500" text-anchor="middle">Evolution</text>
-    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">16:10 – 16:50</text>
+    <text x="0" y="4" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.5" text-anchor="middle">PR</text>
+    <text x="0" y="-30" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">SUBMIT</text>
+    <text x="0" y="40" fill="#1A1A1A" font-size="13" font-weight="500" text-anchor="middle">Submission deadline</text>
+    <text x="0" y="58" fill="#737373" font-size="11" text-anchor="middle">17:10 · PR to develop</text>
   </g>
 
   <!-- VALIDATION -->
   <g transform="translate(1100, 115)">
     <circle cx="0" cy="0" r="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
-    <text x="0" y="-26" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">CHECKS + RETRO</text>
-    <text x="0" y="38" fill="#737373" font-size="11" text-anchor="middle">17:00 – 18:00</text>
-    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">data + application</text>
+    <text x="0" y="-26" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2" text-anchor="middle">JUDGE VALIDATION</text>
+    <text x="0" y="38" fill="#737373" font-size="11" text-anchor="middle">17:10 – 17:40</text>
+    <text x="0" y="54" fill="#737373" font-size="11" text-anchor="middle">first two pass win</text>
   </g>
 
-  <!-- Handoff labels along the rail -->
+  <!-- Self-checkpoint labels along the rail -->
   <g font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.5" text-anchor="middle">
-    <text x="400" y="100" fill="#737373">H1</text>
-    <text x="600" y="100" fill="#737373">H2</text>
-    <text x="800" y="100" fill="#737373">H3</text>
+    <text x="400" y="100" fill="#737373">C1</text>
+    <text x="600" y="100" fill="#737373">C2</text>
+    <text x="800" y="100" fill="#737373">C3</text>
   </g>
 </svg>

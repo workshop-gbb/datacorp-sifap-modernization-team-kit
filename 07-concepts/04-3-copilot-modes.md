@@ -8,7 +8,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | All personas |
+| **Target audience** | All participants |
 | **Prerequisites** | Read [Agents and Personas](02-agents-and-personas.md) |
 | **Estimated time** | 15 minutes |
 | **Stage** | All stages |
@@ -97,7 +97,7 @@ are mandatory, and which are multiple-value fields (MU)?"
 "Plan the implementation of the team's selected REQ-NNN.
 List the files to create or modify, the order of changes,
 and the required integration tests.
-DO NOT implement yet—I am waiting for team approval."
+DO NOT implement yet—I am completing the C2 self-check."
 ```
 
 ```text
@@ -115,10 +115,13 @@ Do not invent a target field or resolve a source-data ambiguity."
 - Source evidence: <actual paths and intervals>
 - Verification: <approved acceptance tests>
 
-[For Stage 4 issue-to-PR work:]
+[For post-challenge Stage 4 issue-to-PR work:]
 Verify GitHub coding-agent availability and assign the reviewed issue
 through the repository's supported action. Selecting local Agent mode
 does not assign an issue. Record unavailability instead of inventing a run.
+
+Stage 4 is not used in the individual challenge; do not run parallel subagent
+orchestration or worker harnesses during the 14:00-17:40 challenge.
 ```
 
 ---
@@ -137,7 +140,7 @@ does not assign an issue. Record unavailability instead of inventing a run.
 
 ## Estimated time cost
 
-Measure the team's actual work. Local reasoning, tool execution, remote-agent
+Measure the participant's actual work. Local reasoning, tool execution, remote-agent
 queues and peer review have different costs; no fixed duration follows from
 the mode name. Use the stage budgets and 20-minute escalation rule without
 weakening evidence requirements.
@@ -151,7 +154,7 @@ weakening evidence requirements.
 
 - [One-page cheat sheet for the 3 modes](../09-cheat-sheets/copilot-3-modes.md)
 - [Agents and Personas](02-agents-and-personas.md)
-- [Stage 4 Guide — Agent mode in practice](../04-evolution/GUIDE.md)
+- [Stage 4 Guide — Agent mode in practice](../04-evolution/GUIDE.md) (post-challenge; not used in the individual challenge)
 
 ---
 

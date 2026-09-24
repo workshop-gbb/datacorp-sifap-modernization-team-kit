@@ -31,7 +31,7 @@ Use this skill to guide behavior-preserving modernization of legacy systems. The
 | Business-rule extraction | [`/extract-business-rules`](../../prompts/stage-archaeologist-extract-business-rules.prompt.md) prompt |
 | Target design and ADRs | [`@architect`](../../agents/architect.agent.md) agent (Stage 2) |
 | Module translation and tests | [`@builder`](../../agents/builder.agent.md) agent (Stage 3) |
-| Security and delivery hardening | [`@evolution`](../../agents/evolution.agent.md) agent (Stage 4) |
+| Security and delivery hardening | [`@evolution`](../../agents/evolution.agent.md) agent, retained for post-challenge work; not used in the individual challenge |
 | Reading legacy code safely | [`natural-adabas`](../../instructions/natural-adabas.instructions.md) instructions |
 
 ## Folder contract

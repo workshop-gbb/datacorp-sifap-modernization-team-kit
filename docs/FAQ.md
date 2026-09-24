@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | The entire team |
+| **Target audience** | Every participant |
 | **How to use** | Search the question with `Ctrl+F`. If it is not here, see [troubleshooting.md](troubleshooting.md) |
 | **Estimated time** | Selective reading |
 
@@ -24,24 +24,21 @@ Yes. The Product Owner and Tech Writer personas, and part of QA, do not require 
 <details>
 <summary><strong>How long does it last?</strong></summary>
 
-Eight hours (10:00–18:00). The exact schedule is in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) §2.
+The individual challenge runs 14:00-17:40. The exact schedule is in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md).
 
 </details>
 
 <details>
 <summary><strong>How many people are on each team?</strong></summary>
 
-Five. Each person assumes two personas (one pair), covering ten personas in total.
+One. Each participant works individually and covers all 10 role responsibilities through role skills.
 
 </details>
 
 <details>
 <summary><strong>Can I choose my two personas?</strong></summary>
 
-Yes, but coordinate with the team. Pair 1 can suit a business-focused participant.
-Pairs 2 and 3 need design/development experience. Pair 4 includes a hands-on DBA,
-and Pair 5 includes DevOps; a non-technical participant needs explicit technical
-support for those responsibilities.
+No pair assignment is used in the individual challenge. You cover all 10 role responsibilities yourself; the relevant role skills load as your requests match their descriptions.
 
 </details>
 
@@ -99,14 +96,14 @@ No. The toolchain is fixed: use only GitHub Copilot. See [`.github/copilot-instr
 <details>
 <summary><strong>Why does every EARS requirement need `source_legacy:`?</strong></summary>
 
-To ensure the team modernized the real system, not only the briefing. CI rejects pull requests without this field. See [`01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md`](../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
+To ensure you modernized the real system, not only the briefing. CI rejects pull requests without this field. See [`01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md`](../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 
 </details>
 
 <details>
 <summary><strong>What if the feature is new and has no legacy equivalent?</strong></summary>
 
-Use `source_legacy: "[GREENFIELD] <team-approved justification>"`. Confirm that
+Use `source_legacy: "[GREENFIELD] <justification>"`. Confirm that
 the selected capability has no supplied legacy equivalent; a terminal type
 alone does not establish which authentication the system used.
 
@@ -142,16 +139,15 @@ No. Always use a pull request. See rule 1 in [`00-GIT-WORKFLOW.md`](../00-GIT-WO
 
 - `spec/<NNN>-<feature>` in Stage 2
 - `impl/<NNN>-<feature>` in Stage 3
-- `infra/<component>` for infrastructure
 
-Both feature branches start from `develop`. See the complete table in [`00-GIT-WORKFLOW.md`](../00-GIT-WORKFLOW.md).
+Both feature branches start from `develop`. `infra/` branch prefixes are not used in the individual challenge. See the complete table in [`00-GIT-WORKFLOW.md`](../00-GIT-WORKFLOW.md).
 
 </details>
 
 <details>
 <summary><strong>How is my PR approved?</strong></summary>
 
-Green CI plus one review from the receiving pair. The flow is Pair 1 → Pair 2 → Pair 3 → Pair 4 → Pair 5 → Pair 1.
+Green CI plus judge validation. The submission PR is `impl/<NNN>-<feature>` → `develop` in your repository, with the checklist filled in.
 
 </details>
 
@@ -183,12 +179,12 @@ In Azure Key Vault. Never in `variables.tf` or committed `.env` files. When crea
 
 ---
 
-## About stages and handoffs
+## About stages and self-checkpoints
 
 <details>
-<summary><strong>What are "handoffs H1, H2, and H3"?</strong></summary>
+<summary><strong>What are "self-checkpoints C1, C2, and C3"?</strong></summary>
 
-They are artifact-transfer points between pairs at the end of each stage. Each handoff is a five-minute synchronous conversation. Details are in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) §3.
+They are self-verification points at each agent switch. You check the same artifacts formerly reviewed at stage boundaries before moving on. Details are in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md).
 
 </details>
 
@@ -204,10 +200,41 @@ No. Without completed Stage 1 archaeology, EARS requirements will lack `source_l
 
 See [`05-personas/OVERVIEW.md`](../05-personas/OVERVIEW.md). Summary:
 
-- Stage 1 — all pairs in parallel
-- Stage 2 — Pair 2
-- Stage 3 — Pairs 3 and 4
-- Stage 4 — Pair 5
+- Stage 1 — you work in `@archaeologist`, with `@dba` for data discovery
+- Stage 2 — you work in `@architect`, with `@dba` for migration design
+- Stage 3 — you work in `@builder` and `@dba`
+- Final validation — the judge validates the submission
+
+Stage 4 is not part of the individual challenge.
+
+</details>
+
+
+<details>
+<summary><strong>Who wins the individual challenge?</strong></summary>
+
+The first two participants whose submissions pass judge validation win. A submission is the PR `impl/<NNN>-<feature>` → `develop` in the participant repository, with the checklist filled in and the judge notified. The PR creation time is the timestamp; rejected submissions may be fixed and resubmitted with a new timestamp.
+
+</details>
+
+<details>
+<summary><strong>What counts as finishing?</strong></summary>
+
+CI must be green, every requirement must have REQ-ID, EARS and `source_legacy:`, tests must pass, source data must reconcile, reruns must avoid duplicates, and list/search/detail must cover the complete migrated beneficiary population.
+
+</details>
+
+<details>
+<summary><strong>Can I use parallel subagents or an orchestrator?</strong></summary>
+
+No. Use Copilot Ask, Plan and Agent modes with the stage agents. Copilot CLI fan-out, worker harnesses and parallel subagent orchestration are not allowed in the individual challenge.
+
+</details>
+
+<details>
+<summary><strong>Is Stage 4 included?</strong></summary>
+
+No. The individual challenge ends at Stage 3 and judge validation. Stage 4 files remain in the kit for post-challenge work only.
 
 </details>
 
@@ -223,9 +250,9 @@ Use the 20-minute rule ([`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) §6):
 | Time blocked | Action |
 |---|---|
 | 5 min | Try to resolve it yourself |
-| 10 min | Ask your pair for help |
-| 20 min | Bring it to the team |
-| 30 min | Ask the facilitator for help |
+| 10 min | Re-read the relevant guide and evidence |
+| 20 min | Ask workshop support and record the blocker |
+| 30 min | Reduce capability breadth, never the migrated population or verification standard |
 
 </details>
 

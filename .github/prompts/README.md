@@ -8,7 +8,7 @@ This directory contains the GitHub Copilot prompt files for the workshop.
 
 | Prefix | Use |
 | --- | --- |
-| `stage-<agent>-<task>.prompt.md` | Prompts for stage agents (`archaeologist`, `architect`, `builder`, `evolution`). |
+| `stage-<agent>-<task>.prompt.md` | Prompts for stage agents (`archaeologist`, `architect`, `builder`; `evolution` prompts are retained but not used in the individual challenge). |
 | `persona-<persona>-<task>.prompt.md` | Prompts for team roles (`product-owner`, `developer`, `qa-engineer`, etc.). Each binds to the stage agent that owns its moment and opens by loading its role skill. |
 
 ## Stage Prompts
@@ -18,7 +18,7 @@ This directory contains the GitHub Copilot prompt files for the workshop.
 | `archaeologist` | `stage-archaeologist-*.prompt.md` |
 | `architect` | `stage-architect-*.prompt.md` |
 | `builder` | `stage-builder-*.prompt.md` |
-| `evolution` | `stage-evolution-*.prompt.md` |
+| `evolution` | `stage-evolution-*.prompt.md` (not used in the individual challenge) |
 
 ## Persona Prompts
 
@@ -28,7 +28,7 @@ This directory contains the GitHub Copilot prompt files for the workshop.
 |---|---|---|
 | Stage 1 guided reading | [/map-source-data](stage-archaeologist-map-source-data.prompt.md) with `@archaeologist` + DBA | Team-generated source map, dictionary, and actual reading ledger |
 | Stage 1 uncertainties | [/catalog-mysteries](stage-archaeologist-catalog-mysteries.prompt.md) | Reader-assigned IDs and unanswered questions; no solutions |
-| H1 synthesis | [/discovery-report](stage-archaeologist-discovery-report.prompt.md) | Evidence-backed report with real review state |
+| C1 synthesis | [/discovery-report](stage-archaeologist-discovery-report.prompt.md) | Evidence-backed report with real review state |
 
 Follow the [data lifecycle](../../docs/DATA-MIGRATION.md). Templates remain
 blank; prompts fill team artifacts only from actual participant evidence.

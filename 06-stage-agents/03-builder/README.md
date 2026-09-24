@@ -7,8 +7,8 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Developer (lead), Technical Lead, DBA, and QA Engineer during Stage 3 |
-| **Prerequisites** | Stage 2 handoff with `spec.md`, `plan.md`, `tasks.md`, and a prioritized first increment |
-| **Estimated time** | 15:00–16:10 |
+| **Prerequisites** | Stage 2 checkpoint with `spec.md`, `plan.md`, `tasks.md`, and a prioritized first increment |
+| **Estimated time** | 15:30–17:10 |
 | **Stage** | Stage 3 — Implementation |
 | **Expected outcome** | Backend and frontend compile, tests pass, and commits include `Implements REQ-...` |
 
@@ -19,7 +19,7 @@
 
 ## When to use
 
-Use this agent when the specification exists and the team needs to build. `@builder` does not replace design. It executes `spec.md`, `plan.md`, and `tasks.md` through code, tests, and traceability.
+Use this agent when the specification exists and the participant needs to build. `@builder` does not replace design. It executes `spec.md`, `plan.md`, and `tasks.md` through code, tests, and traceability.
 
 - **Lead:** Developer
 - **Strong support:** Technical Lead, DBA, QA Engineer, and Software Architect
@@ -55,7 +55,7 @@ Use this agent when the specification exists and the team needs to build. `@buil
 | Technical plan | `.spec/<NNN>-<feature>/plan.md` |
 | Task list | `.spec/<NNN>-<feature>/tasks.md` |
 | Architecture ADRs | `02-modern-spec/` or `docs/adr/` |
-| Source data evidence and approved mappings | Team-generated `01-archaeology/data-map.md` and DBA source-to-target record linked from `plan.md` |
+| Source data evidence and approved mappings | Participant-generated `01-archaeology/data-map.md` and DBA source-to-target record linked from `plan.md` |
 
 ---
 

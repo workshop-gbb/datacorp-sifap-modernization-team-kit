@@ -1,7 +1,7 @@
 name: "Copilot Setup Steps"
 
 # Preinstalls the workshop toolchain into the Copilot cloud agent environment so that
-# issues delegated in Stage 4 (see .github/agents/evolution.agent.md) start with Java 21,
+# retained post-challenge automation (see .github/agents/evolution.agent.md) starts with Java 21,
 # Node 20 + pnpm, and Terraform already available.
 #
 # Contract (docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent):
@@ -67,7 +67,7 @@ jobs:
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
-          # Toolchain version for modules the participants create in Stage 4.
+          # Toolchain version for modules participants may create after the individual challenge.
           terraform_version: "1.14.6"
 
       - name: Warm backend dependencies

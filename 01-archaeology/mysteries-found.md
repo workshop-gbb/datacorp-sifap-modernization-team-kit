@@ -6,8 +6,8 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs |
-| **Prerequisites** | Read the assigned programs |
+| **Target audience** | Individual participant |
+| **Prerequisites** | Read the source members needed for the fixed capability |
 | **Stage** | Stage 1 — Archaeology |
 | **Expected outcome** | Questions without conclusions, with evidence and an identified owner |
 
@@ -18,7 +18,7 @@
 
 ## Record
 
-Use one row per mystery. Enter your pair's **canonical ID** (`SIFAP-M-01` … `SIFAP-M-20`—see the [checklist](mysteries-checklist.md)) or `BONUS` for findings outside the list.
+Use one row per mystery. Enter the relevant **canonical ID** (`SIFAP-M-01` … `SIFAP-M-20`—see the [checklist](mysteries-checklist.md)) or `BONUS` for findings outside the list.
 
 | ID | Open question | Evidence (`path:line`) | Impact | Hypothesis (unconfirmed) | Responsible person/area | Status |
 |---|---|---|---|---|---|---|
@@ -29,8 +29,8 @@ Use one row per mystery. Enter your pair's **canonical ID** (`SIFAP-M-01` … `S
 
 ### Additional findings (bonus)
 
-Additional distinct questions beyond the 20 assigned investigation slots.
-They **do not** change the denominator or replace an unfilled assigned slot.
+Additional distinct questions beyond the 20 canonical investigation slots.
+They **do not** change the denominator or replace an unfilled relevant slot.
 The IDs organize the exercise; they do not identify a hidden answer catalogue.
 
 | ID | Open question | Evidence (`path:line`) | Impact | Hypothesis (unconfirmed) | Responsible person/area | Status |

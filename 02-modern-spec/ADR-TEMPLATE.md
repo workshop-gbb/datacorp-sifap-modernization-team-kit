@@ -12,7 +12,7 @@
 |---|---|
 | **Date** | `YYYY-MM-DD` |
 | **Status** | Proposed / Accepted / Rejected / Superseded by ADR-YYY |
-| **Decision-makers** | Names of the team members involved |
+| **Decision-makers** | Names of the participant members involved |
 | **Related feature** | `.spec/<NNN>-<feature>/` |
 
 ---
@@ -104,7 +104,7 @@ An ADR is the formal record of a significant architectural decision. It document
 - Related EARS requirement: `REQ-XXX`
 
 > [!IMPORTANT]
-> This template contains no accepted decision. The team supplies evidence,
+> This template contains no accepted decision. The participant supplies evidence,
 > alternatives, rationale, and review status. For data migration, architects and
 > DBA use measured source evidence and the [data migration guide](../docs/DATA-MIGRATION.md).
 
@@ -114,6 +114,6 @@ An ADR is the formal record of a significant architectural decision. It document
 
 | Previous | Next |
 |---|---|
-| [Stage 2 GUIDE](GUIDE.md)<br/><sub>Stage step-by-step instructions.</sub> | [Stage 2 GUIDE](GUIDE.md)<br/><sub>Lead the decision with the team.</sub> |
+| [Stage 2 GUIDE](GUIDE.md)<br/><sub>Stage step-by-step instructions.</sub> | [Stage 2 GUIDE](GUIDE.md)<br/><sub>Lead the decision with the participant.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

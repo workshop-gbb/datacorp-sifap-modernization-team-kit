@@ -1,4 +1,4 @@
-# Team Runbook Template
+# Participant Runbook Template
 
 ![Runbook Type](https://img.shields.io/badge/Type-Runbook-171717?style=flat-square)
 ![Owner DevOps](https://img.shields.io/badge/Owner-DevOps-737373?style=flat-square)
@@ -6,11 +6,11 @@
 > **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Runbook**
 
 **Template for documenting how to run, verify and diagnose the participants' own solution.**
-Fill it in with the team's commands and evidence; it does not describe or grant access to instructor environments.
+Fill it in with the participant's commands and evidence; it does not describe or grant access to instructor environments.
 
 | Field | Value |
 |---|---|
-| **Target audience** | DevOps Engineer and the entire team |
+| **Target audience** | Participant, especially when covering DevOps responsibilities |
 | **Prerequisites** | Local setup completed according to [`00-SETUP.md`](../00-SETUP.md) |
 | **Expected outcome** | Working local environment, readable CI, and correct escalation |
 
@@ -29,7 +29,7 @@ specify version
 ```
 
 > [!NOTE]
-> The kit does not include a ready-made prototype. When the team creates `backend/`, `frontend/`, and, if needed, `infra/`, record the actual execution commands here.
+> The kit does not include a ready-made prototype. When you create `backend/`, `frontend/`, and, if needed after the challenge, `infra/`, record the actual execution commands here.
 
 After creating the prototype, document:
 
@@ -66,11 +66,11 @@ git status
 
 ## Data migration operations (DBA owns, QA verifies)
 
-Complete this table using the team's [data migration records](data-migration/)
+Complete this table using your [data migration records](data-migration/)
 and [approved lifecycle](DATA-MIGRATION.md). These are unfilled participant
 instructions, not commands for administering the source environment.
 
-| Item | Team-owned command or sanitized evidence reference |
+| Item | Participant-owned command or sanitized evidence reference |
 |---|---|
 | Authorized source version, measured population, and snapshot identifier | — |
 | Supported extraction and integrity verification | — |
@@ -100,14 +100,16 @@ prove that a backend, frontend, or migration was tested.
 | [`spec-quality.yml`](../.github/workflows/spec-quality.yml) | Markdown/primitive validation, blocking source-reference gate, non-blocking test-reference report | Configured branch pushes and path-filtered PRs |
 
 - [ ] **When CI fails** — open the Actions tab on GitHub, select the failed run, and read the log.
-- [ ] **Fix locally** — reproduce the error with the commands for the prototype created by the team before pushing again.
+- [ ] **Fix locally** — reproduce the error with the commands for the prototype you created before pushing again.
 
 ---
 
-## Team-created infrastructure — Stage 4
+## Participant-created infrastructure — post-challenge Stage 4
 
-The kit does not include provisioned resources, state files or a configured subscription.
-If the team's scope includes infrastructure, follow the [Stage 4 guide](../04-evolution/GUIDE.md) and document only what the team creates.
+> [!NOTE]
+> Not used in the individual challenge (14:00-17:40). The challenge ends at Stage 3 and judge validation. See [ADR-0003](../docs/adr/0003-individual-challenge-format.md).
+
+The kit does not include provisioned resources, state files or a configured subscription. If post-challenge scope includes infrastructure, follow the [Stage 4 guide](../04-evolution/GUIDE.md) and document only what you create.
 
 - [ ] Record the modules and configuration files that actually exist.
 - [ ] Record validation commands and the plan review outcome.
@@ -124,8 +126,8 @@ If the team's scope includes infrastructure, follow the [Stage 4 guide](../04-ev
 | Local environment hangs | A required port may be in use | Identify the process owner and approved port configuration; do not stop another participant's process | The selected service starts without a port error |
 | `mvn verify` fails in Testcontainers | Docker is not running | Start Docker Desktop | Tests pass on the next run |
 | `pnpm test` fails on snapshots | An intentional behavior change or a regression | Compare with the approved requirement; update only reviewed expectations, never bulk-accept to force green | Tests and review confirm the intended behavior |
-| Infrastructure plan is rejected | Configuration does not meet the team's authorized limits or policies | Read the diagnostic and review the plan before deploying | The reviewed plan passes validation |
-| GitHub Actions cannot access Azure | Authentication does not match the team's repository, branch or environment | Check the authorized OIDC configuration and ask the access owner for help | The workflow authenticates without committed secrets |
+| Infrastructure plan is rejected | Configuration does not meet the authorized limits or policies | Read the diagnostic and review the plan before deploying | The reviewed plan passes validation |
+| GitHub Actions cannot access Azure | Authentication does not match the repository, branch or environment | Check the authorized OIDC configuration and ask the access owner for help | The workflow authenticates without committed secrets |
 
 ---
 

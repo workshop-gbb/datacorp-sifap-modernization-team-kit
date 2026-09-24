@@ -11,7 +11,7 @@
 
 | Field | Team evidence |
 |---|---|
-| Team / DBA / QA reviewer / date | <!-- fill in --> |
+| Participant / DBA-QA review evidence / date | <!-- fill in --> |
 | Source version and authorized reading scope | <!-- fill in --> |
 | DDM/FDT coverage and missing definitions | <!-- fill in --> |
 | Population evidence reference | <!-- fill in: measured source or BLOCKED; not a seed estimate --> |
@@ -55,11 +55,11 @@ evidence references. Never copy beneficiary records into this document.
 |---|---|---|---|---|
 | <!-- fill in: question, not answer --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in: reader-assigned ID or BONUS --> |
 
-## H1 handoff to architecture
+## C1 self-check for architecture
 
-| Evidence or blocker | Effect on later migration planning | Responsible role | Receiver acknowledgment |
+| Evidence or blocker | Effect on later migration planning | Responsible role | Self-check result |
 |---|---|---|---|
-| <!-- fill in --> | <!-- fill in: no approved target design here --> | <!-- fill in --> | <!-- fill in only after human review --> |
+| <!-- fill in --> | <!-- fill in: no approved target design here --> | <!-- fill in --> | <!-- fill in only after actual self-check --> |
 
 ## Completion checks
 
@@ -67,7 +67,7 @@ evidence references. Never copy beneficiary records into this document.
 - [ ] Unread fields and missing physical definitions remain explicit.
 - [ ] Seed recipes, archived FDT statistics, and current population measurements are distinguished.
 - [ ] MU/PE occurrences, identifiers, numeric/date semantics, and data-quality gaps are recorded without silently choosing a resolution.
-- [ ] DBA and QA reviewed the baseline; no PostgreSQL model or H1 approval was fabricated.
+- [ ] DBA and QA responsibilities were reviewed against evidence; no PostgreSQL model or C1 approval was fabricated.
 
 ## References
 

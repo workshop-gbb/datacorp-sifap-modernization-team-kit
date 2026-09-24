@@ -2,7 +2,7 @@
 
 > **Path:** [Team Kit](../README.md) › [Reference Cards](README.md) › **Spec-Kit Workflow**
 
-**Spec-Kit is GitHub's official tool for Spec-Driven Development. It enforces the `specify → clarify → plan → tasks → implement` sequence and prevents the team from skipping directly to code without a specification.**
+**Spec-Kit is GitHub's official tool for Spec-Driven Development. It enforces the `specify → clarify → plan → tasks → implement` sequence and prevents participants from skipping directly to code without a specification.**
 
 | Field | Value |
 |---|---|
@@ -77,7 +77,7 @@ flowchart LR
 ## Useful optional commands
 
 Upstream commands may be optional in other projects. In this workshop,
-`/speckit.clarify` and `/speckit.analyze` are required before H2 acceptance.
+`/speckit.clarify` and `/speckit.analyze` are required before the C2 self-check accepts the plan.
 Use checklist/issue generation only when it helps the selected work.
 
 | Command | Use |
@@ -126,9 +126,7 @@ uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX
 specify version
 ```
 
-Use the team-agreed release from <https://github.com/github/spec-kit/releases>,
-matching the setup guide and installed command help; do not silently upgrade
-mid-exercise.
+Use the workshop-agreed release from <https://github.com/github/spec-kit/releases>, matching the setup guide and installed command help; do not silently upgrade mid-exercise.
 
 ```bash
 specify init . --integration copilot
@@ -139,7 +137,7 @@ On macOS/Linux, scripts are stored in `.specify/scripts/bash/`. Features generat
 > [!NOTE]
 > If commands are missing, inspect the installed release's help, generated files
 > and workspace root. Initialization is performed once and shared through review;
-> do not overwrite existing team artifacts by blindly rerunning it.
+> do not overwrite existing artifacts by blindly rerunning it.
 
 ---
 
@@ -147,7 +145,7 @@ On macOS/Linux, scripts are stored in `.specify/scripts/bash/`. Features generat
 
 - Include `source_legacy:` in every requirement derived from an `.NSN` or `.ddm` file.
 - Use `[GREENFIELD]` only when there is no legacy equivalent, and justify the decision.
-- Before `/speckit.plan`, validate the scope with the Product Owner and Software Architect.
+- Before `/speckit.plan`, validate the scope while covering Product Owner and Software Architect responsibilities.
 - Before `/speckit.implement`, confirm that `tasks.md` places tests before code whenever the change affects a business rule.
 
 ---

@@ -109,7 +109,7 @@ For each accepted bounded context, write:
 - **Why it's its own context**: One sentence connecting it to the evaluation criteria
 
 **Step 5 — Define inter-context communication.**
-For each pair of contexts that needs to communicate, specify:
+For each two contexts that needs to communicate, specify:
 
 - The direction (A calls B, or bidirectional)
 - The mechanism: in-process method call through an interface, domain event, or shared-kernel type

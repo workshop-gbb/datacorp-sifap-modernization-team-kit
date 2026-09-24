@@ -2,8 +2,8 @@
   <rect width="1200" height="480" fill="#F7F7F5"/>
 
   <text x="60" y="60" fill="#737373" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" letter-spacing="1.9">DAY 2 · STAGE FLOW</text>
-  <text x="60" y="110" fill="#1A1A1A" font-size="42" font-weight="500" letter-spacing="-0.8">Four Stages, One Story</text>
-  <text x="60" y="148" fill="#737373" font-size="20">DBA-led data lifecycle: populated Adabas to validated PostgreSQL queries</text>
+  <text x="60" y="110" fill="#1A1A1A" font-size="42" font-weight="500" letter-spacing="-0.8">Three Stages + Judge Validation</text>
+  <text x="60" y="148" fill="#737373" font-size="20">Individual challenge: legacy evidence to validated PostgreSQL queries</text>
 
   <g transform="translate(60, 200)">
     <rect width="260" height="240" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
@@ -41,11 +41,11 @@
   <g transform="translate(900, 200)">
     <rect width="240" height="240" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="240" height="6" fill="#FFB900"/>
-    <text x="24" y="48" fill="#B88500" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">STAGE 04</text>
-    <text x="24" y="110" fill="#FFB900" font-size="72" font-weight="300" letter-spacing="-3">04</text>
-    <text x="24" y="150" fill="#1A1A1A" font-size="22" font-weight="500">Agent-Led</text>
-    <text x="24" y="174" fill="#1A1A1A" font-size="22" font-weight="500">Evolution</text>
-    <text x="24" y="210" fill="#737373" font-size="14">Review Agent outcomes.</text>
-    <text x="24" y="228" fill="#737373" font-size="14">Verify recovery and queries.</text>
+    <text x="24" y="48" fill="#B88500" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="1.2">JUDGE</text>
+    <text x="24" y="110" fill="#FFB900" font-size="72" font-weight="300" letter-spacing="-3">✓</text>
+    <text x="24" y="150" fill="#1A1A1A" font-size="22" font-weight="500">Judge</text>
+    <text x="24" y="174" fill="#1A1A1A" font-size="22" font-weight="500">Validation</text>
+    <text x="24" y="210" fill="#737373" font-size="14">Validate submission PR.</text>
+    <text x="24" y="228" fill="#737373" font-size="14">Check CI, tests, and data.</text>
   </g>
 </svg>

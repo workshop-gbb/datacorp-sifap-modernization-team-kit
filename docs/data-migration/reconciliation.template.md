@@ -27,8 +27,9 @@ one-to-many row expansion through the approved mapping and source-key lineage.
 |---|---|---|---|---|
 | Complete key sets, duplicates and source lineage | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Required fields, types, precision, dates, nulls and leading zeros | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
+| Benefit and payment values, statuses and reference periods, record by record | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Relationships and MU/PE occurrences/order | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
-| Agreed aggregate checks | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
+| Agreed aggregate checks, such as totals by program, status and reference period | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 
 ## Application consultation
 
@@ -37,6 +38,7 @@ one-to-many row expansion through the approved mapping and source-key lineage.
 | Listing, including subsequent pages | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Search | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Detail and required related data | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
+| Legacy-to-modern comparison of ordinary and edge-case beneficiaries | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Unauthorized access / sensitive data handling | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 
 ## Rerun, resume and recovery
@@ -58,6 +60,7 @@ one-to-many row expansion through the approved mapping and source-key lineage.
 | Restricted evidence retention and cleanup | <!-- fill in --> |
 
 - [ ] Every source record is accounted for and unexplained differences are zero.
+- [ ] Required legacy values, including benefit and payment amounts, match the source record by record, not only in totals.
 - [ ] Unresolved rejects and beneficiary gaps were resolved before claiming complete migration.
 - [ ] All authorized beneficiaries are queryable, not only samples.
 - [ ] Rerun/resume and target recovery were tested.

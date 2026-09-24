@@ -8,7 +8,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | Anyone on the team, especially Product Owners, Tech Writers, and analysts |
+| **Target audience** | Any participant, especially when covering Product Owner, Tech Writer, or analyst responsibilities |
 | **How to use it** | Keep this tab open during the workshop. You do not need to memorize it—refer to it whenever you encounter an unfamiliar term. |
 
 ---
@@ -20,7 +20,7 @@
 | Stage 1 — Archaeology | Natural, NSN, DDM, Adabas, MU, PE, BR-NNN |
 | Stage 2 — Specification | EARS, REQ-ID, source_legacy, ADR, C4, bounded context, greenfield, Spec-Kit |
 | Stage 3 — Implementation | JPA, Flyway, migration, Testcontainers, controller, service, repository, Bean Validation, Server Component, Swagger |
-| Stage 4 — Evolution | Agent, Issue, PR, Terraform, IaC, CI/CD, Actions |
+| Post-challenge Stage 4 — Evolution | Agent, Issue, PR, Terraform, IaC, CI/CD, Actions |
 
 ---
 
@@ -28,11 +28,11 @@
 
 | Term | Plain-English meaning | Usage context |
 |---|---|---|
-| handoff | transfer of responsibility | Transition between stages |
+| self-checkpoint | self-verification against the stage definition of done | Transition between stages |
 | stakeholder | interested or affected party | Product Owner and Requirements Engineer personas |
 | backlog | pending work list | Task management in GitHub Projects |
 | commit | recorded version | Git version control |
-| push | send changes to the remote repository | Git—sharing changes with the team |
+| push | send changes to the remote repository | Git—sharing changes for review |
 | pull request (PR) | proposed change | Code review before merge |
 | merge | integrate a branch | Incorporating changes into the main branch |
 | code review | peer evaluation of code changes | PR review before merge |
@@ -68,7 +68,7 @@ An Adabas `.ddm` file that describes the structure of a "file" (equivalent to a 
 
 ### MU — Multiple-Value field
 
-An Adabas field that stores multiple values in a single record—for example, a `TELEFONES` field containing up to five phone numbers. The SQL equivalent would be a child table with a foreign key. The team must document in an ADR how to preserve this multiplicity in the modern model.
+An Adabas field that stores multiple values in a single record—for example, a `TELEFONES` field containing up to five phone numbers. The SQL equivalent would be a child table with a foreign key. Document in an ADR how to preserve this multiplicity in the modern model.
 
 ### Natural (programming language)
 
@@ -116,11 +116,11 @@ GitHub's official tool for Spec-Driven Development. It provides the `/speckit.sp
 
 ### ADR — Architecture Decision Record
 
-A short Markdown file that records an architecture decision: its context, the decision made, alternatives considered, and consequences. It ensures that future team members understand decisions made today. Template: `02-modern-spec/ADR-TEMPLATE.md`. See [06 — Architecture Decision Records](06-architecture-decision-records.md) for details.
+A short Markdown file that records an architecture decision: its context, the decision made, alternatives considered, and consequences. It ensures that future maintainers understand decisions made today. Template: `02-modern-spec/ADR-TEMPLATE.md`. See [06 — Architecture Decision Records](06-architecture-decision-records.md) for details.
 
 ### Bounded Context
 
-A clearly delimited system segment with its own vocabulary and rules. In SIFAP, "beneficiary" means different things in the Registration, Calculation, and Inspection contexts. The boundaries are hypotheses that the team validates and documents in an ADR. This concept appears in Stages 2 and 3.
+A clearly delimited system segment with its own vocabulary and rules. In SIFAP, "beneficiary" means different things in the Registration, Calculation, and Inspection contexts. The boundaries are hypotheses that you validate and document in an ADR. This concept appears in Stages 2 and 3.
 
 ### C4 (C4 model)
 
@@ -204,17 +204,17 @@ A list of verifiable criteria proving that a deliverable is complete. Each stage
 
 ### IaC — Infrastructure as Code
 
-The practice of describing servers, databases, and networks in code files (Terraform) instead of configuring them manually in the Azure portal. It makes infrastructure reproducible and auditable. In the workshop, `.tf` files are created under `infra/` when the team reaches Stage 4.
+The practice of describing servers, databases, and networks in code files (Terraform) instead of configuring them manually in the Azure portal. It makes infrastructure reproducible and auditable. In this individual challenge, Stage 4 is not used; `.tf` files under `infra/` are for post-challenge or separate infrastructure work.
 
 ### Issue (GitHub Issue)
 
-A GitHub ticket describing a task, feature, or defect. In Stage 4, well-written Issues—with context, acceptance criteria, and traceability—are delegated to Copilot Agent mode for automatic PR generation.
+A GitHub ticket describing a task, feature, or defect. Stage 4 issue-to-PR delegation is kept for post-challenge work; it is not part of the individual challenge.
 
 ### PR — Pull Request
 
 A request to integrate one branch into another. Workshop work targets
 `develop`, then a reviewed promotion targets `main`. All work-branch prefixes
-start from `develop`; passing applicable checks and another person's review are required.
+start from `develop`; passing applicable checks and judge review are required for the challenge submission.
 
 ### Terraform
 

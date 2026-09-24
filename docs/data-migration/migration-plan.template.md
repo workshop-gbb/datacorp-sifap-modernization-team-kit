@@ -2,12 +2,12 @@
 
 > **Path:** [Team Kit](../../README.md) > [Data migration](../DATA-MIGRATION.md) > **Migration plan**
 
-**DBA and architects complete this in Stage 2 with `/migration phase=plan`; link it from the feature's formal `plan.md`.**
+**The participant completes this in Stage 2 with `/migration phase=plan`; link it from the feature's formal `plan.md`.**
 
-| Field | Team decision |
+| Field | Participant decision |
 |---|---|
 | Feature / REQ-IDs / formal spec and plan | <!-- fill in --> |
-| DBA / architects / QA / Developer / PO | <!-- fill in --> |
+| Covered roles (DBA / Architecture / QA / Developer / PO) | <!-- fill in --> |
 | Source readiness and archaeology evidence | <!-- fill in --> |
 | Authorized population and consultation scope | <!-- fill in --> |
 | Approval status and blockers | <!-- fill in: do not pre-approve --> |
@@ -36,7 +36,7 @@
 
 ## Verification planned before implementation
 
-| Check | Test / inspection method | Expected acceptance rule | Task / reviewer |
+| Check | Test / inspection method | Expected acceptance rule | Task / self-check |
 |---|---|---|---|
 | Full source-key coverage and record accounting | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Field/relationship/occurrence preservation | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
@@ -45,5 +45,5 @@
 | Rerun/resume and target recovery | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 
 - [ ] Formal requirements retain `REQ-NNN`, acceptance criteria, and `source_legacy:`.
-- [ ] DBA, architects, QA and PO reviewed their parts of the H2 data gate.
+- [ ] DBA, Architecture, QA, and PO responsibilities were reviewed during the C2 data self-check.
 - [ ] Missing extraction, mapping, or acceptance decisions remain blockers.

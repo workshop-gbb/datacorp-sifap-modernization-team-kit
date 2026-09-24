@@ -22,7 +22,7 @@ Use this catalog during repair and validation. Fix the underlying requirement, e
 | Anti-pattern | Why it fails | Corrective action |
 | --- | --- | --- |
 | Pre-populated `Approved` status | The artifact claims a review that did not occur. | Start as `Draft` or `Ready for review`; link approval evidence later. |
-| Design-first without recovered requirements | Architecture choices become the unreviewed source of truth. | Derive and review requirements before handoff. |
+| Design-first without recovered requirements | Architecture choices become the unreviewed source of truth. | Derive and review requirements before checkpoint C2. |
 | Feature-local constitution conflicts with repository governance | Two authorities can impose incompatible rules. | Reuse the repository constitution or record an explicit amendment. |
 | Full requirement text copied into every artifact | Copies drift and create multiple normative sources. | Keep one canonical statement and link by stable ID. |
 | Requirement with no design, task, or verification | The specification cannot drive implementation or evidence. | Add mappings or remove the item from active scope. |

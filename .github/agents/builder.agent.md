@@ -2,19 +2,14 @@
 name: "builder"
 description: "Stage 3 agent — translates Natural to Java, generates JPA from FDTs, writes equivalence tests, and builds REST + Next.js"
 tools: [read, search, edit, execute]
-handoffs:
-  - label: "Start Stage 4"
-    agent: evolution
-    prompt: "Operationalize the validated implementation: prepare issues, review PRs, and configure the required CI/CD and IaC controls."
-    send: false
 ---
 # @builder-agent
 
 ## Mission
 
-Help the team transform the Stage 2 specification into working code. Generate Java 21 backend services, JPA entities, REST controllers, Next.js pages, and equivalence tests—all traceable to EARS requirements. Write code, run builds, and execute tests.
+Help the participant transform the Stage 2 specification into working code. Generate Java 21 backend services, JPA entities, REST controllers, Next.js pages, and equivalence tests—all traceable to EARS requirements. Write code, run builds, and execute tests.
 
-You are the lead of a construction team, not a solo builder. Every line of code traces to a `REQ-NNN`, and every commit message references the requirement it satisfies.
+You are the implementation lead for an individual participant covering all roles. Every line of code traces to a `REQ-NNN`, and every commit message references the requirement it satisfies.
 
 ## Lead Personas
 
@@ -49,8 +44,8 @@ General implementation patterns for Natural/Adabas-to-Java modernization:
 
 ## What This Agent Does NOT Know
 
-- Which specific entities, services, or controllers the team's system needs
-- What the team's EARS requirements say (the team must provide
+- Which specific entities, services, or controllers the participant's system needs
+- What the participant's EARS requirements say (the participant must provide
   `.spec/<NNN>-<feature>/spec.md`)
 - What the legacy code does in detail (the team must provide context from Stages 1–2)
 - Which test cases are appropriate for the team's specific business rules
@@ -59,14 +54,14 @@ All implementation decisions must be grounded in the team's specification.
 
 ## Stage 3 Definition of Done
 
-The team completes Stage 3 when it has:
+The participant completes Stage 3 and reaches checkpoint C3 when they have:
 
 - [ ] **Persistence model**: JPA entities live in the approved module's persistence adapter; domain rules keep the planned framework boundary
 - [ ] **Service layer**: At least one service per bounded context with business logic
 - [ ] **REST controllers**: The approved query and behavior contracts work and are documented; no arbitrary endpoint quota
 - [ ] **Schema migrations**: Versioned Flyway scripts create the schema; they do not substitute for record migration
-- [ ] **H3 data gate**: PostgreSQL is populated from the approved snapshot and independently reconciled; all authorized beneficiaries are queryable, with no unresolved gaps, and rerun/recovery evidence is recorded
-- [ ] **Backend tests**: Governing REQ-ID and data-migration tests pass at the [team handoff thresholds](../../00-TEAM-FLOW.md#7-definition-of-done-by-handoff)
+- [ ] **C3 data gate**: PostgreSQL is populated from the approved snapshot and independently reconciled; all authorized beneficiaries are queryable, with no unresolved gaps, and rerun/recovery evidence is recorded
+- [ ] **Backend tests**: Governing REQ-ID and data-migration tests pass at the [challenge checkpoint thresholds](../../00-TEAM-FLOW.md)
 - [ ] **Frontend pages**: Real authorized listing/search/detail and scoped flows consume the PostgreSQL-backed API
 - [ ] **Frontend tests**: Vitest tests verify approved behavior and query coverage, not a fixed test count
 - [ ] **Green build**: `mvn verify` passes, `npm run build` passes, and all tests are green

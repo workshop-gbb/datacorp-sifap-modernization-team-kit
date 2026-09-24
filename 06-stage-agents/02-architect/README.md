@@ -7,8 +7,8 @@
 | Field | Value |
 |---|---|
 | **Target audience** | Architecture pair (Enterprise Architect + Software Architect) during Stage 2 |
-| **Prerequisites** | Stage 1 handoff with a rule catalog and available `source_legacy:` entries |
-| **Estimated time** | 14:00–15:00 |
+| **Prerequisites** | Stage 1 checkpoint with a rule catalog and available `source_legacy:` entries |
+| **Estimated time** | 14:50–15:30 |
 | **Stage** | Stage 2 — Specification |
 | **Expected outcome** | `spec.md`, `plan.md`, and `tasks.md` in `.spec/<NNN>-<feature>/`, approved by the Product Owner |
 
@@ -19,7 +19,7 @@
 
 ## When to use
 
-Use this agent after the team has legacy discoveries and needs to transform them into a modern specification. `@architect` helps define bounded contexts, write EARS requirements, record ADRs, and prepare for implementation.
+Use this agent after the participant has legacy discoveries and needs to transform them into a modern specification. `@architect` helps define bounded contexts, write EARS requirements, record ADRs, and prepare for implementation.
 
 - **Lead:** Software Architect
 - **Strong support:** Requirements Engineer, Enterprise Architect, Product Owner, and Technical Lead
@@ -54,7 +54,7 @@ Use this agent after the team has legacy discoveries and needs to transform them
 | Stage 1 rule catalog | `01-archaeology/business-rules-catalog.md` |
 | Dependency map | In the catalog or a separate Mermaid file |
 | Open questions | Catalog section |
-| Source map, declarations, and reading ledger | Team-generated Stage 1 data artifacts |
+| Source map, declarations, and reading ledger | Participant-generated Stage 1 data artifacts |
 | Source readiness | DBA/QA record from preparation and Stage 1 |
 | Legacy exploration checklist | `01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md` |
 
@@ -105,9 +105,9 @@ without a source, and record open questions separately.
 - [ ] The complete artifact set (`spec.md`, `research.md`, `plan.md`, `data-model.md`, `contracts/`, `quickstart.md`, `tasks.md`, `checklists/`) exists in `.spec/<NNN>-<feature>/`, and `.specify/feature.json` points at it; a file that does not apply states why.
 - [ ] Every requirement has an unbulleted `source_legacy:` with an actual supported Natural/JCL/DDM/FDT path or justified `[GREENFIELD]`, following the [exploration gate](../../01-archaeology/LEGACY-EXPLORATION-CHECKLIST.md).
 - [ ] Supporting scope decisions are in `02-modern-spec/`.
-- [ ] The Product Owner reviewed and approved the scope during the 15:00 handoff.
+- [ ] The Product Owner reviewed and approved the scope during the 15:00 checkpoint.
 - [ ] The [SDD skill](../../.github/skills/sdd-requirements-engineer/SKILL.md) was applied without uppercase files, a second specification tree, or changes to `REQ-NNN`/`source_legacy:`.
-- [ ] DBA/QA reviewed migration and full beneficiary coverage; unresolved extraction or mapping decisions remain H2 blockers.
+- [ ] DBA/QA reviewed migration and full beneficiary coverage; unresolved extraction or mapping decisions remain C2 blockers.
 
 ---
 

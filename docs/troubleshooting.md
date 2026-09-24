@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| **Audience** | The entire team |
+| **Audience** | Every participant |
 | **How to use** | Use `Ctrl+F` to search for the symptom. If you cannot find it, see [FAQ.md](FAQ.md) |
 | **Expected outcome** | The issue is resolved by following the described steps |
 
@@ -80,7 +80,7 @@
 |---|---|
 | **Symptom** | Generic responses unrelated to SIFAP (Payment Inspection and Administration System) or the current stage |
 | **Likely cause** | No stage agent is selected, or the wrong agent is selected |
-| **Fix** | Confirm the current stage with the team and select the corresponding agent from the Chat dropdown |
+| **Fix** | Confirm the current stage and select the corresponding agent from the Chat dropdown |
 | **How to confirm** | Responses begin referencing the stage and legacy-system context |
 
 ### "I want to use Plan mode, but only Ask is available"
@@ -139,7 +139,7 @@ See [`07-concepts/05-ears-notation.md`](../07-concepts/05-ears-notation.md) for 
 |---|---|
 | **Symptom** | A `Connection refused` or similar error occurs when the backend starts |
 | **Likely cause** | Postgres is not running, or the URL in `application.yml` is incorrect |
-| **Fix** | Check `application.yml` and start Postgres using the method defined by the team (local, Testcontainers, or Docker Compose) |
+| **Fix** | Check `application.yml` and start Postgres using the method defined for your solution (local, Testcontainers, or Docker Compose) |
 | **How to confirm** | The backend starts and responds at `/actuator/health` |
 
 ### Flyway: `Migration checksum mismatch`
@@ -296,12 +296,12 @@ git commit -m "..."
 If Copilot Chat stops responding for more than 5 minutes:
 
 > [!WARNING]
-> Do not wait passively. The workshop lasts 8 hours, and every idle minute has a high cost for the team.
+> Do not wait passively. The individual challenge lasts 14:00-17:40, and every idle minute has a high cost.
 
 - [ ] **Reload** — try `Cmd+Shift+P` → _Reload Window_. If Copilot returns, continue as usual.
-- [ ] **Work manually** — if it remains offline, return to the templates and artifacts the team has already produced.
+- [ ] **Work manually** — if it remains offline, return to the templates and artifacts you have already produced.
 - [ ] **Structure the next artifact** — use the available evidence without inventing data.
-- [ ] **Document it in the PR** — write: _"Completed manually in X min (Copilot offline)"_ — this supports the Stage 4 report.
+- [ ] **Document it in the PR** — write: _"Completed manually in X min (Copilot offline)"_ — this supports judge validation and blocker review.
 - [ ] **Coordinate with the receiving partner** — agree that the artifact may be less refined than usual.
 
 CI continues to validate changes even while Copilot is offline. Work does not stop.
@@ -310,8 +310,8 @@ CI continues to validate changes even while Copilot is offline. Work does not st
 |---|---|
 | EARS in Stage 2 | Use the traceable findings and the [Spec-Kit](../09-cheat-sheets/spec-kit-workflow.md) workflow |
 | ADR in Stage 2 | Complete the [ADR template](adr/0000-template.md) |
-| Implementation in Stage 3 | Review the prioritized EARS requirements, the DDMs, and the team's decisions |
-| Issue for Agent in Stage 4 | Write the context, acceptance criteria, and change traceability |
+| Implementation in Stage 3 | Review the prioritized EARS requirements, the DDMs, and your decisions |
+| Post-challenge Stage 4 issue | Write the context, acceptance criteria, and change traceability |
 
 ---
 
@@ -320,7 +320,7 @@ CI continues to validate changes even while Copilot is offline. Work does not st
 | Time blocked | Action |
 |---|---|
 | 5 min | Read the error again carefully. Use Copilot Ask: _"What does this error mean: `<paste the error>`"_ |
-| 10 min | Ask your partner |
+| 10 min | Re-read the relevant stage guide and evidence |
 | 20 min | Raise your hand for the facilitator (TEAM-FLOW §6 rule) |
 | 30 min | Pause this task and work on another one while someone helps |
 

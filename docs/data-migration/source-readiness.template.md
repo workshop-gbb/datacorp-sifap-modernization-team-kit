@@ -2,11 +2,11 @@
 
 > **Path:** [Team Kit](../../README.md) > [Data migration](../DATA-MIGRATION.md) > **Source readiness**
 
-**Complete during preparation and Stage 1 using `/migration phase=readiness`.**
+**Complete during pre-work before 14:00 and confirm during Stage 1 using `/migration phase=readiness`.**
 
-| Field | Team evidence |
+| Field | Participant evidence |
 |---|---|
-| Team / DBA / source owner / QA reviewer | <!-- fill in --> |
+| Participant / source owner / DBA-QA evidence | <!-- fill in --> |
 | Authorized environment identity, without access address or credentials | <!-- fill in --> |
 | Source version and synthetic population provenance | <!-- fill in --> |
 | Population action performed by authorized owner / evidence | <!-- fill in or BLOCKED --> |
@@ -36,9 +36,9 @@
 |---|---|---|
 | Populated source verified | <!-- fill in --> | <!-- fill in --> |
 | Extractable consistent population | <!-- fill in --> | <!-- fill in --> |
-| QA baseline check | <!-- fill in --> | <!-- fill in --> |
-| PO population coverage | <!-- fill in --> | <!-- fill in --> |
-| H1 readiness | <!-- fill in: pending / blocked / accepted with evidence --> | <!-- fill in --> |
+| Baseline evidence check | <!-- fill in --> | <!-- fill in --> |
+| Population coverage | <!-- fill in --> | <!-- fill in --> |
+| C1 readiness | <!-- fill in: pending / blocked / accepted with evidence --> | <!-- fill in --> |
 
 - [ ] No current count is inferred from a seed recipe or archived FDT.
 - [ ] Source administration and sensitive records remain outside this kit.

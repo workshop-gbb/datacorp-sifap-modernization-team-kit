@@ -2,11 +2,11 @@
 
 > **Path:** [Team Kit](../../README.md) › [Stage 1](../README.md) › **Synthetic legacy dataset**
 
-**The records processed by legacy SIFAP.** This folder contains the same fixed-width files loaded into the shared lab's Adabas instance for comparing legacy behavior with the modern system.
+**Synthetic records for legacy SIFAP exercises.** This folder contains the fixed-width files used to populate the authorized Adabas instance before 14:00 for comparing legacy behavior with the modern system.
 
 | Field | Value |
 |---|---|
-| **Target audience** | Pair 4 (DBA + QA); Pair 3 consumes the data during migration |
+| **Target audience** | Individual participant covering DBA, QA, and implementation responsibilities |
 | **Prerequisites** | Read the DDMs in [`legacy-sifap/adabas-ddms/`](../legacy-sifap/adabas-ddms/) |
 | **Estimated time** | 15 min |
 | **Stage** | Stage 1: Archaeology; input to Stage 3 |

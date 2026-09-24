@@ -87,7 +87,7 @@ Scan all file names (without opening the files). Group files by prefix pattern (
 Identify the 3 most unusual items in the folder. "Unusual" means any of the following: largest file by size, deepest nesting, naming pattern that occurs only once, or extension that appears only once. For each item, provide the file path, what makes it unusual, and a suggested investigation action.
 
 **Step 5 — Propose a reading order.**
-Use the pair assignments in the [Stage 1 guide](../../01-archaeology/GUIDE.md)
+Use the individual Stage 1 scope in the [Stage 1 guide](../../01-archaeology/GUIDE.md)
 and include DDM/FDT reading with the DBA. File names do not establish CALLNAT
 relationships or connectivity; those are discovered through `/map-dependencies`.
 Leave any proposed extension to the reading scope explicitly provisional.

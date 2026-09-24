@@ -11,7 +11,7 @@
 
 | Field | Value |
 |---|---|
-| Team / readers / date | <!-- fill in --> |
+| Participant / reader roles / date | <!-- fill in --> |
 | Source version / selected members | <!-- fill in --> |
 | Missing or unread declarations | <!-- fill in --> |
 

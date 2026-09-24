@@ -50,7 +50,7 @@ the `chronology` CI job fails a kit document that contradicts a source header.
 | Attack / special move / mana / XP | Copilot mode / slash command / time cost |
 | Combat scene / raid / boss | Usage scenario / practical example / PR review |
 | Game over / fall into a pit | Project failure / risk / antipattern |
-| 5-player co-op | Team of 5 people working in 5 persona pairs |
+| 5-player co-op | Individual challenge participant covering all role responsibilities |
 | Mario Maker | Specification authoring tool (Spec-Kit) |
 | Mushroom recipe | Requirement template |
 | Letter from the princess | Formal decision record (ADR) |
@@ -156,8 +156,7 @@ flowchart LR
 
     A["Stage 1<br/>Archaeology"]:::step --> B["Stage 2<br/>Specification"]:::step
     B --> C["Stage 3<br/>Implementation"]:::step
-    C --> D["Stage 4<br/>Evolution"]:::step
-    D --> E["SIFAP 2.0<br/>running"]:::result
+    C --> D["Judge validation<br/>Submission reviewed"]:::result
 ```
 
 Mermaid rules:

@@ -1,56 +1,41 @@
-# The Four SDLC Agents — Explained
+# The Challenge Stage Agents — Explained
 
 ![Concept Type](https://img.shields.io/badge/Type-Concept-171717?style=flat-square)
 ![Use Understand agent kits](https://img.shields.io/badge/Use-Understand%20agent--kits-737373?style=flat-square)
 
-> **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Four Agents Explained**
+> **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Challenge Agents Explained**
 
-**Explains the reasoning behind the four stage agents** — read this when someone asks: "Why do we have stage agents if each role already has its own skill?"
+**Explains why the individual challenge uses stage agents while roles remain auto-loading skills.** Read this when someone asks: "Why do I select a stage agent if I cover every role?"
 
 | Field | Value |
 |---|---|
-| **Target audience** | The entire team, especially people using Copilot in a team context for the first time |
-| **Prerequisites** | Read the `PERSONA.md` for your role |
-| **Expected outcome** | Understand why a phase is an agent and a role is a skill, and know which one carries each moment |
+| **Target audience** | Individual workshop participants |
+| **Prerequisites** | Skim the persona overview |
+| **Expected outcome** | Understand why a phase is an agent and a role is a skill |
 
 ---
 
 ## Concept
 
-A **role skill** answers: "What is my responsibility?"
-A **stage agent** answers: "How is the team working right now, at this stage?"
+A **role skill** answers: "What responsibility am I applying?" A **stage agent** answers: "How should Copilot behave in this phase?"
 
-Both are necessary and complementary, and they sit on different primitives for a
-reason. A role travels with you across all four stages, so it loads automatically
-from its description and never needs selecting. A stage is a shared phase with a
-start, a definition of done, and a handoff, so selecting it deliberately is the
-point.
-
-One person may cover the Developer and Technical Lead roles, but in Stage 1 that
-person still selects `@archaeologist`, because the entire team is reading the
-legacy system at that time. Their two role skills compose into it.
+Both are necessary and complementary. In the individual challenge, one participant covers all 10 roles, and those role skills load automatically by description. You deliberately select only the current stage agent because each stage has different boundaries, allowed outputs, and definition of done.
 
 > [!NOTE]
-> There are five agents, not fifteen. The four stage agents plus `@dba`, whose
-> data lifecycle spans every stage and therefore fits in none of them. See
-> [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
+> The challenge uses three stage agents — `@archaeologist`, `@architect`, and `@builder` — plus cross-stage `@dba`. `@evolution` remains in the repository for the longer SDLC kit, but it is not used in the individual challenge, which ends at Stage 3 and judge validation. See [ADR-0003](adr/0003-individual-challenge-format.md).
 
 ---
 
-## Why there are four agents
-
-The workshop has four working modes. Each mode requires different Copilot behavior.
+## Why there are three challenge stage agents plus `@dba`
 
 | Stage | Working mode | Agent | Primary rule |
 |---|---|---|---|
-| 1 — Archaeology | Observe and catalog | `@archaeologist` | Do not write code |
-| 2 — Modern Specification | Structure and decide | `@architect` | Do not accept a requirement without legacy evidence |
-| 3 — Implementation | Build and verify | `@builder` | Do not code without a REQ-ID and corresponding test |
-| 4 — Evolution | Delegate and review | `@evolution` | Do not accept an AI-generated pull request without human review |
+| 1 — Archaeology | Observe and catalog | `@archaeologist` | Do not write code; cite legacy evidence |
+| 2 — Specification | Structure and decide | `@architect` | Do not accept a requirement without `source_legacy:` |
+| 3 — Implementation and data migration | Build, migrate, and verify | `@builder` | Do not code without a REQ-ID and test path |
+| Cross-stage data lifecycle | Discover, map, load, reconcile, recover | `@dba` | Do not replace migrated data with seed data |
 
-Stage 1 is read-only **for legacy inputs** but writes the team's discovery
-artifacts. Stage 3 writes reviewed implementation and tests. Separating these
-bounds makes the workflow clearer; it does not mean Stage 1 cannot generate documentation.
+Stage 1 is read-only **for legacy inputs** but writes discovery artifacts. Stage 2 writes traceable requirements and design. Stage 3 writes code, migration artifacts, tests, and evidence. Separating these bounds makes the workflow clearer.
 
 ---
 
@@ -68,28 +53,28 @@ bounds makes the workflow clearer; it does not mean Stage 1 cannot generate docu
 
 ---
 
-## How to use the agents during the day
+## How to use the agents during the challenge
 
-- [ ] **Start with the stage, not individual preference.** Check the schedule in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md).
+- [ ] **Start with the stage.** Check [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) for the current budget and self-checkpoint.
 - [ ] **Select the stage agent in Copilot Chat.** Example: `@architect` in Stage 2.
-- [ ] **Also read your `PERSONA.md`.** It describes what you, as a person, should observe during that stage.
-- [ ] **Use the stage prompts.** They turn conversation into a verifiable artifact.
-- [ ] **Stop at the gate.** Advance only when the stage's Definition of Done is satisfied.
+- [ ] **Use role personas as checklists.** You cover Product Owner through Tech Writer yourself; the role skills compose automatically.
+- [ ] **Call on `@dba` for data work.** Use it during discovery, mapping, loading, reconciliation, and rerun/recovery evidence.
+- [ ] **Stop at C1, C2, and C3.** Advance only when the self-check definition of done is satisfied.
 
 ---
 
 ## Interaction flow
 
-During Stage 2, the Requirements Engineer can bring a confirmed finding to the Software Architect, who coordinates the stage with `@architect`.
+During Stage 2, bring a confirmed finding to `@architect` and ask for traceable requirements:
 
 ```text
 @architect
-We have this rule extracted from the legacy system:
+I confirmed this rule in the legacy sources:
 "<confirmed rule>"
 Help structure it in EARS with a REQ-ID, acceptance criteria, and source_legacy.
 ```
 
-The artifact must record only the team's evidence:
+The artifact must record only evidence you reviewed:
 
 ```yaml
 REQ-XXX:
@@ -103,10 +88,7 @@ REQ-XXX:
 
 ## Rule: no supplied exercise answers
 
-Agents guide reading and record participant-reviewed evidence. They do not use
-a worked solution as a substitute for discovery, and they do not answer or
-close mysteries without accountable validation. Persona prompts can select the
-relevant specialist, such as `@dba`, within the current stage's boundaries.
+Agents guide reading and record participant-reviewed evidence. They do not use a worked solution as a substitute for discovery, and they do not answer or close mysteries without accountable validation. Persona prompts can select the relevant specialist, such as `@dba`, within the current stage's boundaries.
 
 | If you ask... | The agent responds... |
 |---|---|
@@ -121,7 +103,7 @@ relevant specialist, such as `@dba`, within the current stage's boundaries.
 You understand the model when you can explain these three statements to someone else:
 
 1. A role skill defines a responsibility and loads itself; a stage agent defines a phase and is selected.
-2. The stage agent changes throughout the day; your two roles remain the same.
+2. The stage agent changes during the challenge; the 10 role responsibilities remain available automatically.
 3. Every important artifact must survive outside chat in a version-controlled file.
 
 ---
@@ -130,7 +112,7 @@ You understand the model when you can explain these three statements to someone 
 
 - [Agent kits](../06-stage-agents/README.md)
 - [Persona-agent matrix](persona-agent-matrix.md)
-- [Complete SDLC flow](sdlc-flow-guide.md)
+- [Challenge flow](../00-TEAM-FLOW.md)
 - [Persona kits](../05-personas/README.md)
 
 ---
@@ -139,6 +121,6 @@ You understand the model when you can explain these three statements to someone 
 
 | Previous | Next |
 |---|---|
-| [Persona-Agent Matrix](persona-agent-matrix.md)<br/><sub>Intensity by persona and stage.</sub> | [SDLC Flow](sdlc-flow-guide.md)<br/><sub>Contracts between pairs.</sub> |
+| [Persona-Agent Matrix](persona-agent-matrix.md)<br/><sub>Role checklist by stage.</sub> | [Challenge Flow](../00-TEAM-FLOW.md)<br/><sub>Schedule and self-checkpoints.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

@@ -18,7 +18,7 @@ tags: ["template", "bounded-contexts", "architect", "stage-2"]
 > **Path:** [Team Kit](../../README.md) › [Stage 2](../README.md) › Templates › **bounded-contexts**
 
 > [!NOTE]
-> This file is a TEMPLATE. Copy it to your team's repository and fill it with actual data. Do not edit the original.
+> This file is a TEMPLATE. Copy it to your participant's repository and fill it with actual data. Do not edit the original.
 
 ---
 

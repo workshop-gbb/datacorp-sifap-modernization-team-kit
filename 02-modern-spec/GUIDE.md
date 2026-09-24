@@ -1,16 +1,16 @@
-# Stage 2 — Specification (60 min)
+# Stage 2 — Specification (40 min)
 
 > **Path:** [Team Kit](../README.md) › [Stage 2](README.md) › **GUIDE**
 
-**This guide leads Pair 2 step by step through creating the Spec-Kit artifacts: traceable EARS requirements, a technical plan, and implementable tasks, from the start through the H2 handoff.**
+**This guide leads the participant using `@architect` step by step through creating the Spec-Kit artifacts: traceable EARS requirements, a technical plan, and implementable tasks, from the start through checkpoint C2.**
 
-![Stage 2](https://img.shields.io/badge/Stage-2%20%C2%B7%20Specification-171717?style=flat-square) ![Duration 60 min](https://img.shields.io/badge/Duration-60%20min-737373?style=flat-square) ![Time 14:00–15:00](https://img.shields.io/badge/Time-14%3A00--15%3A00-A3A3A3?style=flat-square)
+![Stage 2](https://img.shields.io/badge/Stage-2%20%C2%B7%20Specification-171717?style=flat-square) ![Duration 40 min](https://img.shields.io/badge/Duration-40%20min-737373?style=flat-square) ![Time 14:50–15:30](https://img.shields.io/badge/Time-14%3A50--15%3A30-A3A3A3?style=flat-square)
 
 | Field | Value |
 |---|---|
-| **Target audience** | Pair 2 (Enterprise Architect + Software Architect); DBA co-designs data migration; Pair 1 validates scope; QA defines validation; Pair 5 reviews clarity |
-| **Prerequisites** | H1 handoff accepted; legacy `.NSN` programs and DDMs read |
-| **Estimated time** | 60 min |
+| **Target audience** | Participant using `@architect`, covering Enterprise Architect, Software Architect, Product Owner, QA, and Tech Writer responsibilities; use `@dba` for migration design |
+| **Prerequisites** | C1 checkpoint accepted; legacy `.NSN` programs and DDMs read |
+| **Estimated time** | 40 min |
 | **Stage** | Stage 2 — Specification |
 | **Expected outcome** | `.spec/<NNN>-<feature>/spec.md`, `plan.md`, and `tasks.md` with complete traceability |
 
@@ -18,9 +18,9 @@
 
 ## Concept: Spec-Driven Development
 
-Spec-Driven Development (SDD) is the practice of writing the feature specification, requirements, technical plan, and tasks, before writing any code. The goal is to ensure that everyone on the team understands what must be built, why, and how to verify that it was built correctly.
+Spec-Driven Development (SDD) is the practice of writing the feature specification, requirements, technical plan, and tasks, before writing any code. The goal is to ensure that everyone on the participant understands what must be built, why, and how to verify that it was built correctly.
 
-For SIFAP, this means that before creating the benefit calculation endpoint, the team documents exactly which rule from the original `.NSN` program is being modernized, the acceptance criteria, and the tests that validate the behavior.
+For SIFAP, this means that before creating the benefit calculation endpoint, the participant documents exactly which rule from the original `.NSN` program is being modernized, the acceptance criteria, and the tests that validate the behavior.
 
 GitHub Spec-Kit automates this flow with slash commands in Copilot Chat.
 
@@ -115,11 +115,11 @@ table is not automatically a ready-made bounded context.
 
 ## Timed schedule
 
-DBA and QA work with Architecture throughout this interval. Use the
+DBA and QA responsibilities stay active throughout this interval. Use the
 [data migration guide](../docs/DATA-MIGRATION.md) and [blank records](../docs/data-migration/)
 as supporting evidence, linked from the feature's formal Spec-Kit artifacts:
 
-| Artifact | Data work before H2 |
+| Artifact | Data work before C2 |
 |---|---|
 | `spec.md` | PO/RE define authorized listing, search, detail access, and complete beneficiary coverage; QA defines measurable acceptance and traceable requirements |
 | `plan.md` | DBA + architects document source-to-target fields and relationships, snapshot boundary, extraction contract, encoding, null/date/precision and MU/PE handling, load order, rejects, rerun/resume, and target recovery |
@@ -132,12 +132,11 @@ not an acceptable plan.
 
 | Time | Activity | Output |
 |---|---|---|
-| 14:00–14:05 | Confirm the H1 handoff evidence and select a thin feature. | `NNN-<feature>` name and PO-approved scope. |
-| 14:05–14:25 | Run `/write-ears-spec` and `/speckit.clarify`. | `.spec/<NNN>-<feature>/spec.md` with traceable requirements. |
-| 14:25–14:40 | Run `/speckit.plan` and `/design-modular-monolith`. | `research.md`, `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md`. |
-| 14:40–14:50 | Run `/speckit.tasks`. | Prioritized `tasks.md`, including business-rule tests. |
-| 14:50–14:55 | Run `/speckit.analyze` and fix blocking gaps. | Consistent references and artifacts. |
-| 14:55–15:00 | Conduct the H2 handoff. | Scope, formal files, and first task for Pairs 3 and 4. |
+| 14:50–14:55 | Confirm the C1 checkpoint evidence and select the fixed beneficiary consultation slice. | `NNN-<feature>` name and PO-approved scope. |
+| 14:55–15:10 | Run `/write-ears-spec` and `/speckit.clarify`. | `.spec/<NNN>-<feature>/spec.md` with traceable requirements. |
+| 15:10–15:20 | Run `/speckit.plan` and `/design-modular-monolith`. | `research.md`, `plan.md`, `data-model.md`, `contracts/`, and `quickstart.md`. |
+| 15:20–15:25 | Run `/speckit.tasks`. | Prioritized `tasks.md`, including business-rule and data migration tests. |
+| 15:25–15:30 | Run `/speckit.analyze`, fix blocking gaps, and complete C2. | Consistent artifacts and first Stage 3 task. |
 
 > [!WARNING]
 > If a step consumes the available time, reduce the feature. Do not fill in requirements, contracts, architecture, or acceptance criteria based on assumptions.
@@ -155,7 +154,7 @@ not an acceptable plan.
 - [ ] **Run `/speckit.tasks`.** Break the plan into small tasks with tests in `tasks.md`.
 - [ ] **Run `/speckit.analyze`.** Fix gaps between the spec, plan, and tasks.
 - [ ] **Record scope decisions.** Fill in [`scope-decisions.md`](scope-decisions.md) with what was selected, deferred, or marked greenfield.
-- [ ] **Conduct the H2 handoff.** Present live to Pairs 3 and 4 (see below).
+- [ ] **Conduct the C2 checkpoint.** Self-verify the artifacts against the criteria below before switching to `@builder`.
 
 ---
 
@@ -163,13 +162,13 @@ not an acceptable plan.
 
 - Record what was selected, deferred, or marked greenfield in [`scope-decisions.md`](scope-decisions.md), linking the decision to the folder in `.spec/`.
 - Use [`ADR-TEMPLATE.md`](ADR-TEMPLATE.md) only for a decision that blocks the plan. The stage has no ADR quantity target.
-- A context sketch or diagram may support the conversation, but C4 L1/L2/L3 and a complete architecture are not prerequisites for the H2 handoff. The necessary technical rationale belongs in `plan.md`.
+- A context sketch or diagram may support the conversation, but C4 L1/L2/L3 and a complete architecture are not prerequisites for the C2 checkpoint. The necessary technical rationale belongs in `plan.md`.
 
 ---
 
-## H2 handoff
+## C2 checkpoint
 
-Pair 2 presents live to Pairs 3 and 4:
+Before Stage 3, the participant confirms:
 
 1. The `.spec/<NNN>-<feature>/` folder path.
 2. The selected feature, requirements, and their `source_legacy:` entries.
@@ -185,9 +184,9 @@ Pair 2 presents live to Pairs 3 and 4:
 - [ ] `tasks.md` includes tests alongside business-rule implementation.
 - [ ] DBA and architects approved the extraction, mapping, load, and recovery design from measured source evidence.
 - [ ] QA defined full-population reconciliation, reject accounting, and authorized paginated listing/search/detail checks before loading data.
-- [ ] PO approved consultation coverage; unresolved extraction or mapping blockers are recorded, not bypassed to accept H2.
+- [ ] PO approved consultation coverage; unresolved extraction or mapping blockers are recorded, not bypassed to accept C2.
 - [ ] Scope decisions are recorded in `02-modern-spec/`.
-- [ ] The PO confirmed the scope and the H2 handoff occurred by 15:00.
+- [ ] The PO responsibility confirmed the scope and checkpoint C2 occurred by 15:30.
 
 ---
 
@@ -217,6 +216,6 @@ Pair 2 presents live to Pairs 3 and 4:
 
 | Previous | Next |
 |---|---|
-| [Stage 1 — Archaeology](../01-archaeology/README.md)<br/><sub>Archaeology summary and links to the detailed GUIDE.</sub> | [Stage 3 — Implementation](../03-implementation/GUIDE.md)<br/><sub>15:00–16:10 · Java 21 + Spring Boot + Next.js, with tests.</sub> |
+| [Stage 1 — Archaeology](../01-archaeology/README.md)<br/><sub>Archaeology summary and links to the detailed GUIDE.</sub> | [Stage 3 — Implementation](../03-implementation/GUIDE.md)<br/><sub>15:30–17:10 · Java 21 + Spring Boot + Next.js, with tests and submission.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

@@ -13,7 +13,7 @@ The target system is a single Spring Boot application with clear internal module
 
 Why a Modular Monolith rather than microservices:
 
-- **Workshop constraint**: 8 hours is not enough time to manage distributed systems, service discovery, and inter-service communication.
+- **Workshop constraint**: the 14:00-17:40 challenge window is not enough time to manage distributed systems, service discovery, and inter-service communication.
 - **Complexity budget**: One deployable avoids distributed-service coordination while the team establishes ownership and migration behavior. This is a design rationale, not a measured cost/benefit percentage.
 - **Migration path**: A well-structured Modular Monolith can be decomposed into microservices later if necessary. The reverse is much harder.
 
@@ -65,7 +65,7 @@ coverage and Developer exposes the migrated records through API and UI.
 - Separate Flyway schema evolution from record migration. An empty schema or newly generated PostgreSQL fixtures cannot prove an Adabas migration.
 - Keep imported domain data behind its owning module's interfaces; do not expose staging tables directly as application APIs or bypass authorization for migration validation.
 - Acceptance includes all beneficiaries in the agreed authorized population, with paginated listing, search, and detail queries over PostgreSQL. Rejected records must be accounted for, but unresolved beneficiary gaps still block complete consultation.
-- Require independent reconciliation and tested rerun/recovery before H3 data acceptance. Keep source records and credentials out of Git, prompts, and public logs.
+- Require independent reconciliation and tested rerun/recovery before C3 data acceptance. Keep source records and credentials out of Git, prompts, and public logs.
 
 ## JPA Mapping from Adabas FDT
 

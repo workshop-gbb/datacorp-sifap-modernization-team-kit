@@ -5,122 +5,89 @@
 
 > **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Persona-Agent Matrix**
 
-**Maps each persona to every stage agent** — shows who leads, supports, or observes at each point in the day.
+**Maps each role persona to the stage agents used in the individual challenge.** One participant covers every role; this matrix is a role-by-stage checklist, not an assignment chart.
 
 | Field | Value |
 |---|---|
-| **Target audience** | The entire team |
-| **When to consult** | At the start of each stage and when forming pairs |
-| **Expected outcome** | Clarity about the expected engagement level for each persona |
+| **Target audience** | Individual workshop participants |
+| **When to consult** | At the start of each stage and before each self-checkpoint |
+| **Expected outcome** | You know which responsibility to emphasize while using the current stage agent |
 
 ---
 
 ## How to read this matrix
 
-1. Find the row for your role.
-2. Read across to see your intensity level at each stage.
-3. For stages where you are the **Lead** or **Support**, read the detailed guidance below.
-4. Open the README for the current stage's agent in [`06-stage-agents/`](../06-stage-agents/) to see the complete flow.
+1. Start the stage agent listed for the current challenge stage.
+2. Read down the column and apply the relevant role responsibilities yourself.
+3. Use `@dba` whenever data discovery, mapping, migration, reconciliation, or rerun/recovery evidence is involved.
+4. Stop at C1, C2, and C3 to verify the artifacts before moving on.
 
 > [!NOTE]
-> **Rows are skills; columns are agents.** You select the column once per stage
-> with `@name`. Your row loads automatically from its skill description and
-> composes into whichever column is active — there is nothing to re-select. The
-> one row that is also an agent is the DBA, because its lifecycle spans every
-> column. See [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md).
+> **Rows are skills; columns are agents.** You select the column once per stage with `@name`. Role rows load automatically from skill descriptions and compose into whichever stage agent is active. The DBA is also an agent because its data lifecycle spans every stage. See [ADR-0002](adr/0002-team-roles-as-skills-not-agents.md) and [ADR-0003](adr/0003-individual-challenge-format.md).
 
 ---
 
-## The matrix
+## The challenge matrix
 
-| # | Persona | @archaeologist | @architect | @builder | @evolution |
+| # | Persona | Stage 1 `@archaeologist` | Stage 2 `@architect` | Stage 3 `@builder` | Final judge validation |
 |---|---|---|---|---|---|
-| 01 | Product Owner | Observer | Support | Observer | Support |
-| 02 | Requirements Engineer | **Lead** | Support | Observer | Observer |
-| 03 | Enterprise Architect | Support | Support | Observer | Observer |
-| 04 | Software Architect | Observer | **Lead** | Support | Observer |
-| 05 | Technical Lead | Support | Support | Support | **Technical co-lead** |
-| 06 | Developer | Observer | Observer | **Lead** | Support |
-| 07 | DBA | **Data lead** | **Data lead** | **Data lead** | **Data lead** |
-| 08 | QA Engineer | Support | Support | Support | Support |
-| 09 | DevOps Engineer | Support | Support | Support | **Lead (Pair 5)** |
-| 10 | Tech Writer | Support | Support | Support | **Lead (Pair 5)** |
-
-**Lead** — directs use of the agent and is responsible for stage deliverables.
-**Support** — contributes actively and works with the lead.
-**Observer** — follows the chat and is ready to help when their specialty is needed.
-
-**Data lead** — owns the [data lifecycle](DATA-MIGRATION.md) across all stages,
-starting with populated-source readiness before Stage 1. This does not replace
-the stage lead: DBA co-designs with architects, QA independently verifies, and PO
-accepts coverage and consultation results.
+| 01 | Product Owner | Confirm business meaning and target beneficiary population | Decide v1 scope and acceptance criteria | Validate real migrated-data behavior | Accept or record blockers |
+| 02 | Requirements Engineer | Capture candidate rules with evidence | Write EARS requirements with REQ-IDs and `source_legacy:` | Keep code/tests tied to requirements | Verify traceability |
+| 03 | Enterprise Architect | Identify external systems, batch sources, and constraints | Validate context and integration decisions | Check implementation still fits context | Review unresolved architecture blockers |
+| 04 | Software Architect | Observe boundaries emerging from legacy evidence | Define module boundaries, ADRs, and implementation plan | Guard boundaries during code generation | Confirm deviations are documented |
+| 05 | Technical Lead | Track risks and sequence | Keep tasks small and implementable | Enforce standards and self-review before PR | Confirm C3 submission readiness |
+| 06 | Developer | Understand legacy behavior before coding | Estimate implementation path from tasks | Implement Java/Next.js slice and tests | Fix judge-reported defects if rejected |
+| 07 | DBA | Profile DDM/FDT fields and source population | Design source-to-target mapping and recovery | Load PostgreSQL, reconcile, and prove rerun safety | Prove no unexplained losses |
+| 08 | QA Engineer | Define evidence needed for acceptance | Define tests and reconciliation checks | Run happy/error paths and data checks | Verify all required tests and data evidence |
+| 09 | DevOps Engineer | Confirm local tools and pre-work readiness | Review execution constraints | Keep required CI jobs green for submission | Provide CI evidence |
+| 10 | Tech Writer | Maintain glossary and discovery notes | Keep spec/ADRs readable and consistent | Update README/run notes from real commands | Ensure checklist and PR text are clear |
 
 ---
 
-## Guidance by cell
+## Stage checklists
 
-### Stage 1 — @archaeologist
+### Stage 1 — `@archaeologist` + `@dba`
 
-| Persona | What you do |
-|---|---|
-| **Requirements Engineer (Lead)** | Leads exploration. Opens each Natural program, asks the agent to help decode it, and captures business rules as draft requirements. Owns the rule drafts. |
-| Tech Writer (Support) | Builds the domain glossary in real time. Every new term — variable name, field label, or subroutine purpose — enters the glossary with a definition. |
-| Enterprise Architect (Support) | Focuses on the big picture: which external systems does the legacy code call? Where do batch inputs originate? Starts drafting the system context. |
-| DBA (Data lead) | Confirms source readiness and supported extraction, profiles the measured population with QA, and documents DDM/FDT fields, MU/PE occurrences, relationships, and anomalies. |
-| Product Owner (Observer) | Listens and validates. When the team proposes an interpretation of a business rule, confirms or challenges it based on domain knowledge. |
-| Other personas | Every participant reads their assigned sources and records evidence. "Observer" refers to the specialist discussion, not exemption from Stage 1 reading. |
+- Read the Natural/Adabas sources for the fixed capability.
+- Capture rules, glossary terms, data fields, relationships, and open questions with source citations.
+- Agree the complete authorized beneficiary population for migration and consultation.
+- Do not write requirements without evidence; record unknowns honestly.
 
-### Stage 2 — @architect
+**C1 self-check:** discovery artifacts cite sources, data facts are recorded, and no rule is promoted without evidence.
 
-| Persona | What you do |
-|---|---|
-| **Software Architect (Lead)** | Leads bounded-context definition. Uses the Stage 1 data map and call graph to identify natural boundaries. Draws C4 diagrams. Writes the first ADRs. |
-| Requirements Engineer (Support) | Converts Stage 1 business rules into formal EARS requirements with `REQ-NNN` IDs. Every requirement needs acceptance criteria. Works with the Software Architect to map requirements to bounded contexts. |
-| Enterprise Architect (Support) | Validates the system-context diagram. Ensures integration points — batch feeds, external APIs, and authentication — are captured. Reviews ADRs for architectural consistency. |
-| Product Owner (Support) | Prioritizes requirements. With limited time, helps decide what is mandatory versus desirable. |
-| DBA (Data lead) | Co-designs source-to-target mappings, snapshot/extraction, staging/load, reject handling, rerun/resume and recovery with architects. |
-| QA Engineer (Support) | Defines independent reconciliation and full beneficiary listing/search/detail checks before implementation. |
-| Technical Lead (Observer) | Starts considering implementation order. Which bounded context should be built first? What are the dependencies? |
-| Other personas (Observers) | Review the emerging specification and flag inconsistencies from their specialties. |
+### Stage 2 — `@architect` + `@dba`
 
-### Stage 3 — @builder
+- Convert confirmed rules into EARS requirements with REQ-IDs and `source_legacy:`.
+- Define scope, out-of-scope, module boundaries, and ADRs only for real decisions.
+- Design migration, reject handling, reconciliation, rerun/resume, and recovery.
+- Define tests for listing, search, detail, and data reconciliation before coding.
 
-| Persona | What you do |
-|---|---|
-| **Developer (Lead)** | Writes code. Uses the builder agent to generate JPA entities, Spring services, REST controllers, and Next.js pages. Every code segment traces to a `REQ-NNN`. |
-| DBA (Data lead) | Creates the schema and executes the approved snapshot-to-PostgreSQL load with source lineage and record accounting. A new test seed is not migrated data. |
-| QA Engineer (Support) | Writes tests with the Developer. For each service, produces at least one happy-path test and one error-path test. Monitors coverage and flags gaps. |
-| Technical Lead (Support) | Reviews code as it is produced. Checks for standard violations: no field `@Autowired`, no `null` returns, and no TypeScript `any`. Merges pull requests. |
-| Software Architect (Support) | Validates that implementation matches design. Flags early deviations from bounded-context boundaries. |
-| Other personas (Observers) | Remain available for questions. The Developer may need domain clarification that only the Product Owner or Requirements Engineer can provide. |
+**C2 self-check:** formal artifacts are traceable, implementation tasks are small, and data acceptance is testable.
 
-### Stage 4 — @evolution
+### Stage 3 — `@builder` + `@dba`
 
-| Persona | What you do |
-|---|---|
-| **Technical Lead (Technical co-lead)** | Prepares a bounded issue and reviews an available coding-agent PR; preserves actual status and integration gates. |
-| DevOps Engineer (Stage lead, Pair 5) | Coordinates the stage and validates scoped CI/IaC if relevant; no provisioning is required or authorized. |
-| QA Engineer (Support) | Validates that CI includes every quality gate: lint, build, and test. Reviews test results for AI-generated pull requests. |
-| Developer (Support) | Reviews AI-generated code for correctness. Knows the codebase and detects logical errors that automated checks may miss. |
-| Tech Writer (Stage lead, Pair 5) | Records actual outcomes and sanitized evidence; prepares later retrospective notes without generating participants' answers. |
-| DBA (Data lead) | With QA, verifies reconciliation, rerun/recovery, and query coverage across all authorized beneficiaries; unresolved data gaps block acceptance. |
-| Product Owner (Support) | Checks real listing/search/detail results and records acceptance or explicit blockers without silently reducing the population. |
-| Other personas (Observers) | Contribute retrospective observations: what surprised them and what they would do differently. |
+- Implement only the scoped consultation capability.
+- Populate PostgreSQL from the approved source route; do not replace migration with sample seed data.
+- Run backend `mvn verify` and frontend tests if a frontend exists.
+- Keep required CI green and document real commands/results.
+
+**C3 self-check:** CI green, tests pass, every requirement is traceable, source count = loaded + explained rejects, rerun has no duplicates, and listing/search/detail cover the complete migrated beneficiary population.
 
 ---
 
 ## Suggested reading order
 
-- [ ] Read the `PERSONA.md` for your role in [`05-personas/`](../05-personas/) — understand your responsibilities.
-- [ ] Read your row in this matrix — understand your intensity at each stage.
-- [ ] At the start of each stage, open the stage agent's README in [`06-stage-agents/`](../06-stage-agents/).
-- [ ] Activate the current stage agent in Copilot Chat and begin working.
+- [ ] Read [OVERVIEW.md](../05-personas/OVERVIEW.md) to see the one-person role checklist.
+- [ ] Read the `PERSONA.md` files most relevant to the current stage.
+- [ ] Open the current stage agent README in [`06-stage-agents/`](../06-stage-agents/).
+- [ ] Activate the stage agent in Copilot Chat and begin working.
 
 ## References
 
 - [Agent kits](../06-stage-agents/README.md)
 - [Agent architecture](4-agents-explained.md)
-- [Consolidated persona kits](../05-personas/)
+- [Challenge flow](../00-TEAM-FLOW.md)
+- [Persona kits](../05-personas/README.md)
 
 ---
 
@@ -128,6 +95,6 @@ accepts coverage and consultation results.
 
 | Previous | Next |
 |---|---|
-| [Four Agents Explained](4-agents-explained.md)<br/><sub>Why there are four agents.</sub> | [SDLC Flow](sdlc-flow-guide.md)<br/><sub>Contracts between pairs.</sub> |
+| [Four Agents Explained](4-agents-explained.md)<br/><sub>Why the challenge uses stage agents plus `@dba`.</sub> | [Challenge Flow](../00-TEAM-FLOW.md)<br/><sub>Schedule and self-checkpoints.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

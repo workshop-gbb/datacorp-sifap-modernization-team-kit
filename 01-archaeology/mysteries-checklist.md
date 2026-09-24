@@ -6,8 +6,8 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs, complete during Stage 1 |
-| **Prerequisites** | Read the assigned programs |
+| **Target audience** | Individual participant, complete during Stage 1 |
+| **Prerequisites** | Read the programs and DDMs needed for the fixed target capability |
 | **Stage** | Stage 1: Archaeology |
 | **Expected outcome** | A list of unanswered questions with traceability and an owner |
 
@@ -18,36 +18,36 @@
 
 ## The denominator is 20
 
-SIFAP, the Payment Inspection and Administration System, contains **20 canonical open questions**: business rules, contradictions, and decisions that were never documented and exist only in the code. There are **four per pair**, following the **two Obvious + one Medium + one Difficult** progression.
+SIFAP, the Payment Inspection and Administration System, contains **20 canonical open-question slots**: business rules, contradictions, and decisions that were never documented and exist only in the code. They are grouped by investigation area and difficulty so an individual participant can use the IDs relevant to the fixed consultation capability.
 
 | Rule | Value |
 |---|---|
 | Total canonical open questions for the group | **20** (`SIFAP-M-01` … `SIFAP-M-20`) |
-| Per pair | **4** |
-| Complete pair | 4 of 4 |
-| Complete group | **≥16 of 20**, with no pair below 2 |
+| Per investigation area | **4** |
+| Capability scope | IDs relevant to consulted beneficiary list/search/detail and validation rules |
+| Complete challenge record | Relevant IDs recorded, with blockers explicit for unread areas |
 
 > [!NOTE]
-> **Why use a fixed number.** Without a denominator, each pair reported a different quantity after reading exactly the same material, a variation of more than 30 items depending on aggregation granularity and how many artifacts each person opened. The denominator **does not change**: findings outside the list are **bonuses** recognized in the debrief, but they do not replace a missing canonical open question, and facilitators do not create canonical IDs during the workshop.
+> **Why use a fixed number.** Without a denominator, participants report different quantities after reading the same material, depending on aggregation granularity and how many artifacts they open. The denominator **does not change**: findings outside the list are **bonuses** recognized in the debrief, but they do not replace a missing canonical open question, and facilitators do not create canonical IDs during the workshop.
 
 Eight of the 20 are **two-sided**: they count only with both pieces of evidence (code **and** DDM, or code **and** legacy document). Comparing sources is required.
 
-### Where to look by pair
+### Where to look by investigation area
 
 The labels indicate the open question's **area**, never the finding.
 
-| Pair | Domain | IDs | Programs |
+| Area | Domain | IDs | Programs |
 |---|---|---|---|
-| 1 | Registration | `M-01` … `M-04` | `CADBENEF`, `CADDEPEN`, `CADPROG` |
-| 2 | Batch | `M-05` … `M-08` | `BATCHPGT`, `BATCHREL`, `BATCHCON` |
-| 3 | Calculation | `M-09` … `M-12` | `CALCBENF`, `CALCCORR`, `CALCDSCT`\* |
-| 4 | Validation | `M-13` … `M-16` | `VALBENEF`, `VALDOCS`, `VALELEG` |
-| 5 | Queries and reports | `M-17` … `M-20` | `CONSBENF`, `RELPGT`, `RELAUDIT` |
+| Registration | Registration | `M-01` … `M-04` | `CADBENEF`, `CADDEPEN`, `CADPROG` |
+| Batch | Batch | `M-05` … `M-08` | `BATCHPGT`, `BATCHREL`, `BATCHCON` |
+| Calculation | Calculation | `M-09` … `M-12` | `CALCBENF`, `CALCCORR`, `CALCDSCT`\* |
+| Validation | Validation | `M-13` … `M-16` | `VALBENEF`, `VALDOCS`, `VALELEG` |
+| Queries and reports | Queries and reports | `M-17` … `M-20` | `CONSBENF`, `RELPGT`, `RELAUDIT` |
 
-\* `CALCDSCT.NSP` is supporting reading for Pair 3. It contains no canonical open question, but it is worth asking why it exists.
+\* `CALCDSCT.NSP` is supporting reading for calculation evidence. It contains no canonical open question, but it is worth asking why it exists.
 
 > [!TIP]
-> **If you are stuck for more than 40 minutes, ask the facilitator for a hint.** A hint does not cost points; remaining stuck takes you out of the exercise.
+> **If you are stuck for more than 20 minutes, ask workshop support and record the blocker.** A hint does not cost points; remaining stuck takes you out of the exercise.
 
 ---
 
@@ -70,9 +70,9 @@ The labels indicate the open question's **area**, never the finding.
 
 ---
 
-## Pair scorecard
+## Capability scorecard
 
-Complete this table with your pair's IDs (for example, Pair 2 completes `M-05` through `M-08`).
+Complete this table with the IDs relevant to the source members you read for the fixed capability.
 
 | Canonical ID | Found | Recorded in `mysteries-found.md` |
 |---|---|---|
@@ -97,7 +97,7 @@ None of these tips reveals a finding. They are all reusable legacy-code reading 
 6. **Ask, "Who writes to this field?"** Choose a DDM field and find every program that writes to it. Sometimes the answer is none.
 7. **Read commented-out code.** Disabled blocks reveal what the system once did and why it stopped.
 8. **Question `ESCAPE`, an `IF` without `ELSE`, and unconditional assignment.** Early exits and rules that always apply hide decisions that nobody recorded.
-9. **Cross-check the pair's three programs.** Several open questions appear only when you compare two files.
+9. **Cross-check the relevant programs and DDMs.** Several open questions appear only when you compare two files.
 
 ---
 

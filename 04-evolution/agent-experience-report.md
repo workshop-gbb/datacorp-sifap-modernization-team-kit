@@ -2,13 +2,13 @@
 
 > **Path:** [Team Kit](../README.md) › [Stage 4](README.md) › **Experience Report**
 
-**Complete this report during Stage 4. Record what actually happened. Positive and negative outcomes have equal value for team learning.**
+**Complete this report during Stage 4. Record what actually happened. Positive and negative outcomes have equal value for participant learning.**
 
-![Stage 4](https://img.shields.io/badge/Stage-4%20%C2%B7%20Evolution-171717?style=flat-square) ![Type Team report](https://img.shields.io/badge/Type-Team%20report-737373?style=flat-square) ![Complete during the stage](https://img.shields.io/badge/Complete-during%20the%20stage-A3A3A3?style=flat-square)
+![Stage 4](https://img.shields.io/badge/Stage-4%20%C2%B7%20Evolution-171717?style=flat-square) ![Type Participant report](https://img.shields.io/badge/Type-Participant%20report-737373?style=flat-square) ![Complete during the stage](https://img.shields.io/badge/Complete-during%20the%20stage-A3A3A3?style=flat-square)
 
 | Field | Value |
 |---|---|
-| **Target audience** | Entire team; Pair 5 coordinates completion |
+| **Target audience** | Entire participant; the participant coordinates completion |
 | **Prerequisites** | Stage 4 in progress or completed |
 | **Stage** | Stage 4 — Evolution |
 | **Expected outcome** | Factual account to improve future workshops |
@@ -18,13 +18,13 @@
 > Stage 4 targets one bounded issue or draft, not two issues or guaranteed PRs.
 > Mark unavailable or pending runs as such and leave extra sections not applicable.
 > Record execution status at 16:45-16:50; complete reflection during the
-> scheduled 17:30 retrospective. Do not overwrite existing observations.
+> scheduled 17:10-17:40 judge validation. Do not overwrite existing observations.
 
 ---
 
 | Field | Value |
 |---|---|
-| **Team** | `<!-- fill in -->` |
+| **Participant** | `<!-- fill in -->` |
 | **Date** | `<!-- YYYY-MM-DD -->` |
 | **Edition** | `<!-- fill in -->` |
 | **Participants** | `<!-- list members -->` |
@@ -89,7 +89,7 @@
 
 ---
 
-## 4. What surprised the team
+## 4. What surprised the participant
 
 > What did you not expect? Include positive or negative surprises.
 
@@ -147,9 +147,9 @@ Scale: 1 = Inadequate, 2 = Below expectations, 3 = Acceptable, 4 = Good, 5 = Exc
 
 ---
 
-## 8. Recommendations for other teams
+## 8. Recommendations for other participants
 
-> If another team were using the Agent for the first time, what would you tell them?
+> If another participant were using the Agent for the first time, what would you tell them?
 
 1. `<!-- fill in -->`
 2. `<!-- fill in -->`

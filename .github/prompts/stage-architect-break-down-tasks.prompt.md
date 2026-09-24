@@ -13,7 +13,7 @@ Turn the design of `.spec/<NNN>-<feature>/` into dependency-ordered, test-first 
 
 ## When to Invoke
 
-After `/design-modular-monolith` completed the design stage, before H2. For a Spec-Kit package use `/speckit.tasks`.
+After `/design-modular-monolith` completed the design stage, before C2. For a Spec-Kit package use `/speckit.tasks`.
 
 ## Preconditions
 

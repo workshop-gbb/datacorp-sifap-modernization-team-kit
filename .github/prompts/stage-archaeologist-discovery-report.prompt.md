@@ -1,6 +1,6 @@
 ---
 name: "discovery-report"
-description: "Consolidates the team's actual Stage 1 reading, source-data evidence, and unanswered mysteries into an honest H1 report."
+description: "Consolidates the participant's actual Stage 1 reading, source-data evidence, and unanswered mysteries into an honest C1 report."
 argument-hint: "team=<team-name>"
 agent: "archaeologist"
 tools: ["read", "search", "edit"]
@@ -11,11 +11,11 @@ tools: ["read", "search", "edit"]
 
 Consolidate findings the team actually produced during archaeology into
 `01-archaeology/discovery-report.md`. Preserve traceability and explicit gaps;
-never substitute a completed reference report or invent H1 acceptance.
+never substitute a completed reference report or invent C1 completion.
 
 ## When to Invoke
 
-During Stage 1 synthesis before the H1 conversation. A blocked draft is useful
+During Stage 1 synthesis before checkpoint C1. A blocked draft is useful
 when evidence is incomplete; it must not be labeled accepted.
 
 ## Preconditions
@@ -44,7 +44,7 @@ when evidence is incomplete; it must not be labeled accepted.
 - Add new source analysis, mystery answers, target mappings, or business conclusions during synthesis.
 - Invent counts, review dates, signatures, acceptance, or a selected feature.
 - Treat all supplied files as read because an inventory exists.
-- Turn blocked data readiness or unresolved beneficiary coverage into a completed H1.
+- Turn blocked data readiness or unresolved beneficiary coverage into a completed C1.
 - Change mystery status or promote a hypothesis automatically.
 
 ## Output Format
@@ -59,7 +59,7 @@ Use the template to update `01-archaeology/discovery-report.md`:
 ## Open questions and blockers
 ## Reviewed scope and boundary hypotheses
 ## Source artifact links and actual status
-## H1 evidence review and human acknowledgment
+## C1 evidence review and participant acknowledgment
 ```
 
 When an input is missing or only a placeholder, list it as `BLOCKED` or
@@ -99,9 +99,9 @@ You are the `@archaeologist`, synthesizing participant evidence.
 - Capture the PO's selected feature, deferrals, and complete authorized beneficiary scope.
 - Record only team-reviewed boundary hypotheses, labeled as hypotheses. Do not invent enough to meet a quota.
 
-**Step 5 - Prepare H1 review.**
+**Step 5 - Prepare C1 review.**
 
-- Use the H1 evidence-review template and leave each review pending unless actual human evidence is provided.
+- Use the C1 evidence-review template and leave each review pending unless actual human evidence is provided.
 - Hand off the report to Architecture, with DBA/QA readiness and unresolved blockers explicit.
 - Generate no requirements, target schema, or acceptance claims as part of this prompt.
 

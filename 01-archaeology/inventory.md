@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | Pair responsible for the initial scan |
+| **Target audience** | Individual participant doing the initial scan |
 | **Prerequisites** | Access to the `legacy-sifap/` directory |
 | **Stage** | Stage 1 — Archaeology, Step 1 |
 | **Expected outcome** | Accurate file counts, observed naming patterns, and a proposed reading scope |
@@ -15,7 +15,7 @@
 > Build this inventory without opening any program. Work only from file names and folder structure. It will be revised as the team extracts rules, maps dependencies, and records mysteries.
 
 **Date:** <!-- fill in: YYYY-MM-DD -->
-**Responsible pair:** <!-- fill in -->
+**Responsible participant:** <!-- fill in -->
 **Scanned path:** `01-archaeology/legacy-sifap/`
 
 ---

@@ -6,13 +6,13 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | All 5 team pairs |
-| **Prerequisites** | Local legacy corpus; DBA-led source-data readiness from [setup](../00-SETUP.md#source-data-readiness-dba-leads-before-stage-1) |
-| **Estimated time** | 90 min (11:00–12:00 + 13:30–14:00) |
+| **Target audience** | Individual participant covering all Stage 1 responsibilities |
+| **Prerequisites** | Local legacy corpus; source-data readiness pre-work completed before 14:00 |
+| **Estimated time** | 50 min (14:00–14:50) |
 | **Stage** | Stage 1 — Archaeology |
-| **Expected outcome** | Rules catalog, dependency map, glossary, discovery report, and measured data baseline |
+| **Expected outcome** | Rules catalog, dependency map, glossary, discovery report, and C1 self-check evidence |
 
-![Stage 1](https://img.shields.io/badge/Stage-1%20%C2%B7%20Archaeology-171717?style=flat-square) ![Mandatory gate](https://img.shields.io/badge/Gate-Hard%20Gate-404040?style=flat-square) ![All pairs in parallel](https://img.shields.io/badge/Pairs-All%20in%20parallel-737373?style=flat-square)
+![Stage 1](https://img.shields.io/badge/Stage-1%20%C2%B7%20Archaeology-171717?style=flat-square) ![Mandatory gate](https://img.shields.io/badge/Gate-Hard%20Gate-404040?style=flat-square) ![Individual challenge](https://img.shields.io/badge/Format-Individual%20challenge-737373?style=flat-square)
 
 > [!IMPORTANT]
 > **Read first:** [`LEGACY-EXPLORATION-CHECKLIST.md`](LEGACY-EXPLORATION-CHECKLIST.md) — mandatory gate before starting Stage 2. No EARS requirement is accepted without traceability to legacy code.
@@ -40,17 +40,15 @@ evidence actually supports the requirement.
 
 ## Where this fits in the workshop flow
 
-![Day timeline: pre-event, 4 stages, and integrated validation, with the three H1, H2, and H3 handoffs](../assets/timeline-stages.svg)
+See [Challenge flow](../00-TEAM-FLOW.md) for the 14:00-17:40 schedule, C1/C2/C3 self-checkpoints, and judge validation.
 
 ---
 
 ## Who works here
 
-All 5 pairs work in parallel, each responsible for 3 Natural programs. Pair 1 (Vision) leads the synthesis at the end of the stage. See [`GUIDE.md`](GUIDE.md) for the full assignment.
+The participant starts directly in `@archaeologist` at 14:00 and reads only the Natural programs and DDMs needed for the fixed target capability: consult, search, and view details for all migrated beneficiaries with discovered legacy validation rules. See [`GUIDE.md`](GUIDE.md) for the Stage 1 sequence.
 
-DBA leads data discovery across all four Adabas files; QA verifies baseline
-evidence independently. Vision agrees beneficiary population and consultation
-needs, and Architecture receives data-quality and extraction constraints at H1.
+The participant covers DBA, QA, Vision, and Architecture responsibilities themselves. The authorized Adabas source and extraction route are pre-work; Stage 1 records only the evidence needed for C1 and later judge verification.
 
 ---
 
@@ -58,7 +56,7 @@ needs, and Architecture receives data-quality and extraction constraints at H1.
 
 | File | Purpose |
 |---|---|
-| [`LEGACY-EXPLORATION-CHECKLIST.md`](LEGACY-EXPLORATION-CHECKLIST.md) | **Mandatory gate.** Program ownership by pair and completion criteria before Stage 2. |
+| [`LEGACY-EXPLORATION-CHECKLIST.md`](LEGACY-EXPLORATION-CHECKLIST.md) | **Mandatory gate.** Fixed capability reading scope and completion criteria before Stage 2. |
 | [`GUIDE.md`](GUIDE.md) | Step-by-step guide with a timed schedule. |
 | [`glossary.md`](glossary.md) | Glossary of SIFAP domain terms and abbreviations. |
 | [`business-rules-catalog.md`](business-rules-catalog.md) | Catalog of extracted business rules with mandatory `Source Program`. |
@@ -69,7 +67,7 @@ needs, and Architecture receives data-quality and extraction constraints at H1.
 | [Data-map template](templates/data-map.md) | `/map-source-data` generates the team's `data-map.md` during source reading. |
 | [Declaration dictionary template](templates/program-data-dictionary.md) | `/map-source-data` generates `program-data-dictionary.md` from examined members. |
 | [Reading coverage template](templates/reading-coverage.md) | Kickoff initializes the ledger; readers and QA record actual intervals, not copied completion. |
-| [H1 review template](templates/LEGACY-EXPLORATION-CHECKLIST.md) | Unfilled handoff evidence and approval record; the stage checklist remains authoritative. |
+| [C1 review template](templates/LEGACY-EXPLORATION-CHECKLIST.md) | Unfilled self-check evidence and approval record; the stage checklist remains authoritative. |
 | [Data migration records](../docs/data-migration/) | Blank records for source readiness, measured population, mapping, and reconciliation. |
 
 The legacy code is in [`legacy-sifap/`](legacy-sifap/) (shared by the kit).
@@ -77,9 +75,9 @@ The legacy code is in [`legacy-sifap/`](legacy-sifap/) (shared by the kit).
 These documents are generated **during archaeology** through guided prompts and
 human review. Templates remain unfilled; only the generated team artifacts
 receive findings. The kit contains no worked source map, declaration dictionary,
-completed reading ledger, or pre-approved H1 report.
+completed reading ledger, or pre-approved C1 report.
 
-These files are read-only exercise inputs. Do not modify them or use them to provision a lab; record findings in the stage artifacts.
+Legacy files under `legacy-sifap/` are read-only exercise inputs. Do not modify them or use them to provision a lab; record findings in the stage artifacts.
 
 ---
 
@@ -87,6 +85,6 @@ These files are read-only exercise inputs. Do not modify them or use them to pro
 
 | Previous | Next |
 |---|---|
-| [Team Kit](../README.md)<br/><sub>Main repository hub.</sub> | [Stage 1 GUIDE](GUIDE.md)<br/><sub>90-minute timed schedule for reading the legacy system and cataloging rules.</sub> |
+| [Team Kit](../README.md)<br/><sub>Main repository hub.</sub> | [Stage 1 GUIDE](GUIDE.md)<br/><sub>50-minute timed schedule for reading the legacy system and cataloging rules.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

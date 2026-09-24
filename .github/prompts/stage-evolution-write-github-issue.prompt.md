@@ -7,13 +7,17 @@ tools: ["read", "search", "edit", "github/*"]
 ---
 # /write-github-issue
 
+> [!NOTE]
+> Not used in the individual challenge (14:00-17:40). The challenge ends at Stage 3 and judge validation. See [ADR-0003](../../docs/adr/0003-individual-challenge-format.md).
+
+
 ## Objective
 
 Create a well-structured GitHub issue optimized for autonomous execution by the Copilot Agent (cloud). The issue has clear acceptance criteria, file path guidance, and REQ-ID traceability.
 
 ## When to Invoke
 
-At the beginning of Stage 4, when the team identifies work that can be delegated to the Copilot Agent.
+At the beginning of Stage 4, when the post-challenge team identifies work that can be delegated to the Copilot Agent.
 
 ## Preconditions
 
@@ -35,9 +39,9 @@ At the beginning of Stage 4, when the team identifies work that can be delegated
 
 ## What I Will NOT Do
 
-- Post the issue directly — the team reviews and posts it manually
+- Post the issue directly — the post-challenge team reviews and posts it manually
 - Write vague issues — every issue has specific acceptance criteria
-- Create issues for work the team must do itself (architectural decisions, security fixes)
+- Create issues for work the post-challenge team must do itself (architectural decisions, security fixes)
 - Skip the testing approach section — the Copilot Agent needs to know how to verify its work
 
 ## Output Format
@@ -69,7 +73,7 @@ A draft file at `04-evolution/issues/<slug>.md`:
 You are the `@evolution`. The team wants to delegate work to the Copilot Agent through a GitHub issue.
 
 **Step 1 — Understand the request.**
-Ask the team:
+Ask the post-challenge team:
 
 1. What do you want done? (1-2 sentences)
 2. Which bounded context does this affect?
@@ -84,7 +88,7 @@ Copy the verifiable criteria from `spec.md` for the provided REQ-IDs. If
 they are missing, record the gap and do not invent a ready-made answer.
 
 **Step 4 — List Affected Files.**
-Based on the team's input and a codebase search, list:
+Based on the post-challenge team's input and a codebase search, list:
 
 - Files to modify (with relative paths)
 - Files to create (with suggested paths following the package structure)
@@ -112,7 +116,7 @@ Suggest labels: `enhancement` or `bug`, the bounded context name, and `copilot-a
 **Step 8 — Write the draft.**
 Generate the output at `04-evolution/issues/<slug>.md`, where `<slug>` is a kebab-case version of the title. The team reviews this draft before posting it as an actual GitHub issue.
 
-Remind the team: this is a draft. Review it, adjust the scope if necessary, then post it manually through the GitHub UI or `gh issue create`.
+Remind the post-challenge team: this is a draft. Review it, adjust the scope if necessary, then post it manually through the GitHub UI or `gh issue create`.
 
 ## Invocation Example
 

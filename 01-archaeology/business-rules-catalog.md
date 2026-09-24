@@ -2,12 +2,12 @@
 
 > **Track:** [Team Kit](../README.md) › [Stage 1](README.md) › **Business Rules Catalog**
 
-**Artifact completed by the team during Stage 1.** Each pair extracts rules from its assigned `.NSN` programs and records them here with mandatory traceability to the source program.
+**Artifact completed during Stage 1.** The participant extracts rules from the `.NSN` programs and DDMs needed for beneficiary consultation and records them here with mandatory traceability to the source program.
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs—each pair completes its program section |
-| **Prerequisites** | Read the assigned `.NSN` programs |
+| **Target audience** | Individual participant completing sections for the source members read |
+| **Prerequisites** | Read the `.NSN`, `.NSP`, and `.ddm` evidence needed for the fixed capability |
 | **Stage** | Stage 1 — Archaeology |
 | **Expected outcome** | Catalog with `Source Program` completed for every candidate rule |
 
@@ -28,7 +28,7 @@
 | 1 | <!-- fill in --> | <!-- fill in: EARS pattern --> | <!-- fill in: file:line --> | <!-- fill in: Confirmed/Inferred/Mystery --> | <!-- fill in --> |
 
 > [!NOTE]
-> Duplicate the section above for each `.NSN` program read by your pair.
+> Duplicate the section above for each `.NSN`, `.NSP`, or `.ddm` source member that supplies a candidate rule.
 
 ---
 
@@ -46,7 +46,7 @@
 
 ## Definition of done
 
-- [ ] Every conditional block in the assigned programs was examined.
+- [ ] Every relevant conditional block in the read source members was examined.
 - [ ] Every rule cites `file:line`.
 - [ ] Every open question is recorded in `mysteries-found.md` without a conclusion.
 

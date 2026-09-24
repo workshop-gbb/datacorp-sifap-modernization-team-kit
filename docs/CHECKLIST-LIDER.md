@@ -1,142 +1,122 @@
-# Team Leader Checklist
+# Participant Self-Checklist
 
 ![Checklist](https://img.shields.io/badge/Type-Checklist-171717?style=flat-square)
-![Technical Lead Persona](https://img.shields.io/badge/Persona-Technical%20Lead-737373?style=flat-square)
-![Duration All day](https://img.shields.io/badge/Duration-All%20day-A3A3A3?style=flat-square)
+![Participant](https://img.shields.io/badge/Scope-Individual%20challenge-737373?style=flat-square)
+![Duration](https://img.shields.io/badge/Duration-14%3A00%E2%80%9317%3A40-A3A3A3?style=flat-square)
 
-> **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Leader Checklist**
+> **Path:** [Team Kit](../README.md) › [Docs](README.md) › **Participant Self-Checklist**
 
-**Chronological checklist for the Technical Lead** — from preparation through integrated data and application acceptance.
+**Chronological checklist for one participant** — use it at C1, C2, C3, and the finish line. The full schedule lives in [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md).
 
 | Field | Value |
 |---|---|
-| **Target audience** | Person with the Technical Lead persona (Pair 3) |
-| **Prerequisites** | Read [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) |
-| **Expected outcome** | Team maintains pace, handoffs include DBA/QA evidence, and acceptance is recorded honestly |
+| **Target audience** | Individual workshop participant |
+| **Prerequisites** | Setup complete before 14:00; read [`00-TEAM-FLOW.md`](../00-TEAM-FLOW.md) |
+| **Expected outcome** | Submission PR is ready for judge validation with honest evidence |
 
 ---
 
-## Before the workshop starts (D-1, previous evening)
+## Before 14:00 — pre-work only
 
-- [ ] **Check laptops** — five laptops have VS Code Insiders installed.
-- [ ] **Check GitHub accounts** — five accounts have active Copilot access (verify at <https://github.com/settings/copilot>).
-- [ ] **Check repository** — `workshop-team-XX` is created and cloned by everyone.
-- [ ] **Validate local tools** — Git, Java 21, Node, Docker, and Spec-Kit work on at least one laptop.
-- [ ] **Protect branch** — `develop` exists and is protected.
-- [ ] **Confirm attendance** — all five members are confirmed (one pair and two personas per person).
-
----
-
-## Hour-by-hour checkpoints
-
-### 10:00–11:00 · Setup and personas
-
-- [ ] **10:15** — Every laptop has opened the repository in VS Code.
-- [ ] **10:30** — Git, Java/Node, Docker, and Spec-Kit are validated on every laptop.
-- [ ] **10:45** — Everyone has read their two `PERSONA.md` files and confirmed that `.github/` is consolidated.
-- [ ] **10:55** — Everyone has tested one slash command from their persona.
-
-### 11:00–12:00 · Stage 1 — Archaeology (part 1)
-
-- [ ] **11:00** — The entire team has selected `@archaeologist` in Chat.
-- [ ] **11:10** — Every pair knows which three Natural programs it will read.
-- [ ] **11:10** — Every pair knows **which four canonical mysteries** it owns (`SIFAP-M-NN`; see [`mysteries-checklist.md`](../01-archaeology/mysteries-checklist.md)).
-- [ ] **11:30** — Two-minute stand-up: each pair states one finding.
-- [ ] **11:45** — Every pair has recorded evidence and questions from its assigned programs.
-
-> [!TIP]
-> **Mysteries use 20 investigation IDs** (four per pair). Check the
-> [difficulty and evidence ladder](../01-archaeology/mysteries-checklist.md),
-> not guessed answers. Apply the 20-minute escalation rule.
-
-### 13:30–14:00 · Stage 1 — Synthesis and Handoff H1
-
-- [ ] **13:35** — The catalog contains sources for rules considered for the scope.
-- [ ] **13:40** — Record actual discovery coverage against the 16/20 practice target, including missing IDs and evidence levels; do not confuse this with H1 acceptance.
-- [ ] **13:45** — Product Owner has selected one thin feature and recorded deferrals.
-- [ ] **13:50** — Facilitator has validated `LEGACY-EXPLORATION-CHECKLIST.md`.
-- [ ] **14:00** — **Handoff H1**: Pair 1 delivers `discovery-report.md` to Pair 2.
-
-> [!WARNING]
-> A candidate rule without source evidence cannot be promoted. Record it as
-> unconfirmed or deferred rather than inventing a citation. Human review checks
-> the catalogue; CI checks `source_legacy:` on formal requirements, not this table.
-
-### 14:00–15:00 · Stage 2 — Modern Specification
-
-- [ ] **14:05** — The team has selected `@architect`.
-- [ ] **14:30** — Product Owner has approved one thin feature.
-- [ ] **14:45** — `spec.md`, `plan.md`, and `tasks.md` are in the feature folder.
-- [ ] **15:00** — **Handoff H2**: formal artifacts delivered to Pairs 3 and 4.
-
-> [!WARNING]
-> Any REQ-ID without `source_legacy:` blocks the pull request. Check every requirement before the handoff.
-
-### 15:00–16:10 · Stage 3 — Implementation
-
-- [ ] **15:05** — The team has selected `@builder`.
-- [ ] **15:30** — DBA has applied the planned schema and started the approved snapshot load; QA checks record accounting.
-- [ ] **15:50** — One or more REST endpoints work through Swagger.
-- [ ] **16:00** — Review the selected REQ-ID and data checks, including failures and checks not run; one passing test does not establish acceptance.
-- [ ] **16:10** — **Handoff H3**: code integrated, CI green, and DBA/QA reconciliation and beneficiary consultation evidence reviewed.
-
-> [!WARNING]
-> If CI fails or coverage is below 70%, prioritize the fix before adding features.
-
-### 16:10–16:50 · Stage 4 — Evolution with Agent
-
-- [ ] **16:15** — The team has selected `@evolution`.
-- [ ] **16:20** — At least one well-written Issue exists for Copilot Agent.
-- [ ] **16:35** — Available pull request reviewed; if there is no PR, the next step is recorded.
-- [ ] **16:45** — CI/IaC status recorded, without creating infrastructure merely to meet a metric.
-- [ ] **16:50** — `agent-experience-report.md` completed.
-
-### 16:50–17:00 · Acceptance preparation
-
-- [ ] DBA organizes sanitized source-to-target evidence using the [data migration guide](DATA-MIGRATION.md).
-- [ ] QA confirms independent reconciliation, rerun/recovery, and outstanding defects.
-- [ ] Developer prepares real API/UI queries over the migrated PostgreSQL data.
-
-### 17:00–17:30 · Integrated data and application validation
-
-- [ ] DBA and QA account for the complete agreed snapshot and verify required relationships and aggregates.
-- [ ] Listing, search, and detail queries cover all authorized beneficiaries, including subsequent pages.
-- [ ] Product Owner records acceptance or explicit blockers without silently reducing the population.
+- [ ] Git, VS Code, Copilot, Spec-Kit, Java 21, Node, Docker, and repository access are ready.
+- [ ] The repository is cloned and `develop` is available.
+- [ ] The authorized, populated Adabas source route or extraction is ready for Stage 1 discovery.
+- [ ] You have skimmed the [persona overview](../05-personas/OVERVIEW.md) and know that you cover all 10 roles yourself.
+- [ ] You can select `@archaeologist`, `@architect`, `@builder`, and `@dba` in Copilot Chat.
 
 ---
 
-## Three questions the Technical Lead asks every 30 minutes
+## Stage 1 — Archaeology (`@archaeologist` + `@dba`)
+
+- [ ] Read the legacy programs and DDM/FDT evidence needed for the fixed beneficiary consultation capability.
+- [ ] Record business rules with source citations; leave unproven interpretations as questions.
+- [ ] Record glossary terms and legacy field meanings.
+- [ ] Profile the complete authorized beneficiary population and document the source facts needed for migration.
+- [ ] Apply the 20-minute rule: if blocked, ask workshop support and record the blocker.
+
+### C1 self-check — before switching to `@architect`
+
+- [ ] Discovery artifacts identify the legacy files actually read.
+- [ ] Candidate rules are backed by cited evidence or explicitly marked unconfirmed.
+- [ ] Data discovery includes source population, keys, fields, anomalies, and extraction assumptions.
+- [ ] The scope candidate is thin enough for Stage 3 but does not reduce the migrated population or verification standard.
+
+---
+
+## Stage 2 — Specification (`@architect` + `@dba`)
+
+- [ ] Write EARS requirements with unique `REQ-NNN` IDs.
+- [ ] Include a `source_legacy:` line for every requirement.
+- [ ] Define scope/out-of-scope for listing, search, and detail over all migrated beneficiaries.
+- [ ] Document architecture/module decisions and ADRs only where a real choice exists.
+- [ ] Design source-to-target mapping, reject handling, reconciliation, rerun/resume, and recovery.
+- [ ] Define tests and acceptance checks before implementation starts.
+
+### C2 self-check — before switching to `@builder`
+
+- [ ] Every formal requirement has REQ-ID, EARS wording, acceptance criteria, and `source_legacy:`.
+- [ ] Tasks are small enough to execute during Stage 3.
+- [ ] Data acceptance can prove source count = loaded + explained rejects.
+- [ ] Listing, search, and detail checks cover the complete migrated population, not a sample.
+- [ ] No Stage 3 task depends on unpublished instructor assets or hidden answers.
+
+---
+
+## Stage 3 — Implementation and data migration (`@builder` + `@dba`)
+
+- [ ] Implement the scoped backend and frontend only as needed for the beneficiary consultation capability.
+- [ ] Keep tests tied to REQ-IDs through inline comments or clear names.
+- [ ] Load PostgreSQL from the approved source route; do not replace migration with seed data.
+- [ ] Reconcile source records, rejects, keys, and agreed aggregates.
+- [ ] Verify rerun safety: no duplicates and no unexplained losses.
+- [ ] Update README/run notes with real commands and outcomes.
+- [ ] Keep the required CI jobs green for the submission PR.
+
+### C3 self-check — before opening the PR
+
+- [ ] Backend `mvn verify` passes.
+- [ ] Frontend tests pass if a frontend was built.
+- [ ] CI is green, including `legacy-traceability` and test jobs.
+- [ ] Every requirement remains traceable to legacy evidence.
+- [ ] Data reconciles: source count = loaded + explained rejects, with no unexplained losses.
+- [ ] Listing, search, and detail reach all migrated beneficiaries, including records beyond the first page.
+- [ ] The PR branch is `impl/<NNN>-<feature>` and targets `develop`.
+
+---
+
+## Finish line — judge validation
+
+- [ ] Open the submission PR and fill in the checklist honestly.
+- [ ] Notify the judge before the submission deadline.
+- [ ] If rejected, fix the reported issue and resubmit; the new PR update timestamp counts.
+- [ ] Preserve evidence for any unfinished work or blocker. An honest verified increment is better than an unproven claim.
+
+The first two participants whose submission passes judge validation win. The judge's verification replaces cross-review and uses private validation assets that are not published in this kit.
+
+---
+
+## Three questions to ask yourself every 20 minutes
 
 ```text
-1. Has anyone been blocked for more than 20 minutes?
-2. Is CI green?
-3. Is the next handoff (H1/H2/H3) on schedule?
+1. Am I blocked, guessing, or missing evidence?
+2. Is the next C1/C2/C3 self-check still achievable?
+3. Are CI, tests, and data reconciliation getting safer or riskier?
 ```
 
-Intervene if someone is blocked beyond 20 minutes, CI fails, or a handoff is
-at risk. Keep source or data gaps visible instead of forcing a green result.
+If the answer reveals a blocker, ask workshop support and record the issue instead of hiding it.
 
 ---
 
 ## Emergency responses
 
-| Situation | Technical Lead action |
+| Situation | Participant action |
 |---|---|
-| Pair lacks direction for 15 minutes | Sit with them and ask: "What is the objective right now?" |
-| CI has failed for 30 minutes | Stop other work and focus the team on the fix |
-| New evidence requires a scope change after H2 | Stop affected implementation, review the change with PO/Architecture/DBA/QA, update spec/plan/tasks and repeat the affected gate; never hide a data loss by shrinking scope |
-| Developer wants to refactor without an existing test | Reject it. Abort refactoring without coverage. |
-| Agent generates a low-quality pull request | Do not merge. Request changes or implement manually. |
-| Thirty minutes remain and reconciliation fails | Record the blocker and owner; prioritize the defect without hiding data loss or claiming migration success. |
+| You lack direction for 15 minutes | Restate the current stage objective and choose the smallest evidence-backed next step. |
+| CI fails | Stop feature expansion and fix the required check. |
+| New evidence requires a scope change after C2 | Update spec/plan/tasks and repeat the affected self-check; never hide data loss by shrinking scope. |
+| You want to refactor without an existing test | Stop. Add or identify the test first. |
+| Thirty minutes remain and reconciliation fails | Record the blocker, prioritize the defect, and do not claim migration success. |
 | Copilot is unavailable | Use Plan B in [troubleshooting.md](troubleshooting.md#plan-b--copilot-outage). |
-
----
-
-## Technical Lead objective
-
-> The Technical Lead's role is not to do everyone's work — it is to ensure no one is idle.
-
-You contribute code in the same proportion as everyone else. Your distinct responsibility is to maintain **pace** and **scope**.
 
 ---
 
@@ -144,6 +124,6 @@ You contribute code in the same proportion as everyone else. Your distinct respo
 
 | Previous | Next |
 |---|---|
-| [TEAM-FLOW](../00-TEAM-FLOW.md)<br/><sub>Complete schedule for the day.</sub> | [Lessons Learned](lessons-learned.md)<br/><sub>Common team mistakes.</sub> |
+| [Challenge Flow](../00-TEAM-FLOW.md)<br/><sub>Complete 14:00–17:40 schedule.</sub> | [Lessons Learned](lessons-learned.md)<br/><sub>Common mistakes.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

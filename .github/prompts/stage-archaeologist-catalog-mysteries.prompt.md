@@ -57,7 +57,7 @@ Update only `01-archaeology/mysteries-found.md` with this structure:
 
 In `ID`, use the canonical identifier provided by the person (`SIFAP-M-01` … `SIFAP-M-20`)
 or `BONUS` for an additional distinct finding. There are **20 investigation IDs,
-four per pair**; they are not a hidden list of known answers. The reader chooses
+the required set for one participant**; they are not a hidden list of known answers. The reader chooses
 an unused ID in their assigned range after establishing the question. Follow
 the evidence and difficulty rules in `01-archaeology/mysteries-checklist.md`.
 

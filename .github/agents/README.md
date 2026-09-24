@@ -11,7 +11,7 @@ The kit separates **when** you are working from **which role** you are covering.
 
 | Layer | Primitive | How it loads | Why |
 |---|---|---|---|
-| **Stage** — the phase the whole team is in | Agent, invoked with `@name` | You select it deliberately, once per stage | A stage is a shared ritual with a start, a definition of done, and a handoff |
+| **Stage** — the phase the participant is in | Agent, invoked with `@name` | You select it deliberately, once per stage | A stage has a start, a definition of done, and a self-checkpoint |
 | **Role** — the responsibility you personally own | Skill, in [`../skills/`](../skills/) | Loads automatically from its `description` | You carry your role into every stage; nobody should have to remember to re-select it |
 
 One exception carries a dedicated agent: **`dba`**. The data lifecycle spans all
@@ -25,14 +25,14 @@ skill.
 
 ## Stage agents
 
-Four sequential agents, one per workshop stage. They chain through the `handoffs:` frontmatter key — `archaeologist -> architect -> builder` each hand off to the next; the terminal Stage 4 agent (`evolution`) has none.
+Three challenge agents run in sequence through the `handoffs:` frontmatter key — `archaeologist -> architect -> builder`. The retained Stage 4 agent (`evolution`) is not used in the individual challenge.
 
 | Stage | Agent | Invoke | Bound prompts | Description |
 | --- | --- | --- | --- | --- |
 | Stage 1 | [`archaeologist`](archaeologist.agent.md) | `@archaeologist` | 6 | Guides actual source/data reading, records coverage, dependencies and unanswered questions |
 | Stage 2 | [`architect`](architect.agent.md) | `@architect` | 16 | Defines bounded contexts, writes EARS specifications, generates ADRs, and designs a Modular Monolith architecture |
 | Stage 3 | [`builder`](builder.agent.md) | `@builder` | 19 | Translates Natural to Java, generates JPA from FDTs, writes equivalence tests, and builds REST + Next.js |
-| Stage 4 | [`evolution`](evolution.agent.md) | `@evolution` | 16 | Writes GitHub issues for the coding agent, reviews AI-generated PRs, closes the arc with one greenfield capability, and validates CI/IaC |
+| Stage 4 (not used in challenge) | [`evolution`](evolution.agent.md) | `@evolution` | 16 | Retained for post-challenge workflows; the individual challenge ends at Stage 3 and judge validation |
 
 ## Cross-stage agent
 
@@ -63,7 +63,7 @@ Regenerate the counts with `grep -h '^agent:' ../prompts/*.prompt.md | sort | un
 ## Maintenance Rule
 
 - Renaming an agent silently breaks **every** prompt bound to it via `agent:`; rename the agent and all its prompt bindings together, then re-run the validator.
-- `description` is the only frontmatter key the gate strictly requires; `handoffs` is for Stage agents only and only when a next stage exists.
+- `description` is the only frontmatter key the gate strictly requires; `handoffs` is for challenge Stage agents only and only when a next stage exists.
 - Adding a new agent needs a reason the two-layer model does not already cover. A new **role** is a skill; a new **phase** is an agent.
 - The required body sections (`Mission`, `Lead Personas`, `Operating Principles`, `What This Agent Knows`, `What This Agent Does NOT Know`, `Available Prompts`, a `Definition of Done` heading, `Anti-Patterns This Agent Rejects`, `Spec-Kit Integration`) and the full schema are defined in [`../PRIMITIVE-STANDARD.md`](../PRIMITIVE-STANDARD.md) and enforced by [`../scripts/validate-copilot-primitives.py`](../scripts/validate-copilot-primitives.py).
 - When you add an agent, add its row to the correct layer above and, if a prompt should invoke it, set that prompt's `agent:` to this `name`.

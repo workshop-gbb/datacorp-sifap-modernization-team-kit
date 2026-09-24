@@ -7,7 +7,7 @@ description: "Use when practicing test-driven development, writing a failing tes
 ## When to invoke
 
 - When starting a new behavior or bug fix.
-- When pair programming or mobbing on unfamiliar code and needing a safety net.
+- When working alone on unfamiliar code and needing a safety net.
 - When changes keep breaking things no one expected.
 
 ## The cycle

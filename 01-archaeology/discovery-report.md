@@ -2,25 +2,25 @@
 
 > **Track:** [Team Kit](../README.md) › [Stage 1](README.md) › **Discovery Report**
 
-**Artifact completed by the team at the end of Stage 1.** Consolidates the archaeology findings and is the primary input for Stage 2.
+**Artifact completed by the participant at the end of Stage 1.** Consolidates the archaeology findings and is the primary input for Stage 2.
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs—consolidation at the end of Stage 1 |
+| **Target audience** | Individual participant—consolidation at the end of Stage 1 |
 | **Prerequisites** | Completed rules catalog, dependency map, and glossary |
 | **Stage** | Stage 1 — Archaeology |
 | **Expected outcome** | Document of up to 3 pages with a summary, carving hypotheses, and source artifacts |
 
 > [!IMPORTANT]
-> This document consolidates all Stage 1 findings. Complete each section with the team's conclusions. Without it, the Stage 2 specification has no evidence base.
+> This document consolidates all Stage 1 findings. Complete each section with the participant's evidence-backed conclusions. Without it, the Stage 2 specification has no evidence base.
 
 > [!NOTE]
 > Step-by-step guide: [`GUIDE.md`](GUIDE.md).
 
-**Team**: <!-- fill in -->
+**Participant**: <!-- fill in -->
 **Date**: <!-- fill in: YYYY-MM-DD -->
 **Edition**: <!-- fill in -->
-**Participants**: <!-- fill in: 5 pairs covering 10 personas -->
+**Responsibilities covered**: <!-- fill in: 10 roles covered by the participant -->
 
 ---
 
@@ -67,7 +67,7 @@
 ## 4. Recommended carving hypotheses
 
 > [!NOTE]
-> Record only hypotheses supported by the team's findings, for Architecture to evaluate in Stage 2. Do not invent a fixed number or approve a target model here.
+> Record only hypotheses supported by the participant's findings, for Architecture to evaluate in Stage 2. Do not invent a fixed number or approve a target model here.
 
 ### Hypothesis 1: <!-- fill in: business name -->
 
@@ -111,9 +111,9 @@
 - Confidence: <!-- fill in: High / Medium / Low -->
 - DBA / QA data-readiness review: <!-- fill in or pending -->
 - PO scope and beneficiary population: <!-- fill in -->
-- Architecture receiver and H1 outcome: <!-- fill in: actual evidence or pending -->
+- C1 self-check outcome: <!-- fill in: actual evidence or pending -->
 
-Use the [H1 evidence-review template](templates/LEGACY-EXPLORATION-CHECKLIST.md).
+Use the [C1 evidence-review template](templates/LEGACY-EXPLORATION-CHECKLIST.md).
 No approval is implied by the presence of this file.
 
 ---
@@ -121,7 +121,7 @@ No approval is implied by the presence of this file.
 ## Definition of done
 
 - [ ] Summary with no more than 5 sentences.
-- [ ] Only team-reviewed, evidence-backed boundary hypotheses are recorded.
+- [ ] Only evidence-backed boundary hypotheses are recorded.
 - [ ] All artifacts have actual status; unfilled fields or missing evidence are not complete.
 - [ ] Source map, dictionary, reading coverage, readiness, and mystery gaps are linked.
 - [ ] Document is no longer than 3 pages.
@@ -132,6 +132,6 @@ No approval is implied by the presence of this file.
 
 | Previous | Next |
 |---|---|
-| [Stage 1 GUIDE](GUIDE.md)<br/><sub>Step-by-step schedule.</sub> | [Stage 2 — Modern Spec](../02-modern-spec/README.md)<br/><sub>H1 handoff and start of EARS.</sub> |
+| [Stage 1 GUIDE](GUIDE.md)<br/><sub>Step-by-step schedule.</sub> | [Stage 2 — Modern Spec](../02-modern-spec/README.md)<br/><sub>C1 self-check and start of EARS.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

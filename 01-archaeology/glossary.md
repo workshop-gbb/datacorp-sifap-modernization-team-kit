@@ -6,8 +6,8 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs—each pair contributes terms from its programs |
-| **Prerequisites** | Open the assigned `.NSN` and `.ddm` files |
+| **Target audience** | Individual participant contributing terms from the source members read |
+| **Prerequisites** | Open the `.NSN`, `.NSP`, and `.ddm` files needed for the fixed capability |
 | **Stage** | Stage 1 — Archaeology |
 | **Expected outcome** | 30 or more terms with a source program and CONFIRMED/HYPOTHESIS status |
 
@@ -18,9 +18,9 @@
 
 ## Why the glossary matters
 
-Legacy systems have their own vocabulary, which is rarely documented in an accessible place—it lives in variable names, field abbreviations, and code comments. If the Stage 2 team does not know what `DSCT`, `BENF`, `PE`, or `CTC` mean, it will write a specification based on assumptions about those terms.
+Legacy systems have their own vocabulary, which is rarely documented in an accessible place—it lives in variable names, field abbreviations, and code comments. If the Stage 2 work does not know what `DSCT`, `BENF`, `PE`, or `CTC` mean, it will write a specification based on assumptions about those terms.
 
-The glossary turns 3-to-6-character abbreviations into a ubiquitous language shared by the entire team—and provides the basis for entity and attribute names in the Stage 3 domain model.
+The glossary turns 3-to-6-character abbreviations into a ubiquitous language shared across the participant's artifacts—and provides the basis for entity and attribute names in the Stage 3 domain model.
 
 **Common mistake:** marking a term as CONFIRMED without literal evidence in the code or historical documentation. If you inferred the meaning from context, mark it as HYPOTHESIS and identify who is responsible for validation.
 
@@ -38,7 +38,7 @@ The glossary turns 3-to-6-character abbreviations into a ubiquitous language sha
 
 ### Extraction tip with Copilot Chat
 
-Before using the prompt below, paste the contents of 2 to 3 `.NSN` files into the chat:
+Before using the prompt below, paste the relevant excerpts from the `.NSN`, `.NSP`, or `.ddm` files into the chat:
 
 > "List every abbreviation and acronym used in this Natural code. For each one, suggest the expansion and mark it as 'CONFIRMED' or 'HYPOTHESIS'."
 

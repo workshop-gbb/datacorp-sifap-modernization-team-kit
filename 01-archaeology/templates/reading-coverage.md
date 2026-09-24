@@ -11,7 +11,7 @@
 
 | Field | Value |
 |---|---|
-| Team / date / source version | <!-- fill in --> |
+| Participant / date / source version | <!-- fill in --> |
 | Agreed reading scope and denominator | <!-- fill in: from inventory, not copied success counts --> |
 | Program reading coverage | <!-- fill in: measured numerator / agreed denominator --> |
 | DDM/FDT reading coverage | <!-- fill in --> |
@@ -19,7 +19,7 @@
 
 ## Reading ledger
 
-| Source member / artifact | Assigned reader / pair | Intervals actually read | Unread intervals | Notes / linked findings | Reviewer / status |
+| Source member / artifact | Responsible role | Intervals actually read | Unread intervals | Notes / linked findings | Reviewer / status |
 |---|---|---|---|---|---|
 | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 
@@ -35,9 +35,9 @@
 |---|---|---|---|
 | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 
-## Human handoff review
+## C1 self-check review
 
-| Pair / receiving role | Evidence reviewed | Open gaps | Acknowledgment / date |
+| Role / next stage | Evidence reviewed | Open gaps | Acknowledgment / date |
 |---|---|---|---|
 | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> | <!-- fill in only after actual review --> |
 
@@ -45,5 +45,5 @@
 
 - [ ] Counts derive from the selected inventory and recorded intervals.
 - [ ] Partial reading, missing sources, and unexecuted checks remain visible.
-- [ ] No checked box, signature, date, runtime result, or H1 acceptance was copied from an example.
-- [ ] Mystery IDs and discovery findings link to the team's own records.
+- [ ] No checked box, signature, date, runtime result, or C1 acceptance was copied from an example.
+- [ ] Mystery IDs and discovery findings link to the participant's own records.

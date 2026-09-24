@@ -92,7 +92,7 @@ diagrams and checks relevant to the selected scope.
 - [ ] G6.09 Stable historical IDs are not silently bulk-renamed.
 - [ ] G6.10 Cross-artifact counts and status values agree.
 
-## G7. Readiness and handoff
+## G7. Readiness and checkpoint
 
 - [ ] G7.01 Artifact statuses do not exceed available approval or execution evidence.
 - [ ] G7.02 Failed and blocked checks include owner and corrective action.
@@ -100,7 +100,7 @@ diagrams and checks relevant to the selected scope.
 - [ ] G7.04 Dependencies and ordering are clear to an implementation agent.
 - [ ] G7.05 Required validation evidence and stop conditions are explicit.
 - [ ] G7.06 Current external behavior cites dated first-party evidence.
-- [ ] G7.07 The handoff excludes unresolved blockers.
+- [ ] G7.07 The checkpoint excludes unresolved blockers.
 - [ ] G7.08 The delivery report follows the skill output template.
 
 ## Decision rule

@@ -1,16 +1,16 @@
-# Stage 3 — Implementation (70 min)
+# Stage 3 — Implementation (100 min)
 
 > **Path:** [Team Kit](../README.md) › [Stage 3](README.md) › **GUIDE**
 
-**This guide leads Pairs 3 and 4 through building the functional SIFAP 2.0 prototype, from the initial skeleton to features implemented with tests, migrations, and traceability to REQ-IDs.**
+**This guide leads the participant through building the functional SIFAP 2.0 prototype, from the initial skeleton to features implemented with tests, migrations, and traceability to REQ-IDs.**
 
-![Stage 3](https://img.shields.io/badge/Stage-3%20%C2%B7%20Implementation-171717?style=flat-square) ![Duration 70 min](https://img.shields.io/badge/Duration-70%20min-737373?style=flat-square) ![Time 15:00–16:10](https://img.shields.io/badge/Time-15%3A00--16%3A10-A3A3A3?style=flat-square)
+![Stage 3](https://img.shields.io/badge/Stage-3%20%C2%B7%20Implementation-171717?style=flat-square) ![Duration 100 min](https://img.shields.io/badge/Duration-70%20min-737373?style=flat-square) ![Time 15:30–17:10](https://img.shields.io/badge/Time-15%3A00--16%3A10-A3A3A3?style=flat-square)
 
 | Field | Value |
 |---|---|
-| **Target audience** | Pair 3 (TL + Developer) and Pair 4 (DBA + QA) lead; Pair 5 scaffolds CI |
-| **Prerequisites** | H2 handoff accepted; `spec.md`, `plan.md`, and `tasks.md` ready with REQ-IDs and `source_legacy:` |
-| **Estimated time** | 70 min |
+| **Target audience** | Developer responsibilities (TL + Developer) and QA responsibilities (DBA + QA) lead; the participant scaffolds CI |
+| **Prerequisites** | C2 checkpoint accepted; `spec.md`, `plan.md`, and `tasks.md` ready with REQ-IDs and `source_legacy:` |
+| **Estimated time** | 100 min |
 | **Stage** | Stage 3 — Implementation |
 | **Expected outcome** | Functional backend and frontend querying reconciled Adabas-origin data in PostgreSQL; passing tests; commits with `Implements REQ-XXX` |
 
@@ -31,9 +31,9 @@ A Modular Monolith is an architecture in which bounded contexts are independent 
 
 ## Concept: Testcontainers
 
-Testcontainers is a Java library that starts real Docker containers during tests. Instead of simulating PostgreSQL with an in-memory database (H2), tests use the actual production database engine.
+Testcontainers is a Java library that starts real Docker containers during tests. Instead of simulating PostgreSQL with an in-memory database (C2), tests use the actual production database engine.
 
-**Why it matters:** tests against H2 can pass and then fail against PostgreSQL because of differences in SQL, types, and transaction behavior. Testcontainers removes this divergence.
+**Why it matters:** tests against C2 can pass and then fail against PostgreSQL because of differences in SQL, types, and transaction behavior. Testcontainers removes this divergence.
 
 **Common mistake:** forgetting to start Docker Desktop before running `./mvnw test`. The error is `Could not find a valid Docker environment`.
 
@@ -43,7 +43,7 @@ Testcontainers is a Java library that starts real Docker containers during tests
 
 TDD is the practice of writing the test before the implementation. The cycle is: write a failing test (red), implement the minimum code needed to pass (green), and improve the code without breaking the test (refactor).
 
-**Apply this to SIFAP:** choose a requirement from the team's `spec.md` and write a
+**Apply this to SIFAP:** choose a requirement from the participant's `spec.md` and write a
 test for its approved acceptance criteria before implementing it. The test fails
 until the specified logic exists; this guide supplies no completed requirement.
 
@@ -54,11 +54,11 @@ until the specified logic exists; this guide supplies no completed requirement.
 > [!IMPORTANT]
 > Confirm every item before starting this stage:
 
-- [ ] The PO accepted the H2 handoff.
+- [ ] The PO accepted the C2 checkpoint.
 - [ ] The `@builder` persona is selected in Copilot Chat.
 - [ ] `.spec/<NNN>-<feature>/spec.md` has REQ-IDs with valid `source_legacy:` entries.
 - [ ] `.spec/<NNN>-<feature>/plan.md` contains the decisions needed for the first task.
-- [ ] The team defined the prototype's initial paths (`backend/`, `frontend/`, and, if needed, `infra/`).
+- [ ] The participant defined the prototype's initial paths (`backend/`, `frontend/`, and, if needed, `infra/`).
 - [ ] DBA and architects approved source readiness, snapshot/extraction, mappings, load order, rerun/resume, and target recovery; QA defined independent reconciliation.
 - [ ] PO confirmed full authorized beneficiary coverage and the listing/search/detail acceptance criteria.
 - [ ] Branch `impl/<NNN>-<feature>` was created from the updated `develop` branch.
@@ -67,7 +67,7 @@ until the specified logic exists; this guide supplies no completed requirement.
 
 ## Objective
 
-Create the first functional SIFAP 2.0 prototype from scratch and implement the features prioritized in Stage 2. The kit provides no codebase, ready-made containerization, or prototype symlink. The team creates the structure, implements features, and writes tests. Every feature must trace to a REQ-ID.
+Create the first functional SIFAP 2.0 prototype from scratch and implement the features prioritized in Stage 2. The kit provides no codebase, ready-made containerization, or prototype symlink. The participant creates the structure, implements features, and writes tests. Every feature must trace to a REQ-ID.
 
 Stage 3 is where the specification meets reality. A well-written EARS requirement from Stage 2 becomes a test that either passes or fails. Every commit includes an `Implements REQ-XXX:` reference in the message. Without it, traceability ends.
 
@@ -92,13 +92,13 @@ record-migration pipeline. Test fixtures may support isolated tests, but neither
 fixtures nor schema-only migrations replace the source population.
 
 > [!CAUTION]
-> Do not use code or containerization from external prototypes. The workshop goal is for the team to build the modern prototype from its reading of the legacy system.
+> Do not use code or containerization from external prototypes. The workshop goal is for the participant to build the modern prototype from its reading of the legacy system.
 
 ### Step 3 — Verify that the minimum setup runs
 
 - Backend: `cd backend && ./mvnw test` shall pass as soon as the skeleton exists.
-- Frontend: `cd frontend && npm test` (or the team-defined command) shall pass.
-- Create `infra/` only when the team starts describing IaC or local composition.
+- Frontend: `cd frontend && npm test` (or the participant-defined command) shall pass.
+- Create `infra/` only when the participant starts describing IaC or local composition.
 
 ---
 
@@ -195,7 +195,7 @@ cd backend
 | Unit | `*ServiceTest.java` | Isolated business logic |
 | Integration | `*ControllerTest.java` | Complete endpoint (HTTP → DB) |
 | Repository | `*RepositoryTest.java` | Custom queries |
-| Data migration | Team-defined integration tests | Snapshot parsing, source-to-target mapping, reconciliation, rejects, rerun/resume and target recovery |
+| Data migration | Participant-defined integration tests | Snapshot parsing, source-to-target mapping, reconciliation, rejects, rerun/resume and target recovery |
 | Beneficiary consultation | API + UI acceptance tests | Authorized listing/search/detail and complete population coverage across pages |
 
 ---
@@ -253,7 +253,7 @@ Every commit that implements specification behavior must include `Implements REQ
 | Editing an old Flyway migration | Never do this. Always create a new migration (`V5__`, `V6__`...) |
 | Creating an endpoint without `@Valid` on the DTO | Always use Bean Validation in the controller |
 | Mixing domain logic into the controller | The controller calls a service. Logic belongs in the service or domain |
-| Importing infrastructure classes between contexts | Preserve the boundaries defined by the team |
+| Importing infrastructure classes between contexts | Preserve the boundaries defined by the participant |
 | Committing without `Implements REQ-XXX` | Traceability validates the work from the previous stage |
 
 </details>
@@ -266,7 +266,7 @@ Every commit that implements specification behavior must include `Implements REQ
 | Problem | Solution |
 |---|---|
 | Local environment does not start | Check Java 21, Node, environment variables, and whether ports 5432/8080/3000 are free |
-| Backend cannot connect to PostgreSQL | Check the configured URL and whether the team's selected PostgreSQL instance is running |
+| Backend cannot connect to PostgreSQL | Check the configured URL and whether the participant's selected PostgreSQL instance is running |
 | Frontend shows "Failed to load" | Is the backend running? Test with `curl http://localhost:8080/actuator/health` |
 | Testcontainers test fails | Check Docker Desktop and the test configuration. Unit tests with Mockito do not replace the PostgreSQL migration/integration gate |
 | Migration fails at startup | Never edit an existing migration. Create a new one (`V5__`, `V6__`...) |
@@ -279,9 +279,9 @@ Every commit that implements specification behavior must include `Implements REQ
 
 ## Completion criteria
 
-- [ ] The team-prioritized flow is implemented and documented.
+- [ ] The participant-prioritized flow is implemented and documented.
 - [ ] The interface required for that flow is available.
-- [ ] Team-defined tests pass with `./mvnw test`.
+- [ ] Participant-defined tests pass with `./mvnw test`.
 - [ ] Local execution is documented in the prototype.
 - [ ] Exposed contracts are documented with Swagger/OpenAPI.
 - [ ] The prioritized Stage 1 rule is implemented and tested.
@@ -295,9 +295,9 @@ Every commit that implements specification behavior must include `Implements REQ
 
 ## Next step
 
-During the H3 handoff (around 16:10), Pair 3 and the DBA deliver working code,
-populated PostgreSQL, and QA-reviewed migration evidence to Pair 5 (Operations).
-Pair 4 continues final data and query validation. An empty schema, test seed, or
+During the C3 checkpoint (around 16:10), the participant using `@builder` and `@dba` deliver working code,
+populated PostgreSQL, and QA-reviewed migration evidence to the participant (Operations).
+QA responsibilities continues final data and query validation. An empty schema, test seed, or
 unresolved reconciliation difference blocks data acceptance even if unit tests pass.
 
 See [`../04-evolution/GUIDE.md`](../04-evolution/GUIDE.md) for the next stage.
@@ -327,6 +327,6 @@ See [`../04-evolution/GUIDE.md`](../04-evolution/GUIDE.md) for the next stage.
 
 | Previous | Next |
 |---|---|
-| [Stage 2 — Specification](../02-modern-spec/GUIDE.md)<br/><sub>14:00–15:00 · Write EARS requirements, ADRs, and C4 diagrams.</sub> | [Stage 4 — Evolution](../04-evolution/GUIDE.md)<br/><sub>16:10–16:50 · Copilot Agent + Terraform + CI/CD.</sub> |
+| [Stage 2 — Specification](../02-modern-spec/GUIDE.md)<br/><sub>14:50–15:30 · Write EARS requirements, ADRs, and C4 diagrams.</sub> | [Stage 4 — Evolution](../04-evolution/GUIDE.md)<br/><sub>not used in the individual challenge · Copilot Agent + Terraform + CI/CD.</sub> |
 
 <sub>[Back to the kit index](../README.md)</sub>

@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | Pair 2 during Stage 2; Pairs 3 and 4 during the H2 handoff |
+| **Target audience** | the participant using `@architect` during Stage 2; the participant during the C2 checkpoint |
 | **Purpose** | Support the stage conversation; does not replace the formal Spec-Kit artifacts |
 | **Related feature** | `.spec/<NNN>-<feature>/` |
 

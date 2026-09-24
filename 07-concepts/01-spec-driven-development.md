@@ -18,20 +18,17 @@
 
 ## Concept
 
-Spec-Driven Development is an approach in which the team produces a formal specification—with requirements, an architecture plan, and tasks—before writing any code. As a result, five people working in parallel build compatible parts of the same system instead of five divergent versions.
+Spec-Driven Development is an approach in which a participant produces a formal specification—with requirements, an architecture plan, and tasks—before writing any code. As a result, the implementation follows a single traceable understanding of the system instead of a guess based on memory.
 
-**Spec-Kit** (official repository: [github/spec-kit](https://github.com/github/spec-kit)) is the practical implementation of SDD for teams using GitHub Copilot. It provides a sequence of commands in Copilot Chat that guides the team from a vague idea to concrete tasks with ownership and traceability.
+**Spec-Kit** (official repository: [github/spec-kit](https://github.com/github/spec-kit)) is the practical implementation of SDD for people using GitHub Copilot. It provides a sequence of commands in Copilot Chat that guides a participant from a vague idea to concrete tasks with ownership and traceability.
 
 ---
 
 ## Why it matters in this workshop
 
-Five participants have a few hours to modernize a bounded SIFAP increment from
-approximately 30 years of source history. A shared specification helps prevent
-incompatible interpretations, duplicated rules and missing behavior; it does
-not replace source review or runtime verification.
+Each participant has 14:00-17:40 to modernize the fixed SIFAP beneficiary consultation increment from approximately 30 years of source history. A specification helps prevent incompatible interpretations, duplicated rules and missing behavior; it does not replace source review, data reconciliation or judge validation.
 
-Official Spec-Kit supports the following cycle; team review and CI provide the applicable gates:
+Official Spec-Kit supports the following cycle; self-checkpoints, CI and judge validation provide the applicable gates:
 
 > specify expected behavior → plan the architecture → distribute tasks → implement
 
@@ -70,7 +67,7 @@ flowchart TD
 | `/speckit.specify` | EARS requirements with REQ-IDs and `source_legacy:` | At the start of Stage 2, for each confirmed feature |
 | `/speckit.clarify` | Questions about behaviors with no legacy evidence | After `specify`, before planning |
 | `/speckit.plan` | Modules, API contracts, data model, and risks | After answering all `clarify` questions |
-| `/speckit.tasks` | Tasks with estimates, owners, and dependencies | After the team approves the plan |
+| `/speckit.tasks` | Tasks with estimates, owners, and dependencies | After C2 confirms the plan is ready |
 | `/speckit.analyze` | Consistency report: gaps, conflicts, and coverage | Before implementation—mandatory |
 | `/speckit.implement` | Code, tests, and migrations with traceable REQ-IDs | Only after `analyze` reports no critical gaps |
 
@@ -84,7 +81,7 @@ constitution and discovery artifacts first. Then use these commands in
 
 ```text
 /speckit.specify <reviewed behavior and authorized population>
-Use the actual source intervals the team read and include source_legacy.
+Use the actual source intervals you read and include source_legacy.
 
 /speckit.clarify
 Preserve missing evidence as blockers. Do not invent historical intent.
@@ -94,7 +91,7 @@ Use the fixed workshop stack and DBA-reviewed migration constraints.
 
 /speckit.tasks
 /speckit.analyze
-After H2 review, implement the next approved task with tests first:
+After C2 self-check, implement the next approved task with tests first:
 /speckit.implement
 ```
 
@@ -106,7 +103,7 @@ syntax check does not prove that the source supports the behavior.
 
 ## Use case
 
-Use Spec-Kit whenever the team starts a new feature in Stage 2. Even when a feature appears simple, running the full cycle prevents the workshop's primary risk: **modernizing what the team thinks the system does rather than what it actually does**.
+Use Spec-Kit whenever you start the Stage 2 specification. Even when a feature appears simple, running the full cycle prevents the workshop's primary risk: **modernizing what you think the system does rather than what it actually does**.
 
 ---
 
@@ -114,7 +111,7 @@ Use Spec-Kit whenever the team starts a new feature in Stage 2. Even when a feat
 
 | Symptom | Cause | Correction |
 |---|---|---|
-| Code written before `plan` | The team skipped the initial steps | Return to `specify`. Code without a spec guarantees rework. |
+| Code written before `plan` | The initial steps were skipped | Return to `specify`. Code without a spec guarantees rework. |
 | Missing `source_legacy:` in a REQ-ID | Requirement written from memory without legacy evidence | Open the corresponding `.NSN` and locate the exact section. |
 | Twelve questions from `clarify` | Normal—not a problem | Answer all of them. Every unanswered question becomes a bug. |
 | `analyze` reports gaps | Incomplete or inconsistent plan | Do not continue to `implement`. Correct the plan and rerun it. |
@@ -127,7 +124,7 @@ Use Spec-Kit whenever the team starts a new feature in Stage 2. Even when a feat
 - [ ] **Read `constitution.md` first.** Confirm the project's stack, patterns, and constraints.
 - [ ] **Run `/speckit.specify` based on legacy evidence.** Never rely on memory.
 - [ ] **Answer every `/speckit.clarify` question.** Record decisions.
-- [ ] **Have the team approve the plan before `/speckit.tasks`.** The plan is a shared artifact.
+- [ ] **Complete the C2 self-check before `/speckit.tasks`.** The plan must be ready for implementation and judge validation.
 - [ ] **Run `/speckit.analyze` and correct gaps before implementing.**
 - [ ] **Every REQ-ID has `source_legacy:` or `[GREENFIELD] + justification`.**
 

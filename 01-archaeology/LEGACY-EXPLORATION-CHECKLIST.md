@@ -2,15 +2,15 @@
 
 > **Path:** [Team Kit](../README.md) › [Stage 1](README.md) › **Exploration checklist**
 
-**Required gate before Stage 2.** This checklist ensures that each pair has read its assigned programs and that candidate rules are traceable to the legacy code.
+**Required gate before Stage 2.** This checklist ensures that the participant has read the Natural programs and DDMs needed for the fixed target capability and that candidate rules are traceable to the legacy code.
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs, complete during Stage 1 |
+| **Target audience** | Individual participant, complete during Stage 1 |
 | **Prerequisites** | Access to `legacy-sifap/natural-programs/` and `adabas-ddms/` |
-| **Estimated time** | Completed throughout the 90-minute stage |
+| **Estimated time** | Completed throughout the 50-minute stage |
 | **Stage** | Stage 1: Archaeology |
-| **Expected outcome** | Complete reading matrix by pair and verified completion criteria |
+| **Expected outcome** | Complete capability reading matrix and verified C1 criteria |
 
 > [!IMPORTANT]
 > **Required gate before Stage 2.** No EARS requirement is accepted without a reference to a Natural program or DDM file. Greenfield requirements (with no legacy equivalent) must be marked `[GREENFIELD]` and justified in writing in the specification.
@@ -28,30 +28,28 @@ Every `REQ-ID` in `.spec/<NNN>-<feature>/spec.md` needs a `source_legacy:` line 
 - a specific `.ddm` file in `01-archaeology/legacy-sifap/adabas-ddms/`;
 - `[GREENFIELD]` with a one-line justification.
 
-CI rejects PRs to `develop` when any `REQ-ID` lacks a `source_legacy:` line. Facilitators perform spot checks during the H2 handoff at 15:00.
+CI rejects PRs to `develop` when any `REQ-ID` lacks a `source_legacy:` line. Judge validation checks this after submission, and C2 self-check catches it before implementation.
 
 ---
 
-## 2. The 15 Natural programs: who reads what
+## 2. Fixed target capability: what to read
 
-Each pair receives three programs. Every program must have a reader.
+The participant reads only the programs and DDMs needed to consult, search, and view details for **all beneficiaries migrated from Adabas to PostgreSQL**, applying discovered legacy validation rules. Every source member used as evidence must have a recorded reading interval.
 
-| Pair | Programs to read | Open questions | Why |
+| Investigation area | Typical source evidence | Open-question IDs | Why |
 |---|---|---|---|
-| **1 · Vision** (PO + RE) | `CADBENEF.NSP`, `CADDEPEN.NSP`, `CADPROG.NSP` | `SIFAP-M-01` … `M-04` | Registration logic, the central entities that become EARS subjects. |
-| **2 · Architecture** (EA + SA) | `BATCHPGT.NSP`, `BATCHREL.NSP`, `BATCHCON.NSP` | `SIFAP-M-05` … `M-08` | Batch flows reveal module boundaries (bounded contexts). |
-| **3 · Implementation** (TL + Dev) | `CALCBENF.NSN`, `CALCCORR.NSP`, `CALCDSCT.NSP`\* | `SIFAP-M-09` … `M-12` | The calculations are where the modern code will live, so the team must reproduce them. |
-| **4 · Quality** (DBA + QA) | `VALBENEF.NSN`, `VALDOCS.NSP`, `VALELEG.NSN` | `SIFAP-M-13` … `M-16` | Validations become tests, and the DBA also maps DDM fields. |
-| **5 · Operations** (DevOps + TW) | `CONSBENF.NSP`, `RELPGT.NSP`, `RELAUDIT.NSP` | `SIFAP-M-17` … `M-20` | Read paths feed the glossary and runbook. |
-
-\* `CALCDSCT.NSP` is **supporting reading** for Pair 3: it contains no canonical open question. It is still worth asking why it exists and who calls it.
+| Registration and beneficiary identity | `CADBENEF.NSP`, `CADDEPEN.NSP`, `CADPROG.NSP` when they support beneficiary fields or relationships | `SIFAP-M-01` … `M-04` | Registration logic defines central entities and identifiers. |
+| Batch and migration boundaries | `BATCHPGT.NSP`, `BATCHREL.NSP`, `BATCHCON.NSP` when they affect source population or reconciliation | `SIFAP-M-05` … `M-08` | Batch flows reveal source movement and module boundaries. |
+| Calculation and derived values | `CALCBENF.NSN`, `CALCCORR.NSP`, `CALCDSCT.NSP` when values must be shown or reconciled | `SIFAP-M-09` … `M-12` | Calculations explain migrated values and acceptance aggregates. |
+| Validation | `VALBENEF.NSN`, `VALDOCS.NSP`, `VALELEG.NSN` | `SIFAP-M-13` … `M-16` | Validations become tests and legacy rules for beneficiary consultation. |
+| Queries, reports, and audit | `CONSBENF.NSP`, `RELPGT.NSP`, `RELAUDIT.NSP` when they define list/search/detail expectations | `SIFAP-M-17` … `M-20` | Read paths feed the consultation API/UI, glossary, and runbook. |
 
 > [!IMPORTANT]
-> **There are 20 canonical open questions, four per pair.** This is the only numeric target in Stage 1. The IDs and areas are in [`mysteries-checklist.md`](mysteries-checklist.md); record them in [`mysteries-found.md`](mysteries-found.md). Findings outside the list count as bonuses and **do not** change the denominator.
+> **There are 20 canonical open-question slots.** This is the only numeric target in Stage 1. The IDs and areas are in [`mysteries-checklist.md`](mysteries-checklist.md); record the ones relevant to the capability in [`mysteries-found.md`](mysteries-found.md). Findings outside the list count as bonuses and **do not** change the denominator.
 
 ### Checklist for each program
 
-For each program assigned to your pair, record enough reading notes to confirm that you examined it:
+For each program or DDM used as evidence, record enough reading notes to confirm that you examined it:
 
 - [ ] **Identify the program.** Record its name, author, and year of last modification.
 - [ ] **Map the inputs.** Record which DDMs it reads.
@@ -66,18 +64,18 @@ For each program assigned to your pair, record enough reading notes to confirm t
 
 ## 3. The four DDMs: field mapping
 
-Pair 4 (DBA + QA) leads. All other pairs contribute reviews.
+The participant covers DBA and QA responsibilities and records evidence for the DDMs required by the consultation capability.
 
 | DDM | Owner | Target artifact in PostgreSQL |
 |---|---|---|
-| `BENEFIC.ddm` | Pair 4 | <!-- define from evidence --> |
-| `PAYMENT.ddm` | Pair 4 | <!-- define from evidence --> |
-| `SOCPROG.ddm` | Pair 4 | <!-- define from evidence --> |
-| `AUDIT.ddm` | Pair 4 | <!-- define from evidence --> |
+| `BENEFIC.ddm` | Participant | <!-- define from evidence --> |
+| `PAYMENT.ddm` | Participant | <!-- define from evidence --> |
+| `SOCPROG.ddm` | Participant | <!-- define from evidence --> |
+| `AUDIT.ddm` | Participant | <!-- define from evidence --> |
 
 Review the DDMs required by the selected feature. The complete PostgreSQL mapping belongs to planning and implementation; it is not a prerequisite for starting the specification.
 
-The DBA also inventories the measured population of all four files with QA. Use the [data migration records](../docs/data-migration/) to distinguish current counts from historical documentation or seed definitions. Record keys, related records, data-quality findings, and the supported snapshot/extraction route. The PO confirms coverage of all authorized beneficiaries; Architecture receives the constraints for mapping and migration planning.
+The participant also inventories the measured population of the relevant files. Use the [data migration records](../docs/data-migration/) to distinguish current counts from historical documentation or seed definitions. Record keys, related records, data-quality findings, and the supported snapshot/extraction route. The C1 self-check confirms coverage of all authorized beneficiaries and preserves constraints for mapping and migration planning.
 
 ---
 
@@ -100,24 +98,24 @@ A question can be closed or used as the basis for a rule only after explicit hum
 
 ---
 
-## 5. Verification before starting Stage 2
+## 5. C1 verification before starting Stage 2
 
-At approximately 13:50, a facilitator checks the pair's work against this matrix. A red row blocks progression to Stage 2.
+At 14:50, the participant checks their own work against this matrix. A red row blocks progression to Stage 2 until recorded as a blocker or fixed.
 
 | Check | Gate criterion |
 |---|---|
-| Assigned reading | Each pair confirmed that it read the three programs it received. |
+| Capability reading | The participant confirmed that they read the source members needed for beneficiary consultation and validation rules. |
 | Rule catalog | Every in-scope candidate rule has `Programa de origem` completed. |
 | Scope | The discovery report identifies a small feature and what was deferred. |
 | Open questions | Relevant uncertainties were recorded without becoming requirements. |
-| Source data | The DBA confirmed a populated, authorized Adabas source and a supported, consistent extraction route; QA independently verified the baseline evidence. |
+| Source data | Pre-work confirmed a populated, authorized Adabas source and a supported, consistent extraction route; the participant recorded baseline evidence for judge verification. |
 | Population coverage | The PO confirmed all authorized beneficiaries and the necessary related data; no sample replaced the agreed population. |
 
 ---
 
 ## 6. Required Stage 2 format
 
-Write EARS requirements only in `.spec/<NNN>-<feature>/spec.md`, using Spec-Kit. Every `REQ-ID` needs an EARS pattern, Given/When/Then criteria, and `source_legacy:`. Do not finalize a requirement until the team confirms the source or greenfield justification.
+Write EARS requirements only in `.spec/<NNN>-<feature>/spec.md`, using Spec-Kit. Every `REQ-ID` needs an EARS pattern, Given/When/Then criteria, and `source_legacy:`. Do not finalize a requirement until the participant has confirmed the source or greenfield justification during C2.
 
 ---
 

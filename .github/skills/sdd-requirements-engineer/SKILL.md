@@ -13,7 +13,7 @@ Turn incomplete product intent or existing design evidence into atomic EARS requ
 - "Run the complete SDD workflow for this feature."
 - "Convert this design into traceable EARS requirements and tasks."
 - "Review these requirements or SDD artifacts for gaps and orphaned work."
-- "Prepare an implementation-ready handoff from this approved specification."
+- "Prepare implementation-ready checkpoint notes from this approved specification."
 
 ## Operating modes
 
@@ -28,7 +28,7 @@ The [kit workflow](../../../09-cheat-sheets/spec-kit-workflow.md) is authoritati
 - Emit `source_legacy:` unbulleted within the next 20 lines after each requirement declaration and before the next one; a Markdown list item is not accepted by the current CI parser. Declare requirements only in `spec.md`; elsewhere cite REQ-IDs in table cells or mid-sentence, never at the start of a line.
 - Preserve existing requirement and acceptance IDs. New acceptance IDs use `AC-REQ-NNN-NN`; FR/NFR labels describe a category field, not a competing identifier scheme.
 - The ten logical responsibilities in the bundled references map to lowercase Spec-Kit files, never to uppercase files: specification and source traceability to `spec.md`; analysis and decisions to `research.md`; design to `plan.md`, `data-model.md`, and `contracts/`; testing to `quickstart.md` and the test map in `tasks.md`; tasks, cross-analysis, and verification to `tasks.md`; checklists to `checklists/`. Link ADRs, scope decisions, and [data records](../../../docs/DATA-MIGRATION.md) instead of copying them.
-- A feature is ready for H2 only when its complete artifact set exists, with non-applicable files stating why. Narrower modes update only the files they touch; no generated sign-off or mandatory diagram quota.
+- A feature is ready for C2 only when its complete artifact set exists, with non-applicable files stating why. Narrower modes update only the files they touch; no generated sign-off or mandatory diagram quota.
 - Use only validation tools actually present. This kit has [spec-quality.yml](../../workflows/spec-quality.yml), `/speckit.analyze`, `/speckit.checklist`, and [primitive validation](../../scripts/validate-copilot-primitives.py), not the generic `scripts/validate-sdd-*` tools.
 
 ### Mode selection
@@ -58,7 +58,7 @@ Assign each source a stable `SRC-###` identifier. A derived artifact is not the 
 
 1. Establish scope and action.
    - Inspect existing repository instructions, templates, specifications, and naming conventions before creating files.
-   - Identify whether the request is requirements-first, design-first, validation-only, or handoff-only.
+   - Identify whether the request is requirements-first, design-first, validation-only, or checkpoint-only.
    - Record the requested output paths and whether the user already authorized file creation. If file creation was not requested, return drafts or review findings without writing.
 
 2. Classify the project context.
@@ -156,7 +156,7 @@ Load only the resources required by the selected mode:
 - [NFRD template](references/nfrd-template.md): measurable quality constraints and measurement envelopes.
 - [SDD artifact templates](references/spec-templates.md): complete artifact responsibilities and concise templates.
 - [SDD document and Mermaid standard](references/sdd-document-and-mermaid-standard.md): canonical artifact contracts, universal light diagram theme, task checklist/ledger contract, and executable gates.
-- [Unified quality gates](references/quality-gates.md): detailed readiness, EARS, traceability, and handoff checks.
+- [Unified quality gates](references/quality-gates.md): detailed readiness, EARS, traceability, and checkpoint checks.
 - [Anti-pattern catalog](references/anti-patterns.md): requirement and SDD defects with corrective action.
 
 ## Output template
@@ -167,7 +167,7 @@ Return exactly this structure:
 ## SDD EARS result
 
 **Status:** completed | ready-for-review | blocked
-**Mode:** requirements | full-sdd | design-first | validation | handoff
+**Mode:** requirements | full-sdd | design-first | validation | checkpoint
 **Project context:** <classification>
 **Summary:** <one-sentence outcome>
 

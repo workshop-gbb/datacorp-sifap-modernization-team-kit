@@ -13,7 +13,7 @@ Create or update the requirements stage of the architect package in `.spec/<NNN>
 
 ## When to Invoke
 
-At the start of Stage 2, after H1, on the `spec/<NNN>-<feature>` branch, when the team chose Option A (architect workflow). For Option B use `/speckit.specify` instead.
+At the start of Stage 2, after C1, on the `spec/<NNN>-<feature>` branch, when the participant chose Option A (architect workflow). For Option B use `/speckit.specify` instead.
 
 > [!NOTE]
 > This prompt does not explore the legacy system (use `/catalog-mysteries`) or design modules (use `/design-modular-monolith`).

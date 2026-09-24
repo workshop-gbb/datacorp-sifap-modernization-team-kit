@@ -1,7 +1,7 @@
 ---
 
 title: "Template: Discovery Report"
-description: "Report skeleton for the Stage 1 handoff through /discovery-report"
+description: "Report skeleton for the Stage 1 C1 self-check through /discovery-report"
 author: "Paula Silva, AI-Native Software Engineer, Americas Global Black Belt at Microsoft"
 date: "2026-04-29"
 version: "1.0.0"
@@ -13,12 +13,12 @@ tags: ["template", "discovery-report", "archaeology", "stage-1"]
 
 > **Track:** [Team Kit](../../README.md) › [Stage 1](../README.md) › **Templates** › **discovery-report**
 
-**Discovery report template for the Stage 1 handoff.**
+**Discovery report template for the Stage 1 C1 self-check.**
 
 > [!NOTE]
-> **This file is a template.** Copy it to your team repository and complete it with real data. Do not edit the original.
+> **This file is a template.** Copy it to your participant repository and complete it with real data. Do not edit the original.
 
-**Team:** <!-- placeholder -->
+**Participant:** <!-- placeholder -->
 
 ---
 
@@ -93,10 +93,10 @@ tags: ["template", "discovery-report", "archaeology", "stage-1"]
 - Confidence: <!-- placeholder: High/Medium/Low -->
 - DBA / QA data readiness review: <!-- placeholder: pending until actual evidence -->
 - PO scope and beneficiary population: <!-- placeholder -->
-- Architecture receiver and H1 outcome: <!-- placeholder: pending / blocked / accepted with evidence -->
+- C1 self-check outcome: <!-- placeholder: pending / blocked / accepted with evidence -->
 
-Use the [H1 evidence-review template](LEGACY-EXPLORATION-CHECKLIST.md).
-When producing the team report outside `templates/`, adjust relative links for
+Use the [C1 evidence-review template](LEGACY-EXPLORATION-CHECKLIST.md).
+When producing the participant report outside `templates/`, adjust relative links for
 the generated file location; do not copy checked boxes or approvals.
 
 ---

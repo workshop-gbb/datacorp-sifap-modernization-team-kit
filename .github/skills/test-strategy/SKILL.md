@@ -16,7 +16,7 @@ description: "Use when designing a test strategy, choosing the test-pyramid shap
 1. **Inventory** the code under test: modules, public APIs, external integrations, and critical paths.
 2. **Classify risk** by module (P0 / P1 / P2) based on the blast radius if it fails.
 3. **Allocate tests by risk**: prefer fast focused tests, real persistence integration checks, and only the necessary end-to-end flows; do not invent a mandatory percentage mix.
-4. **Use the kit H3 floors**: 70% backend and 60% frontend line coverage, plus meaningful critical-branch and REQ-ID checks. Stricter targets need a team decision.
+4. **Use the kit C3 floors**: 70% backend and 60% frontend line coverage, plus meaningful critical-branch and REQ-ID checks. Stricter targets need an explicit participant decision.
 5. **Review flaky tests** under the team-approved policy; no automatic percentage-triggered quarantine or deletion of required verification.
 6. **Reuse existing approved tools**: JUnit 5, Testcontainers, Vitest and Testing Library. Additional tools require a reviewed need and dependency decision.
 7. **Output**: a one-page strategy document with per-layer targets, tools, coverage thresholds, and quarantine rules.

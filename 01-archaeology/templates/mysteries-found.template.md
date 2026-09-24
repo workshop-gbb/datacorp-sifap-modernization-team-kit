@@ -37,7 +37,7 @@ tags: ["template", "mysteries", "archaeology", "stage-1"]
 - [ ] Evidence uses the `path:line` format.
 - [ ] The hypothesis is marked as unconfirmed.
 - [ ] An owner is identified.
-- [ ] The reader supplied the canonical ID; `BONUS` findings do not replace the four IDs assigned to a pair.
+- [ ] The reader supplied the relevant canonical ID; `BONUS` findings do not replace relevant canonical slots.
 
 ---
 

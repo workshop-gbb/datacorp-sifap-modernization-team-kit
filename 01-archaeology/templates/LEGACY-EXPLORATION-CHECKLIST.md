@@ -1,14 +1,14 @@
-# Template: H1 Evidence Review
+# Template: C1 Evidence Review
 
-> **Path:** [Team Kit](../../README.md) > [Stage 1](../README.md) > **Templates** > **H1 evidence review**
+> **Path:** [Team Kit](../../README.md) > [Stage 1](../README.md) > **Templates** > **C1 evidence review**
 
-**Blank review record for the participant handoff; it does not certify reading or approve a feature.**
+**Blank self-check record for the participant; it does not certify reading or approve a feature.**
 
 The [stage exploration checklist](../LEGACY-EXPLORATION-CHECKLIST.md) is the
 authoritative gate. This template supplies only the record, not a second set
 of rules. `/discovery-report` uses these fields in the team's discovery report.
 
-| Gate | Team evidence reference | Actual review result | Blocker / owner / next action |
+| Gate | Participant evidence reference | Actual self-check result | Blocker / owner / next action |
 |---|---|---|---|
 | Assigned reading and supporting sources | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Candidate rules and source references | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
@@ -16,16 +16,16 @@ of rules. `/discovery-report` uses these fields in the team's discovery report.
 | Populated Adabas and extraction readiness | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Mystery record: evidence, unconfirmed hypothesis, owner | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
 | Selected feature and complete authorized beneficiary population | <!-- fill in --> | <!-- fill in --> | <!-- fill in --> |
-| Receiving architecture pair acknowledgment | <!-- fill in --> | <!-- fill in only after human review --> | <!-- fill in --> |
+| Architecture readiness acknowledgment | <!-- fill in --> | <!-- fill in only after self-check --> | <!-- fill in --> |
 
 ## Review record
 
-- Team / date: <!-- fill in -->
+- Participant / date: <!-- fill in -->
 - PO scope decision: <!-- fill in -->
 - DBA data-readiness decision: <!-- fill in -->
 - QA evidence review: <!-- fill in -->
-- Architecture receiver: <!-- fill in -->
-- H1 status: <!-- fill in: pending / blocked / accepted, with actual evidence -->
+- Architecture readiness: <!-- fill in -->
+- C1 status: <!-- fill in: pending / blocked / accepted, with actual evidence -->
 
 ## Completion checks
 

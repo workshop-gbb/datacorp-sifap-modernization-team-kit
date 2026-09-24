@@ -18,7 +18,7 @@ tags: ["template", "adr", "architect", "stage-2"]
 > **Path:** [Team Kit](../../README.md) › [Stage 2](../README.md) › Templates › **ADR**
 
 > [!NOTE]
-> This file is a TEMPLATE. Copy it to your team's repository and fill it with actual data. Do not edit the original.
+> This file is a TEMPLATE. Copy it to your participant's repository and fill it with actual data. Do not edit the original.
 
 | Field | Value |
 |---|---|
@@ -40,8 +40,8 @@ tags: ["template", "adr", "architect", "stage-2"]
 
 | Aspect | Assessment |
 |---|---|
-| **Pros** | <!-- placeholder: team-specific --> |
-| **Cons** | <!-- placeholder: team-specific --> |
+| **Pros** | <!-- placeholder: participant-specific --> |
+| **Cons** | <!-- placeholder: participant-specific --> |
 
 ### Option 2: <!-- placeholder -->
 
@@ -77,7 +77,7 @@ tags: ["template", "adr", "architect", "stage-2"]
 ---
 
 > [!IMPORTANT]
-> ADR Definition of Done: MADR format, at least 2 options, team-specific pros/cons, and a dated decision.
+> ADR Definition of Done: MADR format, at least 2 options, participant-specific pros/cons, and a dated decision.
 
 ---
 
@@ -85,6 +85,6 @@ tags: ["template", "adr", "architect", "stage-2"]
 
 | Previous | Next |
 |---|---|
-| [Stage 2 GUIDE](../GUIDE.md)<br/><sub>Step-by-step instructions.</sub> | [Stage 2 GUIDE](../GUIDE.md)<br/><sub>Lead the decision with the team.</sub> |
+| [Stage 2 GUIDE](../GUIDE.md)<br/><sub>Step-by-step instructions.</sub> | [Stage 2 GUIDE](../GUIDE.md)<br/><sub>Lead the decision with the participant.</sub> |
 
 <sub>[Back to the kit index](../../README.md)</sub>

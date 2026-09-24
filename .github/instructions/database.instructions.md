@@ -26,7 +26,7 @@ Keep large data transfers separate from schema migrations.
 - Preserve immutable restricted input and use dependency-aware, bounded transactions.
 - Validate records at boundaries; explicitly report rejects and errors rather than dropping, truncating, coercing, or defaulting them silently.
 - Define how replay/resume works for the same snapshot and how unrelated target data is protected.
-- QA independently verifies key sets, fields, relationships, MU/PE occurrences, and agreed aggregates before H3.
+- QA independently verifies key sets, fields, relationships, MU/PE occurrences, and agreed aggregates before C3.
 
 ## Monetary Values, Identifiers, and Source Fidelity
 

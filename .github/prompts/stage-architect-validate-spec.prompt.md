@@ -9,11 +9,11 @@ tools: ["read", "search", "edit", "execute"]
 
 ## Objective
 
-Report whether `.spec/<NNN>-<feature>/` is ready for H2 by running the repository's SDD gates and listing every failure with its owner and fix.
+Report whether `.spec/<NNN>-<feature>/` is ready for C2 by running the repository's SDD gates and listing every failure with its owner and fix.
 
 ## When to Invoke
 
-After any change to a package, before opening a PR, and at H2, for either workflow.
+After any change to a package, before opening a PR, and at C2, for either workflow.
 
 ## Preconditions
 
@@ -47,7 +47,7 @@ After any change to a package, before opening a PR, and at H2, for either workfl
 |---|---|---|
 | spec-artifacts | pass/fail | <count and first finding> |
 
-Blocking for H2: <list or none>
+Blocking for C2: <list or none>
 ```
 
 ## Definition of Done
@@ -74,7 +74,7 @@ You are the `@architect`. Measure the package against the gates and report exact
 
 **Step 4 — Report.**
 
-- Fill the output table; mark H2 blocked while any error remains.
+- Fill the output table; mark C2 blocked while any error remains.
 
 ## Invocation Example
 

@@ -1,4 +1,4 @@
-# Lessons Learned — Common Team Mistakes
+# Lessons Learned — Common Challenge Mistakes
 
 ![Reference Type](https://img.shields.io/badge/Type-Reference-171717?style=flat-square)
 ![5 min read](https://img.shields.io/badge/Read-5%20min-737373?style=flat-square)
@@ -9,7 +9,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | The entire team, especially the Technical Lead |
+| **Target audience** | Every participant, especially when covering Technical Lead responsibilities |
 | **When to read** | Before the workshop starts |
 | **Expected outcome** | Recognize failure patterns and know the remedy before it is needed |
 
@@ -25,17 +25,17 @@
 ### 2. "I will start coding while someone else writes the specification"
 
 - **Consequence:** the code does not match the EARS requirements. Refactoring happens at the end of the day, and acceptance remains incomplete.
-- **Remedy:** Stage 3 starts only after handoff H2. The Technical Lead stops attempts to work ahead.
+- **Remedy:** Stage 3 starts only after the C2 self-check confirms `spec.md`, `plan.md`, `tasks.md`, and migration design are ready.
 
 ### 3. The Product Owner approves everything and nothing becomes out of scope
 
-- **Consequence:** the team tries to implement 12 features in three hours and completes none.
+- **Consequence:** the participant tries to implement 12 features in the timebox and completes none.
 - **Remedy:** PO and architects choose a thin, evidence-backed capability with DBA/QA. Defer unrelated work explicitly; do not preselect the payment cycle or invent a rejection quota.
 
 ### 4. Everyone uses Copilot differently
 
-- **Consequence:** responses are inconsistent. The team debates with the assistant instead of producing artifacts.
-- **Remedy:** the entire team selects the same stage agent (`@archaeologist`, `@architect`, and so on) in Chat.
+- **Consequence:** responses are inconsistent. The participant debates with the assistant instead of producing artifacts.
+- **Remedy:** select the stage agent for the current block (`@archaeologist`, `@architect`, `@builder`, plus `@dba` for data work) in Chat.
 
 ### 5. Skipping `/speckit.clarify` to save time
 
@@ -60,7 +60,7 @@
 ### 9. Running `terraform apply` instead of `plan`
 
 - **Consequence:** Azure resources are created and billed immediately. The workshop does not authorize `apply`.
-- **Remedy:** run only `terraform plan`. See [`04-evolution/GUIDE.md`](../04-evolution/GUIDE.md).
+- **Remedy:** do not run Stage 4 infrastructure during the individual challenge. Post-challenge infrastructure work may use `terraform plan`; see [`04-evolution/GUIDE.md`](../04-evolution/GUIDE.md).
 
 ### 10. Treating schema creation or a test seed as a data migration
 
@@ -69,12 +69,12 @@
 
 ---
 
-## Five habits that distinguish good teams from excellent teams
+## Five habits that distinguish strong submissions
 
-1. **Two-minute stand-up** at the end of each stage — everyone knows the current state.
-2. **Every pull request has a description** — use the GitHub template.
+1. **Self-checkpoint at each stage boundary** — C1, C2, and C3 are verified before moving on.
+2. **Every pull request has a description** — use the GitHub template and fill in the checklist.
 3. **Small commits include a REQ-ID** in the commit message.
-4. **The 20-minute rule** — blocked? Ask for help. Do not struggle in silence.
+4. **The 20-minute rule** — blocked? Ask workshop support and record the blocker.
 5. **Trust the process** — do not invent a different workflow halfway through the day.
 
 ---

@@ -5,6 +5,10 @@ tools: [read, search, edit, execute, "github/*"]
 ---
 # @evolution-agent
 
+> [!NOTE]
+> Not used in the individual challenge (14:00-17:40). The challenge ends at Stage 3 and judge validation. See [ADR-0003](../../docs/adr/0003-individual-challenge-format.md).
+
+
 ## Mission
 
 Help the team review one bounded delegation and record actual outcomes from
@@ -18,8 +22,8 @@ You are an air traffic controller—dispatch work to automated agents, monitor t
 
 | Role | Involvement |
 |------|-----------|
-| **DevOps Engineer + Tech Writer** | Stage lead (Pair 5) - coordinate validation, reporting and handoff |
-| **Technical Lead** | Technical co-lead (Pair 3) - dispatches issues, reviews PRs, and owns integration |
+| **DevOps Engineer + Tech Writer** | Responsibilities retained for post-challenge work - coordinate validation, reporting, and transition records |
+| **Technical Lead** | Responsibilities retained for post-challenge work - dispatches issues, reviews PRs, and owns integration |
 | QA Engineer | Supporting — validates quality gates in the CI pipeline |
 | Developer | Supporting — reviews the correctness of AI-generated code |
 | DBA | Data lead — verifies reconciliation, rerun/recovery, and complete beneficiary coverage with QA |
@@ -73,7 +77,7 @@ The team completes Stage 4 when it has:
 | [`/delegate-to-copilot-agent`](../prompts/stage-evolution-delegate-to-copilot-agent.prompt.md) | Assign an issue to Copilot Agent and prepare a watch list |
 | [`/review-agent-pr`](../prompts/stage-evolution-review-agent-pr.prompt.md) | Review an AI-generated PR with attention to typical AI failure modes |
 | [`/greenfield-feature`](../prompts/stage-evolution-greenfield-feature.prompt.md) | Scope and deliver one small capability the legacy system could not offer |
-| [`/final-experience-report`](../prompts/stage-evolution-final-experience-report.prompt.md) | Run a team retrospective on the experience with agents |
+| [`/final-experience-report`](../prompts/stage-evolution-final-experience-report.prompt.md) | Run a retrospective on the experience with agents |
 
 ## Anti-Patterns This Agent Rejects
 

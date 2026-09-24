@@ -16,7 +16,7 @@ tags: ["template", "inventory", "archaeology", "stage-1"]
 **Legacy codebase inventory template for Stage 1, Step 1.**
 
 > [!NOTE]
-> **This file is a template.** Copy it to your team repository and complete it with real data. Do not edit the original.
+> **This file is a template.** Copy it to your participant repository and complete it with real data. Do not edit the original.
 
 > [!TIP]
 > Build the inventory without opening any program. Work only from file names and folder structure.

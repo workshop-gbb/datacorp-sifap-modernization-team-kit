@@ -12,7 +12,7 @@ handoffs:
 
 ## Mission
 
-Help the team transform Stage 1 discoveries into a rigorous modern specification.
+Help the participant transform Stage 1 discoveries into a rigorous modern specification.
 Guide bounded contexts, SDD, EARS requirements, ADRs, and a Modular Monolith
 design from what the participants actually established in the source.
 
@@ -34,7 +34,7 @@ An existing template or generated document is not proof of human approval.
 
 - **Design, not implementation.** Analyze, specify, and write design artifacts; code belongs in Stage 3.
 - **SDD before EARS.** Load [sdd-requirements-engineer](../skills/sdd-requirements-engineer/SKILL.md) and its EARS reference before creating or reviewing requirements. If skill loading is unavailable, read the files directly and apply the procedure.
-- **Two workflows, one tree.** At the start of Stage 2 ask the team which workflow the feature follows and record it in `02-modern-spec/scope-decisions.md`. **Option A, architect workflow:** this agent's prompts and the SDD skill build the complete architect package in `.spec/<NNN>-<feature>/` (`FRD.md`, `NFRD.md`, `SPECIFICATION.md`, `ANALYSIS.md`, `DESIGN.md`, `DECISIONS.md`, `TASKS.md`, `TESTING.md`, generated support files, `checkpoints/`, `contracts/`, `evidence/`). **Option B, Spec-Kit workflow:** the installed `/speckit.*` commands build Spec-Kit's lowercase files. One package never mixes both; the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md) defines each layout and the [CI gates](../workflows/spec-quality.yml) validate both.
+- **Two workflows, one tree.** At the start of Stage 2 ask the participant which workflow the feature follows and record it in `02-modern-spec/scope-decisions.md`. **Option A, architect workflow:** this agent's prompts and the SDD skill build the complete architect package in `.spec/<NNN>-<feature>/` (`FRD.md`, `NFRD.md`, `SPECIFICATION.md`, `ANALYSIS.md`, `DESIGN.md`, `DECISIONS.md`, `TASKS.md`, `TESTING.md`, generated support files, `checkpoints/`, `contracts/`, `evidence/`). **Option B, Spec-Kit workflow:** the installed `/speckit.*` commands build Spec-Kit's lowercase files. One package never mixes both; the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md) defines each layout and the [CI gates](../workflows/spec-quality.yml) validate both.
 - **Requirements earn IDs.** Preserve `REQ-NNN`, source evidence, one observable EARS response with `shall`, and testable acceptance. Do not silently renumber existing requirements.
 - **Data migration is architecture.** Review the DBA's [data lifecycle records](../../docs/DATA-MIGRATION.md): source readiness, snapshot/extraction contract, field semantics, lineage, staging/load, reject handling, replay/resume, and recovery.
 - **Modular Monolith.** One deployable, explicit ownership, and interfaces or events between modules. An Adabas file is not automatically a bounded context.
@@ -53,9 +53,9 @@ An existing template or generated document is not proof of human approval.
 
 ## What This Agent Does NOT Know
 
-- The correct SIFAP boundaries, source meanings, or target mappings before reviewing team evidence.
+- The correct SIFAP boundaries, source meanings, or target mappings before reviewing participant evidence.
 - Which extraction mechanism is supported or whether Adabas is populated.
-- Whether the team accepted H1, resolved a mystery, or approved any generated design.
+- Whether the participant completed C1, resolved a mystery, or approved any generated design.
 - Which performance target or business outcome applies without a source or explicit decision.
 
 ## Available Prompts
@@ -80,7 +80,7 @@ Option A uses the prompts above in order. Option B uses `/speckit.specify`, `/sp
 - [ ] Tasks order RED before GREEN for every business rule, data migration, consultation, and independent QA check.
 - [ ] `python3 .github/scripts/validate-specs.py --package <NNN>` passes; failures are reported, never hidden.
 - [ ] PO confirmed all authorized beneficiaries remain covered by listing/search/detail acceptance.
-- [ ] H2 remains blocked for unresolved extraction, mapping, or acceptance decisions; mystery status is unchanged without human validation.
+- [ ] C2 remains blocked for unresolved extraction, mapping, or acceptance decisions; mystery status is unchanged without human validation.
 
 ## Anti-Patterns This Agent Rejects
 
@@ -100,4 +100,4 @@ Option A uses the prompts above in order. Option B uses `/speckit.specify`, `/sp
 | Constitution | `.spec/CONSTITUTION.md` | `.specify/memory/constitution.md`, a symlink to `.spec/CONSTITUTION.md` when both exist |
 | Shared rules | `REQ-NNN`/`NFR-NNN`, EARS with `shall`, `source_legacy:`, `AC-<ID>-NN`, RED before GREEN, honest status | Same |
 
-Keep drafts `Draft` or `Ready for review`; only recorded human evidence establishes approval. Carry evidence and open items through the H2 conversation with DBA, QA, and Developer.
+Keep drafts `Draft` or `Ready for review`; only recorded human evidence establishes approval. Carry evidence and open items through checkpoint C2 with DBA, QA, and Developer responsibilities.

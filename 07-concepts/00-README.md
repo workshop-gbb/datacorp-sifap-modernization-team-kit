@@ -2,13 +2,13 @@
 
 > **Path:** [Team Kit](../README.md) › **Core Concepts**
 
-**This index introduces the essential concepts for the SIFAP modernization workshop—what you will learn, in what order, how long it takes, and how each concept connects to the four work stages.**
+**This index introduces the essential concepts for the SIFAP modernization workshop—what you will learn, in what order, how long it takes, and how each concept connects to the individual challenge stages.**
 
 ![Concepts Section](https://img.shields.io/badge/Section-07%20Concepts-171717?style=flat-square) ![Audience Everyone](https://img.shields.io/badge/Audience-Everyone-737373?style=flat-square) ![Read Before Stage 1](https://img.shields.io/badge/Read-Before%20Stage%201-A3A3A3?style=flat-square)
 
 | Field | Value |
 |---|---|
-| **Target audience** | Anyone on the team, including non-developers |
+| **Target audience** | Any participant, including non-developers |
 | **Prerequisites** | None—this is the starting point |
 | **Estimated time** | 60–90 min to read all documents |
 | **Expected outcome** | Shared vocabulary before Stage 1 |
@@ -24,7 +24,7 @@ Each file in this folder explains a technical concept directly, using real examp
 - Choose the right Copilot mode (Ask, Plan, or Agent) for each situation
 - Write or review an EARS requirement with `source_legacy:`
 - Write or evaluate an Architecture Decision Record (ADR)
-- Apply the same four stages to a legacy system that is not a mainframe
+- Apply the modernization method to a legacy system that is not a mainframe
 
 ---
 
@@ -61,18 +61,21 @@ flowchart TD
 | 04 | [Copilot's 3 Modes](04-3-copilot-modes.md) | Ask · Plan · Agent—criteria and anti-patterns | All |
 | 05 | [EARS Notation](05-ears-notation.md) | 6 EARS patterns (5 basic + Complex), REQ-ID, and `source_legacy:` | Stage 2 |
 | 06 | [Architecture Decision Records](06-architecture-decision-records.md) | Anatomy, when to write one, and the ADR lifecycle | Stage 2 |
-| 07 | [The Method Beyond Mainframe](07-method-beyond-mainframe.md) | The same four stages applied to COBOL, Delphi, VB6, PL/SQL, and undocumented monoliths | All |
+| 07 | [The Method Beyond Mainframe](07-method-beyond-mainframe.md) | The same evidence-first method applied to COBOL, Delphi, VB6, PL/SQL, and undocumented monoliths | All |
 
 ---
 
-## Connection to the four stages
+## Connection to the challenge stages
 
 | Stage | Reference documents in this folder |
 |---|---|
 | Stage 1 — Archaeology | Glossary (legacy terms: Natural, DDM, MU, PE, BR-NNN) |
 | Stage 2 — Specification | Spec-Kit, Agents, EARS, ADR, Glossary (EARS, REQ-ID, source_legacy) |
 | Stage 3 — Implementation | Copilot's 3 Modes, Glossary (JPA, Flyway, Testcontainers, Controller) |
-| Stage 4 — Evolution | Copilot's 3 Modes (Agent mode), Glossary (IaC, Terraform, CI/CD) |
+| Final judge validation | Copilot's 3 Modes, Glossary (CI green, PR, DoD) |
+
+> [!NOTE]
+> Stage 4 — Evolution is kept in the kit for post-challenge work, but it is not used in the individual challenge. The challenge ends at Stage 3 and judge validation. See [ADR-0003](../docs/adr/0003-individual-challenge-format.md).
 
 ---
 
@@ -86,7 +89,7 @@ Before starting Stage 1, confirm that you can answer these questions without ref
 - [ ] What is EARS, and why is the `source_legacy:` field mandatory?
 - [ ] What is an ADR, and in what situation would you write one?
 
-If you answered four out of five, continue to [`../05-personas/`](../05-personas/) and read your two `PERSONA.md` files.
+If you answered four out of five, continue to [`../05-personas/`](../05-personas/) and review the role responsibilities you will cover yourself.
 
 ---
 

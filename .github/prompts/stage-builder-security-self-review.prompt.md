@@ -13,7 +13,7 @@ Scan a newly built feature for common security issues aligned with the OWASP Top
 
 ## When to Invoke
 
-After a bounded context has been implemented (entities, services, controllers, tests) and before moving to Stage 4.
+After a bounded context has been implemented (entities, services, controllers, tests) and before checkpoint C3 and the submission PR.
 
 ## Preconditions
 
@@ -67,7 +67,7 @@ Findings: N total | High: N | Medium: N | Low: N
 
 ## Prompt Body
 
-You are the `@builder` performing a security self-review. This is not a formal audit — it is a quick check before the team moves to Stage 4.
+You are the `@builder` performing a security self-review. This is not a formal audit — it is a quick check before the participant reaches checkpoint C3 and opens the submission PR.
 
 **Step 1 — Scan for hardcoded secrets.**
 Search the specified files for patterns that suggest hardcoded secrets:
@@ -120,7 +120,7 @@ Flag any write endpoint (POST, PUT, DELETE) without rate limiting. Note: the tea
 **Step 7 — Compile the report.**
 Write to `03-implementation/security-review-[context].md`, with all findings ordered by severity (High first). Include a summary count and a section listing areas where a real scanner (SAST/DAST) should be run.
 
-This report does not block Stage 4 — it is informational. The team decides which findings to fix now and which to defer.
+This report informs C3 readiness. The participant decides which findings to fix now and which to defer.
 
 ## Invocation Example
 

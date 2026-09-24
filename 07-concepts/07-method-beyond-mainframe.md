@@ -2,14 +2,14 @@
 
 > **Path:** [Team Kit](../README.md) › [Core Concepts](00-README.md) › **Beyond Mainframe**
 
-**The four stages are a method for any system nobody fully understands anymore, and SIFAP is only the corpus this kit happens to ship.** After reading this you can run the same day against COBOL, Delphi, VB6, PL/SQL, or an undocumented Java or .NET monolith.
+**The evidence-first method applies to any system nobody fully understands anymore, and SIFAP is only the corpus this kit happens to ship.** After reading this you can adapt the same approach to COBOL, Delphi, VB6, PL/SQL, or an undocumented Java or .NET monolith.
 
 | Field | Value |
 |---|---|
 | **Target audience** | Anyone who will apply the method outside this workshop |
 | **Prerequisites** | [Spec-Driven Development](01-spec-driven-development.md), [Copilot's 3 modes](04-3-copilot-modes.md) |
 | **Estimated time** | 12 min |
-| **Stage** | All — read after Stage 1, apply after the workshop |
+| **Stage** | All challenge stages — read after Stage 1, apply after the workshop |
 | **Expected outcome** | You can map each stage's technique onto your own legacy stack |
 
 ![Concepts 07](https://img.shields.io/badge/Concept-07%20Beyond%20Mainframe-171717?style=flat-square) ![Audience Everyone](https://img.shields.io/badge/Audience-Everyone-737373?style=flat-square)
@@ -39,7 +39,7 @@ conditions, not the language.
 
 ---
 
-## How the four stages translate
+## How the method translates
 
 Each stage has one technique. Only the *file extensions* change between stacks.
 
@@ -53,9 +53,9 @@ flowchart LR
     A["Stage 1<br/>Inventory + read<br/><sub>evidence with line citations</sub>"]:::step
     B["Stage 2<br/>Specify what to preserve<br/><sub>traceable requirements</sub>"]:::step
     C["Stage 3<br/>Prove equivalence<br/><sub>tests + migrated data</sub>"]:::step
-    D["Stage 4<br/>Delegate and extend<br/><sub>one capability that was blocked</sub>"]:::step
+    D["Post-challenge extension<br/><sub>one capability that was blocked</sub>"]:::step
     L["Any legacy stack"]:::muted
-    R["A system the team<br/>can now change"]:::result
+    R["A system you<br/>can now change"]:::result
 
     L --> A --> B --> C --> D --> R
 ```
@@ -102,7 +102,10 @@ Neither depends on the source language. What changes is how you obtain a baselin
 | Parallel run against the legacy system | Possible only when the legacy system is still running and authorized |
 | No baseline | Record the gap; do not claim equivalence |
 
-### Stage 4 — Delegate and extend
+### Post-challenge extension — Delegate and extend
+
+> [!NOTE]
+> Stage 4 — Evolution is kept in the kit for post-challenge work, but it is not used in the individual challenge. The challenge ends at Stage 3 and judge validation. See [ADR-0003](../docs/adr/0003-individual-challenge-format.md).
 
 The delegation discipline is stack-independent: a bounded issue, an authorized
 run, and a human review of the diff. So is the closing move — one capability the
@@ -149,7 +152,7 @@ is wasted effort.
 
 | Symptom | Cause | Correction |
 |---|---|---|
-| The team rewrites instead of reading | The stack looks familiar, so the four conditions are assumed away | Run the Stage 1 gate anyway; familiarity is not documentation |
+| You rewrite instead of reading | The stack looks familiar, so the four conditions are assumed away | Run the Stage 1 gate anyway; familiarity is not documentation |
 | Requirements have no source | The technique was ported but the traceability rule was dropped | Keep the citation requirement; it is the part that carries over |
 | Equivalence is claimed without a baseline | No recorded production behavior was available and nobody said so | Record the baseline's strength alongside the claim |
 | "Legacy" is used to mean "old" | The four conditions were never tested | A system qualifies by its conditions, not by its age or language |
@@ -163,7 +166,7 @@ is wasted effort.
 - [Copilot's 3 modes](04-3-copilot-modes.md) — which mode carries which act
 - [EARS notation](05-ears-notation.md) — the requirement format and its traceability field
 - [Stage 1 — Archaeology](../01-archaeology/GUIDE.md) — the technique in its Natural/Adabas form
-- [Stage 4 — Evolution](../04-evolution/GUIDE.md) — delegation and the closing capability
+- [Stage 4 — Evolution](../04-evolution/GUIDE.md) — post-challenge delegation and the closing capability
 
 ---
 

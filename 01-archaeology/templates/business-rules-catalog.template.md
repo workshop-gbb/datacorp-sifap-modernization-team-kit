@@ -19,9 +19,9 @@ tags: ["template", "business-rules", "archaeology", "stage-1"]
 > **This file is a template.** Copy it to your team repository and complete it with real data. Do not edit the original.
 
 > [!TIP]
-> To complete it: open the `.NSN` program assigned to your pair, search for `IF` with Ctrl+F, record the condition and line, and classify it as Confirmed, Inferred, or Mystery.
+> To complete it: open the `.NSN`, `.NSP`, or `.ddm` evidence needed for the fixed capability, search for conditions and validation rules, record the condition and line, and classify it as Confirmed, Inferred, or Mystery.
 
-**Team:** <!-- placeholder -->
+**Participant:** <!-- placeholder -->
 
 ---
 
@@ -32,7 +32,7 @@ tags: ["template", "business-rules", "archaeology", "stage-1"]
 | 1 | <!-- placeholder --> | <!-- placeholder: EARS pattern --> | <!-- placeholder: file:line --> | <!-- placeholder: Confirmed/Inferred/Mystery --> | <!-- placeholder --> |
 
 > [!NOTE]
-> Duplicate this section for each `.NSN` program read by your pair.
+> Duplicate this section for each source member read for the fixed capability.
 
 ---
 
@@ -48,7 +48,7 @@ tags: ["template", "business-rules", "archaeology", "stage-1"]
 
 ## Definition of done
 
-- [ ] Every conditional block in the assigned programs was examined.
+- [ ] Every relevant conditional block in the read source members was examined.
 - [ ] Every rule cites `file:line`.
 - [ ] `Confirmed` means evidence-backed human review, not a keyword match; EARS candidates are pattern labels, not formal requirements.
 - [ ] Open questions are recorded as Mystery in `mysteries-found.md`.

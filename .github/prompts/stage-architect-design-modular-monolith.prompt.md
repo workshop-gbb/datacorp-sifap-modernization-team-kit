@@ -68,7 +68,7 @@ requirements:
 - [ ] `ANALYSIS.md`, `DESIGN.md`, `DECISIONS.md`, `contracts/manifest.yaml`, and `checkpoints/spec-to-plan.yaml` exist
 - [ ] Every `DESIGN.md` section has content or `NOT APPLICABLE: <reason>`, and every Mermaid block uses the neutral theme
 - [ ] Every requirement maps to a component and a plan item
-- [ ] DBA and QA reviewed data migration, complete population coverage, and recovery; unresolved decisions block H2
+- [ ] DBA and QA reviewed data migration, complete population coverage, and recovery; unresolved decisions block C2
 - [ ] `python3 .github/scripts/validate-specs.py --package <NNN> --stage design` passes, or its failures are reported
 
 ## Prompt Body

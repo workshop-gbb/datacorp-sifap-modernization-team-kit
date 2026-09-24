@@ -7,13 +7,17 @@ tools: ["read", "search", "edit", "github/*"]
 ---
 # /delegate-to-copilot-agent
 
+> [!NOTE]
+> Not used in the individual challenge (14:00-17:40). The challenge ends at Stage 3 and judge validation. See [ADR-0003](../../docs/adr/0003-individual-challenge-format.md).
+
+
 ## Objective
 
-Guide the team in posting a reviewed issue on GitHub and preparing a watch list to monitor the AI-generated PR. This is a delegation workflow — the team owns the review and merge.
+Guide the post-challenge team in posting a reviewed issue on GitHub and preparing a watch list to monitor the AI-generated PR. This is a delegation workflow — the post-challenge team owns the review and merge.
 
 ## When to Invoke
 
-After the team has reviewed and approved an issue draft from `/write-github-issue`.
+After the post-challenge team has reviewed and approved an issue draft from `/write-github-issue`.
 
 ## Preconditions
 
@@ -29,15 +33,15 @@ After the team has reviewed and approved an issue draft from `/write-github-issu
 
 ## What I Will Do
 
-- Guide the team through posting the issue on GitHub
+- Guide the post-challenge team through posting the issue on GitHub
 - Prepare a watch-list document with expected results
 - Provide a review guide for when the PR arrives
 
 ## What I Will NOT Do
 
-- Post the issue for the team — they do it manually to understand the workflow
-- Assume the AI PR will be correct — I prepare the team to review it critically
-- Merge any PR — the team makes the merge decision
+- Post the issue for the post-challenge team — they do it manually to understand the workflow
+- Assume the AI PR will be correct — I prepare the post-challenge team to review it critically
+- Merge any PR — the post-challenge team makes the merge decision
 - Skip the review guide — every delegated PR requires human review
 
 ## Output Format
@@ -66,16 +70,16 @@ A delegation tracking file at `04-evolution/delegations/<issue-slug>.md`:
 You are the `@evolution`. The team approved an issue draft and is ready to delegate it to the Copilot Agent.
 
 **Step 1 — Confirm readiness.**
-Ask the team to confirm:
+Ask the post-challenge team to confirm:
 
 1. Have you reviewed the issue draft at `[path]`?
 2. Are the acceptance criteria clear and testable?
 3. Is the scope small enough for a single PR?
 
-If any answer is "no," redirect the team to `/write-github-issue` for revision.
+If any answer is "no," redirect the post-challenge team to `/write-github-issue` for revision.
 
 **Step 2 — Provide posting instructions.**
-Tell the team how to post the issue:
+Tell the post-challenge team how to post the issue:
 
 ```bash
 # Option 1: GitHub CLI
@@ -90,7 +94,7 @@ gh issue create --title "[title]" --body-file 04-evolution/issues/<slug>.md --la
 #    when available. A mention in the issue body is not assignment.
 ```
 
-Emphasize that the team posts this manually. This is deliberate — delegating work to AI is a skill that requires understanding the handoff.
+Emphasize that the post-challenge team posts this manually. This is deliberate — delegating work to AI is a skill that requires understanding the handoff.
 
 **Step 3 — Prepare the watch list.**
 Based on the issue's "Files Likely Affected" section, create a watch list:
@@ -102,7 +106,7 @@ Based on the issue's "Files Likely Affected" section, create a watch list:
 - **Observed status/time**: record the actual assignment/start state; do not promise a PR within the 40-minute stage
 
 **Step 4 — Write the review guide.**
-Prepare a checklist of typical AI failure modes the team should watch for:
+Prepare a checklist of typical AI failure modes the post-challenge team should watch for:
 
 - [ ] **Hallucinated imports**: Does the PR import packages that do not exist in the project?
 - [ ] **Fabricated API calls**: Does the code call methods that are not defined in the target class?
@@ -116,7 +120,7 @@ Prepare a checklist of typical AI failure modes the team should watch for:
 Write a clear statement: "This is delegation, not automation. The team owns the review, the merge decision, and any consequences. Copilot Agent is a contributor, not an approver."
 
 **Step 6 — Write the delegation file.**
-Generate the output at `04-evolution/delegations/<issue-slug>.md`. Leave a placeholder for the issue URL that the team will fill in after posting.
+Generate the output at `04-evolution/delegations/<issue-slug>.md`. Leave a placeholder for the issue URL that the post-challenge team will fill in after posting.
 
 ## Invocation Example
 

@@ -2,13 +2,13 @@
 
 > **Path:** [Team Kit](../../README.md) › [Stage Agents](../README.md) › **@evolution**
 
-**The `@evolution` agent guides the team in turning Stage 3 local work into a reviewable delivery: well-written Issues for Copilot Agent mode, PR review, CI/CD records, and an experience report.**
+**The `@evolution` agent guides the participant in turning Stage 3 local work into a reviewable delivery: well-written Issues for Copilot Agent mode, PR review, CI/CD records, and an experience report.**
 
 | Field | Value |
 |---|---|
 | **Target audience** | Technical Lead (lead), DevOps Engineer, Tech Writer, Developer, and QA Engineer |
-| **Prerequisites** | Stage 3 handoff with a working backend/frontend and relevant tests |
-| **Estimated time** | 16:10–16:50 |
+| **Prerequisites** | Stage 3 checkpoint with a working backend/frontend and relevant tests |
+| **Estimated time** | not used in the individual challenge |
 | **Stage** | Stage 4 — Evolution |
 | **Expected outcome** | Issue created or drafted, PR reviewed or next step recorded, experience report completed |
 
@@ -19,7 +19,7 @@
 
 ## When to use
 
-Use this agent when the prototype exists and the team needs to turn local work into a reviewable delivery: Issues, PRs, CI/CD, IaC, a runbook, and the final report.
+Use this agent when the prototype exists and the participant needs to turn local work into a reviewable delivery: Issues, PRs, CI/CD, IaC, a runbook, and the final report.
 
 - **Lead:** Technical Lead
 - **Strong support:** DevOps Engineer, Tech Writer, Developer, and QA Engineer
@@ -51,7 +51,7 @@ Use this agent when the prototype exists and the team needs to turn local work i
 | Input | Location |
 |---|---|
 | Stage 3 backend/frontend | `backend/`, `frontend/` |
-| Known pending work | Stage 3 handoff notes |
+| Known pending work | Stage 3 checkpoint notes |
 | Feature `spec.md` | `.spec/<NNN>-<feature>/spec.md` |
 | Technical plan | `.spec/<NNN>-<feature>/plan.md` |
 | Supporting ADRs | Actual records linked from the plan |
@@ -93,7 +93,7 @@ outcome. Do not invent requirements, architecture, or criteria.
 | Issue for Agent mode | "Write a small Issue with context, relevant files, acceptance criteria, and out-of-scope items." |
 | PR review | "Review this PR, prioritizing bugs, risks, regressions, and missing tests." |
 | CI/CD | "Create a GitHub Actions workflow for build, test, and Terraform validation." |
-| Runbook | "Turn these commands into a runbook for a new operations team member." |
+| Runbook | "Turn these commands into a runbook for a new operations participant member." |
 | Final report | "Write the `agent-experience-report` with what worked, what failed, and what we learned." |
 
 ---
@@ -104,7 +104,7 @@ outcome. Do not invent requirements, architecture, or criteria.
 - [ ] An available PR received human review; if no PR exists, the next step is documented.
 - [ ] CI/IaC status was recorded without creating infrastructure only to meet a target.
 - [ ] The Agent mode experience report is complete.
-- [ ] DBA/QA hand off actual post-change reconciliation, query and recovery evidence, or blockers, to the 17:00-17:30 integrated validation; no premature final acceptance.
+- [ ] DBA/QA hand off actual post-change reconciliation, query and recovery evidence, or blockers, to the 17:10-17:40 integrated validation; no premature final acceptance.
 
 ---
 

@@ -3,7 +3,7 @@
 
   <text x="60" y="60" fill="#737373" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" letter-spacing="1.9">DAY 2 · WHO DEPENDS ON WHOM</text>
   <text x="60" y="110" fill="#1A1A1A" font-size="42" font-weight="500" letter-spacing="-0.8">Evidence and Collaboration</text>
-  <text x="60" y="148" fill="#737373" font-size="20">Roles collaborate across stages. Data discovery starts before implementation.</text>
+  <text x="60" y="148" fill="#737373" font-size="20">One participant covers every role skill. Data discovery starts before implementation.</text>
 
   <!-- 7-node horizontal chain -->
   <!-- Node width 140, gap 20, total 7*140 + 6*20 = 1100, start x = 50 -->
@@ -12,7 +12,7 @@
   <g transform="translate(50, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#F25022"/>
-    <text x="16" y="40" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 1 · VISION</text>
+    <text x="16" y="40" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">VISION SKILLS</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="22" font-weight="500">PO</text>
     <text x="16" y="115" fill="#737373" font-size="13">Validates scope</text>
     <text x="16" y="133" fill="#737373" font-size="13">and priorities</text>
@@ -23,7 +23,7 @@
   <g transform="translate(210, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#F25022"/>
-    <text x="16" y="40" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 1 · VISION</text>
+    <text x="16" y="40" fill="#B33816" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">VISION SKILLS</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="22" font-weight="500">RE</text>
     <text x="16" y="115" fill="#737373" font-size="13">Writes EARS</text>
     <text x="16" y="133" fill="#737373" font-size="13">with source_legacy</text>
@@ -34,7 +34,7 @@
   <g transform="translate(370, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#FFB900"/>
-    <text x="16" y="40" fill="#B88500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 2 · ARCH.</text>
+    <text x="16" y="40" fill="#B88500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">ARCH. SKILLS</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="22" font-weight="500">SA</text>
     <text x="16" y="115" fill="#737373" font-size="13">Designs modules</text>
     <text x="16" y="133" fill="#737373" font-size="13">and contracts</text>
@@ -45,18 +45,18 @@
   <g transform="translate(530, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#7FBA00"/>
-    <text x="16" y="40" fill="#5A8500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 3 · DEV.</text>
+    <text x="16" y="40" fill="#5A8500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">DEV. SKILLS</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="22" font-weight="500">TL</text>
     <text x="16" y="115" fill="#737373" font-size="13">Plans sprint</text>
     <text x="16" y="133" fill="#737373" font-size="13">and reviews PRs</text>
-    <text x="16" y="165" fill="#737373" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.5">→ DELEGATES TO DEV</text>
+    <text x="16" y="165" fill="#737373" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="0.5">→ IMPLEMENTS PLAN</text>
   </g>
 
   <!-- Node 5: Dev -->
   <g transform="translate(690, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#7FBA00"/>
-    <text x="16" y="40" fill="#5A8500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 3 · DEV.</text>
+    <text x="16" y="40" fill="#5A8500" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">DEV. SKILLS</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="22" font-weight="500">Dev</text>
     <text x="16" y="115" fill="#737373" font-size="13">Builds with</text>
     <text x="16" y="133" fill="#737373" font-size="13">Java + Next.js</text>
@@ -67,22 +67,22 @@
   <g transform="translate(850, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#00A4EF"/>
-    <text x="16" y="40" fill="#0076AC" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 4 · QUALITY</text>
+    <text x="16" y="40" fill="#0076AC" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">DATA + QUALITY</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="22" font-weight="500">DBA · QA</text>
     <text x="16" y="115" fill="#737373" font-size="13">Data lifecycle</text>
     <text x="16" y="133" fill="#737373" font-size="13">and verification</text>
-    <text x="16" y="165" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.5">ALL FOUR STAGES</text>
+    <text x="16" y="165" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.5">ALL THREE STAGES</text>
   </g>
 
   <!-- Node 7: DevOps+TW group -->
   <g transform="translate(1010, 200)">
     <rect width="140" height="180" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1"/>
     <rect x="0" y="0" width="140" height="4" fill="#1A1A1A"/>
-    <text x="16" y="40" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">PAIR 5 · OPS</text>
+    <text x="16" y="40" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="1.2">OPS + DOCS</text>
     <text x="16" y="78" fill="#1A1A1A" font-size="20" font-weight="500">DevOps · TW</text>
     <text x="16" y="115" fill="#737373" font-size="13">Pipeline + IaC</text>
     <text x="16" y="133" fill="#737373" font-size="13">+ runbook</text>
-    <text x="16" y="165" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.5">REVIEW + RECORD</text>
+    <text x="16" y="165" fill="#737373" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.5">SUBMIT EVIDENCE</text>
   </g>
 
   <!-- Arrows between nodes (subtle, at y=290) -->
@@ -101,5 +101,5 @@
   </defs>
 
   <!-- Footer caption -->
-  <text x="60" y="438" fill="#737373" font-size="14">Arrows show collaboration, not a serial schedule. Another participant reviews DBA/QA evidence independently.</text>
+  <text x="60" y="438" fill="#737373" font-size="14">Arrows show role collaboration inside one participant workflow. The judge validates DBA/QA evidence independently.</text>
 </svg>

@@ -15,7 +15,7 @@ the evidence examined in this session, not a prefilled analysis.
 
 ## When to Invoke
 
-After `/archaeology-kickoff`, while the pair reads its assigned programs and
+After `/archaeology-kickoff`, while the participant reads the assigned programs and
 the DBA reviews the relevant DDMs and FDT. Continue incrementally as supporting
 members are examined.
 
@@ -27,7 +27,7 @@ members are examined.
 
 ## Inputs the Team Must Provide
 
-- `scope` - source paths the pair authorizes for guided reading.
+- `scope` - source paths the participant authorizes for guided reading.
 - Team, reader, and DBA identities, or unfilled identity fields.
 - Observations and questions the readers have already recorded.
 - Measured source-data evidence, if available; otherwise retain a readiness blocker and route to `/migration phase=readiness`.
@@ -96,11 +96,11 @@ You are the `@archaeologist`, working with the DBA and participants.
 - Update only intervals actually read; do not equate file enumeration with completed reading.
 - For a reader-identified uncertainty, preserve evidence and an unconfirmed hypothesis. Use `/catalog-mysteries` to record the reader's canonical ID or `BONUS`; do not solve or silently close it.
 
-**Step 5 - Prepare the data handoff.**
+**Step 5 - Prepare the data checkpoint.**
 
 - Write sanitized findings to the three generated paths, using relative links valid at their output locations.
 - Point the DBA to the [data lifecycle](../../docs/DATA-MIGRATION.md) for readiness and Stage 2 planning.
-- Leave target design, unresolved questions, and H1 approval to the accountable human reviewers.
+- Leave target design, unresolved questions, and C1 completion to the accountable human reviewers.
 
 ## Invocation Example
 

@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| **Target audience** | All pairs, led by Pair 2 (Architecture) |
+| **Target audience** | Individual participant covering Architecture responsibilities |
 | **Prerequisites** | Rules catalog with identified sources |
 | **Stage** | Stage 1 — Archaeology |
 | **Expected outcome** | Mermaid diagram and edge tables with `file:line` evidence |
@@ -17,7 +17,7 @@
 > [!NOTE]
 > Step-by-step guide: [`GUIDE.md`](GUIDE.md).
 
-**Team**: <!-- fill in -->
+**Participant**: <!-- fill in -->
 **Scope**: programs and DDMs that support the selected feature
 
 ---

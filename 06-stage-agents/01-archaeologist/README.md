@@ -2,11 +2,11 @@
 
 > **Path:** [Team Kit](../../README.md) › [Stage Agents](../README.md) › **@archaeologist**
 
-**The `@archaeologist` agent guides the team through a systematic reading of legacy Natural/Adabas code, extracting traceable business rules and mapping dependencies to define the Stage 2 scope.**
+**The `@archaeologist` agent guides the participant through a systematic reading of legacy Natural/Adabas code, extracting traceable business rules and mapping dependencies to define the Stage 2 scope.**
 
 | Field | Value |
 |---|---|
-| **Target audience** | Entire team during Stage 1, with all pairs working in parallel |
+| **Target audience** | Entire participant during Stage 1, with all participants working in parallel |
 | **Prerequisites** | `01-archaeology/legacy-sifap/` available in the workspace |
 | **Estimated time** | 11:00–12:00 + 13:30–14:00 |
 | **Stage** | Stage 1 — Archaeology |
@@ -19,7 +19,7 @@
 
 ## When to use
 
-Use this agent while the team reads legacy code. `@archaeologist` helps the team observe, catalog, and formulate questions. It does not write modern code or invent business rules.
+Use this agent while the participant reads legacy code. `@archaeologist` helps the participant observe, catalog, and formulate questions. It does not write modern code or invent business rules.
 
 - **Lead:** Requirements Engineer
 - **Data lead:** DBA, with independent QA evidence review
@@ -41,7 +41,7 @@ Use this agent while the team reads legacy code. `@archaeologist` helps the team
 
 ## What the agent does NOT do
 
-- It does not read legacy code unless the team opens the file
+- It does not read legacy code unless the participant opens the file
 - It does not turn a hypothesis into a confirmed requirement
 - It does not suggest modern architecture (that is the `@architect` role in Stage 2)
 - It does not edit files in `01-archaeology/legacy-sifap/` (read-only)
@@ -66,11 +66,11 @@ Use this agent while the team reads legacy code. `@archaeologist` helps the team
 | Dependency map (Mermaid) | `01-archaeology/dependency-map.md` |
 | Source data map and declaration dictionary | `01-archaeology/data-map.md`, `program-data-dictionary.md` (generated through `/map-source-data`) |
 | Actual reading coverage | `01-archaeology/reading-coverage.md` |
-| Open-question list | `01-archaeology/mysteries-found.md`: four investigation slots per pair, 20 per team, using the [difficulty/evidence checklist](../../01-archaeology/mysteries-checklist.md) |
-| Selected feature scope | Recorded before the 14:00 handoff |
+| Open-question list | `01-archaeology/mysteries-found.md`: four investigation slots per pair, 20 per participant, using the [difficulty/evidence checklist](../../01-archaeology/mysteries-checklist.md) |
+| Selected feature scope | Recorded before the 14:00 checkpoint |
 
 Use the [blank templates](../../01-archaeology/templates/) and
-[data lifecycle](../../docs/DATA-MIGRATION.md). The team generates these
+[data lifecycle](../../docs/DATA-MIGRATION.md). The participant generates these
 documents during archaeology; no complete source analysis or approval is supplied.
 
 ---
@@ -85,7 +85,7 @@ documents during archaeology; no complete source analysis or approval is supplie
 ```text
 I am starting Stage 1 — Archaeology.
 We have Natural/Adabas code in 01-archaeology/legacy-sifap/.
-Help the team examine the assigned programs and record only evidence
+Help the participant examine the assigned programs and record only evidence
 and open questions for the scope we will select. Do not infer answers.
 ```
 
@@ -106,11 +106,11 @@ and open questions for the scope we will select. Do not infer answers.
 
 - [ ] The pair read every assigned Natural program in full.
 - [ ] Every rule considered for the scope has `source_legacy:` with a file and line.
-- [ ] The team consulted DDMs and dependencies when they affect the selected feature.
+- [ ] The participant consulted DDMs and dependencies when they affect the selected feature.
 - [ ] Open questions are recorded without invented answers.
-- [ ] The discovery report is ready for the 14:00 handoff.
+- [ ] The discovery report is ready for the 14:00 checkpoint.
 - [ ] Source map, dictionary, and actual reading ledger were generated from participant evidence.
-- [ ] DBA/QA verified populated-source and extraction readiness; missing evidence blocks H1 data acceptance.
+- [ ] DBA/QA verified populated-source and extraction readiness; missing evidence blocks C1 data acceptance.
 
 ---
 
@@ -119,7 +119,7 @@ and open questions for the scope we will select. Do not infer answers.
 | Symptom | Cause | Correction |
 |---|---|---|
 | Copilot gives vague generalizations | No file is open in the editor | Open the `.NSN` file and cite the specific section in the prompt |
-| Business rule has no source | The team accepted a hypothesis as fact | Mark it as a mystery until code evidence exists |
+| Business rule has no source | The participant accepted a hypothesis as fact | Mark it as a mystery until code evidence exists |
 | Time is lost detailing out-of-scope areas | No scope decision was made | Select the thin feature before 12:00 and limit reading to it |
 | Legacy files are edited | Confusion about the stage's role | `01-archaeology/legacy-sifap/` is read-only |
 

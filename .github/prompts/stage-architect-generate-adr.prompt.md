@@ -120,7 +120,7 @@ Write the ADR in MADR format:
 **Step 6 — Number and file the ADR.**
 Check `02-modern-spec/ADRs/` for existing ADRs. Assign the next sequential number. Write to `02-modern-spec/ADRs/adr-NNN-<slug>.md`, where `<slug>` is a kebab-case version of the title.
 
-Create the `ADRs/` directory if it does not exist. Link the new ADR from the decision it resolves in `.spec/<NNN>-<feature>/research.md`.
+Create the `ADRs/` directory if it does not exist. Record the same choice as a `DR-NNN` entry that links the ADR: in `.spec/<NNN>-<feature>/DECISIONS.md` for an architect package, or in `research.md` for a Spec-Kit package.
 
 ## Invocation Example
 

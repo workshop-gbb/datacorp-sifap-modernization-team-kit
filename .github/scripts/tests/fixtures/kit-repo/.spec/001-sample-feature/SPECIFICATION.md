@@ -32,14 +32,14 @@ Registrations with invalid document numbers reach downstream systems.
 ## Requirements
 
 - **REQ-001:** When a clerk submits a registration with an invalid document number, the registration service shall reject it with error code DOC-01.
-  source: SRC-001, docs/requirements.md#L3
+  source_legacy: SRC-001, docs/requirements.md#L3
   - Priority: P0. Source: SRC-001. Status: Draft.
   - Pattern: Event-driven
   - Rationale: Invalid documents corrupt downstream records.
   - Acceptance: AC-REQ-001-01 Given an invalid document number, When the clerk submits, Then the service returns DOC-01.
   - Verification: TST-001
 - **NFR-001:** While the registration service is under nominal load, the registration service shall answer 95% of validation requests within 300 ms.
-  source: SRC-001, docs/requirements.md#L4
+  source_legacy: SRC-001, docs/requirements.md#L4
   - Priority: P1. Source: SRC-001. Status: Draft.
   - Pattern: State-driven
   - Rationale: Clerks work interactively.

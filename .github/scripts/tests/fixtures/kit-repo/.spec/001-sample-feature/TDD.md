@@ -20,7 +20,7 @@ This generated review projection preserves canonical source content; it is not a
 | [`ANALYSIS.md`](ANALYSIS.md) | `7e158bbfe39a5911e2b0c71ad428e35ee6befb2722dfa4993ff65f7a5ac02056` |
 | [`DECISIONS.md`](DECISIONS.md) | `b6bfa009f71985e0607f4bfbb000ffbdf3c1c4d4d3700d56d9dbb7f925675e34` |
 | [`DESIGN.md`](DESIGN.md) | `7a96de6d0872481c3edbb639b49d16fd12b55546e9e2375caddcd55649d99178` |
-| [`SPECIFICATION.md`](SPECIFICATION.md) | `8a8d77046aff46f55b7b1bd7cc1c2dee2abdef9058dd73d9918c9278de0d1555` |
+| [`SPECIFICATION.md`](SPECIFICATION.md) | `0e8d0d43992cfe6eb8ae4e4ef286775cf945c4333cc2bd426c026cc0feafd505` |
 | [`TASKS.md`](TASKS.md) | `0d4b43e8dcdc2d75c1ae7f87ddf74769042664cfadab64370d236eea1b9f435f` |
 | [`TESTING.md`](TESTING.md) | `bdb91b44720b85693b295410c354dcc3a19fbcc527542f571e0e22de52ed2bdc` |
 | [`checkpoints/plan-to-tasks.yaml`](checkpoints/plan-to-tasks.yaml) | `9765718153e42762b8e5518d7d45fc0eafd7e16c45e818121c6f47fb3037aad0` |
@@ -70,7 +70,7 @@ flowchart TD
 - Contributing plans: P1.1
 - Source-declared plan dependencies: none declared
 
-#### Canonical work and phase declaration
+#### T001 work and phase declaration
 
 > - [ ] **T001 [S] [Plan:P1.1] RED** Add a failing document-validation test. Traces REQ-001.
 >   - Files: `tests/test_sample.py`.
@@ -80,7 +80,7 @@ flowchart TD
 | --- | --- | --- | --- | --- | --- |
 | TST-001 | REQ-001 | `tests/test_sample.py` | not-recorded | AC-REQ-001-01 Given an invalid document number, When the clerk submits, Then the service returns DOC-01. | Explicit checkpoint command; preserved verbatim below. |
 
-#### Declared test command for TST-001
+#### T001 declared test command for TST-001
 
 ```text
 python3 -m pytest tests/test_sample.py -k document
@@ -92,7 +92,7 @@ python3 -m pytest tests/test_sample.py -k document
 - Contributing plans: P1.1
 - Source-declared plan dependencies: none declared
 
-#### Canonical work and phase declaration
+#### T002 work and phase declaration
 
 > - [ ] **T002 [S] [Plan:P1.1] GREEN** Implement the document rule. Traces REQ-001.
 >   - Files: `tests/test_sample.py`.
@@ -102,7 +102,7 @@ python3 -m pytest tests/test_sample.py -k document
 | --- | --- | --- | --- | --- | --- |
 | TST-001 | REQ-001 | `tests/test_sample.py` | not-recorded | AC-REQ-001-01 Given an invalid document number, When the clerk submits, Then the service returns DOC-01. | Explicit checkpoint command; preserved verbatim below. |
 
-#### Declared test command for TST-001
+#### T002 declared test command for TST-001
 
 ```text
 python3 -m pytest tests/test_sample.py -k document
@@ -114,7 +114,7 @@ python3 -m pytest tests/test_sample.py -k document
 - Contributing plans: P1.2
 - Source-declared plan dependencies: none declared
 
-#### Canonical work and phase declaration
+#### T003 work and phase declaration
 
 > - [ ] **T003 [S] [Plan:P1.2] RED** Add a failing latency test. Traces NFR-001.
 >   - Files: `tests/test_sample.py`.
@@ -124,7 +124,7 @@ python3 -m pytest tests/test_sample.py -k document
 | --- | --- | --- | --- | --- | --- |
 | TST-002 | NFR-001 | `tests/test_sample.py` | not-recorded | AC-NFR-001-01 Given nominal load, When 1000 validations run, Then the 95th percentile is at most 300 ms. | Explicit checkpoint command; preserved verbatim below. |
 
-#### Declared test command for TST-002
+#### T003 declared test command for TST-002
 
 ```text
 python3 -m pytest tests/test_sample.py -k budget
@@ -136,7 +136,7 @@ python3 -m pytest tests/test_sample.py -k budget
 - Contributing plans: P1.2
 - Source-declared plan dependencies: none declared
 
-#### Canonical work and phase declaration
+#### T004 work and phase declaration
 
 > - [ ] **T004 [S] [Plan:P1.2] GREEN** Meet the latency budget. Traces NFR-001.
 >   - Files: `tests/test_sample.py`.
@@ -146,7 +146,7 @@ python3 -m pytest tests/test_sample.py -k budget
 | --- | --- | --- | --- | --- | --- |
 | TST-002 | NFR-001 | `tests/test_sample.py` | not-recorded | AC-NFR-001-01 Given nominal load, When 1000 validations run, Then the 95th percentile is at most 300 ms. | Explicit checkpoint command; preserved verbatim below. |
 
-#### Declared test command for TST-002
+#### T004 declared test command for TST-002
 
 ```text
 python3 -m pytest tests/test_sample.py -k budget

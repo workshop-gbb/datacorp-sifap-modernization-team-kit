@@ -72,7 +72,7 @@ jobs:
                   from pathlib import Path
                   import re
 
-                  requirement_id = r"REQ-(?:\d+|[A-Z]+(?:-[A-Z]+)*-\d+)"
+                  requirement_id = r"(?:REQ|NFR)-(?:\d+|[A-Z]+(?:-[A-Z]+)*-\d+)"
                   requirement_declaration_pattern = re.compile(
                       rf"^\s*(?:#{{1,6}}\s+(?P<heading>{requirement_id})(?=\s|:|$)|"
                       rf"(?:[-*]\s+)?(?:\*\*)?(?P<key>{requirement_id})(?:\*\*)?"
@@ -162,7 +162,7 @@ jobs:
                       print("No .spec/ directory yet. Skipping legacy-traceability gate.")
                       raise SystemExit
 
-                  requirement_id = r"REQ-(?:\d+|[A-Z]+(?:-[A-Z]+)*-\d+)"
+                  requirement_id = r"(?:REQ|NFR)-(?:\d+|[A-Z]+(?:-[A-Z]+)*-\d+)"
                   requirement_declaration_pattern = re.compile(
                       rf"^\s*(?:#{{1,6}}\s+(?P<heading>{requirement_id})(?=\s|:|$)|"
                       rf"(?:[-*]\s+)?(?:\*\*)?(?P<key>{requirement_id})(?:\*\*)?"
@@ -252,3 +252,25 @@ jobs:
                   else:
                       print("No REQ-IDs found in .spec/ yet.")
                   PY
+
+    sdd-gates:
+        name: SDD, EARS, and TDD gates (.github/scripts)
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+            - name: Install PyYAML
+              run: python3 -m pip install --quiet pyyaml
+            - name: Test the gates against the reference fixture
+              run: python3 -m unittest discover -s .github/scripts/tests -v
+            - name: Validate every package under .spec/
+              run: python3 .github/scripts/validate-specs.py
+            - name: Check generated SDD artifacts are current
+              run: |
+                  if find .spec -mindepth 2 -maxdepth 2 -name SPECIFICATION.md | grep -q .; then
+                      python3 .github/scripts/generate-sdd-support-artifacts.py --include-supplements --check
+                  else
+                      echo "No architect packages yet."
+                  fi
+            - name: Check cross-repository references are immutable
+              run: python3 .github/scripts/validate-immutable-references.py

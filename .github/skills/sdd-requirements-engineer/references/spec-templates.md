@@ -1,114 +1,147 @@
 # SDD artifact templates
 
-Use these concise templates to build a complete, traceable Spec-Driven Development package. Requirement statements use the [EARS notation](./ears-notation.md). Adapt paths and filenames to established repository conventions instead of creating a parallel structure.
+These are the templates for **architect packages**: the specifications the `@architect` agent writes through its prompts and this skill. Requirement statements follow the [EARS notation](./ears-notation.md); presentation follows the [document and Mermaid standard](./sdd-document-and-mermaid-standard.md). Packages created with GitHub Spec-Kit commands use Spec-Kit's own templates in `.specify/templates/` and are not covered here.
 
-## Artifact policy
+`python3 .github/scripts/export-spec-library.py --new-package <NNN>-<slug>` writes every authored template below into a new package, and `python3 .github/scripts/generate-sdd-support-artifacts.py --package <NNN>` derives the generated files. A complete worked example that passes every gate lives in [`.github/scripts/tests/fixtures/kit-repo/.spec/001-sample-feature/`](../../../scripts/tests/fixtures/kit-repo/.spec/001-sample-feature/SPECIFICATION.md).
 
-| Artifact | Scope | Responsibility |
-| --- | --- | --- |
-| `CONSTITUTION.md` | Repository or product | Non-negotiable principles, governance, and amendment rules |
-| `SPECIFICATION.md` | Feature or increment | Normative EARS requirements, scope, actors, and acceptance |
-| `ANALYSIS.md` | Feature or increment | Evidence, gaps, risks, alternatives, and confidence |
-| `DESIGN.md` | Feature or increment | Architecture, data, interfaces, errors, security, and trade-offs |
-| `TASKS.md` | Feature or increment | Dependency-ordered implementation and validation tasks |
-| `TESTING.md` | Feature or increment | Test strategy, the test catalog, and the verification status of every requirement |
-| `CHECKLIST.md` | Feature or increment | Review and release gates |
-| `CROSS_ANALYSIS.md` | Feature or increment | Requirement-to-design-to-task-to-verification consistency |
-| `VERIFICATION.md` | Feature or increment | Planned checks and executed evidence |
-| `DECISIONS.md` | Feature or increment | Consequential decisions and revisit triggers |
-| `SOURCE_TRACEABILITY.md` | Feature or increment | Provenance for every active and historical requirement ID |
-
-Reuse an existing constitution. Create one only when the repository has no governing artifact and the requested scope includes governance.
-
-## Suggested layout
+## Package layout
 
 ```text
-specs/
-  001-feature-name/
-    spec.md
-    plan.md
-    tasks.md
+.spec/
+├── CONSTITUTION.md                 # one per repository
+└── <NNN>-<feature>/
+    ├── checkpoints/
+    │   ├── spec-to-plan.yaml
+    │   ├── plan-to-tasks.yaml
+    │   └── test-coverage.yaml
+    ├── contracts/
+    │   ├── manifest.yaml
+    │   └── <contract files>
+    ├── evidence/
+    │   └── README.md
+    ├── ANALYSIS.md
+    ├── CHECKLIST.md                # generated
+    ├── CROSS_ANALYSIS.md           # generated
+    ├── DECISIONS.md
+    ├── DESIGN.md
+    ├── FRD.md
+    ├── NFRD.md
+    ├── SOURCE_TRACEABILITY.md      # generated
+    ├── SPECIFICATION.md
+    ├── TASKS.md
+    ├── TDD.md                      # generated unless hand-authored
+    ├── TESTING.md
+    └── VERIFICATION.md             # generated
 ```
 
-The uppercase headings below describe **logical responsibilities**, not
-additional mandatory files. Apply the [kit binding](../SKILL.md#binding-to-this-participant-kit):
-requirements and source traceability go in `spec.md`, analysis and design in
-`plan.md`, and tasks/testing/checks in `tasks.md`. Use `REQ-NNN` with
-`source_legacy:` even where a generic table labels a category FR or NFR.
+## Artifact responsibilities
 
-Do not create a second constitution, `.specs/`, a ten-file package, or missing
-generators. Optional supporting contracts and records must be justified by scope
-and linked from the three formal artifacts.
+| File | Written by | Stage | Responsibility |
+| --- | --- | --- | --- |
+| `FRD.md` | `/write-ears-spec` | Requirements | Functional scope, actors, domain lifecycle, requirement summary; cites IDs, never restates them |
+| `NFRD.md` | `/write-ears-spec` | Requirements | Quality applicability, measurement envelopes, security and technology constraints |
+| `SPECIFICATION.md` | `/write-ears-spec` | Requirements | The only home of EARS statements, sources, acceptance IDs, and status |
+| `SOURCE_TRACEABILITY.md` | generator | Complete | Source register projected per requirement |
+| `ANALYSIS.md` | `/design-modular-monolith` | Design | Evidence inventory, gaps, options, risks |
+| `DESIGN.md` | `/design-modular-monolith` | Design | The 18-view design portfolio and delivery trace |
+| `DECISIONS.md` | `/generate-adr`, `/design-modular-monolith` | Design | `DR-NNN` decisions; repository-wide ones also become ADRs |
+| `contracts/` | `/design-modular-monolith` | Design | Interface contracts and `manifest.yaml` |
+| `checkpoints/spec-to-plan.yaml` | `/design-modular-monolith` | Design | Requirement to design component and plan item |
+| `TASKS.md` | `/break-down-tasks` | Complete | RED/GREEN checkbox tasks, dependency graph, ledger |
+| `TESTING.md` | `/break-down-tasks` | Complete | `TST-NNN` catalog, commands, failure, evidence contract |
+| `checkpoints/plan-to-tasks.yaml`, `test-coverage.yaml` | `/break-down-tasks` | Complete | Plan item to task; requirement to test |
+| `TDD.md`, `CHECKLIST.md`, `CROSS_ANALYSIS.md`, `VERIFICATION.md` | generator | Complete | Derived test plan, review gates, cross-analysis, verification |
+| `evidence/` | Stage 3 implementation | Complete | Dated run evidence cited by checked tasks |
+
+Never hand-edit a generated file; change its sources and regenerate.
 
 ## CONSTITUTION.md
 
 ```markdown
 # Constitution: <Repository or Product>
 
-- Status: Draft | Ready for review | Approved
-- Owner: <accountable owner>
-- Last reviewed: <YYYY-MM-DD or not-reviewed>
-
-## Scope
-<What this constitution governs and excludes.>
+- Status: Draft
+- Owner: <accountable role>
+- Version: 0.1.0
 
 ## Principles
 
 ### CON-001: <Principle>
-- Rule: <non-negotiable rule>
-- Rationale: <why>
-- Evidence: <source>
-- Enforcement: <gate or review>
-- Exception authority: <role>
+
+- Rule: <testable, non-negotiable rule>
+- Source: <instruction file, ADR, or policy that justifies it>
+- Enforcement: <gate or review that detects a violation>
+- Consequence: <what happens on violation>
 
 ## Governance
-- Approval authority: <role>
-- Amendment process: <steps>
-- Review trigger: <event or interval>
+
+- Amendment: <who approves and how the version changes>
 ```
 
 ## SPECIFICATION.md
 
 ```markdown
+---
+title: "Specification: <Feature>"
+feature_id: "<NNN>-<feature>"
+status: "Draft"
+implementation_status: "Not started"
+constitution: "../CONSTITUTION.md"
+---
+
 # Specification: <Feature>
 
-- Feature ID: <NNN or repository convention>
-- Status: Draft
-- Sources: <SRC-IDs>
-- Constitution: <path or not-applicable with rationale>
-
 ## Problem and outcome
-<Problem, actors, and desired observable outcome.>
+
+<Observed problem, affected actors, and the observable outcome.>
 
 ## Scope and non-goals
+
 - In scope: <items>
 - Out of scope: <items>
 
 ## Actors and dependencies
+
 | Actor or dependency | Role | Source |
 | --- | --- | --- |
-| <name> | <responsibility> | SRC-... |
+| <actor> | <responsibility> | SRC-001 |
+
+## Source register
+
+| Source ID | Evidence | Relevance | Confidence |
+| --- | --- | --- | --- |
+| SRC-001 | `<repository path>` | <requirements it governs> | High |
 
 ## Requirements
 
-### REQ-NNN: <Title>
-- Pattern: <EARS pattern>
-- Priority: <P0-P3>
-- Source: <SRC-###>
-source_legacy: <actual supported source path or [GREENFIELD] with team justification>
-- Status: Proposed
-> <EARS statement>
-
-**Acceptance signals**
-- AC-REQ-NNN-NN: <pass/fail signal>
-
-**Verification**
-- <planned method and evidence>
+- **REQ-001:** When <trigger>, the <system> shall <one observable response>.
+  source_legacy: <repository path#Lstart-Lend or [GREENFIELD] justification>
+  - Priority: P0. Source: SRC-001. Status: Draft.
+  - Pattern: Event-driven
+  - Rationale: <why>
+  - Acceptance: AC-REQ-001-01 Given <state>, When <trigger>, Then <outcome>.
+  - Verification: TST-001
+- **NFR-001:** While <state>, the <system> shall <measurable response>.
+  source_legacy: <repository path#Lstart-Lend or [GREENFIELD] justification>
+  - Priority: P1. Source: SRC-001. Status: Draft.
+  - Pattern: State-driven
+  - Rationale: <why>
+  - Acceptance: AC-NFR-001-01 Given <workload>, When <measurement>, Then <threshold>.
+  - Verification: TST-002
 
 ## Assumptions, blockers, and open questions
+
 | ID | Type | Statement | Owner | Impact |
 | --- | --- | --- | --- | --- |
-| <ID> | assumption/blocker/question | <text> | <owner> | <impact> |
+| Q-001 | question | <open question> | <owner> | <affected IDs> |
+
+## Dispositions
+
+NOT APPLICABLE: no requirement has been split, merged, or retired.
+
+## Review record
+
+NOT APPLICABLE: no review has taken place yet.
 ```
 
 ## ANALYSIS.md
@@ -116,28 +149,29 @@ source_legacy: <actual supported source path or [GREENFIELD] with team justifica
 ```markdown
 # Analysis: <Feature>
 
-- Status: Draft
-- Scope: <requirement IDs>
-
 ## Evidence inventory
+
 | Source ID | Evidence | Relevance | Confidence |
 | --- | --- | --- | --- |
-| SRC-001 | <path, user decision, or official URL> | <requirements> | high/medium/low |
+| SRC-001 | `<repository path>` | <requirements> | High |
 
 ## Gap analysis
-| Finding ID | Severity | Affected IDs | Finding | Resolution |
-| --- | --- | --- | --- | --- |
-| <gap ID> | <impact> | REQ-NNN | <gap> | <action> |
+
+| Finding | Affected | Resolution |
+| --- | --- | --- |
+| <gap> | REQ-001 | <question or decision> |
 
 ## Options and trade-offs
-| Option | Benefits | Costs and risks | Decision status |
-| --- | --- | --- | --- |
-| <option> | <benefits> | <trade-offs> | selected/rejected/open |
+
+| Option | Decision |
+| --- | --- |
+| <option> | <DR-NNN or open> |
 
 ## Risk register
-| Risk ID | Trigger | Impact | Mitigation | Owner |
-| --- | --- | --- | --- | --- |
-| RISK-001 | <trigger> | <impact> | <mitigation> | <owner> |
+
+| Risk | Mitigation |
+| --- | --- |
+| RISK-001 <trigger and impact> | <mitigation> |
 ```
 
 ## DESIGN.md
@@ -145,42 +179,12 @@ source_legacy: <actual supported source path or [GREENFIELD] with team justifica
 ````markdown
 # Design: <Feature>
 
-## Table of Contents
-
-- [Feature Metadata](#feature-metadata)
-- [Architecture Overview](#architecture-overview)
-- [System Context](#system-context)
-- [Architectural Invariants](#architectural-invariants)
-- [Deployment View](#deployment-view)
-- [State Model](#state-model)
-- [Critical Sequences](#critical-sequences)
-- [Data Model](#data-model)
-- [Interfaces and Contracts](#interfaces-and-contracts)
-- [Error Model](#error-model)
-- [Security Design](#security-design)
-- [Threat Model](#threat-model)
-- [Observability Design](#observability-design)
-- [Testing Strategy](#testing-strategy)
-- [Implementation Surface](#implementation-surface)
-- [Delivery and Traceability View](#delivery-and-traceability-view)
-- [Risks and Trade-Offs](#risks-and-trade-offs)
-- [Phased Development](#phased-development)
-- [Change Log](#change-log)
-- [References](#references)
-
-## Feature Metadata
-
-| Field | Value |
-| --- | --- |
-| Feature ID | <NNN> |
-| Slug | <kebab-slug> |
-| Status | Draft |
-| Traces | <requirement IDs> |
-
 ## Architecture Overview
-<Components, boundaries, and rationale.>
+
+<Components and boundaries that serve REQ-001.>
 
 ## System Context
+
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
 flowchart LR
@@ -188,139 +192,118 @@ flowchart LR
   classDef zone fill:#FFFFFF,stroke:#525252,color:#171717
   classDef external fill:#FAFAFA,stroke:#A3A3A3,color:#404040
   Actor["Actor"] -->|"requests"| Boundary["Feature boundary"]
-  Boundary -->|"delegates"| Component["Owned component"]
-  Dependency["Neighbor specification"] -->|"provides contract"| Component
+  class Actor external
   class Boundary zone
-  class Actor,Dependency external
 ```
 
 ## Component Map
-| Component | Responsibility | Interfaces | Requirement IDs |
-| --- | --- | --- | --- |
-| <name> | <responsibility> | <contracts> | REQ-NNN |
+
+| Component | Responsibility | Requirements |
+| --- | --- | --- |
+| C-01 <name> | <responsibility> | REQ-001 |
 
 ## Deployment View
-<Runtime zones, current deployment, planned surfaces, and external services.>
+
+<Runtime placement, or NOT APPLICABLE: reason.>
 
 ## State Model
-<Lifecycle states, transitions, blockers, and terminal outcomes.>
+
+<Lifecycle states, or NOT APPLICABLE: reason.>
 
 ## Critical Sequences
-<Success, denial, failure, retry, rollback, and human-gate sequences.>
+
+<Success, failure, and recovery sequences.>
 
 ## Data Flow and Lifecycle
-<Entities, ownership, movement, retention, deletion, and prohibited flows.>
+
+<Movement, retention, deletion, or NOT APPLICABLE: reason.>
 
 ## Data Model
-| Entity | Key fields | Content policy | Requirement IDs |
-| --- | --- | --- | --- |
-| <name> | <fields> | <retention and sensitivity> | REQ-NNN |
+
+<Entities and source-to-target fields, or NOT APPLICABLE: reason.>
 
 ## Interfaces and Contracts
-<Inputs, outputs, errors, versioning, idempotency, and compatibility.>
+
+See `contracts/manifest.yaml`.
 
 ## Error Model
-| Failure | Detection | System response | Requirement IDs |
-| --- | --- | --- | --- |
-| <failure> | <signal> | <recovery or degradation> | REQ-NNN |
 
-## Architectural Invariants
-
-| Invariant | Why it holds | Where enforced |
+| Failure | Response | Requirement |
 | --- | --- | --- |
-| <invariant> | <reason> | <path> |
+| <failure> | <response> | REQ-001 |
 
 ## Security Design
 
-<Trust boundaries, identity, authorization, data protection, and abuse cases.>
+<Trust boundaries, identity, authorization, data protection.>
 
 ## Threat Model
 
-| Threat | Vector | Mitigation | Residual risk |
-| --- | --- | --- | --- |
-| <threat> | <vector> | <mitigation> | <residual> |
+| Threat | Mitigation | Residual risk |
+| --- | --- | --- |
+| <threat> | <mitigation> | <level> |
+
+## Observability Design
+
+<Signals, correlation, redaction.>
 
 ## Testing Strategy
 
-Name the tiers, what each proves, and where the evidence lands.
-
-## Observability Design
-<Correlations, metrics, traces, logs, evidence, redaction, and ownership.>
+<Tiers and what each proves; tests are written before code.>
 
 ## Implementation Surface
+
 | Surface | Current state | Planned change |
 | --- | --- | --- |
-| <path or component> | exists/partial/planned/blocked | <bounded delta> |
+| `<path>` | exists/planned | <bounded delta> |
 
 ## Delivery and Traceability View
-| Requirements | Design components | Tasks or plan | Dependencies | Tests or evidence | Current versus target |
-| --- | --- | --- | --- | --- | --- |
-| REQ-NNN | <components> | <task / plan item> | <dependency IDs/specs> | <test/evidence> | <actual state> |
+
+| Requirements | Component | Plan item | Tasks | Tests |
+| --- | --- | --- | --- | --- |
+| REQ-001 | C-01 | P1.1 | T001, T002 | TST-001 |
 
 ## Risks and Trade-Offs
 
-<Link decisions, current state, partial state, blockers, target state, migration, and rollback.>
+<Link DR-NNN decisions and RISK-NNN entries.>
+
 ## Phased Development
 
-| Phase | Scope | Exit criteria |
-| --- | --- | --- |
-| P1.1 | <scope> | <criteria> |
-
-## Change Log
-
-| Version | Date | Change |
-| --- | --- | --- |
-| 0.1.0 | <YYYY-MM-DD> | Initial design. |
-
-## References
-
-- [spec.md](spec.md)
-- [tasks.md](tasks.md)
+| Phase | Scope |
+| --- | --- |
+| P1 | REQ-001 |
 ````
 
-Every additional Mermaid block uses the same universal theme directive. Add the
-canonical `default`, `zone`, and `external` classes to flowchart, graph, state,
-and class diagrams. Sequence, ER, and gantt diagrams inherit the theme without
-`classDef`.
+## DECISIONS.md
+
+```markdown
+# Decisions: <Feature>
+
+## DR-001: <Decision>
+
+- Status: proposed
+- Requirements: REQ-001
+- Context: <decision driver>
+- Decision: <selected option>
+- Alternatives: <rejected options and why>
+- Consequences: <positive and negative>
+- Revisit trigger: <condition>
+```
 
 ## TASKS.md
 
 ````markdown
 # Tasks: <Feature>
 
-## Table of Contents
-
-- [Feature Metadata](#feature-metadata)
-- [Pre-Implementation Gate](#pre-implementation-gate)
-- [Execution Rules](#execution-rules)
-- [Dependency Graph](#dependency-graph)
-- [Test Case Mapping](#test-case-mapping)
-- [Completion Gate](#completion-gate)
-- [Change Log](#change-log)
-- [References](#references)
-
-## Feature Metadata
-
-| Field | Value |
-| --- | --- |
-| Feature ID | <NNN> |
-| Slug | <kebab-slug> |
-| Status | Planned |
-| Approved scope | <requirement IDs or not-approved> |
-
 ## Pre-Implementation Gate
-- [ ] Requirements are ready for review or approved as required by repository policy.
-- [ ] Design covers every in-scope requirement.
-- [ ] Blockers have owners and no blocker is hidden in a task.
-- [ ] Constitution checks pass or approved exceptions exist.
+
+- [ ] Requirements are ready for review.
 
 ## Execution Rules
-- `[S]` means sequential.
-- `[P]` means dependency- and change-surface independent.
-- RED precedes GREEN.
-- `[x]` requires complete acceptance evidence and a matching execution-ledger entry.
+
+`[S]` is sequential, `[P]` is parallel, and RED precedes GREEN for every requirement.
 
 ## Dependency Graph
+
 ```mermaid
 %%{init: {'theme':'neutral','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','primaryColor':'#F5F5F5','primaryTextColor':'#171717','primaryBorderColor':'#171717','lineColor':'#525252','secondaryColor':'#FFFFFF','tertiaryColor':'#FAFAFA','background':'#FFFFFF'}}}%%
 flowchart TD
@@ -330,156 +313,163 @@ flowchart TD
   T001 --> T002
 ```
 
-## Test Case Mapping
-| Task | Tests | Requirement IDs |
-| --- | --- | --- |
-| T001 | TST-C001 | REQ-NNN |
-| T002 | TST-C001 | REQ-NNN |
-
 ## Phase 1
-- [ ] **T001 [S] [Plan:P1.1] RED** Add the failing contract test. Traces REQ-NNN.
-  - Files: `<test path>`.
-  - Acceptance: TST-C001 fails for the missing behavior.
 
-- [ ] **T002 [S] [Plan:P1.1] GREEN** Implement the minimum behavior. Traces REQ-NNN.
+- [ ] **T001 [S] [Plan:P1.1] RED** Add a failing test for the rule. Traces REQ-001.
+  - Files: `<test path>`.
+  - Acceptance: TST-001 fails for the missing behavior.
+- [ ] **T002 [S] [Plan:P1.1] GREEN** Implement the minimum behavior. Traces REQ-001.
   - Files: `<implementation path>`, `<test path>`.
-  - Acceptance: TST-C001 passes with retained evidence.
+  - Acceptance: TST-001 passes.
 
 ## Completion Gate
-- [ ] Every task has evidence.
-- [ ] No requirement or test is orphaned.
-- [ ] Actual verification results or blockers are recorded in `tasks.md`.
 
-## Execution log (<YYYY-MM-DD>)
-Task closure: **0 of 2**. No task is checked until acceptance evidence exists.
+- [ ] Every checked task cites its evidence in `evidence/`.
 
-## Change Log
+## Execution log
 
-| Version | Date | Change |
-| --- | --- | --- |
-| 0.1.0 | <YYYY-MM-DD> | Initial task set. |
-
-## References
-
-- `spec.md`
-- `plan.md`
-- `tasks.md` (including actual verification evidence)
+Task closure: 0 of 2. No task is checked until acceptance evidence exists.
 ````
 
-Use `[P]` only when the dependency graph and change surfaces both permit
-parallel work. A checked task must appear in a single-line
-`Marked complete by verification sweep: T001, ...` ledger.
+A checked task adds `- Evidence: evidence/<date>-T001.md` and appears in a line `Marked complete by verification sweep: T001`.
+
+## TESTING.md
+
+```markdown
+# Testing: <Feature>
+
+## Test catalog
+
+| Test | Requirements | Location | Level | Status |
+| --- | --- | --- | --- | --- |
+| TST-001 | REQ-001 | `<test path>` | unit | Planned |
+
+## Commands
+
+Run `<targeted test command>`.
+
+## Failure and measurement
+
+TST-001 must fail before its GREEN task; state measurement windows for NFR tests.
+
+## Evidence contract
+
+Each run stores command, revision, date, and exit status in `evidence/`.
+
+## Exit criteria
+
+Every test passes and its evidence is stored in `evidence/`.
+```
+
+## TDD.md
+
+Generated from the checkpoints by `generate-sdd-support-artifacts.py --include-supplements`. Hand-author it only when the team needs a different test-first narrative; the generator never overwrites a file without its marker.
+
+```markdown
+# TDD: <Feature>
+
+## Ordered RED and GREEN steps
+
+| Step | Task | Requirement | Test | Expected result |
+| --- | --- | --- | --- | --- |
+| 1 | T001 RED | REQ-001 | TST-001 | Fails |
+| 2 | T002 GREEN | REQ-001 | TST-001 | Passes |
+```
 
 ## CHECKLIST.md
+
+Generated. Run `python3 .github/scripts/generate-sdd-support-artifacts.py --package <NNN>`.
 
 ```markdown
 # Checklist: <Feature>
 
-## Requirements
-- [ ] EARS checks pass.
-- [ ] Scope, non-goals, sources, and priorities are explicit.
-
-## Design
-- [ ] Components, interfaces, data, security, and failures cover in-scope requirements.
-
-## Implementation readiness
-- [ ] Tasks are dependency ordered and traceable.
-- [ ] Blockers are resolved or explicitly stop handoff.
-
-## Verification and release
-- [ ] Planned checks cover each acceptance signal.
-- [ ] Executed evidence is linked without overstating status.
+Generated from SPECIFICATION.md, DESIGN.md, TASKS.md, TESTING.md, and the checkpoints.
 ```
 
 ## CROSS_ANALYSIS.md
 
+Generated. It maps every requirement to design, plan items, tasks, and tests.
+
 ```markdown
-# Cross-analysis: <Feature>
+# Cross Analysis: <Feature>
 
-| Requirement ID | Source | Design | Tasks | Acceptance | Verification | Result |
-| --- | --- | --- | --- | --- | --- | --- |
-| REQ-NNN | <source> | <design component> | <task> | AC-REQ-NNN-NN | <verification> | <actual coverage> |
-
-## Orphan analysis
-- Requirements without downstream coverage: <none or IDs>
-- Design elements without requirements: <none or IDs>
-- Tasks without requirements: <none or IDs>
-- Verification without requirements: <none or IDs>
-
-## Lifecycle dispositions
-| Historical ID | Disposition | Replacement IDs | Decision | Date |
-| --- | --- | --- | --- | --- |
-| <ID> | transferred/superseded/split/merged/retired | <IDs or none> | DEC-... | <date> |
+Generated from the checkpoints; every gap is a hard error at generation time.
 ```
 
 ## VERIFICATION.md
 
+Generated. It records planned verification per requirement and never claims execution.
+
 ```markdown
 # Verification: <Feature>
 
-- Status: Planned
-
-| Verification ID | Requirement and AC | Method | Environment | Expected result | Evidence | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| <verification> | REQ-NNN / AC-REQ-NNN-NN | test/inspection/analysis/measurement | <context> | <pass rule> | <path or pending> | <actual status> |
-
-## Deviations
-| ID | Expected | Actual | Impact | Decision |
-| --- | --- | --- | --- | --- |
-| DEV-001 | <expected> | <actual> | <impact> | <decision or open> |
-```
-
-Change `Planned` to a stronger status only after evidence exists.
-
-## DECISIONS.md
-
-```markdown
-# Decisions: <Feature>
-
-### DEC-001: <Decision>
-- Status: proposed | accepted | superseded
-- Date: <YYYY-MM-DD>
-- Requirement IDs: <IDs>
-- Context: <decision driver>
-- Options: <considered alternatives>
-- Decision: <selected option>
-- Consequences: <positive and negative>
-- Evidence: <sources>
-- Revisit trigger: <condition>
+Generated from test-coverage.yaml and TESTING.md.
 ```
 
 ## SOURCE_TRACEABILITY.md
 
+Generated. It projects the source register onto every requirement.
+
 ```markdown
-# Source traceability: <Feature>
+# Source Traceability: <Feature>
 
-## Source register
-| Source ID | Class | Location or decision | Date | Authority | Notes |
-| --- | --- | --- | --- | --- | --- |
-| SRC-001 | user/repository/official/assumption | <path, URL, or decision> | <date> | <owner> | <notes> |
-
-## Active requirements
-| Requirement ID | Primary source | Supporting sources | Governing decision | Source excerpt or summary |
-| --- | --- | --- | --- | --- |
-| REQ-NNN | <source_legacy and supplementary SRC-ID> | <SRC-IDs or none> | <decision ID or none> | <bounded summary> |
-
-## Historical dispositions
-| Historical ID | Last source | Disposition | Replacement IDs | Decision |
-| --- | --- | --- | --- | --- |
-| <ID> | SRC-... | transferred/superseded/split/merged/retired | <IDs or none> | DEC-... |
+Generated from SPECIFICATION.md and ANALYSIS.md.
 ```
 
-## Optional artifacts
+## checkpoints/spec-to-plan.yaml
 
-- Migration or rollout support: link justified records from `plan.md` and `tasks.md`; do not create an automatic parallel implementation-plan tree.
-- `TEST_PLAN.md`: use when test environments, data, ownership, non-functional measurement, or release qualification needs a dedicated plan.
-- Machine-readable test manifest: use only when repository automation consumes a documented schema.
+```yaml
+feature: {id: "<NNN>", slug: <feature>}
+checkpoint: {generated_on: "<YYYY-MM-DD>", mapping_status: incomplete}
+requirements:
+  REQ-001: {design_components: [C-01], plan_items: [P1.1]}
+```
+
+## checkpoints/plan-to-tasks.yaml
+
+```yaml
+feature: {id: "<NNN>", slug: <feature>}
+checkpoint: {generated_on: "<YYYY-MM-DD>", mapping_status: incomplete}
+gate: {status: open, reason: "<why implementation may or may not start>"}
+plan_items:
+  P1.1: {requirements: [REQ-001], tasks: [T001, T002]}
+```
+
+## checkpoints/test-coverage.yaml
+
+```yaml
+feature: {id: "<NNN>", slug: <feature>}
+checkpoint: {generated_on: "<YYYY-MM-DD>", mapping_status: incomplete}
+requirements:
+  REQ-001: {tests: [TST-001]}
+tests:
+  TST-001: {file: <test path>, command: "<targeted test command>"}
+```
+
+Set `mapping_status: complete` only when every requirement, task, and test is mapped.
+
+## contracts/manifest.yaml
+
+```yaml
+schema_version: 1
+feature: {id: "<NNN>", slug: <feature>}
+contracts:
+  <resource>.openapi.yaml: {status: provided}
+```
+
+A contract the feature does not expose uses `{status: not_applicable, reason: "<why, 40+ characters>", evidence: <repository path>, decision: DR-001}` and the file stays absent.
+
+## evidence/README.md
+
+```markdown
+# Evidence
+
+Dated execution evidence for checked tasks. Empty until a task runs.
+```
 
 ## Consistency rules
 
-- One active requirement ID has one canonical normative statement.
-- Other artifacts link to the ID and may summarize without redefining it.
-- Every active requirement has source, design, task, acceptance, and verification coverage.
-- Every historical ID has an explicit disposition.
-- Status is evidence-based: `Draft`, `Ready for review`, `Approved`, `Implemented`, or `Verified`.
-- No artifact claims current external behavior without a dated first-party source.
+- One requirement ID has one normative statement, in `SPECIFICATION.md`; other files cite the ID mid-sentence or in table cells, never at the start of a line.
+- Every active requirement appears in `FRD.md` or `NFRD.md`, `DESIGN.md`, `TASKS.md`, `TESTING.md`, and all three checkpoints.
+- Status never exceeds evidence: `Implemented` needs every task checked and in the ledger; `Verified` also needs a test citing every requirement.
+- Unknown values stay `PENDING` or `BLOCKED` with an owner; an empty section states `NOT APPLICABLE: <reason>`.

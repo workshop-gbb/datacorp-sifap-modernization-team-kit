@@ -9,6 +9,7 @@ leftover clarification markers, and a single repository constitution.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sdd_lib as sdd  # noqa: E402
 
 CHECK = "spec-artifacts"
+PLACEHOLDER = re.compile(r"<(?!!--)[A-Za-z][^<>\n]{0,60}>")
 
 
 def _stage(pkg: sdd.Package, requested: str | None) -> str:
@@ -58,7 +60,11 @@ def _check_bodies(root, config, path, reporter) -> None:
         if not body and (next_level == 0 or next_level <= level) and level > 1:
             reporter.error(CHECK, sdd.rel(root, path), number,
                            f"section '{title}' is empty; add content or a NOT APPLICABLE: <reason> line")
+    fenced = sdd.fence_mask(lines)
     for number, line in enumerate(lines, start=1):
+        prose = re.sub(r"`[^`]*`", "", line)
+        if not fenced[number - 1] and PLACEHOLDER.search(prose):
+            reporter.warning(CHECK, sdd.rel(root, path), number, f"unfilled template placeholder {PLACEHOLDER.search(prose).group(0)}")
         for marker in config["notApplicableMarkers"]:
             if marker.lower() in line.lower():
                 tail = line.lower().split(marker.lower(), 1)[1].strip(" *_`.")
@@ -114,6 +120,9 @@ def check(root, config, sroot, pkgs, reporter, args=None) -> None:
             continue
         if not sdd.PACKAGE_NAME_RE.match(pkg.name):
             reporter.error(CHECK, where, None, "package folder must be <NNN>-<kebab-slug>")
+        if pkg.workflow == "mixed":
+            reporter.error(CHECK, where, None, "package mixes SPECIFICATION.md (architect) and spec.md (Spec-Kit); keep one workflow")
+            continue
         if pkg.workflow == "undetermined":
             reporter.error(CHECK, where, None, "package has neither SPECIFICATION.md (architect) nor spec.md (Spec-Kit)")
             continue

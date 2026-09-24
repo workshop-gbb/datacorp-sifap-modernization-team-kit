@@ -1514,11 +1514,11 @@ def render_tdd(evidence: PackageEvidence) -> str:
             f"{clean_cell(', '.join(requirement_ids)) or 'MISSING SOURCE EVIDENCE: no requirement mapping for ' + task_id}\n"
             f"- Contributing plans: {clean_cell(', '.join(task_plans[task_id]))}\n"
             f"- Source-declared plan dependencies: {dependency_text}\n\n"
-            "#### Canonical work and phase declaration\n\n"
+            f"#### {task_id} work and phase declaration\n\n"
             f"{source_work}\n\n"
             f"{test_table}\n\n"
             + "\n\n".join(
-                f"#### Declared test command for {test_id}\n\n{command}"
+                f"#### {task_id} declared test command for {test_id}\n\n{command}"
                 for test_id, command in sorted(command_blocks.items())
             )
             + "\n"

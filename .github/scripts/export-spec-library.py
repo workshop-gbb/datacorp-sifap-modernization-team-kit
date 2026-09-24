@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Export versioned, explicitly unapproved English authoring templates.
+"""Scaffold an architect SDD package, or export the unapproved template library.
 
-This exports the canonical skill references, not generated project requirements.
-It never publishes, authenticates, approves, or overwrites an existing version.
+    python3 .github/scripts/export-spec-library.py --new-package 002-benefit-query
+    python3 .github/scripts/export-spec-library.py --export <new-directory>
+
+`--new-package` writes every authored artifact of an architect (kit) package
+into `<spec root>/<NNN>-<slug>/` from the templates in the
+sdd-requirements-engineer skill, fills the feature id and slug, and never
+overwrites an existing file. Generated artifacts (CHECKLIST, CROSS_ANALYSIS,
+VERIFICATION, SOURCE_TRACEABILITY, TDD) are produced afterwards by
+generate-sdd-support-artifacts.py once the checkpoints are complete.
+
+`--export` copies the templates and references into a new, versioned directory
+for another repository. Nothing is published, approved, or overwritten.
 """
 
 from __future__ import annotations
@@ -11,110 +21,110 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-REFERENCES = ROOT / ".github/skills/sdd-requirements-engineer/references"
-ARTIFACTS = (
-    "SPECIFICATION.md", "ANALYSIS.md", "DESIGN.md", "TASKS.md", "TESTING.md",
-    "DECISIONS.md", "CHECKLIST.md", "CROSS_ANALYSIS.md", "VERIFICATION.md",
-    "SOURCE_TRACEABILITY.md",
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sdd_lib as sdd  # noqa: E402
+
+REFERENCES = Path(__file__).resolve().parents[1] / "skills/sdd-requirements-engineer/references"
+AUTHORED = (
+    "SPECIFICATION.md", "ANALYSIS.md", "DESIGN.md", "DECISIONS.md", "TASKS.md", "TESTING.md",
+    "checkpoints/spec-to-plan.yaml", "checkpoints/plan-to-tasks.yaml", "checkpoints/test-coverage.yaml",
+    "contracts/manifest.yaml", "evidence/README.md",
 )
+GENERATED = ("CHECKLIST.md", "CROSS_ANALYSIS.md", "VERIFICATION.md", "SOURCE_TRACEABILITY.md", "TDD.md")
+SEPARATE = {"FRD.md": "frd-template.md", "NFRD.md": "nfrd-template.md"}
 
 
-def extract_template(text: str, heading: str | None = None) -> str:
+def extract(text: str, heading: str | None = None) -> str:
     if heading:
-        marker = f"## {heading}\n"
+        marker = f"\n## {heading}\n"
         if marker not in text:
-            raise ValueError(f"missing canonical template {heading}")
+            raise ValueError(f"missing template section '## {heading}'")
         text = text.split(marker, 1)[1]
-    match = re.search(r"^(`{3,})markdown\n", text, re.MULTILINE)
+    match = re.search(r"^(`{3,})(markdown|yaml)\n", text, re.M)
     if match is None:
-        raise ValueError(f"missing Markdown template fence: {heading}")
-    end = re.search(r"^" + re.escape(match[1]) + r"$", text[match.end():], re.MULTILINE)
+        raise ValueError(f"missing template fence for {heading}")
+    end = re.search(r"^" + re.escape(match[1]) + r"$", text[match.end():], re.M)
     if end is None:
-        raise ValueError(f"unterminated Markdown template: {heading}")
+        raise ValueError(f"unterminated template for {heading}")
     return text[match.end():match.end() + end.start()].rstrip() + "\n"
 
 
-def template_files() -> dict[str, str]:
+def templates(include_generated: bool) -> dict[str, str]:
     source = (REFERENCES / "spec-templates.md").read_text(encoding="utf-8")
-    warning = (
-        "> UNAPPROVED AUTHORING TEMPLATE. Replace every authoring slot with "
-        "project-specific evidence; this is not an approved or implemented specification.\n\n"
-    )
-    files = {
-        name: warning + extract_template(source, name)
-        for name in ARTIFACTS
-    }
-    for name, reference in (
-        ("FRD.md", "frd-template.md"),
-        ("NFRD.md", "nfrd-template.md"),
-        ("TDD.md", "tdd-and-library-lifecycle.md"),
-    ):
-        files[name] = warning + extract_template(
-            (REFERENCES / reference).read_text(encoding="utf-8")
-        )
-    for path in sorted(REFERENCES.glob("*.md")):
-        files[f"references/{path.name}"] = path.read_text(encoding="utf-8")
-    files["CONSTITUTION.md"] = warning + extract_template(source, "CONSTITUTION.md")
-    for checkpoint in ("spec-to-plan", "plan-to-tasks", "test-coverage"):
-        files[f"checkpoints/{checkpoint}.yaml"] = (
-            "# UNAPPROVED AUTHORING TEMPLATE: replace with project-specific mappings.\n"
-            'schema_version: "1.0"\n'
-            'feature:\n  id: "<feature-id>"\n  slug: "<feature-slug>"\n'
-            '  specification_version: "<version>"\n'
-            f"checkpoint:\n  type: {checkpoint}\n"
-            "  mapping_status: incomplete\n  approval_status: pending\n"
-            '  generated_on: "<date>"\n'
-            "requirements: {}\n"
-        )
-    files["contracts/manifest.yaml"] = (
-        "# UNAPPROVED AUTHORING TEMPLATE: declare actual provided contracts or\n"
-        "# scoped, reviewed non-applicability. Empty mappings never pass handoff.\n"
-        'schema_version: "1.0"\n'
-        'feature:\n  id: "<feature-id>"\n  slug: "<feature-slug>"\n'
-        "contracts: {}\n"
-    )
+    names = list(AUTHORED) + (list(GENERATED) + ["CONSTITUTION.md"] if include_generated else [])
+    files = {name: extract(source, name) for name in names}
+    for name, reference in SEPARATE.items():
+        files[name] = extract((REFERENCES / reference).read_text(encoding="utf-8"))
     return files
 
 
-def export(destination: Path) -> None:
+def new_package(name: str) -> int:
+    match = re.fullmatch(r"(\d{3,})-([a-z0-9]+(?:-[a-z0-9]+)*)", name)
+    if not match:
+        print("package name must be <NNN>-<kebab-slug>", file=sys.stderr)
+        return 2
+    feature_id, slug = match.groups()
+    root = sdd.repo_root()
+    config = sdd.load_config(root)
+    target = sdd.spec_root(root, config) / name
+    written = []
+    for relative, content in templates(include_generated=False).items():
+        content = content.replace("<NNN>-<feature>", name).replace('"<NNN>"', f'"{feature_id}"')
+        content = content.replace("slug: <feature>", f"slug: {slug}")
+        path = target / relative
+        if path.exists():
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        written.append(sdd.rel(root, path))
+    constitution = sdd.spec_root(root, config) / "CONSTITUTION.md"
+    if not any((root / p).is_file() for p in config["constitutionPaths"]):
+        constitution.write_text(extract((REFERENCES / "spec-templates.md").read_text(encoding="utf-8"),
+                                        "CONSTITUTION.md"), encoding="utf-8")
+        written.append(sdd.rel(root, constitution))
+    for path in written:
+        print(f"created {path}")
+    print(f"Scaffolded {name}: {len(written)} file(s). Fill every placeholder, then run "
+          f"generate-sdd-support-artifacts.py --package {feature_id} --include-supplements.")
+    return 0
+
+
+def export(destination: Path) -> int:
     if destination.exists():
-        raise ValueError("destination already exists; choose a new immutable template version")
-    files = template_files()
+        print("destination exists; choose a new versioned directory", file=sys.stderr)
+        return 2
+    warning = "> UNAPPROVED AUTHORING TEMPLATE. Replace every placeholder with project evidence.\n\n"
+    files = {k: (warning + v if k.endswith(".md") else v) for k, v in templates(include_generated=True).items()}
+    for path in sorted(REFERENCES.glob("*.md")):
+        files[f"references/{path.name}"] = path.read_text(encoding="utf-8")
     files["template-manifest.json"] = json.dumps({
         "schema_version": "1.0",
         "status": "unapproved_authoring_template",
-        "language": "en",
-        "source": "Ohorizons/ohorizons-demo:.github/skills/sdd-requirements-engineer",
-        "required_artifacts": [*ARTIFACTS, "FRD.md", "NFRD.md", "TDD.md"],
-        "files": {
-            path: hashlib.sha256(content.encode("utf-8")).hexdigest()
-            for path, content in sorted(files.items())
-        },
+        "files": {p: hashlib.sha256(c.encode("utf-8")).hexdigest() for p, c in sorted(files.items())},
     }, indent=2, sort_keys=True) + "\n"
     for name, content in files.items():
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
+    print(f"Exported {len(files)} template file(s) to {destination}")
+    return 0
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("destination", type=Path, help="new version directory in a library checkout")
-    return parser
-
-
-def main() -> None:
-    parser = build_parser()
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--new-package", metavar="NNN-slug")
+    group.add_argument("--export", type=Path, metavar="DIRECTORY")
     args = parser.parse_args()
     try:
-        export(args.destination)
+        return new_package(args.new_package) if args.new_package else export(args.export)
     except ValueError as exc:
-        parser.error(str(exc))
-    print(f"Exported unapproved English templates to {args.destination}")
+        print(f"template error: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

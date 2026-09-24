@@ -97,10 +97,10 @@ DEFAULT_CONFIG: dict = {
 
 # Architect (kit) packages: every file and directory below is mandatory.
 KIT_STAGES = {
-    "requirements": ["FRD.md", "NFRD.md", "SPECIFICATION.md", "SOURCE_TRACEABILITY.md"],
+    "requirements": ["FRD.md", "NFRD.md", "SPECIFICATION.md"],
     "design": ["ANALYSIS.md", "DESIGN.md", "DECISIONS.md", "contracts/manifest.yaml",
                "checkpoints/spec-to-plan.yaml"],
-    "complete": ["TASKS.md", "TDD.md", "TESTING.md", "CHECKLIST.md", "CROSS_ANALYSIS.md",
+    "complete": ["TASKS.md", "TDD.md", "TESTING.md", "SOURCE_TRACEABILITY.md", "CHECKLIST.md", "CROSS_ANALYSIS.md",
                  "VERIFICATION.md", "checkpoints/plan-to-tasks.yaml",
                  "checkpoints/test-coverage.yaml", "evidence/"],
 }
@@ -341,9 +341,15 @@ class Package:
 
 def detect_workflow(path: Path) -> str:
     names = {p.name for p in path.iterdir()}
-    if names & {"SPECIFICATION.md", "FRD.md", "NFRD.md", "DESIGN.md", "TASKS.md"}:
+    if "SPECIFICATION.md" in names and "spec.md" in names:
+        return "mixed"
+    if "SPECIFICATION.md" in names:
         return "kit"
-    if names & {"spec.md", "plan.md", "tasks.md"}:
+    if "spec.md" in names:
+        return "spec-kit"
+    if names & {"FRD.md", "NFRD.md", "DESIGN.md", "TASKS.md"}:
+        return "kit"
+    if names & {"plan.md", "tasks.md", "research.md", "quickstart.md"}:
         return "spec-kit"
     return "undetermined"
 

@@ -5,7 +5,7 @@ applyTo: "**/*.drawio,**/*.drawio.svg,**/*.drawio.png"
 
 # draw.io Diagrams — Conventions and Constraints
 
-This file activates when you open or edit a `.drawio`, `.drawio.svg`, or `.drawio.png` file. It defines the structural, style, and naming constraints every diagram in this repo must satisfy so that files render on the first try in VS Code with the `hediet.vscode-drawio` extension and stay consistent across the kit. It teaches you the invariants a diagram file must hold — it does not walk you through building one. The authoring procedure, per-type XML recipes, templates, and the validation script live in the [`draw-io-diagram-generator` skill](../skills/draw-io-diagram-generator/SKILL.md); read that before generating or restructuring a diagram, and do not duplicate its steps here.
+This file activates when you open or edit a `.drawio`, `.drawio.svg`, or `.drawio.png` file. It defines the structural, style, and naming constraints every diagram in this repo must satisfy so that files render on the first try in VS Code with the `hediet.vscode-drawio` extension and stay consistent across the kit. It teaches you the invariants a diagram file must hold — it does not walk you through building one. The authoring procedure, per-type XML recipes, templates, and the validation script live in the `draw-io-diagram-generator` skill; read that before generating or restructuring a diagram, and do not duplicate its steps here.
 
 ## Structure Invariants
 
@@ -57,7 +57,7 @@ Use one palette across the whole repo so a shape's color always means the same t
 
 ## Validation
 
-Before committing, run the `validate-drawio.py` checker documented in the [`draw-io-diagram-generator` skill](../skills/draw-io-diagram-generator/SKILL.md), then open the file in VS Code to confirm it renders. The skill owns the exact invocation and troubleshooting table; this file owns the invariants the checker enforces.
+Before committing, run the `validate-drawio.py` checker documented in the `draw-io-diagram-generator` skill, then open the file in VS Code to confirm it renders. The skill owns the exact invocation and troubleshooting table; this file owns the invariants the checker enforces.
 
 ## Conventions
 

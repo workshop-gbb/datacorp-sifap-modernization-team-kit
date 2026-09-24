@@ -93,7 +93,7 @@ Resource names follow `{project}-{env}-{resource}-{region}`.
 
 ## Formatting and Validation Gate
 
-CI runs `terraform fmt -check -recursive`, then per module `terraform init -backend=false` followed by `terraform validate` (see [`ci.yml`](../workflows/ci.yml)). Before pushing, run `terraform fmt -recursive` and `terraform -chdir=<module> validate` locally. The [`iac-review`](../skills/iac-review/SKILL.md) skill owns drift detection and deeper module review.
+CI runs `terraform fmt -check -recursive`, then per module `terraform init -backend=false` followed by `terraform validate` (see [`ci.yml`](../workflows/ci.yml)). Before pushing, run `terraform fmt -recursive` and `terraform -chdir=<module> validate` locally. The `iac-review` skill owns drift detection and deeper module review.
 
 ## Docker Compose Parity
 

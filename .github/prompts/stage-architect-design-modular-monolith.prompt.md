@@ -1,141 +1,103 @@
 ---
 name: "design-modular-monolith"
-description: "Records the Modular Monolith design for the selected feature in research.md, plan.md, data-model.md, contracts/, and quickstart.md."
+description: "Writes the design stage of an architect SDD package — ANALYSIS.md, DESIGN.md, DECISIONS.md, contracts/, and the spec-to-plan checkpoint — for a Modular Monolith."
 argument-hint: "feature=NNN-feature-name"
 agent: "architect"
-tools: ["read", "search", "edit"]
+tools: ["read", "search", "edit", "execute"]
 ---
 # /design-modular-monolith
 
 ## Objective
 
-Record in `.spec/<NNN>-<feature>/` the design decisions that unblock the first implementation: unknowns resolved in `research.md`, the design in `plan.md`, entities in `data-model.md`, interfaces in `contracts/`, and validation scenarios in `quickstart.md`, following the [SDD artifacts instruction](../instructions/sdd-artifacts.instructions.md). The prompt does not create a generic architecture, endpoints, contracts, or diagrams without evidence from the feature; a file that does not apply states why.
+Complete the design stage of `.spec/<NNN>-<feature>/`: `ANALYSIS.md`, `DESIGN.md` with all 18 portfolio sections, `DECISIONS.md`, `contracts/manifest.yaml` with its contracts, and `checkpoints/spec-to-plan.yaml`. The design stays the smallest Modular Monolith structure the requirements need.
 
 ## When to Invoke
 
-After `/write-ears-spec` has produced `.spec/<NNN>-<feature>/spec.md` with every REQ-ID carrying `source_legacy:`, and the team has stated one concrete design question that blocks the first task — still on the `spec/<NNN>-<feature>` branch.
+After `/write-ears-spec` finished the requirements stage and the team stated the design questions that block the first task, on the `spec/<NNN>-<feature>` branch. For a Spec-Kit package use `/speckit.plan`.
 
 > [!NOTE]
-> Do not invoke it to design the whole system, to add modules no requirement needs, or before the spec exists. It plans the smallest structure the first task requires.
+> Do not invoke it to design the whole system, to add modules no requirement needs, or before `SPECIFICATION.md` exists.
 
 ## Preconditions
 
-- `.spec/<NNN>-<feature>/spec.md` exists and every REQ-ID has `source_legacy:`
-- The team confirmed the feature scope in Stage 2
-- The design question to resolve has been stated
-- DBA source map, declaration dictionary, readiness, and data constraints are available or explicitly blocked
+- `.spec/<NNN>-<feature>/SPECIFICATION.md` exists and every requirement has a valid `source_legacy:`
+- The DBA source map, data dictionary, readiness, and constraints are available or explicitly blocked
+- `02-modern-spec/scope-decisions.md` records the feature scope
 
 ## Inputs the Team Must Provide
 
-- `feature=<NNN>-<feature-name>` — the folder under `.spec/`, pinned in `.specify/feature.json`, that already holds `spec.md`
-- The concrete design question blocking the first task (for example, which module owns a DDM's data)
-- Any team constraint that narrows the design (owned data, integration point, contract)
+- `feature=<NNN>-<feature-name>`
+- The concrete design questions blocking the first task (for example, which module owns a DDM's data)
+- Constraints that narrow the design (owned data, integration point, contract)
 
 ## What I Will Do
 
-- Read `spec.md`, any existing design files, `.specify/memory/constitution.md`, and the scope decisions in `02-modern-spec/scope-decisions.md`
-- Resolve each planning unknown in `research.md` as decision, rationale, and alternatives considered; link an ADR for a consequential choice
-- Request evidence for any boundary, integration, or contract the feature does not describe; record the question instead of filling the gap
-- Describe in `plan.md` the smallest module, data, and communication structure the first task requires, with a constitution check and a delivery view
-- Record entities and source-to-target field mappings in `data-model.md` with the DBA
-- Add a versioned contract in `contracts/` only for an interface the feature exposes; otherwise write `contracts/README.md` stating why
-- Write runnable validation scenarios for each acceptance signal in `quickstart.md`
-- Create a Mermaid diagram only when it resolves a concrete implementation question
-- Link each design decision to existing REQ-IDs and relevant supporting decisions
-- Co-design data migration with DBA using `/migration phase=plan`: snapshot/extraction, mappings, staging/load, rejects, replay/resume, recovery, and independent QA checks
+- Record evidence, gaps, options, and risks in `ANALYSIS.md`
+- Fill every `DESIGN.md` section; a view that does not apply states `NOT APPLICABLE: <reason>`
+- Record each consequential choice as `DR-NNN` in `DECISIONS.md`, and as an ADR through `/generate-adr` when it is repository-wide
+- Declare every interface contract in `contracts/manifest.yaml`, provided or not applicable with reason, evidence, and decision
+- Map every requirement to design components and plan items in `checkpoints/spec-to-plan.yaml`
+- Co-design data migration with `@dba` from the [data migration guide](../../docs/DATA-MIGRATION.md)
+- Run the design-stage gates
 
 ## What I Will NOT Do
 
 - Suggest microservices — the target is a Modular Monolith
 - Write implementation code
 - Fill in requirements, endpoints, schemas, or decisions the team has not confirmed
-- Use `02-modern-spec/` as the location for any feature artifact
-- Start a line in a design file with a REQ-ID — the traceability gate would read it as an unsourced declaration
-- Require a fixed number of modules, diagrams, or contracts — reduce scope if Stage 2 runs short on time
+- Start a line with a requirement ID outside `SPECIFICATION.md`
+- Place a feature artifact in `02-modern-spec/` or outside `.spec/`
 
 ## Output Format
 
-Write the design to `.spec/<NNN>-<feature>/plan.md` with this skeleton (values are illustrative):
+`DESIGN.md` follows the [template](../skills/sdd-requirements-engineer/references/spec-templates.md#designmd); its delivery view is the trace the checkpoint mirrors (values are illustrative):
 
-```markdown
-# Implementation Plan — <NNN>-<feature>
-
-## Technical Context
-
-<stack from the constitution; unknowns marked [NEEDS CLARIFICATION] and resolved in research.md>
-
-## Constitution Check
-
-<CON-NNN rules that apply, checked before and after design>
-
-## Modules (Modular Monolith)
-
-<one row per module — see the table below>
-
-## Delivery and Traceability View
-
-<one row per requirement: module, data-model entity, contract, task, test>
-
-## Open Design Questions
-
-- Q: <question the feature evidence does not answer yet> — owner: <name>, status: open
-
-## Data Migration and Consultation
-
-<links to DBA-reviewed mapping and migration records; requirements and tests for complete beneficiary consultation; unresolved blockers>
-
-## Complexity Tracking
-
-<any justified exception to a constitution rule, or "none">
-```
-
-Record each module in a table:
-
-| Module | Responsibility | Owned data (DDM) | In-process interface | Serves REQ-ID |
+| Requirements | Component | Plan item | Tasks | Tests |
 |---|---|---|---|---|
-| `<module>` | <what it owns> | `<DDM>.ddm` | `<Interface>` | REQ-NNN |
+| REQ-001 | C-01 `<module>` | P1.1 | — | — |
 
-> [!NOTE]
-> Add a Mermaid `flowchart` only when it resolves a concrete implementation question, then reference it from `plan.md`. The templates for `research.md`, `data-model.md`, `contracts/`, and `quickstart.md` are in the [SDD artifact templates](../skills/sdd-requirements-engineer/references/spec-templates.md).
+```yaml
+feature: {id: "<NNN>", slug: <feature>}
+checkpoint: {generated_on: "<YYYY-MM-DD>", mapping_status: complete}
+requirements:
+  REQ-001: {design_components: [C-01], plan_items: [P1.1]}
+```
 
 ## Definition of Done
 
-- [ ] `plan.md` describes only the design required for the narrow feature
-- [ ] `research.md`, `data-model.md`, `contracts/`, and `quickstart.md` exist, or state why they do not apply
-- [ ] Every decision has evidence or an explicit open question
-- [ ] Every supporting artifact is linked from `plan.md`
-- [ ] The plan allows Pairs 3 and 4 to start the first task without creating additional scope
-- [ ] DBA and QA reviewed data migration, complete population coverage, and recovery; unresolved extraction/mapping decisions block H2
+- [ ] `ANALYSIS.md`, `DESIGN.md`, `DECISIONS.md`, `contracts/manifest.yaml`, and `checkpoints/spec-to-plan.yaml` exist
+- [ ] Every `DESIGN.md` section has content or `NOT APPLICABLE: <reason>`, and every Mermaid block uses the neutral theme
+- [ ] Every requirement maps to a component and a plan item
+- [ ] DBA and QA reviewed data migration, complete population coverage, and recovery; unresolved decisions block H2
+- [ ] `python3 .github/scripts/validate-specs.py --package <NNN> --stage design` passes, or its failures are reported
 
 ## Prompt Body
 
-You are the `@architect`. The team has an evidence-backed `spec.md` and one design question blocking the first implementation task. You plan the smallest structure that unblocks it — nothing more.
+You are the `@architect`. The team has an evidence-backed `SPECIFICATION.md`; you design the smallest structure that serves it.
 
 **Step 1 — Read the current state.**
-Open `.spec/<NNN>-<feature>/spec.md`, any existing design files, `.specify/memory/constitution.md`, and `02-modern-spec/scope-decisions.md`. Confirm every REQ-ID you will touch carries `source_legacy:`. If one does not, stop and return it to the team; do not design around an unsourced requirement.
 
-**Step 2 — State the design question.**
-Write the concrete question the first task needs answered (for example, "which module owns PAYMENT data, and how does the benefit module read it?"). If the feature evidence does not describe a boundary, integration, or contract the question depends on, record it as an open design question rather than inventing an answer. Resolve answerable unknowns in `research.md` as decision, rationale, and alternatives considered.
+- Open `SPECIFICATION.md`, `FRD.md`, `NFRD.md`, `.spec/CONSTITUTION.md`, and `02-modern-spec/scope-decisions.md`.
+- Stop on any requirement without a valid `source_legacy:`.
 
-**Step 3 — Design the smallest structure.**
-Describe only the module(s), owned data, and communication the first task requires:
+**Step 2 — Analyze.**
 
-- **Module** — one bounded area of the Modular Monolith, named in business language
-- **Owned data** — the DDM(s) or table(s) that module owns exclusively
-- **In-process interface** — the method or event other modules use; communication is in-process, never HTTP between services
-- **Served REQ-IDs** — the requirements this structure implements
+- Write the evidence inventory, gaps, options, and risks in `ANALYSIS.md`. An unanswerable question stays open with an owner.
 
-Review the [data lifecycle](../../docs/DATA-MIGRATION.md) with DBA and QA.
-Use `/migration phase=plan` for the source-to-target contract and link those
-records from `plan.md`. Source files are evidence, not automatically bounded
-contexts. Plan listing/search/detail across the complete authorized population;
-a thin feature must not silently become a sample-only migration.
+**Step 3 — Design.**
 
-**Step 4 — Record data, contracts, and validation.**
-With the DBA, record entities and source-to-target field mappings in `data-model.md`. Add a versioned `/api/v1/{resource}` contract in `contracts/` only for an interface the feature exposes; otherwise write `contracts/README.md` stating why. Write a runnable scenario for each acceptance signal in `quickstart.md`. Create a Mermaid `flowchart` only when it resolves a concrete implementation question. Do not draw a full-system diagram or define endpoints no requirement needs.
+- Name each module in business language, with the data it owns exclusively and the in-process interface other modules use.
+- Fill all 18 `DESIGN.md` sections; draw a Mermaid view only when it answers a concrete question.
 
-**Step 5 — Link and write.**
-Link each decision to its REQ-IDs and supporting decisions, citing REQ-IDs in table cells or mid-sentence, never at the start of a line. Keep every feature artifact in `.spec/<NNN>-<feature>/`, never in `02-modern-spec/`. The target is a Modular Monolith, never microservices. If Stage 2 is short on time, reduce scope instead of adding speculative structure. Then run `/speckit.tasks` and `/speckit.analyze`.
+**Step 4 — Decide and contract.**
+
+- Record each choice as `DR-NNN` in `DECISIONS.md`; call `/generate-adr` for repository-wide choices.
+- Add versioned `/api/v1/{resource}` contracts and declare each in `contracts/manifest.yaml`.
+
+**Step 5 — Checkpoint and validate.**
+
+- Map every requirement in `checkpoints/spec-to-plan.yaml`.
+- Run `python3 .github/scripts/format-sdd-mermaid.py --package <NNN>` and `python3 .github/scripts/validate-specs.py --package <NNN> --stage design`; report the result verbatim.
 
 ## Invocation Example
 
@@ -143,4 +105,4 @@ Link each decision to its REQ-IDs and supporting decisions, citing REQ-IDs in ta
 /design-modular-monolith feature=001-benefit-calculation
 ```
 
-Expect `.spec/001-benefit-calculation/plan.md` describing only the modules, owned data, and in-process interfaces the first task needs, each linked to a REQ-ID, with `research.md`, `data-model.md`, `contracts/`, and `quickstart.md` beside it and unresolved items listed as open design questions.
+Expect `.spec/001-benefit-calculation/` with complete `ANALYSIS.md`, `DESIGN.md`, `DECISIONS.md`, contracts, and a complete spec-to-plan checkpoint.

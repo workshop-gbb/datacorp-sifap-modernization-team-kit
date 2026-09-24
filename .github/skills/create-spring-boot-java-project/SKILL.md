@@ -4,7 +4,7 @@ description: "Scaffold a Spring Boot (Java 21) project skeleton via start.spring
 ---
 # Create Spring Boot Java project
 
-Scaffold a fresh Spring Boot 3.3 backend skeleton on Java 21, pinned to the kit's stack (PostgreSQL 16, Maven, springdoc-openapi, ArchUnit, Testcontainers). Run every command from VS Code's integrated terminal — VS Code is the kit's only approved editor. The kit-specific overrides (target module, dependency set) are applied by the [`/create-spring-boot-java-project`](../../prompts/create-spring-boot-java-project.prompt.md) prompt.
+Scaffold a fresh Spring Boot 3.3 backend skeleton on Java 21, pinned to the kit's stack (PostgreSQL 16, Maven, springdoc-openapi, ArchUnit, Testcontainers). Run every command from VS Code's integrated terminal — VS Code is the kit's only approved editor. The kit-specific overrides (target module, dependency set) are applied by the `/create-spring-boot-java-project` prompt.
 
 > [!IMPORTANT]
 > The kit uses **PostgreSQL 16 only** — no Redis, no MongoDB. Scaffold into a new `backend/` module; it does not exist yet (the team creates it in Stage 3). Never commit credentials — pass them through environment variables.

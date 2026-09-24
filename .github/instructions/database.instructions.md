@@ -68,7 +68,7 @@ the required Flyway transaction configuration and failure recovery.
 
 ## Recovery-Safe Changes
 
-Use the [safe-migration](../skills/safe-migration/SKILL.md) expand/backfill/contract
+Use the safe-migration expand/backfill/contract
 procedure when compatibility requires it:
 
 | Phase | Work | Safety condition |
@@ -87,7 +87,7 @@ Never reset or modify the source to make reconciliation pass.
 
 ## Query Performance and Execution Safety
 
-Use [query-optimization](../skills/query-optimization/SKILL.md) for plan analysis.
+Use query-optimization for plan analysis.
 Investigate N+1 with actual calling loops and fetch behavior; collection fetch
 joins can change pagination semantics and must be verified.
 

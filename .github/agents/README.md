@@ -47,18 +47,7 @@ slash commands did not change; only the agent that hosts them did.
 
 | Former agent | Now this skill | Prompts moved to |
 | --- | --- | --- |
-| `product-owner` | [`persona-product-owner`](../skills/persona-product-owner/SKILL.md) | `@architect`, and `@evolution` for acceptance |
-| `requirements-engineer` | [`persona-requirements-engineer`](../skills/persona-requirements-engineer/SKILL.md) | `@architect` |
-| `enterprise-architect` | [`persona-enterprise-architect`](../skills/persona-enterprise-architect/SKILL.md) | `@architect` |
-| `software-architect` | [`persona-software-architect`](../skills/persona-software-architect/SKILL.md) | `@architect` |
-| `tech-lead` | [`persona-technical-lead`](../skills/persona-technical-lead/SKILL.md) | `@builder` |
-| `implementer` | [`persona-developer`](../skills/persona-developer/SKILL.md) | `@builder` |
-| `qa-engineer` | [`persona-qa-engineer`](../skills/persona-qa-engineer/SKILL.md) | `@builder` |
-| `devops-engineer` | [`persona-devops-engineer`](../skills/persona-devops-engineer/SKILL.md) | `@evolution` |
-| `tech-writer` | [`persona-tech-writer`](../skills/persona-tech-writer/SKILL.md) | `@evolution` |
 | `se-ux-ui-designer` | [`ux-research-design`](../skills/ux-research-design/SKILL.md) | owned no prompts |
-| `expert-react-frontend-engineer` | [`react-nextjs-frontend`](../skills/react-nextjs-frontend/SKILL.md) | owned no prompts |
-| `java-mcp-expert` | [`java-mcp-server-generator`](../skills/java-mcp-server-generator/SKILL.md) | owned no prompts |
 
 The rationale and the trade-offs are recorded in [ADR-0002](../../docs/adr/0002-team-roles-as-skills-not-agents.md).
 

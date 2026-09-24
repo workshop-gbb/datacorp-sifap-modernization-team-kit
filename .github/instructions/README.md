@@ -25,7 +25,7 @@ This directory contains the GitHub Copilot file-specific instructions for the wo
 
 ## Maintenance Rule
 
-Requirements use the [EARS validation skill](../skills/ears-validate/SKILL.md).
+Requirements use the EARS validation skill.
 The executable traceability rules remain in [spec-quality.yml](../workflows/spec-quality.yml).
 
 - Every file MUST maintain valid YAML frontmatter with exactly the needed `description` and `applyTo` fields.

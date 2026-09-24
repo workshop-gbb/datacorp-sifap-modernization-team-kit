@@ -41,7 +41,7 @@ The branch's [language metadata](language.json) identifies its edition. The prim
 
 ### Content and accuracy
 
-- [ ] **Cite the authoritative source for every convention** — do not restate it from the summary in `copilot-instructions.md`. Branch names come from [`../00-GIT-WORKFLOW.md`](../00-GIT-WORKFLOW.md); legacy-reading rules from [`instructions/natural-adabas.instructions.md`](instructions/natural-adabas.instructions.md); EARS and `source_legacy` from [`skills/ears-validate/SKILL.md`](skills/ears-validate/SKILL.md).
+- [ ] **Cite the authoritative source for every convention** — do not restate it from the summary in `copilot-instructions.md`. Branch names come from [`../00-GIT-WORKFLOW.md`](../00-GIT-WORKFLOW.md); legacy-reading rules from [`instructions/natural-adabas.instructions.md`](instructions/natural-adabas.instructions.md); EARS and `source_legacy` from `skills/ears-validate/SKILL.md`.
 - [ ] **Branch prefixes** (authoritative table in [`../00-GIT-WORKFLOW.md`](../00-GIT-WORKFLOW.md)): `spec/<NNN>-<feature>`, `impl/<NNN>-<feature>`, `infra/<component>`, `docs/<topic>`, and `agent/<issue-NN>` — each cut from `develop`. Never collapse `impl/` into `spec/` (failure #1).
 - [ ] **Never invent SIFAP facts.** A primitive teaches *how to discover* legacy behavior; it never states what a business rule is. The corpus under `01-archaeology/legacy-sifap/` is 24 Natural members (12 `.NSP`, 5 `.NSN`, 2 `.NSC`, 2 `.NSA`, 1 `.NSL`, 2 `.jcl`), 4 `.ddm` DDMs, and 1 FDT `.txt` listing. No `.NSD` file exists.
 - [ ] **Approved toolchain only.** Never recommend, install, or switch to Cursor, Windsurf, Codex, Cline, Continue, Aider, Codeium, Tabnine, IntelliJ, Eclipse, or Neovim; VS Code with GitHub Copilot is the only approved editor and assistant.
@@ -341,7 +341,7 @@ Flat file `hooks/<name>.json`, with the referenced script in `hooks/<name>/` and
 - That config disables `MD025` and `MD040` among others, so do not conflate the two gates: "exactly one H1" fails the primitive validator (never markdownlint), and "every fence declares a language" is a review convention, not a lint failure.
 - Every recurring mistake earns a named guardrail in code or CI and, when it changes a durable decision, an ADR. Facilitator postmortems and answer material stay outside this public repository.
 
-Reference implementations to copy from: [`agents/archaeologist.agent.md`](agents/archaeologist.agent.md), [`prompts/stage-archaeologist-extract-business-rules.prompt.md`](prompts/stage-archaeologist-extract-business-rules.prompt.md), [`skills/ears-validate/SKILL.md`](skills/ears-validate/SKILL.md), and [`instructions/modular-monolith.instructions.md`](instructions/modular-monolith.instructions.md).
+Reference implementations to copy from: [`agents/archaeologist.agent.md`](agents/archaeologist.agent.md), [`prompts/stage-archaeologist-extract-business-rules.prompt.md`](prompts/stage-archaeologist-extract-business-rules.prompt.md), `skills/ears-validate/SKILL.md`, and [`instructions/modular-monolith.instructions.md`](instructions/modular-monolith.instructions.md).
 
 ## Authoring checklist
 

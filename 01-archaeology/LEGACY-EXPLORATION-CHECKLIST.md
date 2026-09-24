@@ -77,6 +77,8 @@ Pair 4 (DBA + QA) leads. All other pairs contribute reviews.
 
 Review the DDMs required by the selected feature. The complete PostgreSQL mapping belongs to planning and implementation; it is not a prerequisite for starting the specification.
 
+The DBA also inventories the measured population of all four files with QA. Use the [data migration records](../docs/data-migration/) to distinguish current counts from historical documentation or seed definitions. Record keys, related records, data-quality findings, and the supported snapshot/extraction route. The PO confirms coverage of all authorized beneficiaries; Architecture receives the constraints for mapping and migration planning.
+
 ---
 
 ## 4. Open-question register
@@ -108,36 +110,14 @@ At approximately 13:50, a facilitator checks the pair's work against this matrix
 | Rule catalog | Every in-scope candidate rule has `Programa de origem` completed. |
 | Scope | The discovery report identifies a small feature and what was deferred. |
 | Open questions | Relevant uncertainties were recorded without becoming requirements. |
+| Source data | The DBA confirmed a populated, authorized Adabas source and a supported, consistent extraction route; QA independently verified the baseline evidence. |
+| Population coverage | The PO confirmed all authorized beneficiaries and the necessary related data; no sample replaced the agreed population. |
 
 ---
 
 ## 6. Required Stage 2 format
 
 Write EARS requirements only in `.spec/<NNN>-<feature>/spec.md`, using Spec-Kit. Every `REQ-ID` needs an EARS pattern, Given/When/Then criteria, and `source_legacy:`. Do not finalize a requirement until the team confirms the source or greenfield justification.
-
----
-
-## 7. H1 closure record - 2026-09-10
-
-The requesting user authorized the remaining scope decisions and reported
-"foi feito o aceute de tudo" in the Copilot conversation. This is the provenance
-of the recorded human acceptance, not a claim that the agent witnessed the
-handoff or obtained individual signatures. The [discovery report](discovery-report.md)
-is the authoritative scope/acceptance record for this closure.
-
-| Gate | Closure result | Evidence |
-|---|---|---|
-| Reading | All 29 technical artifacts covered; team review accepted as reported by the requesting user | [Reading ledger](reading-coverage.md) |
-| Rule origins | Selected validator behaviors have source references; no unresolved hypothesis promoted to a fact | [Rule catalogue](business-rules-catalog.md) |
-| Scope | Isolated CPF/NIS validation selected; caller integration, registration, eligibility, payments, reports, migration and operations deferred | [Approved scope](discovery-report.md#4-approved-scope) |
-| Open questions | All 41 have a disposition, accountable role and reopening gate; historical questions are not claimed solved | [Disposition register](mysteries-found.md#h1-dispositions) |
-| Verification | Static evidence checked by executable validator/tests; fingerprints retained | [Evidence snapshot](validation/evidence.json) |
-| Receiving acceptance | H1 acceptance reported by the requesting user; release is only to Stage 2 specification of the selected feature | [Acceptance record](discovery-report.md#6-verification-and-approval) |
-
-Canonical-ID reconciliation remains owned by Pair 1 and the facilitator before
-any canonical score is reported. Runtime characterization remains a later gate;
-neither item is falsely certified by this closure. Expanding the accepted feature
-reactivates the affected question's reopening gate.
 
 ---
 

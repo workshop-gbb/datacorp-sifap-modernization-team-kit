@@ -55,7 +55,7 @@ Two files:
 2. Flyway migration under `backend/src/main/resources/db/migration/`.
 
 These outputs create schema, not migrated records. Follow
-[/migration phase=implement](persona-dba-migration.prompt.md) and QA reconciliation
+/migration phase=implement and QA reconciliation
 for source-to-target population and complete beneficiary consultation.
 
 ## Definition of Done

@@ -18,6 +18,12 @@ Natural sources, DDMs, an archived FDT listing, and historical documents.
 These establish evidence to investigate, not a running database, completed data
 map, approved schema, or migration solution.
 
+The [synthetic legacy dataset](../01-archaeology/legacy-seed-data/README.md)
+documents the fixed-width records the source owner loads into Adabas and their
+layouts. Use it as population provenance, decoding practice, independent test
+expectations, and edge-case fixtures. It is neither the migration source nor
+proof of what Adabas currently contains.
+
 The authorized legacy system has its own population process. The DBA coordinates
 with the source owner to ensure Adabas is populated before Stage 1 and records
 the source version, synthetic-data provenance, and measured counts. A generator's
@@ -146,6 +152,33 @@ went, but cannot make that beneficiary queryable. Unresolved rejects or data
 differences keep acceptance blocked. Never silently reduce the approved
 population to a convenient sample or accept equal counts as proof of field parity.
 
+## What the modern system must contain
+
+Migration succeeds when the modern system holds and shows the legacy
+information, not when the schema exists or the counts match. For every
+beneficiary in the agreed population, PostgreSQL and the authorized
+consultation carry the source data that acceptance requires, traced to its
+source record:
+
+- identification exactly as stored, including CPF and NIS leading zeros;
+- registration, program, and status, including inactive or terminated situations;
+- benefit and payment values as exact decimals, with their statuses and reference periods, including reversals and returns when in scope;
+- dependents and other MU/PE occurrences, with their counts and order;
+- audit history, when the agreed scope includes it.
+
+The team establishes the exact fields from its own DDM, FDT, and program
+reading; these categories are what QA checks, not a supplied mapping. A
+category outside the agreed scope is recorded as an explicit deferral in the
+scope decisions, never silently omitted.
+
+QA compares every accepted source record with its target representation field
+by field, using automated checks against the same snapshot. Agreed financial
+aggregates, such as totals by program, status, and reference period, are an
+additional control, not a substitute. PO and QA also open ordinary and
+edge-case beneficiaries in the modern application, for example those behind
+the dataset's [learning fixtures](../01-archaeology/legacy-seed-data/README.md#learning-fixtures),
+and compare what it shows with the decoded source record.
+
 ## Handoff and acceptance gates
 
 | Gate | Required evidence | Who reviews |
@@ -168,6 +201,7 @@ population to a convenient sample or accept equal counts as proof of field parit
 - [ ] Adabas population and source version were verified, not assumed.
 - [ ] Team-generated archaeology artifacts and migration decisions are traceable.
 - [ ] PostgreSQL contains the approved source-derived population with no unexplained differences.
+- [ ] Required legacy information, including benefit and payment values, matches the source record by record, not only in totals.
 - [ ] All authorized beneficiaries are accessible through the approved application queries.
 - [ ] QA independently verified reconciliation and tested rerun/resume and recovery.
 - [ ] PO acceptance is evidenced; unresolved blockers remain visible.

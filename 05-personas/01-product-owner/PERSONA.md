@@ -8,9 +8,9 @@
 |---|---|
 | **Role** | Product Owner |
 | **Pair** | 1 · Vision (with the Requirements Engineer) |
-| **Active stages** | Leads 1 (prioritization) and 2 (scope sign-off); supports 3 and 4 |
-| **Artifacts produced** | Glossary, prioritized list, Scope/Out of Scope section, issues for the Agent |
-| **Artifacts consumed** | Rule catalog (Archaeology), integration map (EA) |
+| **Active stages** | Leads 1 (prioritization) and 2 (scope sign-off); supports 3; accepts migrated data in 4 |
+| **Artifacts produced** | Glossary, prioritized list, Scope/Out of Scope section, agreed beneficiary population, issues for the Agent, data acceptance or blockers |
+| **Artifacts consumed** | Rule catalog (Archaeology), integration map (EA), DBA/QA readiness and reconciliation evidence |
 | **Handoff to** | Pair 2 (Architecture) in Stage 1; Pair 3 (Implementation) through scope approval |
 
 ![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
@@ -56,10 +56,23 @@ flowchart LR
 
 | **Stage** | What you do | Deliverable that depends on you |
 |---|---|---|
-| **1 · Archaeology** | Lead glossary development and capture the "whys" behind the rules. Maintain a list of open business questions. | Glossary + prioritized list of points to clarify |
-| **2 · Specification** | Decide what is included in v1 and what becomes backlog. Cast the final vote on scope. | "Scope and Out of Scope" section of the specification |
-| **3 · Implementation** | Validate that user stories still reflect the business as the code emerges. Unblock functional questions. | Functional acceptance criteria by feature |
-| **4 · Evolution** | Review one bounded issue or draft and any available coding-agent PR. | A GitHub Issue/draft with traceable acceptance; templates are not issue output files |
+| **1 · Archaeology** | Lead glossary development and capture the "whys" behind the rules. Maintain a list of open business questions. With the DBA, agree the complete authorized beneficiary population and the related legacy data the feature must carry. | Glossary + prioritized list of points to clarify + agreed beneficiary population |
+| **2 · Specification** | Decide what is included in v1 and what becomes backlog. Cast the final vote on scope. Approve consultation coverage: authorized listing, search, and detail for every beneficiary in the agreed population. | "Scope and Out of Scope" section of the specification, with consultation acceptance criteria |
+| **3 · Implementation** | Validate that user stories still reflect the business as the code emerges. Unblock functional questions. Check real migrated-data flows, not mocks or seeds. | Functional acceptance criteria by feature |
+| **4 · Evolution** | Review one bounded issue or draft and any available coding-agent PR. At the integrated validation, accept the reconciled data and consultation evidence or record explicit blockers. | A GitHub Issue/draft with traceable acceptance (templates are not issue output files); data acceptance record or blockers |
+
+---
+
+## Data acceptance: what you sign
+
+The modernized SIFAP must hold and show the legacy data, not only reproduce its rules. Before you accept, ask the DBA and QA for the [reconciliation record](../../docs/data-migration/reconciliation.template.md) and confirm that:
+
+- PostgreSQL was populated from the approved Adabas snapshot, not from a new seed or sample fixtures;
+- every source record in the agreed population was loaded or explicitly rejected, and unresolved rejects still block acceptance;
+- the legacy information the scope requires, such as identification, program, benefit status and values, dependents, and payments, matches the source record by record, not only in totals;
+- authorized listing, search, and detail reach every beneficiary in the agreed population, including records beyond the first page.
+
+Record acceptance or explicit blockers; never shrink the population to fit the clock. See the [data acceptance gates](../../docs/DATA-MIGRATION.md#handoff-and-acceptance-gates).
 
 ---
 
@@ -94,6 +107,7 @@ flowchart LR
 - [ ] **Identify your pair.** See [00-TEAM-FLOW.md](../../00-TEAM-FLOW.md).
 - [ ] **Note the handoff.** Who you receive from and who you deliver to at the end of each stage.
 - [ ] **Have an example of a well-written issue.** See the template in [`../../04-evolution/GUIDE.md`](../../04-evolution/GUIDE.md).
+- [ ] **Read the data acceptance gates.** See [`../../docs/DATA-MIGRATION.md`](../../docs/DATA-MIGRATION.md); you sign the population and the final data acceptance.
 
 ---
 
@@ -103,6 +117,7 @@ flowchart LR
 - Connect every ADR to a concrete impact on the user or operation.
 - Protect the team's focus when someone suggests refactoring something that already works.
 - Write the two Stage 4 issues with enough context for the Agent to work without questions.
+- Accept migrated data only from evidence: a working screen does not prove that every beneficiary migrated.
 
 ---
 
@@ -114,6 +129,7 @@ flowchart LR
 | Stage 4 Agent produces a generic result | Issues were written without business context | Include concrete acceptance criteria and a reference to the REQ-ID |
 | Stage 3 ends incomplete | No thin feature was prioritized | Choose one complete end-to-end feature, not half of three |
 | Technical discussions consume the PO's time | PO gets into implementation details | Redirect to the SA or TL and record the decision as an assumption |
+| Demo accepted because the screens show data | A seed, a sample, or the first page was checked instead of the migrated population | Ask for the reconciliation record and check beneficiaries beyond the first page |
 
 ---
 
@@ -144,6 +160,8 @@ flowchart LR
 | Technical Lead | Depends on you | Defined scope to calibrate Stage 3 |
 | Developer | Depends on you (Stage 4) | Well-written issues for the Agent |
 | Enterprise Architect | You depend on them | Integration map for scope decisions |
+| DBA | Depends on you | Authorized beneficiary population and consultation coverage |
+| DBA + QA Engineer | You depend on them | Source readiness, reconciliation, and consultation evidence for data acceptance |
 
 ---
 

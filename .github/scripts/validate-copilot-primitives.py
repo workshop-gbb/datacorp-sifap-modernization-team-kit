@@ -1045,9 +1045,10 @@ def check_spec_kit_primitives(files: list[str], reporter: Reporter) -> set[str]:
         if rel.endswith(".prompt.md"):
             agent_value = get_top_value(fm_lines, "agent")
             if agent_value and agent_value not in agent_ids | BUILTIN_AGENT_IDS:
-                reporter.error(
+                reporter.warning(
                     "spec-kit", rel, 1,
-                    f'agent: "{agent_value}" does not match an installed Spec-Kit agent',
+                    f'agent: "{agent_value}" is not installed; the command does nothing until '
+                    "`specify init --here --integration copilot` restores .github/agents/speckit.*",
                 )
     return agent_ids
 

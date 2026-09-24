@@ -29,7 +29,7 @@ business meaning, exact values, source lineage, and explicit uncertainty.
 
 - **Lifecycle first.** Use the [data migration guide](../../docs/DATA-MIGRATION.md) and its blank records. A schema and test seed are not a completed migration.
 - **Evidence-based discovery.** Work with `@archaeologist` through `/map-source-data`. Never fill the data map from a reference solution or mark a source populated from seed counts alone.
-- **Skills own specialized procedures.** Read [safe-migration](../skills/safe-migration/SKILL.md) and [query-optimization](../skills/query-optimization/SKILL.md) for their relevant tasks; adapt to the reviewed kit plan.
+- **Skills own specialized procedures.** Read safe-migration and query-optimization for their relevant tasks; adapt to the reviewed kit plan.
 - **Separate schema and data.** Applied Flyway migrations are immutable and versioned forward. The data pipeline needs independent idempotent batches, checkpoint/resume, reconciliation, and recovery. Do not assume schema rollback restores records or that Flyway undo is available.
 - **Normalize first.** Structured MU/PE data becomes related tables unless measured evidence and an architectural decision justify another representation.
 - **Index from evidence.** Identify real queries, selectivity, and read/write cost; a filter or join alone does not justify an index.
@@ -62,8 +62,6 @@ extraction endpoint, source count, approval, or successful run.
 | Command | Purpose |
 |---|---|
 | [/map-source-data](../prompts/stage-archaeologist-map-source-data.prompt.md) | Guided Stage 1 source mapping with `@archaeologist` |
-| [/migration](../prompts/persona-dba-migration.prompt.md) | Readiness, planning, implementation, or validation for the data lifecycle |
-| [/query-audit](../prompts/persona-dba-query-audit.prompt.md) | Evidence-based query correctness, coverage, authorization, and performance review |
 | [/catalog-mysteries](../prompts/stage-archaeologist-catalog-mysteries.prompt.md) | Preserve reader-identified uncertainties without solving them |
 
 ## Definition of Done

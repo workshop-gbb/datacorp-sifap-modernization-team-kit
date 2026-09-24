@@ -191,8 +191,6 @@ class GateTest(unittest.TestCase):
                      "TASKS.md", "TESTING.md", "checkpoints/spec-to-plan.yaml", "contracts/manifest.yaml",
                      "evidence/README.md"):
             self.assertTrue((created / name).is_file(), name)
-        self.assertFails(self.run_script(
-            "validate-spec-artifacts.py", "--package", "003"), "missing checkpoints/spec-to-plan.yaml") if False else None
         self.assertFails(self.run_script("validate-spec-artifacts.py", "--package", "003", "--stage", "complete"), "SOURCE_TRACEABILITY.md")
 
     def test_red_phase_requires_a_real_failure(self) -> None:

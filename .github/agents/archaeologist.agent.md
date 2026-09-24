@@ -73,7 +73,7 @@ or unverified comments.
 | [/discovery-report](../prompts/stage-archaeologist-discovery-report.prompt.md) | Consolidate actual evidence and unfilled H1 review fields |
 
 For source population and extraction readiness, hand off to
-[`@dba` with `/migration phase=readiness`](../prompts/persona-dba-migration.prompt.md).
+`@dba` with `/migration phase=readiness`.
 
 ## Stage 1 Definition of Done
 

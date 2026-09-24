@@ -21,7 +21,7 @@ This file activates when you edit workflows under `.github/workflows/`, composit
 | `spec-quality.yml` · `legacy-traceability` | Every REQ-ID in `.spec/` must carry a valid `source_legacy:` line | Yes |
 
 > [!IMPORTANT]
-> `legacy-traceability` fails the build; `spec-traceability` only warns. See [`spec-quality.yml`](../workflows/spec-quality.yml) for the exact `source_legacy:` format the gate accepts and the [EARS validation skill](../skills/ears-validate/SKILL.md) for requirement authoring.
+> `legacy-traceability` fails the build; `spec-traceability` only warns. See [`spec-quality.yml`](../workflows/spec-quality.yml) for the exact `source_legacy:` format the gate accepts and the EARS validation skill for requirement authoring.
 
 ## Pin Every Action by Commit SHA
 
@@ -85,7 +85,7 @@ steps:
       subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 ```
 
-Deployed workloads authenticate service-to-service with Managed Identity (see [`infrastructure.instructions.md`](infrastructure.instructions.md)); hardening checklists live in the [`pipeline-hardening`](../skills/pipeline-hardening/SKILL.md) skill.
+Deployed workloads authenticate service-to-service with Managed Identity (see [`infrastructure.instructions.md`](infrastructure.instructions.md)); hardening checklists live in the `pipeline-hardening` skill.
 
 ## Conventions
 

@@ -26,12 +26,9 @@ This directory contains the GitHub Copilot prompt files for the workshop.
 
 | Phase | Prompt / agent | Result |
 |---|---|---|
-| Preparation / Stage 1 readiness | [/migration phase=readiness](persona-dba-migration.prompt.md) with `@dba` | Measured populated source and extraction evidence, or blockers |
 | Stage 1 guided reading | [/map-source-data](stage-archaeologist-map-source-data.prompt.md) with `@archaeologist` + DBA | Team-generated source map, dictionary, and actual reading ledger |
 | Stage 1 uncertainties | [/catalog-mysteries](stage-archaeologist-catalog-mysteries.prompt.md) | Reader-assigned IDs and unanswered questions; no solutions |
 | H1 synthesis | [/discovery-report](stage-archaeologist-discovery-report.prompt.md) | Evidence-backed report with real review state |
-| Stage 2 design | [/migration phase=plan](persona-dba-migration.prompt.md) with DBA + `@architect` | Reviewed mapping, load/recovery, and QA acceptance contract |
-| Stages 3-4 | [/migration phase=implement or validate](persona-dba-migration.prompt.md), [/query-audit](persona-dba-query-audit.prompt.md) | Source-derived PostgreSQL load, reconciliation, queries, and recovery evidence |
 
 Follow the [data lifecycle](../../docs/DATA-MIGRATION.md). Templates remain
 blank; prompts fill team artifacts only from actual participant evidence.

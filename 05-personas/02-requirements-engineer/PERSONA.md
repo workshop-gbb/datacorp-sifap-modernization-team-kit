@@ -9,8 +9,8 @@
 | **Role** | Requirements Engineer |
 | **Pair** | 1 · Vision (with the Product Owner) |
 | **Active stages** | Leads 2 (EARS); supports 1 and 3 |
-| **Artifacts produced** | Rule catalog, "Functional Requirements" section in EARS, living specification |
-| **Artifacts consumed** | PO prioritization, Stage 1 `.NSN` programs |
+| **Artifacts produced** | Rule catalog, "Functional Requirements" section in EARS, data coverage and consultation requirements, living specification |
+| **Artifacts consumed** | PO prioritization and agreed beneficiary population, Stage 1 `.NSN` programs, DBA data map and readiness evidence |
 | **Handoff to** | Pair 2 (Architecture) in Stage 2 |
 
 ![Stage 1](https://img.shields.io/badge/Stage-1%20Archaeology-171717?style=flat-square) ![Stage 2](https://img.shields.io/badge/Stage-2%20Specification-404040?style=flat-square)
@@ -55,10 +55,10 @@ flowchart LR
 
 | **Stage** | What you do | Deliverable that depends on you |
 |---|---|---|
-| **1 · Archaeology** | Extract candidate rules from Natural programs. Classify them as business rule, validation, calculation, or integration. | Rule catalog (table) |
-| **2 · Specification** | Convert the catalog into EARS requirements. Maintain legacy → requirement traceability. Structure the specification with the PO. | "Functional Requirements" section in EARS notation |
-| **3 · Implementation** | Answer requirement questions during coding. Adjust wording when real ambiguity emerges. | Living, not frozen, specification |
-| **4 · Evolution** | Review whether the two issues cover a new requirement or adjust an existing one. | Coherence between issues and specification |
+| **1 · Archaeology** | Extract candidate rules from Natural programs. Classify them as business rule, validation, calculation, or integration. Note which legacy records and fields the prioritized feature must preserve, with DDM or program evidence. | Rule catalog (table) |
+| **2 · Specification** | Convert the catalog into EARS requirements. Maintain legacy → requirement traceability. Structure the specification with the PO. Cover the migrated data too: complete population coverage, authorized listing/search/detail, and exact legacy values, each with `source_legacy:`. | "Functional Requirements" section in EARS notation, including data acceptance criteria |
+| **3 · Implementation** | Answer requirement questions during coding. Adjust wording when real ambiguity emerges. Route data-mapping ambiguities to the DBA and architects instead of rewording them away. | Living, not frozen, specification |
+| **4 · Evolution** | Review whether the two issues cover a new requirement or adjust an existing one. Confirm that changes keep the data acceptance requirements intact. | Coherence between issues and specification |
 
 ---
 
@@ -115,6 +115,7 @@ flowchart LR
 | Legacy rule has no counterpart | Incomplete archaeology | Review the rule catalog before closing the specification |
 | Requirement duplicates ADR content | Confusion between a requirement and a design decision | A requirement describes behavior; an ADR records an architectural decision |
 | "The system must use Redis" enters the specification | Confusion between a requirement and implementation | A functional requirement does not mention technology |
+| The specification covers rules but not the migrated data | Data treated as a DBA-only task | Add requirements for population coverage, consultation, and exact legacy values; see the [data migration guide](../../docs/DATA-MIGRATION.md) |
 
 ---
 
@@ -145,6 +146,7 @@ flowchart LR
 | Developer | Depends on you | Clear requirements to implement |
 | QA Engineer | Depends on you | Testable requirements with verification criteria |
 | Software Architect | Depends on you | Requirements for designing bounded contexts |
+| DBA | Depends on you | Data coverage requirements to design mappings and reconciliation |
 
 ---
 

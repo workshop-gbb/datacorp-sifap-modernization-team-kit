@@ -209,7 +209,6 @@ Stage 4 is not part of the individual challenge.
 
 </details>
 
-
 <details>
 <summary><strong>Who wins the individual challenge?</strong></summary>
 

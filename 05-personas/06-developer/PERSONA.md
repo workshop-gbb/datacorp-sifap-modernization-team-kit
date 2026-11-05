@@ -4,7 +4,6 @@
 
 **Reference profile for the Developer persona in the SIFAP modernization workshop.**
 
-
 | Field | Value |
 |---|---|
 | **Role** | Developer |

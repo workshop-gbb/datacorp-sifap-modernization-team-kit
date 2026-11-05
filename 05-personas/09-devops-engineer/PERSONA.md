@@ -4,7 +4,6 @@
 
 **Reference profile for the DevOps Engineer persona in the SIFAP modernization workshop.**
 
-
 | Field | Value |
 |---|---|
 | **Role** | DevOps Engineer |

@@ -75,7 +75,6 @@ is a skill.**
 - **Risks:** 37 prompts changed their `agent:` binding in one commit. A partial application would fail the `copilot-primitives` gate, which is the intended safety net.
 - **Mitigations:** the gate validates `prompt -> agent` integrity and skill `name`-to-directory equality on every PR; [`.github/agents/README.md`](../../.github/agents/README.md) carries the former-agent-to-skill mapping so a stale reference is traceable.
 
-
 ## 2026-09-24 note
 
 [ADR-0003](0003-individual-challenge-format.md) moves the workshop to an individual challenge format. This decision still holds: one participant switches stage agents across the challenge while all role skills remain available and load as the work requires them.

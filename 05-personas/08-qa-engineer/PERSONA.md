@@ -4,7 +4,6 @@
 
 **Reference profile for the QA Engineer persona in the SIFAP modernization workshop.**
 
-
 | Field | Value |
 |---|---|
 | **Role** | QA Engineer (Quality Assurance Engineer) |

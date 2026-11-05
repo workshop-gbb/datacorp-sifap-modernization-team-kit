@@ -4,7 +4,6 @@
 
 **Reference profile for the Tech Writer persona in the SIFAP modernization workshop.**
 
-
 | Field | Value |
 |---|---|
 | **Role** | Tech Writer (Technical Writer) |

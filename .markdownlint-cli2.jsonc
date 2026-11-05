@@ -32,7 +32,9 @@
         "**/target/**",
         "**/.venv/**",
         ".legacy-docs-venv/**",
-        "**/site-packages/**"
+        "**/site-packages/**",
+        // Generated and refreshed by `specify init`; local edits would be overwritten.
+        ".specify/**"
     ],
     // Files git ignores are not part of the deliverable, so they are not linted.
     // This covers facilitator answer keys (**/*-ANSWER-KEY.md) and local scratch.
